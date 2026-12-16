@@ -5,9 +5,9 @@ const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById
 const start=el<HTMLDialogElement>('start'),help=el<HTMLDialogElement>('help-dialog'),result=el<HTMLDialogElement>('result');
 start.showModal();
 let world:World,simulation:TramSimulation,pack:Pack,paused=true,handle=-4,emergency=false,command=0,reported=false,ready=false;
-type State={clock_s:number;distance_m:number;speed_mps:number;doors:string;dwell_remaining_s:number;active_stop:number|null;signal_wait:number|null;last_rejection:string|null;finished:boolean};
+type State={clock_s:number;distance_m:number;speed_mps:number;doors:string;dwell_remaining_s:number;active_stop:number|null;signal_wait:number|null;last_rejection:string|null;door_command_tick:number;finished:boolean};
 let snapshot:{state:State;services:{served:boolean}[];report:null|{served:number;missed:number;points:number;total_stopping_error_m:number;punctuality_error_s:number}};
-let rejectedUntil=0,rejected='';
+let rejectedUntil=0,rejected='',lastFeedbackTick=0;
 const time=(s:number)=>`${String(Math.floor(s/3600)%24).padStart(2,'0')}:${String(Math.floor(s/60)%60).padStart(2,'0')}:${String(Math.floor(s)%60).padStart(2,'0')}`;
 const signal=(p:Pack)=>({distance_m:p.stops[2].distance_m-65,release_s:p.stops[0].arrival_s+150});
 function simRoute(p:Pack){return {length_m:p.length_m,stops:p.stops.map((s,i)=>({id:s.stop_id,distance_m:s.distance_m,side:s.side,arrival_s:s.arrival_s,departure_s:s.departure_s,timing_point:s.timepoint==='1',dwell_s:12+i*2,passengers:12+i*7})),grades:p.path.map(p=>({distance_m:p.distance_m,slope:p.grade})),signals:[signal(p)]}}
@@ -21,7 +21,7 @@ async function load(){
     reset();ready=true;el<HTMLButtonElement>('play').disabled=false;el('play').textContent='Take the controls';el('route-title').textContent=pack.title;
   }catch(e){el('play').textContent='Unable to load';el('hint').textContent=String(e);console.error(e)}
 }
-function reset(){simulation.restart();handle=-4;emergency=false;command=0;reported=false;snapshot=JSON.parse(simulation.snapshot());result.close();update()}
+function reset(){simulation.restart();handle=-4;emergency=false;command=0;reported=false;rejectedUntil=0;lastFeedbackTick=0;snapshot=JSON.parse(simulation.snapshot());result.close();update()}
 function toggleCamera(){world.toggle();el('camera').textContent=world.exterior?'Cab · V':'Exterior · V';try{localStorage.setItem('trams-exterior',String(world.exterior))}catch{}}
 function pause(value=!paused){paused=value;emergency=false;el('pause').textContent=paused?'Resume':'Pause'}
 function setHandle(delta:number){handle=Math.max(-4,Math.min(4,handle+delta))}
@@ -34,7 +34,7 @@ function update(){
   el('handle-label').textContent=emergency?'Emergency brake':handle<0?`Brake ${-handle}`:handle>0?`Power ${handle}`:'Coasting';
   const red=signal(pack),redDistance=red.distance_m-s.distance_m;
   let hint=paused?'Paused · press Resume to continue':s.signal_wait!==null?'Red signal · wait for clearance':s.clock_s<red.release_s&&redDistance>0&&redDistance<150?`Red signal in ${Math.round(redDistance)} m · brake to a stop`:s.doors==='opening'?'Opening right doors':s.doors==='open'?s.dwell_remaining_s>0?'Passengers boarding…':'Boarding complete · C closes the doors':s.doors==='closing'?'Doors closing · traction interlocked':stop&&Math.abs(distance)<7.5&&s.speed_mps<.05?'E opens the right doors · hold the brake while boarding':stop&&distance<120?`Brake gently for ${stop.name} · aim for the yellow marker`:'W power · S brake · A coast · V camera · drag to look around';
-  if(s.last_rejection){rejected={moving:'Stop before opening doors',no_platform:'Stop within 7.5 m of the platform marker',wrong_side:'The platform is on the right · use E',dwell_incomplete:'Passengers are still boarding'}[s.last_rejection]??s.last_rejection;rejectedUntil=performance.now()+2400}
+  if(s.door_command_tick!==lastFeedbackTick){lastFeedbackTick=s.door_command_tick;rejectedUntil=0;if(s.last_rejection){rejected={moving:'Stop before opening doors',no_platform:'Stop within 7.5 m of the platform marker',wrong_side:'The platform is on the right · use E',dwell_incomplete:'Passengers are still boarding'}[s.last_rejection]??s.last_rejection;rejectedUntil=performance.now()+2400}}
   if(performance.now()<rejectedUntil)hint=rejected;
   el('hint').textContent=hint;
   if(s.finished&&!reported){reported=true;pause(true);el('report').textContent=snapshot.report?`${snapshot.report.served} of ${pack.stops.length} stops served. ${snapshot.report.missed} missed. Score: ${snapshot.report.points}. Total stopping error: ${snapshot.report.total_stopping_error_m.toFixed(1)} m. Timing-point error: ${Math.round(snapshot.report.punctuality_error_s)} s.`:'Free drive complete. Thank you for taking Line 2 across Göteborg.';result.showModal()}

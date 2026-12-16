@@ -206,6 +206,7 @@ pub struct State {
     pub active_stop: Option<usize>,
     pub signal_wait: Option<usize>,
     pub last_rejection: Option<Rejection>,
+    pub door_command_tick: u64,
     pub finished: bool,
 }
 
@@ -244,6 +245,7 @@ impl Simulation {
             active_stop: Some(0),
             signal_wait: None,
             last_rejection: None,
+            door_command_tick: 0,
             finished: false,
         };
         Ok(Self {
@@ -280,7 +282,10 @@ impl Simulation {
         }
         self.state.ticks += 1;
         self.state.clock_s = self.start_clock_s + self.state.ticks as f64 * STEP_S;
-        self.state.last_rejection = None;
+        if input.doors != DoorCommand::None {
+            self.state.last_rejection = None;
+            self.state.door_command_tick = self.state.ticks;
+        }
         self.door_command(input.doors);
         self.advance_doors();
         if self.state.finished {
@@ -522,6 +527,7 @@ impl Simulation {
 pub struct Runner {
     pub simulation: Simulation,
     accumulated_s: f64,
+    pending_doors: DoorCommand,
 }
 
 impl Runner {
@@ -529,16 +535,23 @@ impl Runner {
         Self {
             simulation,
             accumulated_s: 0.,
+            pending_doors: DoorCommand::None,
         }
     }
     pub fn advance(&mut self, elapsed_s: f64, input: Input) -> u32 {
         if !elapsed_s.is_finite() || elapsed_s <= 0. {
             return 0;
         }
+        if input.doors != DoorCommand::None {
+            self.pending_doors = input.doors;
+        }
         self.accumulated_s += elapsed_s.min(0.25);
         let mut steps = 0;
         while self.accumulated_s + 1e-12 >= STEP_S {
-            self.simulation.tick(input);
+            self.simulation.tick(Input {
+                doors: std::mem::take(&mut self.pending_doors),
+                ..input
+            });
             self.accumulated_s -= STEP_S;
             steps += 1;
         }
@@ -547,6 +560,7 @@ impl Runner {
     pub fn restart(&mut self) {
         self.simulation.restart();
         self.accumulated_s = 0.;
+        self.pending_doors = DoorCommand::None;
     }
 }
 
@@ -800,6 +814,45 @@ mod tests {
         assert_eq!(a.simulation.state().ticks, 0);
         assert_eq!(a.simulation.state().clock_s, 86400.);
         assert!(a.simulation.services().is_empty());
+    }
+
+    #[test]
+    fn short_frames_queue_door_commands_and_feedback_survives_catch_up() {
+        let mut runner = Runner::new(Simulation::new(route(), Mode::Scheduled).unwrap());
+        let wrong_side = Input {
+            doors: DoorCommand::Open(Side::Left),
+            ..Input::default()
+        };
+        assert_eq!(runner.advance(0.005, wrong_side), 0);
+        assert_eq!(runner.advance(0.015, Input::default()), 1);
+        assert_eq!(
+            runner.simulation.state().last_rejection,
+            Some(Rejection::WrongSide)
+        );
+        let command_tick = runner.simulation.state().door_command_tick;
+        runner.advance(0.25, Input::default());
+        assert_eq!(
+            runner.simulation.state().last_rejection,
+            Some(Rejection::WrongSide)
+        );
+        assert_eq!(runner.simulation.state().door_command_tick, command_tick);
+        runner.advance(
+            0.02,
+            Input {
+                doors: DoorCommand::Open(Side::Right),
+                ..Input::default()
+            },
+        );
+        assert_eq!(runner.simulation.state().doors, DoorPhase::Opening);
+        assert_eq!(runner.simulation.state().last_rejection, None);
+
+        runner.restart();
+        runner.advance(0.005, wrong_side);
+        runner.restart();
+        runner.advance(0.02, Input::default());
+        assert_eq!(runner.simulation.state().doors, DoorPhase::Closed);
+        assert_eq!(runner.simulation.state().door_command_tick, 0);
+        assert_eq!(runner.simulation.state().last_rejection, None);
     }
 
     #[test]
