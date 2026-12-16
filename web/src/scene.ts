@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {scriptedSignal, type SignalState} from './operations';
 
 export type Point = {x:number;y:number;z:number;distance_m:number;grade:number};
 export type Stop = {stop_id:string;name:string;distance_m:number;side:string;arrival_s:number;departure_s:number;timepoint:string};
@@ -83,7 +84,8 @@ export class World {
       const sign=new T.Mesh(new T.PlaneGeometry(4.5,1.125),new T.MeshBasicMaterial({map:new T.CanvasTexture(canvas),side:T.DoubleSide}));sign.position.y=3;sign.quaternion.copy(this.camera.quaternion);pole.add(sign);this.route.add(pole);
       const marker=new T.Mesh(new T.TorusGeometry(1.8,.08,6,30),new T.MeshBasicMaterial({color:'#f9dc48'}));marker.rotation.x=Math.PI/2;marker.position.copy(p).y+=.07;this.route.add(marker);
     }
-    const signalPos=this.at(pack.stops[2].distance_m-65).addScaledVector(this.tangent(pack.stops[2].distance_m-65).cross(up).normalize(),2.5);
+    const signalDistance=scriptedSignal(pack).distance_m;
+    const signalPos=this.at(signalDistance).addScaledVector(this.tangent(signalDistance).cross(up).normalize(),2.5);
     this.box(this.route,.15,3,.15,signalPos.x,signalPos.y+1.5,signalPos.z,'#344a51');
     this.lamp=new T.Mesh(new T.SphereGeometry(.3,12,8),new T.MeshBasicMaterial({color:'#e95141'}));this.lamp.position.copy(signalPos).y+=3;this.route.add(this.lamp);
     // An original, deliberately simplified lift-bridge silhouette, positioned at the mapped rail crest.
@@ -140,9 +142,9 @@ export class World {
     }
   }
   toggle(){this.exterior=!this.exterior;this.yaw=0;this.pitch=this.exterior?.3:.06;document.body.classList.toggle('exterior',this.exterior)}
-  render(distance:number,dt:number,clock:number){
+  render(distance:number,dt:number,signals:SignalState[]){
     if(!this.pack)return;this.distance=distance;this.timer+=dt;if(this.timer>1){this.timer=0;this.stream()}
-    if(this.lamp)(this.lamp.material as T.MeshBasicMaterial).color.set(clock<this.pack.stops[0].arrival_s+150?'#ee4935':'#49df8a');
+    if(this.lamp)(this.lamp.material as T.MeshBasicMaterial).color.set(signals[0]?.red?'#ee4935':'#49df8a');
     this.sections.forEach((section,i)=>{const d=distance-4.3-i*9;section.position.copy(this.at(d));const dir=this.tangent(d);section.quaternion.setFromUnitVectors(new T.Vector3(0,0,-1),dir)});
     this.tram.visible=this.exterior;
     const front=this.at(distance),dir=this.tangent(distance),heading=Math.atan2(dir.x,-dir.z);

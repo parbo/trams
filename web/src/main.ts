@@ -1,29 +1,30 @@
 import './style.css';
 import init, {TramSimulation} from './generated/trams_sim';
 import {World, type Pack} from './scene';
+import {simulationRoute, type SignalState} from './operations';
 const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const start=el<HTMLDialogElement>('start'),help=el<HTMLDialogElement>('help-dialog'),result=el<HTMLDialogElement>('result');
+const pausedDialog=el<HTMLDialogElement>('paused-dialog');
 start.showModal();
 let world:World,simulation:TramSimulation,pack:Pack,paused=true,handle=-4,emergency=false,command=0,reported=false,ready=false;
 type State={clock_s:number;distance_m:number;speed_mps:number;doors:string;dwell_remaining_s:number;active_stop:number|null;signal_wait:number|null;last_rejection:string|null;door_command_tick:number;finished:boolean};
-let snapshot:{state:State;services:{served:boolean}[];report:null|{served:number;missed:number;points:number;total_stopping_error_m:number;punctuality_error_s:number}};
+let snapshot:{state:State;signals:SignalState[];services:{served:boolean}[];report:null|{served:number;missed:number;points:number;total_stopping_error_m:number;punctuality_error_s:number}};
 let rejectedUntil=0,rejected='',lastFeedbackTick=0;
 const time=(s:number)=>`${String(Math.floor(s/3600)%24).padStart(2,'0')}:${String(Math.floor(s/60)%60).padStart(2,'0')}:${String(Math.floor(s)%60).padStart(2,'0')}`;
-const signal=(p:Pack)=>({distance_m:p.stops[2].distance_m-65,release_s:p.stops[0].arrival_s+150});
-function simRoute(p:Pack){return {length_m:p.length_m,stops:p.stops.map((s,i)=>({id:s.stop_id,distance_m:s.distance_m,side:s.side,arrival_s:s.arrival_s,departure_s:s.departure_s,timing_point:s.timepoint==='1',dwell_s:12+i*2,passengers:12+i*7})),grades:p.path.map(p=>({distance_m:p.distance_m,slope:p.grade})),signals:[signal(p)]}}
 async function load(){
   ready=false;el<HTMLButtonElement>('play').disabled=true;el('play').textContent='Loading…';
   try{
     const direction=el<HTMLSelectElement>('direction').value;
     const response=await fetch(`/routes/${direction}/route.json`);if(!response.ok)throw Error('Route could not load');pack=await response.json();
     await world.load(pack,direction);
-    simulation?.free();simulation=new TramSimulation(JSON.stringify(simRoute(pack)),el<HTMLSelectElement>('mode').value==='free');
+    simulation?.free();simulation=new TramSimulation(JSON.stringify(simulationRoute(pack)),el<HTMLSelectElement>('mode').value==='free');
     reset();ready=true;el<HTMLButtonElement>('play').disabled=false;el('play').textContent='Take the controls';el('route-title').textContent=pack.title;
   }catch(e){el('play').textContent='Unable to load';el('hint').textContent=String(e);console.error(e)}
 }
 function reset(){simulation.restart();handle=-4;emergency=false;command=0;reported=false;rejectedUntil=0;lastFeedbackTick=0;snapshot=JSON.parse(simulation.snapshot());result.close();update()}
 function toggleCamera(){world.toggle();el('camera').textContent=world.exterior?'Cab · V':'Exterior · V';try{localStorage.setItem('trams-exterior',String(world.exterior))}catch{}}
-function pause(value=!paused){paused=value;emergency=false;el('pause').textContent=paused?'Resume':'Pause'}
+function pause(value=!paused,explanation?:string){paused=value;emergency=false;last=performance.now();el('pause').textContent=paused?'Resume':'Pause';if(!paused)pausedDialog.close();else if(explanation&&!pausedDialog.open){el('pause-reason').textContent=explanation;pausedDialog.showModal()}}
+function togglePause(){pause(!paused,'The service clock and signal countdown are paused.')}
 function setHandle(delta:number){handle=Math.max(-4,Math.min(4,handle+delta))}
 function update(){
   const s=snapshot.state,index=s.active_stop,stop=index===null?null:pack.stops[index],distance=stop?stop.distance_m-s.distance_m:0;
@@ -32,8 +33,12 @@ function update(){
   el('stop').textContent=stop?.name??'End of the line';el('distance').textContent=stop?`${Math.round(distance)} m · scheduled ${time(stop.arrival_s).slice(0,5)}`:pack.title;
   el('doors').textContent=`Doors ${s.doors}${s.dwell_remaining_s>0?' · boarding '+Math.ceil(s.dwell_remaining_s)+'s':''}`;
   el('handle-label').textContent=emergency?'Emergency brake':handle<0?`Brake ${-handle}`:handle>0?`Power ${handle}`:'Coasting';
-  const red=signal(pack),redDistance=red.distance_m-s.distance_m;
-  let hint=paused?'Paused · press Resume to continue':s.signal_wait!==null?'Red signal · wait for clearance':s.clock_s<red.release_s&&redDistance>0&&redDistance<150?`Red signal in ${Math.round(redDistance)} m · brake to a stop`:s.doors==='opening'?'Opening right doors':s.doors==='open'?s.dwell_remaining_s>0?'Passengers boarding…':'Boarding complete · C closes the doors':s.doors==='closing'?'Doors closing · traction interlocked':stop&&Math.abs(distance)<7.5&&s.speed_mps<.05?'E opens the right doors · hold the brake while boarding':stop&&distance<120?`Brake gently for ${stop.name} · aim for the yellow marker`:'W power · S brake · A coast · V camera · drag to look around';
+  const signal=snapshot.signals[0],redDistance=signal.distance_m-s.distance_m;
+  const countdown=signal.remaining_s===null?'approach slowly':`${Math.ceil(signal.remaining_s)}s to green`;
+  const signalNearby=redDistance>-20&&redDistance<180;
+  el('signal-status').hidden=!signalNearby;
+  el('signal-status').textContent=signal.red?`Signal red · ${countdown}`:'Signal green';
+  let hint=paused?'Paused · press Resume to continue':s.signal_wait!==null?`Red signal · ${countdown} · hold the brake`:signal.red&&redDistance>0&&redDistance<150?`Red signal in ${Math.round(redDistance)} m · ${countdown} · brake to a stop`:s.doors==='opening'?'Opening right doors':s.doors==='open'?s.dwell_remaining_s>0?'Passengers boarding…':'Boarding complete · C closes the doors':s.doors==='closing'?'Doors closing · traction interlocked':stop&&Math.abs(distance)<7.5&&s.speed_mps<.05?'E opens the right doors · hold the brake while boarding':stop&&distance<120?`Brake gently for ${stop.name} · aim for the yellow marker`:'W power · S brake · A coast · V camera · drag to look around';
   if(s.door_command_tick!==lastFeedbackTick){lastFeedbackTick=s.door_command_tick;rejectedUntil=0;if(s.last_rejection){rejected={moving:'Stop before opening doors',no_platform:'Stop within 7.5 m of the platform marker',wrong_side:'The platform is on the right · use E',dwell_incomplete:'Passengers are still boarding'}[s.last_rejection]??s.last_rejection;rejectedUntil=performance.now()+2400}}
   if(performance.now()<rejectedUntil)hint=rejected;
   el('hint').textContent=hint;
@@ -52,21 +57,24 @@ el('play').onclick=()=>{if(ready){start.close();pause(false)}};
 el('direction').onchange=()=>load();el('mode').onchange=()=>load();
 el('more').onclick=()=>setHandle(1);el('less').onclick=()=>setHandle(-1);el('open').onclick=()=>command=1;el('close').onclick=()=>command=3;
 el('camera').onclick=()=>toggleCamera();el('map-toggle').onclick=()=>el('map').hidden=!el('map').hidden;
-el('pause').onclick=()=>pause();el('help').onclick=()=>{pause(true);help.showModal()};el('resume').onclick=()=>{help.close();if(!start.open)pause(false)};
+el('pause').onclick=()=>togglePause();el('help').onclick=()=>{pause(true);help.showModal()};el('resume').onclick=()=>{help.close();if(!start.open)pause(false)};
+el('resume-run').onclick=()=>pause(false);
+pausedDialog.addEventListener('cancel',e=>{e.preventDefault();pause(false)});
 el('again').onclick=()=>{reset();pause(false)};
 addEventListener('keydown',e=>{
-  if(start.open||help.open||result.open||!ready)return;
+  if(start.open||help.open||result.open||pausedDialog.open||!ready)return;
   const k=e.key.toLowerCase();if([' ','w','s','a','e','o','c','v','m','h','r','escape'].includes(k))e.preventDefault();
   if(k===' '){emergency=true;return}if(e.repeat)return;
   if(k==='w')setHandle(1);if(k==='s')setHandle(-1);if(k==='a')handle=0;
   if(k==='e')command=1;if(k==='o')command=2;if(k==='c')command=3;
   if(k==='v')toggleCamera();if(k==='m')el('map').hidden=!el('map').hidden;
-  if(k==='h'){pause(true);help.showModal()}if(k==='r'){reset();pause(false)}if(k==='escape')pause();
+  if(k==='h'){pause(true);help.showModal()}if(k==='r'){reset();pause(false)}if(k==='escape')togglePause();
 });
 addEventListener('keyup',e=>{if(e.key===' '){emergency=false;handle=-4}});
-addEventListener('blur',()=>{if(ready)pause(true)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&ready)pause(true)});
+function inactive(){if(ready&&!paused)pause(true,'The window became inactive. The service clock and signal countdown are paused until you resume.')}
+addEventListener('blur',inactive);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)inactive()});
 help.addEventListener('cancel',()=>pause(false));
 let last=performance.now(),hudTimer=0;
-function frame(now:number){const dt=Math.min(.1,(now-last)/1000);last=now;if(simulation&&ready){if(!paused){simulation.advance(dt,Math.max(0,handle)/4,Math.max(0,-handle)/4,emergency,command);command=0;snapshot=JSON.parse(simulation.snapshot())}world.render(snapshot.state.distance_m,dt,snapshot.state.clock_s);hudTimer+=dt;if(hudTimer>.1){update();hudTimer=0}}requestAnimationFrame(frame)}
+function frame(now:number){const dt=Math.max(0,Math.min(1,(now-last)/1000));last=now;if(simulation&&ready){if(!paused){simulation.advance(dt,Math.max(0,handle)/4,Math.max(0,-handle)/4,emergency,command);command=0;snapshot=JSON.parse(simulation.snapshot())}world.render(snapshot.state.distance_m,dt,snapshot.signals);hudTimer+=dt;if(hudTimer>.1){update();hudTimer=0}}requestAnimationFrame(frame)}
 try{world=new World(el<HTMLCanvasElement>('world'));await init();try{if(localStorage.getItem('trams-exterior')==='true')toggleCamera()}catch{}await load();requestAnimationFrame(frame)}catch(e){el('play').textContent='WebGL 2 is required';el('hint').textContent=String(e);console.error(e)}

@@ -49,8 +49,22 @@ impl TramSimulation {
     }
 
     pub fn snapshot(&self) -> String {
+        let clock = self.runner.simulation.state().clock_s;
+        let signals: Vec<_> = self
+            .runner
+            .simulation
+            .route
+            .signals
+            .iter()
+            .enumerate().map(|(index,signal)| {
+                let release = self.runner.simulation.signal_release(index);
+                serde_json::json!({"distance_m":signal.distance_m,"release_s":release,
+                "remaining_s":release.map(|s|(s-clock).max(0.)),"red":self.runner.simulation.signal_red(index)})
+            })
+            .collect();
         serde_json::to_string(&serde_json::json!({"state": self.runner.simulation.state(),
-            "services": self.runner.simulation.services(), "report": self.runner.simulation.report()}))
+            "services": self.runner.simulation.services(), "report": self.runner.simulation.report(),
+            "signals":signals}))
             .expect("Validated simulation state is finite")
     }
 

@@ -92,6 +92,9 @@ pub struct Grade {
 pub struct SignalHold {
     pub distance_m: f64,
     pub release_s: f64,
+    /// When present, replaces the fixed release with a hold triggered 80 m before the line.
+    #[cfg_attr(feature = "web", serde(default))]
+    pub approach_hold_s: Option<f64>,
 }
 
 #[derive(Clone, Debug)]
@@ -151,6 +154,9 @@ impl Route {
                 || signal.distance_m < 0.
                 || signal.distance_m > self.length_m
                 || !signal.release_s.is_finite()
+                || signal
+                    .approach_hold_s
+                    .is_some_and(|s| !s.is_finite() || s < 0.)
             {
                 return Err("Invalid scripted signal hold");
             }
@@ -225,6 +231,7 @@ pub struct Simulation {
     pending_departure: Option<usize>,
     services: Vec<Service>,
     interventions: Vec<bool>,
+    signal_releases: Vec<Option<f64>>,
     comfort_cost: f64,
 }
 
@@ -251,6 +258,11 @@ impl Simulation {
         Ok(Self {
             start_clock_s: first.arrival_s,
             interventions: vec![false; route.signals.len()],
+            signal_releases: route
+                .signals
+                .iter()
+                .map(|signal| signal.approach_hold_s.is_none().then_some(signal.release_s))
+                .collect(),
             route,
             mode,
             state,
@@ -272,6 +284,14 @@ impl Simulation {
         &self.route
     }
 
+    pub fn signal_release(&self, index: usize) -> Option<f64> {
+        self.signal_releases[index]
+    }
+
+    pub fn signal_red(&self, index: usize) -> bool {
+        self.signal_releases[index].is_none_or(|release| self.state.clock_s < release)
+    }
+
     pub fn restart(&mut self) {
         *self = Self::new(self.route.clone(), self.mode).expect("Previously validated route");
     }
@@ -282,6 +302,14 @@ impl Simulation {
         }
         self.state.ticks += 1;
         self.state.clock_s = self.start_clock_s + self.state.ticks as f64 * STEP_S;
+        for (index, signal) in self.route.signals.iter().enumerate() {
+            if self.signal_releases[index].is_none()
+                && self.state.distance_m >= signal.distance_m - 80.
+            {
+                self.signal_releases[index] =
+                    Some(self.state.clock_s + signal.approach_hold_s.expect("Approach hold"));
+            }
+        }
         if input.doors != DoorCommand::None {
             self.state.last_rejection = None;
             self.state.door_command_tick = self.state.ticks;
@@ -438,7 +466,7 @@ impl Simulation {
             self.comfort_cost += (jerk - 0.9).max(0.) * STEP_S;
         }
         for (index, signal) in self.route.signals.iter().enumerate() {
-            if self.state.clock_s < signal.release_s
+            if self.signal_red(index)
                 && signal.distance_m >= self.state.distance_m - 1e-8
                 && next_distance > signal.distance_m
             {
@@ -454,10 +482,15 @@ impl Simulation {
         }
         self.state.distance_m = next_distance.min(self.route.length_m);
         if self.state.signal_wait.is_none() {
-            self.state.signal_wait = self.route.signals.iter().position(|signal| {
-                self.state.clock_s < signal.release_s
-                    && (self.state.distance_m - signal.distance_m).abs() <= 0.01
-            });
+            self.state.signal_wait =
+                self.route
+                    .signals
+                    .iter()
+                    .enumerate()
+                    .position(|(index, signal)| {
+                        self.signal_red(index)
+                            && (self.state.distance_m - signal.distance_m).abs() <= 0.01
+                    });
         }
     }
 
@@ -523,7 +556,7 @@ impl Simulation {
     }
 }
 
-/// Adapts variable rendering frames to fixed simulation ticks; background pauses do not fast-forward.
+/// Adapts variable rendering frames to fixed ticks, catching up frames as slow as 1 FPS.
 pub struct Runner {
     pub simulation: Simulation,
     accumulated_s: f64,
@@ -545,7 +578,7 @@ impl Runner {
         if input.doors != DoorCommand::None {
             self.pending_doors = input.doors;
         }
-        self.accumulated_s += elapsed_s.min(0.25);
+        self.accumulated_s += elapsed_s.min(1.0);
         let mut steps = 0;
         while self.accumulated_s + 1e-12 >= STEP_S {
             self.simulation.tick(Input {
@@ -722,6 +755,7 @@ mod tests {
         r.signals.push(SignalHold {
             distance_m: 70.,
             release_s: 86430.,
+            approach_hold_s: None,
         });
         let mut sim = Simulation::new(r, Mode::Scheduled).unwrap();
         ticks(&mut sim, 1200, drive());
@@ -732,6 +766,30 @@ mod tests {
         assert_eq!(sim.state().signal_wait, Some(0));
         ticks(&mut sim, 600, drive());
         assert!(sim.state().distance_m > 70.);
+    }
+
+    #[test]
+    fn approach_hold_is_short_one_shot_and_resets_on_restart() {
+        let mut r = route();
+        r.stops[0].distance_m = 121.;
+        r.signals.push(SignalHold {
+            distance_m: 200.,
+            release_s: 999999.,
+            approach_hold_s: Some(10.),
+        });
+        let mut sim = Simulation::new(r, Mode::Scheduled).unwrap();
+        assert_eq!(sim.signal_release(0), None);
+        ticks(&mut sim, 500, Input::default());
+        assert!(sim.signal_red(0));
+        let release = sim.signal_release(0).unwrap();
+        assert!((release - 86410.02).abs() < 1e-8);
+        sim.tick(Input::default());
+        assert!(!sim.signal_red(0));
+        ticks(&mut sim, 500, Input::default());
+        assert_eq!(sim.signal_release(0), Some(release));
+        sim.restart();
+        assert_eq!(sim.signal_release(0), None);
+        assert!(sim.signal_red(0));
     }
 
     #[test]
@@ -793,11 +851,15 @@ mod tests {
     fn fixed_steps_match_across_frame_rates_and_restart_is_clean() {
         let mut a = Runner::new(Simulation::new(route(), Mode::Scheduled).unwrap());
         let mut b = Runner::new(Simulation::new(route(), Mode::Scheduled).unwrap());
+        let mut slow = Runner::new(Simulation::new(route(), Mode::Scheduled).unwrap());
         for _ in 0..600 {
             a.advance(1. / 60., drive());
         }
         for _ in 0..300 {
             b.advance(1. / 30., drive());
+        }
+        for _ in 0..10 {
+            slow.advance(1., drive());
         }
         assert_eq!(a.simulation.state().ticks, 500);
         assert_eq!(
@@ -808,7 +870,12 @@ mod tests {
             a.simulation.state().speed_mps,
             b.simulation.state().speed_mps
         );
-        assert!(a.advance(1000., Input::default()) <= 13);
+        assert_eq!(
+            a.simulation.state().distance_m,
+            slow.simulation.state().distance_m
+        );
+        assert_eq!(slow.simulation.state().ticks, 500);
+        assert!(a.advance(1000., Input::default()) <= 50);
         assert_eq!(a.advance(f64::NAN, drive()), 0);
         a.restart();
         assert_eq!(a.simulation.state().ticks, 0);

@@ -2,17 +2,18 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {initSync,TramSimulation} from '../src/generated/trams_sim.js';
+import {simulationRoute} from '../src/operations.ts';
 initSync({module:readFileSync(new URL('../src/generated/trams_sim_bg.wasm',import.meta.url))});
 for(const direction of ['outbound','inbound']){
   const p=JSON.parse(readFileSync(new URL(`../public/routes/${direction}/route.json`,import.meta.url),'utf8'));
-  const route={length_m:p.length_m,stops:p.stops.map((s,i)=>({id:s.stop_id,distance_m:s.distance_m,side:s.side,arrival_s:s.arrival_s,departure_s:s.departure_s,timing_point:s.timepoint==='1',dwell_s:12+i*2,passengers:12+i*7})),grades:p.path.map(p=>({distance_m:p.distance_m,slope:p.grade})),signals:[{distance_m:p.stops[2].distance_m-65,release_s:p.stops[0].arrival_s+150}]};
+  const route=simulationRoute(p);
   for(const free of [false,true]){
     const sim=new TramSimulation(JSON.stringify(route),free);
     let snap;
     for(let ticks=0;ticks<90000;ticks++){
       snap=JSON.parse(sim.snapshot());const s=snap.state;if(s.finished)break;
       const stop=route.stops[s.active_stop];let target=stop.distance_m;
-      const signal=route.signals[0];if(s.clock_s<signal.release_s&&signal.distance_m>=s.distance_m-.1)target=Math.min(target,signal.distance_m-1);
+      const signal=snap.signals[0];if(signal.red&&signal.distance_m>=s.distance_m-.1)target=Math.min(target,signal.distance_m-1);
       const remaining=target-s.distance_m;
       const desired=Math.min(11,Math.sqrt(Math.max(0,remaining-1)*1.1));
       let doors=0;
@@ -32,3 +33,28 @@ for(const direction of ['outbound','inbound']){
     sim.free();console.log(`${direction}: ${free?'free drive':'scheduled'} finished, all 5 stops served`);
   }
 }
+
+const p=JSON.parse(readFileSync(new URL('../public/routes/outbound/route.json',import.meta.url),'utf8'));
+const route=simulationRoute(p),sim=new TramSimulation(JSON.stringify(route),false);
+let snap;
+for(let frames=0;frames<1000;frames++){
+  sim.advance(.25,1,0,false,0);snap=JSON.parse(sim.snapshot());
+  if(snap.state.signal_wait!==null)break;
+}
+assert.equal(snap.state.signal_wait,0,'A fast arrival is held before Brunnsparken');
+assert(snap.signals[0].red);assert(snap.signals[0].remaining_s>0);
+const before=snap.state.clock_s;
+sim.advance(0,0,1,false,0);
+assert.equal(JSON.parse(sim.snapshot()).state.clock_s,before,'Paused elapsed time leaves the countdown unchanged');
+const wait=Math.ceil(snap.signals[0].remaining_s);
+assert(wait<=10,'The tutorial signal cannot require a long service-time wait once approached');
+for(let frames=0;frames<wait;frames++)sim.advance(1,0,1,false,0);
+snap=JSON.parse(sim.snapshot());
+assert(Math.abs(snap.state.clock_s-before-wait)<1e-8,'Signal time advances at 1x even at 1 FPS');
+assert.equal(snap.signals[0].red,false,'The renderer receives green from the actual simulation');
+assert.equal(snap.signals[0].remaining_s,0);
+assert.equal(snap.state.signal_wait,null);
+for(let i=0;i<5;i++)sim.advance(1,1,0,false,0);
+assert(JSON.parse(sim.snapshot()).state.distance_m>route.signals[0].distance_m,'The tram can proceed after clearance');
+sim.free();
+console.log(`Brunnsparken signal: red arrival, pause, ${wait}s wait at 1 FPS, green and departure verified`);
