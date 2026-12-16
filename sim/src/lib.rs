@@ -7,6 +7,8 @@ const STOP_WINDOW_M: f64 = 7.5;
 const DOOR_TRAVEL_S: f64 = 1.5;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "web", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "web", serde(rename_all = "snake_case"))]
 pub enum Side {
     Left,
     Right,
@@ -21,6 +23,8 @@ pub enum DoorCommand {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "web", derive(serde::Serialize))]
+#[cfg_attr(feature = "web", serde(rename_all = "snake_case"))]
 pub enum DoorPhase {
     Closed,
     Opening,
@@ -29,6 +33,8 @@ pub enum DoorPhase {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "web", derive(serde::Serialize))]
+#[cfg_attr(feature = "web", serde(rename_all = "snake_case"))]
 pub enum Rejection {
     Moving,
     NoPlatform,
@@ -62,6 +68,7 @@ impl Default for Input {
 }
 
 #[derive(Clone, Debug)]
+#[cfg_attr(feature = "web", derive(serde::Serialize, serde::Deserialize))]
 pub struct Stop {
     pub id: String,
     pub distance_m: f64,
@@ -74,18 +81,21 @@ pub struct Stop {
 }
 
 #[derive(Clone, Copy, Debug)]
+#[cfg_attr(feature = "web", derive(serde::Serialize, serde::Deserialize))]
 pub struct Grade {
     pub distance_m: f64,
     pub slope: f64,
 }
 
 #[derive(Clone, Copy, Debug)]
+#[cfg_attr(feature = "web", derive(serde::Serialize, serde::Deserialize))]
 pub struct SignalHold {
     pub distance_m: f64,
     pub release_s: f64,
 }
 
 #[derive(Clone, Debug)]
+#[cfg_attr(feature = "web", derive(serde::Serialize, serde::Deserialize))]
 pub struct Route {
     pub length_m: f64,
     pub stops: Vec<Stop>,
@@ -159,6 +169,7 @@ impl Route {
 }
 
 #[derive(Clone, Debug)]
+#[cfg_attr(feature = "web", derive(serde::Serialize))]
 pub struct Service {
     pub stop_index: usize,
     pub served: bool,
@@ -169,6 +180,7 @@ pub struct Service {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "web", derive(serde::Serialize))]
 pub struct Report {
     pub served: usize,
     pub missed: usize,
@@ -180,6 +192,7 @@ pub struct Report {
 }
 
 #[derive(Clone, Debug)]
+#[cfg_attr(feature = "web", derive(serde::Serialize))]
 pub struct State {
     pub ticks: u64,
     pub clock_s: f64,
@@ -810,3 +823,6 @@ mod tests {
         assert_eq!(sim.state().speed_mps, 0.);
     }
 }
+
+#[cfg(feature = "web")]
+mod web;
