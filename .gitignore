@@ -8,3 +8,9 @@ data/private/
 !data/line2/snapshots/selected-trips-*.gtfs.zip
 gtfs-error*.txt
 target/
+
+web/node_modules/
+web/dist/
+web/public/routes/
+web/src/generated/
+site/

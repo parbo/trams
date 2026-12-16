@@ -1,0 +1,153 @@
+import * as T from 'three';
+
+export type Point = {x:number;y:number;z:number;distance_m:number;grade:number};
+export type Stop = {stop_id:string;name:string;distance_m:number;side:string;arrival_s:number;departure_s:number;timepoint:string};
+export type Pack = {title:string;length_m:number;path:Point[];stops:Stop[];ground_reference:{samples:{x:number;y:number;ground_z_m:number}[]}};
+type Feature = {id:string;kind:string;geometry:string;coordinates:number[][]|number[][][];height_m:number|null;tags:Record<string,string>};
+const up=new T.Vector3(0,1,0);
+
+export class World {
+  renderer:T.WebGLRenderer; scene=new T.Scene(); camera=new T.PerspectiveCamera(65,1,.15,2200);
+  route=new T.Group(); scenery=new T.Group(); tram=new T.Group(); sections:T.Group[]=[];
+  pack!:Pack; direction='outbound'; exterior=false; yaw=0; pitch=.12; zoom=34;
+  private distance=0; private generation=0; private timer=0;
+  private chunks:{id:string;url:string;bounds:number[]}[]=[];
+  private loaded=new Map<string,string[]>(); private pending=new Set<string>();
+  private features=new Map<string,{object:T.Object3D;refs:number}>();
+  private lamp:T.Mesh|null=null;
+  constructor(canvas:HTMLCanvasElement){
+    this.renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+    this.renderer.outputColorSpace=T.SRGBColorSpace;
+    this.scene.background=new T.Color('#b6d2e0'); this.scene.fog=new T.Fog('#b6d2e0',550,1750);
+    this.scene.add(new T.HemisphereLight('#edf7ff','#6b7b68',2.4));
+    const sun=new T.DirectionalLight('#fff0ce',2.2);sun.position.set(-300,700,400);this.scene.add(sun);
+    this.scene.add(this.route,this.scenery,this.tram);
+    const ground=new T.Mesh(new T.PlaneGeometry(9000,9000),new T.MeshStandardMaterial({color:'#899b85',roughness:1}));
+    ground.rotation.x=-Math.PI/2;ground.position.y=-.3;this.scene.add(ground);
+    for(let i=0;i<3;i++){
+      const section=new T.Group();
+      this.box(section,2.55,2.8,8.5,0,1.75,0,'#e5e9dd');
+      this.box(section,2.6,.8,8.55,0,.8,0,'#287bad');
+      this.box(section,2.58,.95,6.6,0,2.15,0,'#244753');
+      this.box(section,2.5,.32,8.5,0,3.3,0,'#e3e3d5');
+      for(const z of [-2.7,2.7])for(const x of [-1,1]){
+        const wheel=new T.Mesh(new T.CylinderGeometry(.34,.34,.18,12),new T.MeshStandardMaterial({color:'#28363b'}));
+        wheel.rotation.z=Math.PI/2;wheel.position.set(x,.34,z);section.add(wheel);
+      }
+      if(i===0){this.box(section,2.25,1.2,.06,0,2.2,-4.28,'#244753');this.box(section,.3,.16,.08,-.85,.9,-4.32,'#fff0bd');this.box(section,.3,.16,.08,.85,.9,-4.32,'#fff0bd');}
+      this.tram.add(section);this.sections.push(section);
+    }
+    let drag=false,lastX=0,lastY=0;
+    canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+    canvas.addEventListener('pointermove',e=>{if(!drag)return;this.yaw-=(e.clientX-lastX)*.004;this.pitch=Math.max(-.55,Math.min(1.15,this.pitch+(e.clientY-lastY)*.003));lastX=e.clientX;lastY=e.clientY});
+    canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
+    canvas.addEventListener('dblclick',()=>{this.yaw=0;this.pitch=this.exterior?.3:.06});
+    canvas.addEventListener('wheel',e=>{if(this.exterior){e.preventDefault();this.zoom=Math.max(9,Math.min(100,this.zoom+e.deltaY*.04))}},{passive:false});
+    addEventListener('resize',()=>this.resize());this.resize();
+  }
+  resize(){this.camera.aspect=innerWidth/innerHeight;this.camera.updateProjectionMatrix();this.renderer.setSize(innerWidth,innerHeight)}
+  box(group:T.Group,w:number,h:number,l:number,x:number,y:number,z:number,color:string){const m=new T.Mesh(new T.BoxGeometry(w,h,l),new T.MeshStandardMaterial({color,roughness:.85}));m.position.set(x,y,z);group.add(m);return m}
+  dispose(object:T.Object3D){object.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.Line){o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach((m:T.Material)=>{if(m instanceof T.MeshBasicMaterial)m.map?.dispose();m.dispose()})}});object.removeFromParent()}
+  at(distance:number):T.Vector3 {
+    const a=this.pack.path;const d=Math.max(0,Math.min(this.pack.length_m,distance));let lo=0,hi=a.length-1;
+    while(lo+1<hi){const mid=(lo+hi)>>1;if(a[mid].distance_m<=d)lo=mid;else hi=mid}
+    const p=a[lo],q=a[hi],t=(d-p.distance_m)/(q.distance_m-p.distance_m||1);
+    return new T.Vector3(p.x+(q.x-p.x)*t,p.z+(q.z-p.z)*t,-p.y-(q.y-p.y)*t);
+  }
+  tangent(d:number){return this.at(d+1).sub(this.at(d-1)).normalize()}
+  ribbon(points:T.Vector3[],width:number,color:string,group:T.Group,offset=0){
+    const positions:number[]=[],indices:number[]=[];
+    points.forEach((p,i)=>{const dir=points[Math.min(i+1,points.length-1)].clone().sub(points[Math.max(0,i-1)]).normalize();const side=dir.cross(up).normalize();
+      for(const sign of [-1,1]){const v=p.clone().addScaledVector(side,offset+sign*width/2);positions.push(v.x,v.y,v.z)}
+      if(i){const n=i*2;indices.push(n-2,n-1,n,n-1,n+1,n)}
+    });
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.setIndex(indices);g.computeVertexNormals();
+    const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color,side:T.DoubleSide,roughness:.85}));group.add(mesh);return mesh;
+  }
+  async load(pack:Pack,direction:string){
+    this.generation++;this.loaded.clear();this.pending.clear();this.features.clear();this.chunks=[];
+    [...this.route.children,...this.scenery.children].forEach(o=>this.dispose(o));
+    this.pack=pack;this.direction=direction;this.timer=2;this.yaw=0;this.pitch=.1;
+    const points=pack.path.map(p=>new T.Vector3(p.x,p.z-.12,-p.y));
+    this.ribbon(points,6.5,'#8e9491',this.route);
+    this.ribbon(points.map(p=>p.clone().add(new T.Vector3(0,.14,0))),.065,'#dce4e5',this.route,.7175);
+    this.ribbon(points.map(p=>p.clone().add(new T.Vector3(0,.14,0))),.065,'#dce4e5',this.route,-.7175);
+    for(const stop of pack.stops){
+      const p=this.at(stop.distance_m),dir=this.tangent(stop.distance_m),right=dir.clone().cross(up).normalize();
+      const platform=new T.Group();platform.position.copy(p);platform.quaternion.setFromUnitVectors(new T.Vector3(0,0,-1),dir);
+      this.box(platform,2.8,.28,34,3,.04,13,'#c7c7b9');this.route.add(platform);
+      const pole=new T.Group();pole.position.copy(p).addScaledVector(right,4);this.box(pole,.12,3,.12,0,1.5,0,'#354f5a');
+      const canvas=document.createElement('canvas');canvas.width=512;canvas.height=128;const ctx=canvas.getContext('2d')!;
+      ctx.fillStyle='#15394b';ctx.fillRect(0,0,512,128);ctx.fillStyle='#f0d54e';ctx.fillRect(0,0,75,128);ctx.font='bold 54px system-ui';ctx.fillStyle='#122e3c';ctx.fillText('2',22,83);ctx.font='30px system-ui';ctx.fillStyle='#fff';ctx.fillText(stop.name,90,75);
+      const sign=new T.Mesh(new T.PlaneGeometry(4.5,1.125),new T.MeshBasicMaterial({map:new T.CanvasTexture(canvas),side:T.DoubleSide}));sign.position.y=3;sign.quaternion.copy(this.camera.quaternion);pole.add(sign);this.route.add(pole);
+      const marker=new T.Mesh(new T.TorusGeometry(1.8,.08,6,30),new T.MeshBasicMaterial({color:'#f9dc48'}));marker.rotation.x=Math.PI/2;marker.position.copy(p).y+=.07;this.route.add(marker);
+    }
+    const signalPos=this.at(pack.stops[2].distance_m-65).addScaledVector(this.tangent(pack.stops[2].distance_m-65).cross(up).normalize(),2.5);
+    this.box(this.route,.15,3,.15,signalPos.x,signalPos.y+1.5,signalPos.z,'#344a51');
+    this.lamp=new T.Mesh(new T.SphereGeometry(.3,12,8),new T.MeshBasicMaterial({color:'#e95141'}));this.lamp.position.copy(signalPos).y+=3;this.route.add(this.lamp);
+    // An original, deliberately simplified lift-bridge silhouette, positioned at the mapped rail crest.
+    const crest=pack.path.reduce((a,b)=>a.z>b.z?a:b),centre=crest.distance_m;
+    const bridgePoints=pack.path.filter(p=>Math.abs(p.distance_m-centre)<180).map(p=>new T.Vector3(p.x,p.z-.45,-p.y));
+    this.ribbon(bridgePoints,28,'#a5b1b1',this.route);
+    for(const d of [centre-42,centre+42]){const p=this.at(d),right=this.tangent(d).cross(up).normalize();for(const side of [-1,1]){const q=p.clone().addScaledVector(right,side*13);this.box(this.route,3,36,3,q.x,q.y+17,q.z,'#e2e8e4')}}
+    const gen=this.generation;
+    const response=await fetch(`/routes/${direction}/scenery/index.json`);if(!response.ok)throw Error('Scenery index could not load');
+    const index=await response.json();if(gen===this.generation)this.chunks=index.chunks;
+  }
+  private ground(x:number,y:number){
+    const samples=this.pack.ground_reference?.samples??[];let best=Infinity,z=1.5;
+    for(const p of samples){const d=(p.x-x)**2+(p.y-y)**2;if(d<best&&p.ground_z_m!==null){best=d;z=p.ground_z_m}}
+    return z;
+  }
+  private feature(f:Feature):T.Object3D|null{
+    const group=new T.Group();
+    if(f.geometry==='LineString'){
+      if(f.kind!=='street')return null;
+      const coords=f.coordinates as number[][];
+      this.ribbon(coords.map(p=>new T.Vector3(p[0],this.ground(p[0],p[1])-.15,-p[1])),f.tags.highway==='footway'?2.5:6,'#a4aaa5',group);
+    }else{
+      const rings=f.coordinates as number[][][];if(!rings.length)return null;
+      const outers=rings.filter((_,i)=>!rings.some((r,j)=>i!==j&&this.contains(r,rings[i][0])));
+      for(const outer of outers){
+        const shape=new T.Shape(outer.map(p=>new T.Vector2(p[0],p[1])));
+        for(const hole of rings)if(hole!==outer&&this.contains(outer,hole[0])&&!outers.includes(hole))shape.holes.push(new T.Path(hole.map(p=>new T.Vector2(p[0],p[1]))));
+        const [x,y]=outer[0],z=f.kind==='water'?0:this.ground(x,y)-.25;
+        const hash=[...f.id].reduce((a,c)=>a+c.charCodeAt(0),0);
+        if(f.kind==='building'){
+          const height=f.height_m??(Number(f.tags['building:levels'])*3.2||10+hash%5*3);
+          const g=new T.ExtrudeGeometry(shape,{depth:Math.max(3,Math.min(100,height)),bevelEnabled:false});g.rotateX(-Math.PI/2);
+          const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color:['#c7b5a1','#b5b4ac','#d4c7b2','#aa9e90','#c1b6ad'][hash%5],roughness:1}));mesh.position.y=z;group.add(mesh);
+          const edges=new T.LineSegments(new T.EdgesGeometry(g,35),new T.LineBasicMaterial({color:'#62747a',transparent:true,opacity:.3}));edges.position.y=z;group.add(edges);
+        }else{
+          const g=new T.ShapeGeometry(shape);g.rotateX(-Math.PI/2);const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color:f.kind==='water'?'#5c94a7':f.kind==='green'?'#6e966d':'#b8bbb0',roughness:f.kind==='water'?.35:1,side:T.DoubleSide}));mesh.position.y=z;group.add(mesh);
+        }
+      }
+    }
+    return group;
+  }
+  private contains(r:number[][],p:number[]){let inside=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[i],b=r[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])inside=!inside}return inside}
+  private stream(){
+    const p=this.at(this.distance),radius=480,gen=this.generation;
+    const wanted=new Set(this.chunks.filter(c=>c.bounds[0]<p.x+radius&&c.bounds[2]>p.x-radius&&c.bounds[1]<-p.z+radius&&c.bounds[3]>-p.z-radius).map(c=>c.id));
+    for(const [id,ids] of this.loaded)if(!wanted.has(id)){for(const fid of ids){const f=this.features.get(fid)!;if(--f.refs===0){this.dispose(f.object);this.features.delete(fid)}}this.loaded.delete(id)}
+    for(const chunk of this.chunks)if(wanted.has(chunk.id)&&!this.loaded.has(chunk.id)&&!this.pending.has(chunk.id)){
+      this.pending.add(chunk.id);
+      fetch(`/routes/${this.direction}/${chunk.url}`).then(r=>{if(!r.ok)throw Error('Scenery chunk unavailable');return r.json()}).then(data=>{
+        if(gen!==this.generation)return;
+        const ids:string[]=[];for(const f of data.features as Feature[]){const existing=this.features.get(f.id);if(existing){existing.refs++;ids.push(f.id)}else{const object=this.feature(f);if(object){this.features.set(f.id,{object,refs:1});this.scenery.add(object);ids.push(f.id)}}}this.loaded.set(chunk.id,ids);
+      }).catch(e=>console.warn(e)).finally(()=>{if(gen===this.generation)this.pending.delete(chunk.id)});
+    }
+  }
+  toggle(){this.exterior=!this.exterior;this.yaw=0;this.pitch=this.exterior?.3:.06;document.body.classList.toggle('exterior',this.exterior)}
+  render(distance:number,dt:number,clock:number){
+    if(!this.pack)return;this.distance=distance;this.timer+=dt;if(this.timer>1){this.timer=0;this.stream()}
+    if(this.lamp)(this.lamp.material as T.MeshBasicMaterial).color.set(clock<this.pack.stops[0].arrival_s+150?'#ee4935':'#49df8a');
+    this.sections.forEach((section,i)=>{const d=distance-4.3-i*9;section.position.copy(this.at(d));const dir=this.tangent(d);section.quaternion.setFromUnitVectors(new T.Vector3(0,0,-1),dir)});
+    this.tram.visible=this.exterior;
+    const front=this.at(distance),dir=this.tangent(distance),heading=Math.atan2(dir.x,-dir.z);
+    if(this.exterior){const angle=heading+this.yaw;const target=this.at(distance-10).add(new T.Vector3(0,1.8,0));this.camera.position.copy(target).add(new T.Vector3(-Math.sin(angle)*this.zoom*Math.cos(this.pitch),Math.sin(this.pitch)*this.zoom+3,Math.cos(angle)*this.zoom*Math.cos(this.pitch)));this.camera.lookAt(target)}
+    else{this.camera.position.copy(front).addScaledVector(dir,-1).add(new T.Vector3(0,2.3,0));const angle=heading+this.yaw;this.camera.lookAt(this.camera.position.clone().add(new T.Vector3(Math.sin(angle)*Math.cos(this.pitch),Math.sin(-this.pitch),-Math.cos(angle)*Math.cos(this.pitch))))}
+    this.renderer.render(this.scene,this.camera);
+  }
+}
