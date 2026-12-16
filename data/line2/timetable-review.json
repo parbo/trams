@@ -1,0 +1,92 @@
+{
+  "source_url": "https://tidtabeller.vasttrafik.se/5002__0__LINE__20261213__20270613__08f61839-eaee-4ac1-ac77-41f2fdbf0779__1,0__2830475.html",
+  "valid_from": "2026-12-13",
+  "valid_through": "2027-06-13",
+  "review_date": "2026-12-16",
+  "service_date": "2026-12-16",
+  "day_group": "Monday–Thursday",
+  "scope": "Selected full-trip published timing points and service patterns; intermediate platform times come from GTFS and are not independently surveyed.",
+  "outbound": {
+    "trip_id": "141010001468542054",
+    "gtfs_direction_id": "1",
+    "public_direction": "Högsbotorp–Centrum–Biskopsgården",
+    "timing_points": [
+      [
+        "Axel Dahlströms Torg",
+        "05:56:00"
+      ],
+      [
+        "Linnéplatsen",
+        "06:02:00"
+      ],
+      [
+        "Vasaplatsen",
+        "06:09:00"
+      ],
+      [
+        "Nils Ericsonsplatsen",
+        "06:15:00"
+      ],
+      [
+        "Eketrägatan",
+        "06:25:00"
+      ],
+      [
+        "Väderilsgatan",
+        "06:32:00"
+      ]
+    ],
+    "corridor_stop_names": [
+      "Grönsakstorget",
+      "Domkyrkan",
+      "Brunnsparken",
+      "Nils Ericsonsplatsen",
+      "Frihamnen"
+    ],
+    "note": "The published column does not serve Drottningtorget. GTFS and the OSM route relation agree on the five corridor stops."
+  },
+  "inbound": {
+    "trip_id": "141010001468545503",
+    "gtfs_direction_id": "0",
+    "public_direction": "Biskopsgården–Centrum–Högsbotorp",
+    "timing_points": [
+      [
+        "Väderilsgatan",
+        "06:32:00"
+      ],
+      [
+        "Eketrägatan",
+        "06:39:00"
+      ],
+      [
+        "Nils Ericsonsplatsen",
+        "06:50:00"
+      ],
+      [
+        "Vasaplatsen",
+        "06:56:00"
+      ],
+      [
+        "Linnéplatsen",
+        "07:04:00"
+      ],
+      [
+        "Axel Dahlströms Torg",
+        "07:11:00"
+      ]
+    ],
+    "corridor_stop_names": [
+      "Frihamnen",
+      "Nils Ericsonsplatsen",
+      "Brunnsparken",
+      "Domkyrkan",
+      "Grönsakstorget"
+    ],
+    "note": "The chosen GTFS trip serves Brunnsparken C1. Other line service patterns must not be merged into this trip."
+  },
+  "local_snapshot": {
+    "filename": "timetable-20261216.html",
+    "sha256": "f2cfd180dca47410acaf63e5cebfacc66c36c90fd62d56381472fa2099b350b7",
+    "redistributed": false
+  }
+}

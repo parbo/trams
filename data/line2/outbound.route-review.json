@@ -1,0 +1,4049 @@
+{
+  "schema_version": 1,
+  "kind": "independent-city-route-review",
+  "projection": {
+    "kind": "SWEREF 99 TM with local rendering origin",
+    "crs": "EPSG:3006",
+    "origin_lat": 57.702528,
+    "origin_lon": 11.96489,
+    "origin_easting": 319147.99101417174,
+    "origin_northing": 6399642.959033548,
+    "units": "metres",
+    "axes": "x grid east, y grid north, z up",
+    "grid_coordinate_order": "easting, northing (normalized from EPSG northing, easting)",
+    "geographic_input": "WGS84 treated as SWEREF99 for mapping; no epoch/datum correction",
+    "vertical_datum": "separate; never inferred from horizontal CRS"
+  },
+  "osm_sha256": "d875415a68b94f29bb1a56f46b4ecccd980cf42c76c318678f48c0a4ab3e8181",
+  "city_reference_sha256": "36e99be0ea2c06abfd20e9e34c4517713a490c5d241b987b4e52c5cf229b3f86",
+  "source_path_nodes": [
+    "1759742080",
+    "1759742087",
+    "1759742089",
+    "1386002132",
+    "1386002137",
+    "1386002077",
+    "1386002083",
+    "1386002079",
+    "9741646438",
+    "1570146716",
+    "1386002053",
+    "1386002099",
+    "3797446497",
+    "1386124050",
+    "1386124071",
+    "9741646443",
+    "1386124036",
+    "283255629",
+    "1386124069",
+    "1386002042",
+    "3797446505",
+    "1386002023",
+    "1386002013",
+    "1386124055",
+    "1386002021",
+    "1386002062",
+    "1386002093",
+    "1386002038",
+    "1386005627",
+    "3171090225",
+    "1386005624",
+    "1570146695",
+    "1386005630",
+    "3662347331",
+    "1386005619",
+    "9765247981",
+    "9765247979",
+    "1386005635",
+    "1386005636",
+    "1386005640",
+    "1386005625",
+    "3662347333",
+    "1386005638",
+    "1386005641",
+    "1386005645",
+    "1386005646",
+    "1386005633",
+    "1386028873",
+    "9765247921",
+    "9765247922",
+    "9765247923",
+    "1386005629",
+    "1386005643",
+    "9765247951",
+    "9765247924",
+    "9765247952",
+    "9765247925",
+    "9765247926",
+    "1386005621",
+    "1386005637",
+    "1386005634",
+    "3804212602",
+    "1386005631",
+    "1916846221",
+    "1386005626",
+    "1386005647",
+    "1386028816",
+    "1386028861",
+    "4309838841",
+    "1386028835",
+    "1386028841",
+    "6883635358",
+    "1386028876",
+    "1386028833",
+    "6883635357",
+    "1386028806",
+    "1386028874",
+    "9765226591",
+    "1386028840",
+    "1386028807",
+    "1386028805",
+    "1386028859",
+    "9744170527",
+    "1386028836",
+    "1386028843",
+    "4693344528",
+    "1386028823",
+    "9744170528",
+    "10032911393",
+    "1386028844",
+    "9744170529",
+    "1386002081",
+    "9744170530",
+    "1277630660",
+    "9744170531",
+    "1277630661",
+    "9955343866",
+    "11102252505",
+    "3424840024",
+    "11102252515",
+    "1277523188",
+    "9955287302",
+    "9955287300",
+    "9955246048",
+    "1277542337",
+    "9955287297",
+    "9955287293",
+    "9955287295",
+    "9955343860",
+    "9955385964",
+    "9955343862",
+    "9955343863",
+    "9955385967",
+    "9955343864",
+    "9955343865",
+    "1277523382",
+    "11975500531",
+    "1277523583",
+    "1277523428",
+    "1277523620",
+    "9956235597",
+    "615030130",
+    "1277523504",
+    "11962084953",
+    "9037367001",
+    "9016006479",
+    "10795892537",
+    "9037366974",
+    "9749714970",
+    "9037367007",
+    "13248371515",
+    "6139041997",
+    "6647141290",
+    "6647141292",
+    "6647141294",
+    "6647141296",
+    "6647141298",
+    "6647141300",
+    "6647141302",
+    "6139041994",
+    "6647141310",
+    "6139041991",
+    "6647141323",
+    "6647141320",
+    "6647141322",
+    "6647141318",
+    "6139041990",
+    "6647141317",
+    "6647141315",
+    "6647141313",
+    "6139041989",
+    "6647137692",
+    "6139041481",
+    "6139041472",
+    "6139041475",
+    "6139041471",
+    "12640444433",
+    "12640444435",
+    "12640444445",
+    "12640444436",
+    "6139041470",
+    "11399039974",
+    "6139041469",
+    "12640444439",
+    "12730747954",
+    "12640444440",
+    "6139041468",
+    "11131444479",
+    "11131444483",
+    "6139041466",
+    "96546380",
+    "1312938223",
+    "96546381",
+    "1312938226",
+    "96546382",
+    "1312938267",
+    "9163431337",
+    "96546383",
+    "1312938310",
+    "1312938157",
+    "96546384",
+    "1311857215",
+    "96546386",
+    "6815963417",
+    "6815963412"
+  ],
+  "sources": [
+    {
+      "filename": "kommunikation.shp",
+      "url": "https://opengeodata.goteborg.se/downloads/baskarta/baskarta_shp_v2.zip",
+      "archive_entry": "kommunikation.shp",
+      "archive_etag": "\"6f6945a158ddd1:0\"",
+      "archive_last_modified": "2026-12-16 04:24:34 +00:00",
+      "archive_size_bytes": 707652555,
+      "entry_crc32": "071419bb",
+      "retrieved": "2026-12-16T18:08:24.848466+00:00",
+      "sha256": "60f7c71523d37cdb1a8e8a87c26d1ea22647400490704e252259945fe0db61b9",
+      "license": "CC0-1.0",
+      "attribution": "Göteborgs Stad · Baskarta SHP v2",
+      "product_description": "https://catalog.goteborg.se/store/6/resource/6501",
+      "crs": "EPSG:3007",
+      "vertical_datum": "RH2000",
+      "surface": "3D base-map feature; interpret the layer and attributes before use"
+    },
+    {
+      "filename": "kommunikation.dbf",
+      "url": "https://opengeodata.goteborg.se/downloads/baskarta/baskarta_shp_v2.zip",
+      "archive_entry": "kommunikation.dbf",
+      "archive_etag": "\"6f6945a158ddd1:0\"",
+      "archive_last_modified": "2026-12-16 04:24:34 +00:00",
+      "archive_size_bytes": 707652555,
+      "entry_crc32": "ab5e083a",
+      "retrieved": "2026-12-16T18:08:25.986031+00:00",
+      "sha256": "4cb803eaaa956eb0dacb2d8562a60177797c0e17381f0ecf78017422e68a2d67",
+      "license": "CC0-1.0",
+      "attribution": "Göteborgs Stad · Baskarta SHP v2",
+      "product_description": "https://catalog.goteborg.se/store/6/resource/6501",
+      "crs": "EPSG:3007",
+      "vertical_datum": "RH2000",
+      "surface": "3D base-map feature; interpret the layer and attributes before use"
+    },
+    {
+      "filename": "kommunikation.prj",
+      "url": "https://opengeodata.goteborg.se/downloads/baskarta/baskarta_shp_v2.zip",
+      "archive_entry": "kommunikation.prj",
+      "archive_etag": "\"6f6945a158ddd1:0\"",
+      "archive_last_modified": "2026-12-16 04:24:34 +00:00",
+      "archive_size_bytes": 707652555,
+      "entry_crc32": "7cec1c83",
+      "retrieved": "2026-12-16T18:08:26.898937+00:00",
+      "sha256": "6a80542c9968e7a060c9b90c1df5d2444a70596ae7a87a94e57cad5312fea350",
+      "license": "CC0-1.0",
+      "attribution": "Göteborgs Stad · Baskarta SHP v2",
+      "product_description": "https://catalog.goteborg.se/store/6/resource/6501",
+      "crs": "EPSG:3007",
+      "vertical_datum": "RH2000",
+      "surface": "3D base-map feature; interpret the layer and attributes before use"
+    }
+  ],
+  "anchors": [
+    {
+      "distance_m": 0.0,
+      "z_m": 2.959675023752543,
+      "offset_m": 0.7048592727164129,
+      "height_spread_m": 0.00047266393024658626,
+      "records": [
+        "kommunikation/795",
+        "kommunikation/797"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 10,
+      "z_m": 2.9595354076401312,
+      "offset_m": 0.7172037571560348,
+      "height_spread_m": 0.00019343170542285293,
+      "records": [
+        "kommunikation/795",
+        "kommunikation/797"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 20,
+      "z_m": 2.9394892206573586,
+      "offset_m": 0.6937879869803865,
+      "height_spread_m": 4.7289879478995545e-07,
+      "records": [
+        "kommunikation/795",
+        "kommunikation/797"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 30,
+      "z_m": 2.87465484006853,
+      "offset_m": 0.5899125590227722,
+      "height_spread_m": 0.00017772790077108525,
+      "records": [
+        "kommunikation/795",
+        "kommunikation/797"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 40,
+      "z_m": 2.807545215661233,
+      "offset_m": 0.13560131361719605,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/795"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 50,
+      "z_m": 2.834381313588746,
+      "offset_m": 0.6508769879084162,
+      "height_spread_m": 0.0013826127904827956,
+      "records": [
+        "kommunikation/795",
+        "kommunikation/797"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 60,
+      "z_m": 2.9620087107734427,
+      "offset_m": 0.731065759370347,
+      "height_spread_m": 0.02529343888246549,
+      "records": [
+        "kommunikation/795",
+        "kommunikation/797"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 70,
+      "z_m": 3.1367068510710743,
+      "offset_m": 0.684230951262001,
+      "height_spread_m": 0.01900332550683448,
+      "records": [
+        "kommunikation/3170",
+        "kommunikation/3171"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 80,
+      "z_m": 3.3135106536443786,
+      "offset_m": 0.7903489891175366,
+      "height_spread_m": 0.06098933489638769,
+      "records": [
+        "kommunikation/3170",
+        "kommunikation/3171"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 90,
+      "z_m": 3.4003131826271655,
+      "offset_m": 0.6171506540179745,
+      "height_spread_m": 0.011527807886105634,
+      "records": [
+        "kommunikation/3170",
+        "kommunikation/3171"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 100,
+      "z_m": 3.4888296056482497,
+      "offset_m": 0.47216498296507015,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/3170"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 110,
+      "z_m": 3.572889710740604,
+      "offset_m": 0.30135311136948484,
+      "height_spread_m": 0.032040326101200556,
+      "records": [
+        "kommunikation/2619",
+        "kommunikation/3170"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 120,
+      "z_m": 3.5441815900032516,
+      "offset_m": 0.37888112371966043,
+      "height_spread_m": 0.0016017800065029064,
+      "records": [
+        "kommunikation/2619"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 130,
+      "z_m": 3.598750561928239,
+      "offset_m": 0.3362738944435442,
+      "height_spread_m": 0.006797279258943245,
+      "records": [
+        "kommunikation/2619",
+        "kommunikation/3170"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 140,
+      "z_m": 3.67070549,
+      "offset_m": 0.7853175743141266,
+      "height_spread_m": 0.05791171788982563,
+      "records": [
+        "kommunikation/3170",
+        "kommunikation/3171"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 150,
+      "z_m": 3.6707260722752166,
+      "offset_m": 0.7751624990273139,
+      "height_spread_m": 0.05516876337190313,
+      "records": [
+        "kommunikation/3170",
+        "kommunikation/3171"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 160,
+      "z_m": 3.695398345775769,
+      "offset_m": 0.31007445508547504,
+      "height_spread_m": 0.04930106157674574,
+      "records": [
+        "kommunikation/2618",
+        "kommunikation/3171"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 170,
+      "z_m": 3.792639750391622,
+      "offset_m": 0.6895018540933304,
+      "height_spread_m": 0.07881970767446855,
+      "records": [
+        "kommunikation/2557",
+        "kommunikation/2618",
+        "kommunikation/3170",
+        "kommunikation/3171"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 180,
+      "z_m": 3.9231824632388808,
+      "offset_m": 0.5744054659041221,
+      "height_spread_m": 0.0003296505132528438,
+      "records": [
+        "kommunikation/1803",
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 190,
+      "z_m": 3.8766688207401416,
+      "offset_m": 0.5664116587618605,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 200,
+      "z_m": 3.83354070017549,
+      "offset_m": 0.5653780669843776,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 210,
+      "z_m": 3.7915887084046687,
+      "offset_m": 0.5545526919178403,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 220,
+      "z_m": 3.7431268511723825,
+      "offset_m": 0.5681648140323671,
+      "height_spread_m": 0.0003436266096046303,
+      "records": [
+        "kommunikation/1803",
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 230,
+      "z_m": 3.693633025375432,
+      "offset_m": 0.5420487352772282,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 240,
+      "z_m": 3.672911065092765,
+      "offset_m": 0.6632592008378876,
+      "height_spread_m": 5.716603077443594e-05,
+      "records": [
+        "kommunikation/1803",
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 250,
+      "z_m": 3.664495704306165,
+      "offset_m": 0.6410414723030308,
+      "height_spread_m": 5.716598125227179e-05,
+      "records": [
+        "kommunikation/1803",
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 260,
+      "z_m": 3.6515844715352683,
+      "offset_m": 0.6997833780029296,
+      "height_spread_m": 0.00014196371945196518,
+      "records": [
+        "kommunikation/1803",
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 270,
+      "z_m": 3.6244555105655536,
+      "offset_m": 0.6570103840142131,
+      "height_spread_m": 0.0005184222728993326,
+      "records": [
+        "kommunikation/1803",
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 280,
+      "z_m": 3.59784999999986,
+      "offset_m": 0.7116137944939557,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1803",
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 290,
+      "z_m": 3.5839978424495333,
+      "offset_m": 0.7023863848392614,
+      "height_spread_m": 0.00021604306090905467,
+      "records": [
+        "kommunikation/1803",
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 300,
+      "z_m": 3.574896148838433,
+      "offset_m": 0.6452445004285609,
+      "height_spread_m": 1.8686147364999073e-05,
+      "records": [
+        "kommunikation/1803",
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 310,
+      "z_m": 3.577521362385529,
+      "offset_m": 0.6945698106097128,
+      "height_spread_m": 0.0001759613608660615,
+      "records": [
+        "kommunikation/1803",
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 320,
+      "z_m": 3.5575430270689514,
+      "offset_m": 0.5623828100090551,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 330,
+      "z_m": 3.522077320127615,
+      "offset_m": 0.5990366134200563,
+      "height_spread_m": 0.0002148583414696148,
+      "records": [
+        "kommunikation/1803",
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 340,
+      "z_m": 3.4867178939453134,
+      "offset_m": 0.7067832968082927,
+      "height_spread_m": 0.00021485813125554643,
+      "records": [
+        "kommunikation/1803",
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 350,
+      "z_m": 3.4513565231257433,
+      "offset_m": 0.6709339152356066,
+      "height_spread_m": 0.00021485792011599614,
+      "records": [
+        "kommunikation/1803",
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 360,
+      "z_m": 3.4060495042180943,
+      "offset_m": 0.6445573883460616,
+      "height_spread_m": 6.951174761615775e-05,
+      "records": [
+        "kommunikation/1803",
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 370,
+      "z_m": 3.375004301839397,
+      "offset_m": 0.667773173884942,
+      "height_spread_m": 3.4064336391637084e-05,
+      "records": [
+        "kommunikation/1803",
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 380,
+      "z_m": 3.3903834830067163,
+      "offset_m": 0.6880643431848801,
+      "height_spread_m": 0.0018410252329221777,
+      "records": [
+        "kommunikation/1803",
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 390,
+      "z_m": 3.387927461951339,
+      "offset_m": 0.6486640959208686,
+      "height_spread_m": 1.506475829637921e-05,
+      "records": [
+        "kommunikation/1803",
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 400,
+      "z_m": 3.3475213473339407,
+      "offset_m": 0.6601779442713746,
+      "height_spread_m": 0.00033904844684684576,
+      "records": [
+        "kommunikation/1803",
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 410,
+      "z_m": 3.3053264176243866,
+      "offset_m": 0.4878113429721211,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 420,
+      "z_m": 3.265868135582187,
+      "offset_m": 0.626048103510247,
+      "height_spread_m": 0.00028605403484771585,
+      "records": [
+        "kommunikation/1803",
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 430,
+      "z_m": 3.2380796697401406,
+      "offset_m": 0.7014621798891084,
+      "height_spread_m": 0.00015439522583582388,
+      "records": [
+        "kommunikation/1803",
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 440,
+      "z_m": 3.2382023706491894,
+      "offset_m": 0.7014171461795502,
+      "height_spread_m": 4.042724620845206e-05,
+      "records": [
+        "kommunikation/1803",
+        "kommunikation/2616"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 450,
+      "z_m": 3.0951054058278715,
+      "offset_m": 0.4352468103391474,
+      "height_spread_m": 0.03560035270048001,
+      "records": [
+        "kommunikation/1803",
+        "kommunikation/1822"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 460,
+      "z_m": 3.055092409436481,
+      "offset_m": 0.6270103222882766,
+      "height_spread_m": 0.01982528475640244,
+      "records": [
+        "kommunikation/1703",
+        "kommunikation/2283"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 470,
+      "z_m": 2.948748673464139,
+      "offset_m": 0.5462216289371362,
+      "height_spread_m": 0.005398323248078096,
+      "records": [
+        "kommunikation/1703"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 480,
+      "z_m": 2.7779958390426964,
+      "offset_m": 0.6919888108786338,
+      "height_spread_m": 0.010321793575782223,
+      "records": [
+        "kommunikation/1703",
+        "kommunikation/2283"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 490,
+      "z_m": 2.6138893010847184,
+      "offset_m": 0.4004814428764069,
+      "height_spread_m": 0.011453856007888952,
+      "records": [
+        "kommunikation/2249",
+        "kommunikation/2283"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 500,
+      "z_m": 2.542742236183416,
+      "offset_m": 0.5897092131299263,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/3010"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 510,
+      "z_m": 2.3676653390257734,
+      "offset_m": 0.6085198410368127,
+      "height_spread_m": 0.04779510714592705,
+      "records": [
+        "kommunikation/3010",
+        "kommunikation/3011"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 520,
+      "z_m": 2.2150895688371097,
+      "offset_m": 0.6273304689438112,
+      "height_spread_m": 0.14059246822980986,
+      "records": [
+        "kommunikation/3010",
+        "kommunikation/3011"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 530,
+      "z_m": 2.062513798648445,
+      "offset_m": 0.6461410968506975,
+      "height_spread_m": 0.23338982931369334,
+      "records": [
+        "kommunikation/3010",
+        "kommunikation/3011"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 540,
+      "z_m": 1.9099380284597807,
+      "offset_m": 0.6649517247576374,
+      "height_spread_m": 0.32618719039757615,
+      "records": [
+        "kommunikation/3010",
+        "kommunikation/3011"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 550,
+      "z_m": 1.8067895169467323,
+      "offset_m": 0.6862792076166044,
+      "height_spread_m": 0.320130034130228,
+      "records": [
+        "kommunikation/3010",
+        "kommunikation/3011"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 560,
+      "z_m": 1.7443614236217635,
+      "offset_m": 0.7096803460047229,
+      "height_spread_m": 0.23263204148671957,
+      "records": [
+        "kommunikation/3010",
+        "kommunikation/3011"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 570,
+      "z_m": 1.681933330296795,
+      "offset_m": 0.7330814843928412,
+      "height_spread_m": 0.14513404884321224,
+      "records": [
+        "kommunikation/3010",
+        "kommunikation/3011"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 580,
+      "z_m": 1.6195052369718261,
+      "offset_m": 0.7564826227809629,
+      "height_spread_m": 0.05763605619970402,
+      "records": [
+        "kommunikation/3010",
+        "kommunikation/3011"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 590,
+      "z_m": 1.5570771436468571,
+      "offset_m": 0.7764046292164822,
+      "height_spread_m": 0.029861936443804193,
+      "records": [
+        "kommunikation/3010",
+        "kommunikation/3011"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 600,
+      "z_m": 1.4946490503218886,
+      "offset_m": 0.763763250753402,
+      "height_spread_m": 0.11735992908731196,
+      "records": [
+        "kommunikation/3010",
+        "kommunikation/3011"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 610,
+      "z_m": 1.4322209569969195,
+      "offset_m": 0.751121872290325,
+      "height_spread_m": 0.20485792173081996,
+      "records": [
+        "kommunikation/3010",
+        "kommunikation/3011"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 620,
+      "z_m": 1.4065691556452817,
+      "offset_m": 0.7421847412249349,
+      "height_spread_m": 0.21880333042766664,
+      "records": [
+        "kommunikation/3010",
+        "kommunikation/3011"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 630,
+      "z_m": 1.411061995567005,
+      "offset_m": 0.7279883610363426,
+      "height_spread_m": 0.17245957987261096,
+      "records": [
+        "kommunikation/3010",
+        "kommunikation/3011"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 640,
+      "z_m": 1.415554850985668,
+      "offset_m": 0.6893228892455987,
+      "height_spread_m": 0.12611616199497244,
+      "records": [
+        "kommunikation/3010",
+        "kommunikation/3011"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 650,
+      "z_m": 1.381063399090642,
+      "offset_m": 0.6506574174548581,
+      "height_spread_m": 0.00180412948995623,
+      "records": [
+        "kommunikation/3011",
+        "kommunikation/648"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 660,
+      "z_m": 1.642054920821255,
+      "offset_m": 0.5455424696584338,
+      "height_spread_m": 0.00030984164251002255,
+      "records": [
+        "kommunikation/648"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 670,
+      "z_m": 1.6975081739584812,
+      "offset_m": 0.47916184324974787,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/648"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 680,
+      "z_m": 1.7360998483617482,
+      "offset_m": 0.4352751943307712,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/648"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 690,
+      "z_m": 1.760718726227136,
+      "offset_m": 0.4403588886825392,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/648"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 700,
+      "z_m": 1.7642002173747955,
+      "offset_m": 0.40756566399212035,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/648"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 710,
+      "z_m": 1.7647720504065465,
+      "offset_m": 0.3824209266925318,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/648"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 720,
+      "z_m": 1.7653661663471172,
+      "offset_m": 0.397645320329293,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/648"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 730,
+      "z_m": 1.7891049506157022,
+      "offset_m": 0.37095985302715806,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1873"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 740,
+      "z_m": 1.8278428009640928,
+      "offset_m": 0.40640712017019703,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1873"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 750,
+      "z_m": 1.8665903604791945,
+      "offset_m": 0.4418601107289708,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1873"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 760,
+      "z_m": 1.8890552275192674,
+      "offset_m": 0.5695547328057444,
+      "height_spread_m": 0.004449011628302246,
+      "records": [
+        "kommunikation/1136",
+        "kommunikation/1873"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 770,
+      "z_m": 2.255,
+      "offset_m": 0.36034590700420466,
+      "height_spread_m": 0.023019993972868136,
+      "records": [
+        "kommunikation/991",
+        "kommunikation/996"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 780,
+      "z_m": 2.3414814618283772,
+      "offset_m": 0.004239502499258373,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1697"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 790,
+      "z_m": 2.2698908606335446,
+      "offset_m": 0.3998993495610688,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1714"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 800,
+      "z_m": 2.130617074211434,
+      "offset_m": 0.13029425476673628,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1013"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 810,
+      "z_m": 2.1486037856329148,
+      "offset_m": 0.35443201933163726,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1012"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 820,
+      "z_m": 2.1665052893214596,
+      "offset_m": 0.020860365154533485,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1012"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 830,
+      "z_m": 2.422,
+      "offset_m": 0.4891822124726608,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1865"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 840,
+      "z_m": 2.351464244780146,
+      "offset_m": 0.5271143640516915,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1865"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 850,
+      "z_m": 2.325109862359134,
+      "offset_m": 0.5675532281444524,
+      "height_spread_m": 0.21721535558442273,
+      "records": [
+        "kommunikation/1865",
+        "kommunikation/841"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 860,
+      "z_m": 2.1457979335567954,
+      "offset_m": 0.6214020814479687,
+      "height_spread_m": 0.36057528380505466,
+      "records": [
+        "kommunikation/1865",
+        "kommunikation/841"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 870,
+      "z_m": 2.0678532270149477,
+      "offset_m": 0.637429716008472,
+      "height_spread_m": 0.28777749320545354,
+      "records": [
+        "kommunikation/1865",
+        "kommunikation/841"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 880,
+      "z_m": 2.0293392915192467,
+      "offset_m": 0.6534573505689752,
+      "height_spread_m": 0.29384124469814576,
+      "records": [
+        "kommunikation/1865",
+        "kommunikation/841"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 890,
+      "z_m": 1.990825356023546,
+      "offset_m": 0.6694849851294784,
+      "height_spread_m": 0.29990499619083844,
+      "records": [
+        "kommunikation/1865",
+        "kommunikation/841"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 900,
+      "z_m": 1.952311420527845,
+      "offset_m": 0.6855126196899817,
+      "height_spread_m": 0.3059687476835309,
+      "records": [
+        "kommunikation/1865",
+        "kommunikation/841"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 910,
+      "z_m": 1.9248587534479413,
+      "offset_m": 0.7095387149625388,
+      "height_spread_m": 0.2899099623446275,
+      "records": [
+        "kommunikation/1865",
+        "kommunikation/993"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 920,
+      "z_m": 1.9390752243443299,
+      "offset_m": 0.7353224962426177,
+      "height_spread_m": 0.23752243325565248,
+      "records": [
+        "kommunikation/1865",
+        "kommunikation/993"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 930,
+      "z_m": 1.9681485112167472,
+      "offset_m": 0.7141591676954557,
+      "height_spread_m": 0.214848975403243,
+      "records": [
+        "kommunikation/1865",
+        "kommunikation/993"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 940,
+      "z_m": 1.9972216563423189,
+      "offset_m": 0.7002161244855222,
+      "height_spread_m": 0.19217574732147624,
+      "records": [
+        "kommunikation/1865",
+        "kommunikation/993"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 950,
+      "z_m": 2.0262950306681295,
+      "offset_m": 0.7608535906185114,
+      "height_spread_m": 0.1695026686646286,
+      "records": [
+        "kommunikation/1865",
+        "kommunikation/993"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 960,
+      "z_m": 2.0553684033316566,
+      "offset_m": 0.7403145715491154,
+      "height_spread_m": 0.14682959177629673,
+      "records": [
+        "kommunikation/1865",
+        "kommunikation/993"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 970,
+      "z_m": 2.067944489501775,
+      "offset_m": 0.7068362725145836,
+      "height_spread_m": 0.12388897900355067,
+      "records": [
+        "kommunikation/1865",
+        "kommunikation/993"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 980,
+      "z_m": 2.064009257213553,
+      "offset_m": 0.6784417282604615,
+      "height_spread_m": 0.11601851442710664,
+      "records": [
+        "kommunikation/1865",
+        "kommunikation/993"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 990,
+      "z_m": 2.0600740249253313,
+      "offset_m": 0.6500471840063669,
+      "height_spread_m": 0.10814804985066262,
+      "records": [
+        "kommunikation/1865",
+        "kommunikation/993"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1000,
+      "z_m": 2.056138792637109,
+      "offset_m": 0.6216526397522585,
+      "height_spread_m": 0.1002775852742186,
+      "records": [
+        "kommunikation/1865",
+        "kommunikation/993"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1010,
+      "z_m": 2.0984071206977744,
+      "offset_m": 0.5932580954982741,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1865"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1020,
+      "z_m": 2.092,
+      "offset_m": 0.5607644170016155,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/992"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1030,
+      "z_m": 2.092,
+      "offset_m": 0.5361660993263948,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1426",
+        "kommunikation/992"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1040,
+      "z_m": 2.4744757837485225,
+      "offset_m": 0.5265452419400514,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1426"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1050,
+      "z_m": 2.8043793893926545,
+      "offset_m": 0.5178241816915287,
+      "height_spread_m": 0.04499999999999993,
+      "records": [
+        "kommunikation/1426",
+        "kommunikation/1596",
+        "kommunikation/618"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1060,
+      "z_m": 2.793,
+      "offset_m": 0.6118176593130393,
+      "height_spread_m": 0.05896073964307247,
+      "records": [
+        "kommunikation/1596",
+        "kommunikation/616",
+        "kommunikation/618"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1070,
+      "z_m": 2.8320430434987074,
+      "offset_m": 0.36755473720198617,
+      "height_spread_m": 0.009332147488708475,
+      "records": [
+        "kommunikation/1596",
+        "kommunikation/1868"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1080,
+      "z_m": 2.888859227877676,
+      "offset_m": 0.5374284938109425,
+      "height_spread_m": 0.07939430839729633,
+      "records": [
+        "kommunikation/1021",
+        "kommunikation/1210",
+        "kommunikation/618"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1090,
+      "z_m": 2.8400950568510366,
+      "offset_m": 0.25278841622690595,
+      "height_spread_m": 0.022892501584497627,
+      "records": [
+        "kommunikation/1021",
+        "kommunikation/1600",
+        "kommunikation/618"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1100,
+      "z_m": 2.8546086581177486,
+      "offset_m": 0.643595224393337,
+      "height_spread_m": 0.021217316235497385,
+      "records": [
+        "kommunikation/1021",
+        "kommunikation/1022"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1110,
+      "z_m": 2.8523455572648233,
+      "offset_m": 0.6540190991600692,
+      "height_spread_m": 0.016691114529646445,
+      "records": [
+        "kommunikation/1021",
+        "kommunikation/1022"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1120,
+      "z_m": 2.846909328630782,
+      "offset_m": 0.6434625637351316,
+      "height_spread_m": 0.024672954059502317,
+      "records": [
+        "kommunikation/1021",
+        "kommunikation/1022"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1130,
+      "z_m": 2.905185434563209,
+      "offset_m": 0.15218621359378762,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2142"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1140,
+      "z_m": 2.8173894328312987,
+      "offset_m": 0.6556006300786881,
+      "height_spread_m": 0.08518601243234603,
+      "records": [
+        "kommunikation/819",
+        "kommunikation/820"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1150,
+      "z_m": 2.8722373538465336,
+      "offset_m": 0.6378672764020723,
+      "height_spread_m": 0.24025411258392726,
+      "records": [
+        "kommunikation/819",
+        "kommunikation/820"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1160,
+      "z_m": 2.9579152126904193,
+      "offset_m": 0.5545517250714036,
+      "height_spread_m": 0.2210163112791319,
+      "records": [
+        "kommunikation/819",
+        "kommunikation/820"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1170,
+      "z_m": 3.112492381944519,
+      "offset_m": 0.22836985151917708,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/819"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1180,
+      "z_m": 3.0093058483198205,
+      "offset_m": 0.05120557498002069,
+      "height_spread_m": 0.22301199021206397,
+      "records": [
+        "kommunikation/806",
+        "kommunikation/819"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1190,
+      "z_m": 3.126661403793652,
+      "offset_m": 0.06650155612595865,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/819"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1200,
+      "z_m": 3.12784172266333,
+      "offset_m": 0.12108821706949538,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/819"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1210,
+      "z_m": 3.12784172266333,
+      "offset_m": 0.1994723808385925,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/819"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1220,
+      "z_m": 3.12784172266333,
+      "offset_m": 0.31313205562143304,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/819"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1230,
+      "z_m": 3.0725402498669196,
+      "offset_m": 0.4345707610220471,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1240,
+      "z_m": 3.002434864235069,
+      "offset_m": 0.4948263914911094,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1250,
+      "z_m": 2.962316736362236,
+      "offset_m": 0.5254592217816225,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1260,
+      "z_m": 3.0636834458099336,
+      "offset_m": 0.6488751448439675,
+      "height_spread_m": 0.06477171226570899,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1270,
+      "z_m": 3.17899999618531,
+      "offset_m": 0.7082765045792856,
+      "height_spread_m": 0.03316919374310823,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1280,
+      "z_m": 3.3257061192128083,
+      "offset_m": 0.6998779462669572,
+      "height_spread_m": 0.17085139937968608,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1290,
+      "z_m": 3.7019559442213072,
+      "offset_m": 0.7415764284182552,
+      "height_spread_m": 0.0976295274677832,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1300,
+      "z_m": 4.0562892330334055,
+      "offset_m": 0.6760120358333148,
+      "height_spread_m": 0.1222161415045595,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1310,
+      "z_m": 4.395468428308577,
+      "offset_m": 0.4910275617228964,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1320,
+      "z_m": 4.840769873048035,
+      "offset_m": 0.5152426011860926,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1330,
+      "z_m": 5.280418314665077,
+      "offset_m": 0.5453544677786079,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1340,
+      "z_m": 5.694080927229676,
+      "offset_m": 0.5126300810449269,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1350,
+      "z_m": 6.143016016142646,
+      "offset_m": 0.42895297637007873,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1360,
+      "z_m": 6.540506909379525,
+      "offset_m": 0.3947981869331963,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1370,
+      "z_m": 6.974712912415432,
+      "offset_m": 0.33939215686171714,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1380,
+      "z_m": 7.482704508629532,
+      "offset_m": 0.23867231288741778,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1390,
+      "z_m": 7.956652040082162,
+      "offset_m": 0.2929492707473078,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1400,
+      "z_m": 8.300002739268686,
+      "offset_m": 0.40295638486079294,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1410,
+      "z_m": 8.768069051475653,
+      "offset_m": 0.5369140247749937,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1420,
+      "z_m": 9.286180241190092,
+      "offset_m": 0.6606141364035586,
+      "height_spread_m": 0.028900653841752444,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1430,
+      "z_m": 9.58587831598024,
+      "offset_m": 0.6681676389052245,
+      "height_spread_m": 0.09619326796962469,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1440,
+      "z_m": 9.95983786014966,
+      "offset_m": 0.47049017390327036,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1450,
+      "z_m": 10.20621165837528,
+      "offset_m": 0.40687845255573074,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1460,
+      "z_m": 10.458940769014717,
+      "offset_m": 0.1408933044012569,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1470,
+      "z_m": 10.649242627881153,
+      "offset_m": 0.37868616203336786,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1480,
+      "z_m": 10.75905108494141,
+      "offset_m": 0.888122700264484,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1490,
+      "z_m": 10.85956904682464,
+      "offset_m": 1.5186030180989316,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1500,
+      "z_m": 10.930393085710605,
+      "offset_m": 1.5824927632504482,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1510,
+      "z_m": 10.973815592590782,
+      "offset_m": 1.3993572879539857,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1520,
+      "z_m": 10.965876664954108,
+      "offset_m": 1.183300007006559,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1530,
+      "z_m": 10.972661531689598,
+      "offset_m": 0.8242797850729564,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1540,
+      "z_m": 11.068010815972155,
+      "offset_m": 0.3511397202160108,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1550,
+      "z_m": 11.196613971976195,
+      "offset_m": 0.33692622422556134,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1560,
+      "z_m": 11.346367402066123,
+      "offset_m": 0.699873583614942,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1570,
+      "z_m": 11.466518134217848,
+      "offset_m": 0.8723533441217112,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1580,
+      "z_m": 11.5914999961852,
+      "offset_m": 0.4553889547430673,
+      "height_spread_m": 0.004052452918813287,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/3254"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1590,
+      "z_m": 11.787150804276811,
+      "offset_m": 0.016949317405639028,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1600,
+      "z_m": 11.91947119510027,
+      "offset_m": 0.6534683901786745,
+      "height_spread_m": 0.06719314484098149,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1610,
+      "z_m": 12.03696643469801,
+      "offset_m": 0.6464090621974008,
+      "height_spread_m": 0.09093287702541986,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1620,
+      "z_m": 12.205017265367553,
+      "offset_m": 0.45486751962962174,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1630,
+      "z_m": 12.371911801378559,
+      "offset_m": 0.49833060249588573,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1640,
+      "z_m": 12.472417655438155,
+      "offset_m": 0.4940510063321812,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1650,
+      "z_m": 12.539605989326326,
+      "offset_m": 0.5155519395969473,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1660,
+      "z_m": 12.55361481379025,
+      "offset_m": 0.590977169398793,
+      "height_spread_m": 0.01321528370942282,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1670,
+      "z_m": 12.503672597033402,
+      "offset_m": 0.4439182156860752,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1680,
+      "z_m": 12.439997080358642,
+      "offset_m": 0.18882625291429897,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1690,
+      "z_m": 12.409948682598484,
+      "offset_m": 0.20738201227566957,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1700,
+      "z_m": 12.375380667459353,
+      "offset_m": 0.19658863339678762,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1710,
+      "z_m": 12.316055821559678,
+      "offset_m": 0.2203258500690735,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1720,
+      "z_m": 12.237698818197135,
+      "offset_m": 0.2804432038023104,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1730,
+      "z_m": 12.127562496154285,
+      "offset_m": 0.25675350898762433,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1740,
+      "z_m": 12.019066273968411,
+      "offset_m": 0.2530188792616627,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1750,
+      "z_m": 11.949426882947257,
+      "offset_m": 0.28271332646754405,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1760,
+      "z_m": 11.912883955260549,
+      "offset_m": 0.2151287512980106,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1770,
+      "z_m": 11.855547748091269,
+      "offset_m": 0.139778438143259,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1780,
+      "z_m": 11.862155939600674,
+      "offset_m": 0.15627381359180387,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1790,
+      "z_m": 11.923795740573418,
+      "offset_m": 0.17623049140057453,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1800,
+      "z_m": 11.970578509188865,
+      "offset_m": 0.1909454110963425,
+      "height_spread_m": 0.00815702600712953,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1810,
+      "z_m": 12.177845915269668,
+      "offset_m": 0.22060603909008916,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1820,
+      "z_m": 12.438112616614388,
+      "offset_m": 0.24264419237675489,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1830,
+      "z_m": 12.722280603405673,
+      "offset_m": 0.2597142716904327,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1840,
+      "z_m": 13.022494058422046,
+      "offset_m": 0.2816422001495992,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1850,
+      "z_m": 13.36502953187012,
+      "offset_m": 0.3347678996454451,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1860,
+      "z_m": 13.763359160739252,
+      "offset_m": 0.394788810969998,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1870,
+      "z_m": 14.165078690630878,
+      "offset_m": 0.4188503016144982,
+      "height_spread_m": 0.02215738889115748,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1880,
+      "z_m": 14.641629217982896,
+      "offset_m": 0.4171797956145035,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1890,
+      "z_m": 14.963338636689391,
+      "offset_m": 0.47299340205949414,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1900,
+      "z_m": 15.246547812523874,
+      "offset_m": 0.4972197104567812,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1910,
+      "z_m": 15.529971377601008,
+      "offset_m": 0.49426407434792946,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1920,
+      "z_m": 15.719344352827834,
+      "offset_m": 0.590464857339576,
+      "height_spread_m": 0.019410650556933362,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1930,
+      "z_m": 15.874127129423993,
+      "offset_m": 0.5785288024438047,
+      "height_spread_m": 0.05107545576607109,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1940,
+      "z_m": 15.92869443004686,
+      "offset_m": 0.5175972502717794,
+      "height_spread_m": 0.0006111322766759741,
+      "records": [
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1950,
+      "z_m": 16.020320777138313,
+      "offset_m": 0.5543364114343,
+      "height_spread_m": 0.030053586446513236,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1960,
+      "z_m": 16.05313457486311,
+      "offset_m": 0.5918545963101889,
+      "height_spread_m": 0.058163312672636636,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1970,
+      "z_m": 15.981328689051383,
+      "offset_m": 0.6432127738649362,
+      "height_spread_m": 0.08381150000431248,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1980,
+      "z_m": 15.851055266245105,
+      "offset_m": 0.707941342741882,
+      "height_spread_m": 0.0854601289048631,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 1990,
+      "z_m": 15.67659028886942,
+      "offset_m": 0.6739713955173049,
+      "height_spread_m": 0.08848770361615088,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2000,
+      "z_m": 15.544684456258834,
+      "offset_m": 0.6806371122265685,
+      "height_spread_m": 0.042729972788031034,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2010,
+      "z_m": 15.283664715574524,
+      "offset_m": 0.6872766246841008,
+      "height_spread_m": 0.01317514078970028,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2020,
+      "z_m": 14.975410252275799,
+      "offset_m": 0.6938926172833336,
+      "height_spread_m": 0.06810904822564368,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2030,
+      "z_m": 14.614944990143202,
+      "offset_m": 0.6925968846816246,
+      "height_spread_m": 0.03880300784005186,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2040,
+      "z_m": 14.228066477951625,
+      "offset_m": 0.6682923288149095,
+      "height_spread_m": 0.014762531207008323,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2050,
+      "z_m": 13.8164999961853,
+      "offset_m": 0.6308556785033017,
+      "height_spread_m": 0.016507124445757526,
+      "records": [
+        "kommunikation/1627",
+        "kommunikation/2137"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2060,
+      "z_m": 13.377413032530889,
+      "offset_m": 0.5905784195367882,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2070,
+      "z_m": 12.979096425116362,
+      "offset_m": 0.5548723943224207,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2080,
+      "z_m": 12.655819633604288,
+      "offset_m": 0.5314996456010035,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2090,
+      "z_m": 12.25940199792687,
+      "offset_m": 0.43370196761376045,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2100,
+      "z_m": 11.844239264662379,
+      "offset_m": 0.3448473005335652,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2110,
+      "z_m": 11.48233366935016,
+      "offset_m": 0.3381193564766476,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2120,
+      "z_m": 11.070499132786324,
+      "offset_m": 0.3178480674608806,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2130,
+      "z_m": 10.603062785909579,
+      "offset_m": 0.28247184859492536,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2140,
+      "z_m": 10.181511707639734,
+      "offset_m": 0.2705247277174639,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2150,
+      "z_m": 9.824864689571038,
+      "offset_m": 0.2917931446705699,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2160,
+      "z_m": 9.44145956798287,
+      "offset_m": 0.2702045189194687,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2170,
+      "z_m": 8.99927040050302,
+      "offset_m": 0.15359491709001025,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2180,
+      "z_m": 8.577371068637158,
+      "offset_m": 0.12763855555323464,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2190,
+      "z_m": 8.165303212468785,
+      "offset_m": 0.1460508277979724,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1627"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2200,
+      "z_m": 7.75576846316708,
+      "offset_m": 0.16206705639429717,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/3225"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2210,
+      "z_m": 7.352593644012341,
+      "offset_m": 0.28506589402057064,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/3225"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2220,
+      "z_m": 6.949418824857594,
+      "offset_m": 0.40806473164687873,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/3225"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2230,
+      "z_m": 6.502763173923261,
+      "offset_m": 0.5310635692731522,
+      "height_spread_m": 0.08696166355918944,
+      "records": [
+        "kommunikation/3224",
+        "kommunikation/3225"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2240,
+      "z_m": 6.105512701993099,
+      "offset_m": 0.654062406899545,
+      "height_spread_m": 0.07511296911003473,
+      "records": [
+        "kommunikation/3224",
+        "kommunikation/3225"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2250,
+      "z_m": 5.712466030595797,
+      "offset_m": 0.6916407514073896,
+      "height_spread_m": 0.07164703526703065,
+      "records": [
+        "kommunikation/3224",
+        "kommunikation/3225"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2260,
+      "z_m": 5.342087628849933,
+      "offset_m": 0.659222656389957,
+      "height_spread_m": 0.0721689819289475,
+      "records": [
+        "kommunikation/3224",
+        "kommunikation/3225"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2270,
+      "z_m": 4.9738567315380235,
+      "offset_m": 0.6268045613725244,
+      "height_spread_m": 0.06839591972295445,
+      "records": [
+        "kommunikation/3224",
+        "kommunikation/3225"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2280,
+      "z_m": 4.605625834226114,
+      "offset_m": 0.5943864663552234,
+      "height_spread_m": 0.06462285751696228,
+      "records": [
+        "kommunikation/3224",
+        "kommunikation/3225"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2290,
+      "z_m": 4.326283551973929,
+      "offset_m": 0.5610767399884556,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/3225"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2300,
+      "z_m": 4.086582765823946,
+      "offset_m": 0.5266697770263304,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/3225"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2310,
+      "z_m": 3.8631129124498003,
+      "offset_m": 0.4951394743820887,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/3225"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2320,
+      "z_m": 3.7113233808911628,
+      "offset_m": 0.476327930598441,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/3225"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2330,
+      "z_m": 3.559533849332525,
+      "offset_m": 0.4575163868147993,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/3225"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2340,
+      "z_m": 3.459863791181562,
+      "offset_m": 0.44753633521617336,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/3349"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2350,
+      "z_m": 3.452015117806133,
+      "offset_m": 0.4403812131885084,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/3349"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2360,
+      "z_m": 3.3604303406728264,
+      "offset_m": 0.018541881408109438,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1002"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2370,
+      "z_m": 3.3044118639010422,
+      "offset_m": 0.39291591440556967,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/3349"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2380,
+      "z_m": 3.2730631896149345,
+      "offset_m": 0.24040080313550666,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/3349"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2390,
+      "z_m": 3.2746048672005004,
+      "offset_m": 0.04577129064472624,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/3349"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2400,
+      "z_m": 3.2508829319809767,
+      "offset_m": 0.06909389242446645,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/3349"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2410,
+      "z_m": 3.2066670386265788,
+      "offset_m": 0.10904574312424971,
+      "height_spread_m": 1.5570131382425245e-05,
+      "records": [
+        "kommunikation/3349"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2420,
+      "z_m": 3.1889498799010068,
+      "offset_m": 0.1016701625849954,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/3349"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2430,
+      "z_m": 3.08710451760272,
+      "offset_m": 0.17053516614765174,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/3349"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2440,
+      "z_m": 2.9359992174776197,
+      "offset_m": 0.3575180638730139,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/3349"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2450,
+      "z_m": 2.8702547229666333,
+      "offset_m": 0.19490074995478882,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1328"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2460,
+      "z_m": 2.8252881032378547,
+      "offset_m": 0.5936835778964438,
+      "height_spread_m": 0.00272914200340324,
+      "records": [
+        "kommunikation/3349",
+        "kommunikation/3351"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2470,
+      "z_m": 2.77141525549196,
+      "offset_m": 0.5583760121439068,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/3349"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2480,
+      "z_m": 2.628764083813048,
+      "offset_m": 0.5369167474317847,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2810"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2490,
+      "z_m": 2.3707919806406426,
+      "offset_m": 0.3930204018187055,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2810"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2500,
+      "z_m": 2.1289134396258147,
+      "offset_m": 0.3224846096190002,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2810"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2510,
+      "z_m": 1.8659043102078532,
+      "offset_m": 0.015475609133193227,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2810"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2520,
+      "z_m": 1.5798191572047617,
+      "offset_m": 0.2537719234161827,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2810"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2530,
+      "z_m": 1.2704544480652344,
+      "offset_m": 0.2699800652147263,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2810"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2540,
+      "z_m": 0.9920248629820079,
+      "offset_m": 0.27344761676664364,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2810"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2550,
+      "z_m": 0.7178288211549522,
+      "offset_m": 0.4604171369878058,
+      "height_spread_m": 0.0003423576900954961,
+      "records": [
+        "kommunikation/2810"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2560,
+      "z_m": 0.4205708767230614,
+      "offset_m": 0.03917388292023734,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2810"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2570,
+      "z_m": 0.13260591524943632,
+      "offset_m": 0.1498320298109313,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2810"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2580,
+      "z_m": -0.1391315738114305,
+      "offset_m": 0.47445461987090864,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2811"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2590,
+      "z_m": -0.4529451433413647,
+      "offset_m": 0.14426796645765583,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2811"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2600,
+      "z_m": -0.608236039319483,
+      "offset_m": 0.4049469099043216,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/2811"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2610,
+      "z_m": -0.8582803624328958,
+      "offset_m": 0.601317601391795,
+      "height_spread_m": 0.00023607318228879848,
+      "records": [
+        "kommunikation/2704",
+        "kommunikation/799"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2620,
+      "z_m": -1.0192581825637357,
+      "offset_m": 0.6851845010297707,
+      "height_spread_m": 0.006784207005634535,
+      "records": [
+        "kommunikation/2704",
+        "kommunikation/799"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2630,
+      "z_m": -1.157530533246554,
+      "offset_m": 0.7096358630030231,
+      "height_spread_m": 0.00014416551101836816,
+      "records": [
+        "kommunikation/2704",
+        "kommunikation/799"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2640,
+      "z_m": -1.304413398796041,
+      "offset_m": 0.4921687458941879,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/799"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2650,
+      "z_m": -1.3624134132674695,
+      "offset_m": 0.3774723556928898,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/799"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2660,
+      "z_m": -1.369837267604767,
+      "offset_m": 0.41251724545855456,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/799"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2670,
+      "z_m": -1.391953279754674,
+      "offset_m": 0.6054658747419119,
+      "height_spread_m": 0.012531690336429202,
+      "records": [
+        "kommunikation/2378",
+        "kommunikation/800"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2680,
+      "z_m": -1.4045844372043579,
+      "offset_m": 0.6592186975916763,
+      "height_spread_m": 1.3372713717929585e-05,
+      "records": [
+        "kommunikation/2378",
+        "kommunikation/800"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2690,
+      "z_m": -1.4233326524281706,
+      "offset_m": 0.5726354131965122,
+      "height_spread_m": 2.147846344557891e-05,
+      "records": [
+        "kommunikation/2378",
+        "kommunikation/800"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2700,
+      "z_m": -1.405704796584,
+      "offset_m": 1.8692754287806028,
+      "height_spread_m": 0.001973216957499968,
+      "records": [
+        "kommunikation/2466",
+        "kommunikation/2478"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2710,
+      "z_m": -1.4651131003391986,
+      "offset_m": 0.19691690428274033,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1076"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2720,
+      "z_m": -1.4608201660205125,
+      "offset_m": 0.11065606480003301,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1076"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2730,
+      "z_m": -1.4497003696816535,
+      "offset_m": 0.19599750676154817,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1076"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2740,
+      "z_m": -1.4306969793224018,
+      "offset_m": 0.1991350838919105,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1076"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2750,
+      "z_m": -1.4161334532697554,
+      "offset_m": 0.3284277715413891,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1076"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2760,
+      "z_m": -1.4041432277455068,
+      "offset_m": 0.07123637613597394,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1076"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2770,
+      "z_m": -1.4420437910326818,
+      "offset_m": 0.025223588842057342,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1076"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2780,
+      "z_m": -1.4248137551088491,
+      "offset_m": 0.04410333766748665,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1076"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2790,
+      "z_m": -1.415821512209338,
+      "offset_m": 0.1691768394145959,
+      "height_spread_m": 0.0,
+      "records": [
+        "kommunikation/1076"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2800,
+      "z_m": -1.4633078180146266,
+      "offset_m": 0.43932326682302114,
+      "height_spread_m": 0.012663129565946285,
+      "records": [
+        "kommunikation/1076",
+        "kommunikation/1299"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2810,
+      "z_m": -1.3761382599679084,
+      "offset_m": 0.6748933344187282,
+      "height_spread_m": 0.00028301227198479495,
+      "records": [
+        "kommunikation/1076",
+        "kommunikation/1273"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2820,
+      "z_m": -1.3902894363483025,
+      "offset_m": 0.6643819590047773,
+      "height_spread_m": 9.399789906439082e-07,
+      "records": [
+        "kommunikation/1076",
+        "kommunikation/1273"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2830,
+      "z_m": -1.4035901145704521,
+      "offset_m": 0.6360116932618871,
+      "height_spread_m": 4.151514365169362e-06,
+      "records": [
+        "kommunikation/1076",
+        "kommunikation/1273"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2840,
+      "z_m": -1.3913088034367702,
+      "offset_m": 0.6447297489629766,
+      "height_spread_m": 2.4120168253816132e-06,
+      "records": [
+        "kommunikation/1076",
+        "kommunikation/1273"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    },
+    {
+      "distance_m": 2843.49154951664,
+      "z_m": -1.573205249070102,
+      "offset_m": 0.6477737012799484,
+      "height_spread_m": 0.2146151542472441,
+      "records": [
+        "kommunikation/1017",
+        "kommunikation/1076",
+        "kommunikation/1235",
+        "kommunikation/1273"
+      ],
+      "confidence": "approximate",
+      "source": "Göteborgs Stad Baskarta 3D Spårbunden trafik; nearest line interpolation",
+      "date": "2026-12-16"
+    }
+  ],
+  "platforms": [
+    {
+      "stop_id": "9022014002850001",
+      "name": "Grönsakstorget",
+      "platform_code": "A",
+      "proposed_side": "right",
+      "city": [
+        {
+          "id": "kommunikation/242",
+          "offset_m": 1.3513832336092335,
+          "side": "right"
+        },
+        {
+          "id": "kommunikation/236",
+          "offset_m": 5.743493851857794,
+          "side": "left"
+        },
+        {
+          "id": "kommunikation/493",
+          "offset_m": 49.266710018066405,
+          "side": "left"
+        }
+      ],
+      "osm": [
+        {
+          "id": "way/1015483537",
+          "offset_m": 1.5443464124959954,
+          "side": "right"
+        },
+        {
+          "id": "way/143492717",
+          "offset_m": 187.26255694914474,
+          "side": "right"
+        },
+        {
+          "id": "way/143511149",
+          "offset_m": 335.4086493891194,
+          "side": "right"
+        }
+      ],
+      "sources_agree": true
+    },
+    {
+      "stop_id": "9022014002130001",
+      "name": "Domkyrkan",
+      "platform_code": "A",
+      "proposed_side": "right",
+      "city": [
+        {
+          "id": "kommunikation/232",
+          "offset_m": 1.5520354453686547,
+          "side": "right"
+        },
+        {
+          "id": "kommunikation/398",
+          "offset_m": 4.7173264311350644,
+          "side": "left"
+        },
+        {
+          "id": "kommunikation/493",
+          "offset_m": 200.8537186379777,
+          "side": "left"
+        }
+      ],
+      "osm": [
+        {
+          "id": "way/143492717",
+          "offset_m": 1.8802953965608857,
+          "side": "right"
+        },
+        {
+          "id": "way/1015483537",
+          "offset_m": 213.6558389345368,
+          "side": "right"
+        },
+        {
+          "id": "way/143511149",
+          "offset_m": 357.1741574384872,
+          "side": "right"
+        }
+      ],
+      "sources_agree": true
+    },
+    {
+      "stop_id": "9022014001760004",
+      "name": "Brunnsparken",
+      "platform_code": "B2",
+      "proposed_side": "right",
+      "city": [
+        {
+          "id": "kommunikation/565",
+          "offset_m": 1.3670575194698797,
+          "side": "right"
+        },
+        {
+          "id": "kommunikation/566",
+          "offset_m": 50.56126245110411,
+          "side": "right"
+        },
+        {
+          "id": "kommunikation/595",
+          "offset_m": 56.83780064467135,
+          "side": "right"
+        }
+      ],
+      "osm": [
+        {
+          "id": "way/163986936",
+          "offset_m": 1.7966231928404504,
+          "side": "right"
+        },
+        {
+          "id": "way/165306867",
+          "offset_m": 354.90729291046927,
+          "side": "left"
+        }
+      ],
+      "sources_agree": true
+    },
+    {
+      "stop_id": "9022014004942002",
+      "name": "Nils Ericsonsplatsen",
+      "platform_code": "B",
+      "proposed_side": "right",
+      "city": [
+        {
+          "id": "kommunikation/246",
+          "offset_m": 1.577266591332076,
+          "side": "right"
+        },
+        {
+          "id": "kommunikation/239",
+          "offset_m": 5.120754213352725,
+          "side": "left"
+        },
+        {
+          "id": "kommunikation/247",
+          "offset_m": 6.524197449710653,
+          "side": "right"
+        }
+      ],
+      "osm": [
+        {
+          "id": "way/976609123",
+          "offset_m": 4.17721212267368,
+          "side": "right"
+        },
+        {
+          "id": "way/1250113262",
+          "offset_m": 246.82718231153547,
+          "side": "left"
+        },
+        {
+          "id": "way/1539522249",
+          "offset_m": 294.2716667134812,
+          "side": "right"
+        }
+      ],
+      "sources_agree": true
+    },
+    {
+      "stop_id": "9022014002470002",
+      "name": "Frihamnen",
+      "platform_code": "B",
+      "proposed_side": "right",
+      "city": [
+        {
+          "id": "kommunikation/576",
+          "offset_m": 7.244610822526041,
+          "side": "right"
+        },
+        {
+          "id": "kommunikation/575",
+          "offset_m": 8.25734814868534,
+          "side": "left"
+        },
+        {
+          "id": "kommunikation/572",
+          "offset_m": 1181.3051854480461,
+          "side": "left"
+        }
+      ],
+      "osm": [
+        {
+          "id": "way/116465512",
+          "offset_m": 2.2304249619119227,
+          "side": "right"
+        },
+        {
+          "id": "way/1536642325",
+          "offset_m": 298.95626316746024,
+          "side": "left"
+        },
+        {
+          "id": "way/224971619",
+          "offset_m": 314.7023560872076,
+          "side": "right"
+        }
+      ],
+      "sources_agree": true
+    }
+  ],
+  "vertical_datum": "RH2000",
+  "sampling_spacing_m": 10,
+  "summary": {
+    "missing_rail_matches": 0,
+    "ambiguous_heights": 0,
+    "samples_outside_preferred_3m": 0,
+    "max_track_offset_m": 1.8692754287806028,
+    "max_grade": 0.05209619533288706,
+    "platform_sources_agree": true
+  },
+  "review": {
+    "confidence": "unverified",
+    "date": "",
+    "source": "",
+    "notes": "Review these source comparisons before applying them. Height interpolation and GTFS stop-marker positions are approximations, not a new rail survey."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "line2-biskopsgarden-first-section",
+  "title": "Grönsakstorget → Frihamnen · toward Biskopsgården",
+  "synthetic": false,
+  "service_date": "2026-12-16",
+  "agency_id": "REPLACE_FROM_GTFS",
+  "route_id": "REPLACE_FROM_GTFS",
+  "trip_id": "REPLACE_FROM_GTFS",
+  "direction_id": "REPLACE_FROM_GTFS",
+  "from_stop_id": "REPLACE_FROM_GTFS",
+  "to_stop_id": "REPLACE_FROM_GTFS",
+  "expected_stop_names": [],
+  "path_nodes": [],
+  "timetable_review": {
+    "source": "",
+    "date": "",
+    "confidence": "unverified"
+  },
+  "track_review": {
+    "source": "",
+    "date": "",
+    "confidence": "unverified"
+  },
+  "platforms": {},
+  "elevation": {
+    "datum": "",
+    "anchors": []
+  },
+  "sources": {
+    "gtfs": {
+      "url": "https://www.trafiklab.se/api/gtfs-datasets/gtfs-regional/",
+      "retrieved": "",
+      "sha256": "",
+      "license": "",
+      "attribution": "",
+      "redistribution_reviewed": false
+    },
+    "osm": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "retrieved": "",
+      "sha256": "",
+      "license": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors",
+      "redistribution_reviewed": false
+    }
+  }
+}

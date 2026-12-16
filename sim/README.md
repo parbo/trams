@@ -1,0 +1,22 @@
+# Headless tram simulation
+
+This crate implements a dependency-free fixed-step gameplay model. It has no renderer, asset loader, browser bindings or local-server requirement yet. These are foundations for the first keyboard-drivable build, not a playable release.
+
+```powershell
+cargo test --manifest-path sim/Cargo.toml
+cargo build --manifest-path sim/Cargo.toml --release --target wasm32-unknown-unknown
+```
+
+`Simulation::new(Route, Mode)` validates strictly increasing stop distances and service times, a finite grade profile and ordered scripted signal holds. Distances are metres, velocity is m/s, and times are seconds of the GTFS service day, including values after 24:00. A run starts stationary at the first platform at its scheduled arrival time.
+
+`tick(Input)` always advances 20 ms. `Runner::advance(elapsed, input)` turns rendering frames into fixed ticks, caps catch-up at 250 ms and lets the game pause without fast-forwarding the timetable. Restart clears physics, service records, signal interventions and the frame accumulator.
+
+The model provides traction, coasting drag, gradient forces, service/emergency braking and acceleration-rate limits. These are provisional game-tuning values, not verified M31 performance parameters. Braking takes priority over traction. Nonfinite driver inputs fall back to no traction and applied service braking. Reverse driving is not implemented.
+
+Door commands are accepted only while stopped in the active platform's stopping window and on its assigned side. Opening and closing take time. Traction and rollback are interlocked throughout opening, boarding and closing. The dwell countdown runs only with the doors fully open, and doors cannot close before boarding finishes. Completing closure serves the stop exactly once, records passengers and moves to the next stop. Passing an unserved stop records it as missed; reaching the route end also resolves remaining missed stops. A run completes after serving the final stop or passing all stops.
+
+Scripted signals have a path distance and absolute service-time release. Crossing a red stop line triggers an automatic halt and a single intervention penalty; a stationary tram remains held until release. This is a gameplay safety mechanism, not a recreation of Göteborg operating rules or a full signaling system.
+
+Scheduled mode produces a report only at completion. It includes served/missed stops, stopping error, timing-point punctuality, braking comfort and signal interventions. Intermediate GTFS interpolated times must be passed with `timing_point: false`. For served timing points, departure is recorded when the tram first moves after closing; the final stop uses arrival because no departure is required. Free drive retains the schedule and service mechanics but has no scored report.
+
+The tests cover door and dwell interlocks, holding on grades, moving-door rejection, service versus emergency stopping, signal holding/release, serving and missing stops, route completion, restart, nonfinite data and matching results across frame rates. Browser integration through wasm-bindgen and the real reviewed route adapter remain next steps.

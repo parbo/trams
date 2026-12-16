@@ -1,0 +1,27 @@
+{
+  "filename": "selected-trips-20261216.gtfs.zip",
+  "sha256": "6a775522dd54559cf5e2ca9cf450ed399a48aa1a1e3118a97137ea3e8f986f18",
+  "selected_trip_ids": [
+    "141010001468542054",
+    "141010001468545503"
+  ],
+  "original_filename": "vt.zip",
+  "original_sha256": "ec0643cc10ece11ab36ac1157b873738d96122eeaca9d1666d1049fcffb01786",
+  "url": "https://opendata.samtrafiken.se/gtfs/vt/vt.zip",
+  "license": "CC0-1.0",
+  "attribution": "Samtrafiken / Västtrafik · GTFS Regional",
+  "license_reference": "https://www.trafiklab.se/docs/using-trafiklab-data/frequently-asked-questions/",
+  "counts": {
+    "agency": 1,
+    "routes": 1,
+    "trips": 2,
+    "stop_times": 54,
+    "stops": 81,
+    "calendar": 1,
+    "calendar_dates": 10,
+    "shapes": 958,
+    "feed_info": 1,
+    "attributions": 2
+  },
+  "note": "Selected full trips and dependencies, not the complete regional feed. No API key retained."
+}

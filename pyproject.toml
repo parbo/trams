@@ -1,0 +1,9 @@
+[project]
+name = "trams-route-tools"
+version = "0.1.0"
+description = "Offline route inspection tools for Trams Game"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.ruff]
+line-length = 100

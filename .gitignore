@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+data/private/
+.env
+*.zip
+!data/line2/snapshots/selected-trips-*.gtfs.zip
+gtfs-error*.txt
+target/

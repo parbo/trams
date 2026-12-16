@@ -1,0 +1,6 @@
+// Save the XML response, including all referenced nodes, as a pinned input.
+// Review/expand these bounds if the selected trip leaves this corridor.
+[out:xml][timeout:60];
+way[railway=tram](57.699,11.955,57.728,11.980);
+(._;>;);
+out meta;

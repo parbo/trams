@@ -1,0 +1,1590 @@
+{
+  "schema_version": 1,
+  "kind": "ground-reference-only",
+  "vertical_datum": "RH2000",
+  "sampling": "containing 0.5 m pixel; no interpolation",
+  "projection": {
+    "kind": "SWEREF 99 TM with local rendering origin",
+    "crs": "EPSG:3006",
+    "origin_lat": 57.702528,
+    "origin_lon": 11.96489,
+    "origin_easting": 319147.99101417174,
+    "origin_northing": 6399642.959033548,
+    "units": "metres",
+    "axes": "x grid east, y grid north, z up",
+    "grid_coordinate_order": "easting, northing (normalized from EPSG northing, easting)",
+    "geographic_input": "WGS84 treated as SWEREF99 for mapping; no epoch/datum correction",
+    "vertical_datum": "separate; never inferred from horizontal CRS"
+  },
+  "osm_sha256": "d875415a68b94f29bb1a56f46b4ecccd980cf42c76c318678f48c0a4ab3e8181",
+  "sources": [
+    {
+      "filename": "6398_147.tif",
+      "url": "https://opengeodata.goteborg.se/downloads/hojdmodell/2022/hojdmodell_2022_639_14.zip",
+      "archive_entry": "639_14/6398_147.tif",
+      "archive_etag": "\"3a914fad3012da1:0\"",
+      "archive_last_modified": "2023-11-08 10:45:23 +00:00",
+      "archive_size_bytes": 581350163,
+      "entry_crc32": "b175052f",
+      "retrieved": "2026-12-16T17:44:57.139042+00:00",
+      "sha256": "e8932cb30eebcc40f39416e989f12be667eec0a33f48444f797a0027ef040570",
+      "license": "CC0-1.0",
+      "attribution": "Göteborgs Stad · Höjdmodell 2022",
+      "product_description": "https://opengeodata.goteborg.se/files/hojdmodell/2022/hojdmodell_2022_en.pdf",
+      "crs": "EPSG:3007",
+      "vertical_datum": "RH2000",
+      "surface": "ground; not bridge rail decks"
+    },
+    {
+      "filename": "6398_148.tif",
+      "url": "https://opengeodata.goteborg.se/downloads/hojdmodell/2022/hojdmodell_2022_639_14.zip",
+      "archive_entry": "639_14/6398_148.tif",
+      "archive_etag": "\"3a914fad3012da1:0\"",
+      "archive_last_modified": "2023-11-08 10:45:23 +00:00",
+      "archive_size_bytes": 581350163,
+      "entry_crc32": "a49c22df",
+      "retrieved": "2026-12-16T17:44:58.552279+00:00",
+      "sha256": "64caa8860ef74007056106e134f509d926b45e6cd11f8355010fbb080638499e",
+      "license": "CC0-1.0",
+      "attribution": "Göteborgs Stad · Höjdmodell 2022",
+      "product_description": "https://opengeodata.goteborg.se/files/hojdmodell/2022/hojdmodell_2022_en.pdf",
+      "crs": "EPSG:3007",
+      "vertical_datum": "RH2000",
+      "surface": "ground; not bridge rail decks"
+    },
+    {
+      "filename": "6399_147.tif",
+      "url": "https://opengeodata.goteborg.se/downloads/hojdmodell/2022/hojdmodell_2022_639_14.zip",
+      "archive_entry": "639_14/6399_147.tif",
+      "archive_etag": "\"3a914fad3012da1:0\"",
+      "archive_last_modified": "2023-11-08 10:45:23 +00:00",
+      "archive_size_bytes": 581350163,
+      "entry_crc32": "70f599d9",
+      "retrieved": "2026-12-16T17:44:59.810203+00:00",
+      "sha256": "4185f79b90234c0411dfd7d306e91062471615133b975716be46abee37eacb81",
+      "license": "CC0-1.0",
+      "attribution": "Göteborgs Stad · Höjdmodell 2022",
+      "product_description": "https://opengeodata.goteborg.se/files/hojdmodell/2022/hojdmodell_2022_en.pdf",
+      "crs": "EPSG:3007",
+      "vertical_datum": "RH2000",
+      "surface": "ground; not bridge rail decks"
+    },
+    {
+      "filename": "6399_148.tif",
+      "url": "https://opengeodata.goteborg.se/downloads/hojdmodell/2022/hojdmodell_2022_639_14.zip",
+      "archive_entry": "639_14/6399_148.tif",
+      "archive_etag": "\"3a914fad3012da1:0\"",
+      "archive_last_modified": "2023-11-08 10:45:23 +00:00",
+      "archive_size_bytes": 581350163,
+      "entry_crc32": "b49345e3",
+      "retrieved": "2026-12-16T17:45:01.150818+00:00",
+      "sha256": "1238e95e41420329a42cf3e7780f5296d899a06b4def69a1c9f1eaf4ffa81736",
+      "license": "CC0-1.0",
+      "attribution": "Göteborgs Stad · Höjdmodell 2022",
+      "product_description": "https://opengeodata.goteborg.se/files/hojdmodell/2022/hojdmodell_2022_en.pdf",
+      "crs": "EPSG:3007",
+      "vertical_datum": "RH2000",
+      "surface": "ground; not bridge rail decks"
+    },
+    {
+      "filename": "6400_147.tif",
+      "url": "https://opengeodata.goteborg.se/downloads/hojdmodell/2022/hojdmodell_2022_640_14.zip",
+      "archive_entry": "640_14/6400_147.tif",
+      "archive_etag": "\"7dcbe5bd3012da1:0\"",
+      "archive_last_modified": "2023-11-08 10:45:51 +00:00",
+      "archive_size_bytes": 688310844,
+      "entry_crc32": "cdbbbcb3",
+      "retrieved": "2026-12-16T17:45:21.298126+00:00",
+      "sha256": "7e7b83ece1168fbcfa10a52e6e1a79a708b6efd7829798a03978b73f301e9f64",
+      "license": "CC0-1.0",
+      "attribution": "Göteborgs Stad · Höjdmodell 2022",
+      "product_description": "https://opengeodata.goteborg.se/files/hojdmodell/2022/hojdmodell_2022_en.pdf",
+      "crs": "EPSG:3007",
+      "vertical_datum": "RH2000",
+      "surface": "ground; not bridge rail decks"
+    }
+  ],
+  "samples": [
+    {
+      "node_id": "1759742080",
+      "distance_m": 0.0,
+      "ground_z_m": 3.0799999237060547,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1759742087",
+      "distance_m": 32.13194121798638,
+      "ground_z_m": 2.9000000953674316,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1759742089",
+      "distance_m": 45.60698209565086,
+      "ground_z_m": 2.9700000286102295,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386002132",
+      "distance_m": 48.057499863359176,
+      "ground_z_m": 2.9600000381469727,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386002137",
+      "distance_m": 53.27794831293782,
+      "ground_z_m": 2.9600000381469727,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386002077",
+      "distance_m": 60.988390721021744,
+      "ground_z_m": 3.0,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386002083",
+      "distance_m": 68.7571431793661,
+      "ground_z_m": 3.069999933242798,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386002079",
+      "distance_m": 73.93877641720091,
+      "ground_z_m": 3.130000114440918,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "9741646438",
+      "distance_m": 87.14402538742269,
+      "ground_z_m": 3.2799999713897705,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1570146716",
+      "distance_m": 111.16067696485207,
+      "ground_z_m": 3.509999990463257,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386002053",
+      "distance_m": 120.86587515405404,
+      "ground_z_m": 3.559999942779541,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386002099",
+      "distance_m": 125.44886375371726,
+      "ground_z_m": 3.5899999141693115,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "3797446497",
+      "distance_m": 129.1329346921835,
+      "ground_z_m": 3.5899999141693115,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386124050",
+      "distance_m": 130.88596093895256,
+      "ground_z_m": 3.5999999046325684,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386124071",
+      "distance_m": 141.03635439179246,
+      "ground_z_m": 3.6500000953674316,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "9741646443",
+      "distance_m": 144.93178271809074,
+      "ground_z_m": 3.6600000858306885,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386124036",
+      "distance_m": 148.36227797432542,
+      "ground_z_m": 3.680000066757202,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "283255629",
+      "distance_m": 153.70121587948807,
+      "ground_z_m": 3.680000066757202,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386124069",
+      "distance_m": 160.63927584557956,
+      "ground_z_m": 3.7100000381469727,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386002042",
+      "distance_m": 167.18027384524902,
+      "ground_z_m": 3.700000047683716,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "3797446505",
+      "distance_m": 173.5617321278548,
+      "ground_z_m": 3.700000047683716,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386002023",
+      "distance_m": 182.0875643763399,
+      "ground_z_m": 3.690000057220459,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386002013",
+      "distance_m": 223.63157101805692,
+      "ground_z_m": 3.609999895095825,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386124055",
+      "distance_m": 230.97780642846735,
+      "ground_z_m": 3.5799999237060547,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386002021",
+      "distance_m": 241.4680853371619,
+      "ground_z_m": 3.549999952316284,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386002062",
+      "distance_m": 258.4948495501182,
+      "ground_z_m": 3.509999990463257,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386002093",
+      "distance_m": 271.4637103146503,
+      "ground_z_m": 3.4800000190734863,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386002038",
+      "distance_m": 281.22332711126796,
+      "ground_z_m": 3.4800000190734863,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386005627",
+      "distance_m": 287.1005030977527,
+      "ground_z_m": 3.4600000381469727,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "3171090225",
+      "distance_m": 290.2343495271039,
+      "ground_z_m": 3.4600000381469727,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386005624",
+      "distance_m": 301.230635766287,
+      "ground_z_m": 3.440000057220459,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1570146695",
+      "distance_m": 322.47799575747615,
+      "ground_z_m": 3.390000104904175,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386005630",
+      "distance_m": 339.683461612501,
+      "ground_z_m": 3.3499999046325684,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "3662347331",
+      "distance_m": 351.30745727255675,
+      "ground_z_m": 3.3399999141693115,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386005619",
+      "distance_m": 357.6300393733083,
+      "ground_z_m": 3.3299999237060547,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "9765247981",
+      "distance_m": 364.93534515217306,
+      "ground_z_m": 3.2899999618530273,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "9765247979",
+      "distance_m": 368.66201286264396,
+      "ground_z_m": 3.2899999618530273,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386005635",
+      "distance_m": 372.71822843014064,
+      "ground_z_m": 3.2899999618530273,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386005636",
+      "distance_m": 381.1604456384998,
+      "ground_z_m": 3.2699999809265137,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386005640",
+      "distance_m": 387.8492253046972,
+      "ground_z_m": 3.25,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386005625",
+      "distance_m": 403.544662858945,
+      "ground_z_m": 3.200000047683716,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "3662347333",
+      "distance_m": 408.88813530885596,
+      "ground_z_m": 3.180000066757202,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386005638",
+      "distance_m": 427.8092900304599,
+      "ground_z_m": 3.119999885559082,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386005641",
+      "distance_m": 447.3741173004805,
+      "ground_z_m": 3.059999942779541,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386005645",
+      "distance_m": 451.79163621354564,
+      "ground_z_m": 3.059999942779541,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386005646",
+      "distance_m": 458.92892952556986,
+      "ground_z_m": 3.0399999618530273,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386005633",
+      "distance_m": 461.60187206815914,
+      "ground_z_m": 3.0299999713897705,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386028873",
+      "distance_m": 463.63618155529014,
+      "ground_z_m": 3.0399999618530273,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "9765247921",
+      "distance_m": 465.58866447130777,
+      "ground_z_m": 3.0,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "9765247922",
+      "distance_m": 467.18026914855244,
+      "ground_z_m": 3.009999990463257,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "9765247923",
+      "distance_m": 469.36119000443045,
+      "ground_z_m": 2.9700000286102295,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386005629",
+      "distance_m": 471.56636904396487,
+      "ground_z_m": 2.940000057220459,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386005643",
+      "distance_m": 473.7631524875423,
+      "ground_z_m": 2.880000114440918,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "9765247951",
+      "distance_m": 477.66214584236803,
+      "ground_z_m": 2.819999933242798,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "9765247924",
+      "distance_m": 480.01031196202416,
+      "ground_z_m": 2.7699999809265137,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "9765247952",
+      "distance_m": 482.5531676752958,
+      "ground_z_m": 2.7200000286102295,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "9765247925",
+      "distance_m": 483.80515978921534,
+      "ground_z_m": 2.7300000190734863,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "9765247926",
+      "distance_m": 485.6132521883456,
+      "ground_z_m": 2.6700000762939453,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386005621",
+      "distance_m": 489.3136247337202,
+      "ground_z_m": 2.609999895095825,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386005637",
+      "distance_m": 492.60229763055,
+      "ground_z_m": 2.549999952316284,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386005634",
+      "distance_m": 496.0017471045489,
+      "ground_z_m": 2.490000009536743,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "3804212602",
+      "distance_m": 627.46810268001,
+      "ground_z_m": 1.409999966621399,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1386005631",
+      "distance_m": 678.7192933372705,
+      "ground_z_m": 1.5299999713897705,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_147.tif"
+    },
+    {
+      "node_id": "1916846221",
+      "distance_m": 713.9664604162549,
+      "ground_z_m": 1.7300000190734863,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1386005626",
+      "distance_m": 726.6688330338724,
+      "ground_z_m": 1.809999942779541,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1386005647",
+      "distance_m": 762.9120851043606,
+      "ground_z_m": 2.109999895095825,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1386028816",
+      "distance_m": 768.1833760981242,
+      "ground_z_m": 2.1500000953674316,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1386028861",
+      "distance_m": 772.3190905482617,
+      "ground_z_m": 2.2100000381469727,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "4309838841",
+      "distance_m": 775.1656853845644,
+      "ground_z_m": 2.25,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1386028835",
+      "distance_m": 777.5046352410914,
+      "ground_z_m": 2.2899999618530273,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1386028841",
+      "distance_m": 781.6630932921719,
+      "ground_z_m": 2.3499999046325684,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "6883635358",
+      "distance_m": 783.2324840566125,
+      "ground_z_m": 2.3499999046325684,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1386028876",
+      "distance_m": 786.315349401917,
+      "ground_z_m": 2.369999885559082,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1386028833",
+      "distance_m": 789.8278082010668,
+      "ground_z_m": 2.390000104904175,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "6883635357",
+      "distance_m": 792.6803496272247,
+      "ground_z_m": 2.4200000762939453,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1386028806",
+      "distance_m": 795.2939774891297,
+      "ground_z_m": 2.430000066757202,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1386028874",
+      "distance_m": 798.3822765373585,
+      "ground_z_m": 2.450000047683716,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9765226591",
+      "distance_m": 801.53425850293,
+      "ground_z_m": 2.4700000286102295,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1386028840",
+      "distance_m": 805.2590455507542,
+      "ground_z_m": 2.4600000381469727,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1386028807",
+      "distance_m": 819.2772991357401,
+      "ground_z_m": 2.549999952316284,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1386028805",
+      "distance_m": 822.0284319038043,
+      "ground_z_m": 2.569999933242798,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1386028859",
+      "distance_m": 825.2003865596936,
+      "ground_z_m": 2.5799999237060547,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9744170527",
+      "distance_m": 827.2928963202835,
+      "ground_z_m": 2.5999999046325684,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1386028836",
+      "distance_m": 829.0254024563613,
+      "ground_z_m": 2.5899999141693115,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1386028843",
+      "distance_m": 830.8888412652756,
+      "ground_z_m": 2.5999999046325684,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "4693344528",
+      "distance_m": 831.9792304674417,
+      "ground_z_m": 2.5999999046325684,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1386028823",
+      "distance_m": 834.4341920770332,
+      "ground_z_m": 2.5899999141693115,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9744170528",
+      "distance_m": 836.6815181185258,
+      "ground_z_m": 2.5899999141693115,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "10032911393",
+      "distance_m": 837.8954967717829,
+      "ground_z_m": 2.559999942779541,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1386028844",
+      "distance_m": 838.5067369748477,
+      "ground_z_m": 2.549999952316284,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9744170529",
+      "distance_m": 840.0344492685549,
+      "ground_z_m": 2.5299999713897705,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1386002081",
+      "distance_m": 841.3294578529958,
+      "ground_z_m": 2.5,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9744170530",
+      "distance_m": 842.9476950989165,
+      "ground_z_m": 2.4800000190734863,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1277630660",
+      "distance_m": 844.6202486247718,
+      "ground_z_m": 2.4600000381469727,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9744170531",
+      "distance_m": 846.6231453855092,
+      "ground_z_m": 2.430000066757202,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1277630661",
+      "distance_m": 848.967019638153,
+      "ground_z_m": 2.390000104904175,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9955343866",
+      "distance_m": 921.6521478492133,
+      "ground_z_m": 2.180000066757202,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "11102252505",
+      "distance_m": 930.5768289869208,
+      "ground_z_m": 2.180000066757202,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "3424840024",
+      "distance_m": 935.4119646898276,
+      "ground_z_m": 2.2100000381469727,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "11102252515",
+      "distance_m": 940.2658408394684,
+      "ground_z_m": 2.2200000286102295,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1277523188",
+      "distance_m": 1049.9757907847988,
+      "ground_z_m": 2.740000009536743,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9955287302",
+      "distance_m": 1056.5037379853286,
+      "ground_z_m": 2.809999942779541,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9955287300",
+      "distance_m": 1059.8855072651577,
+      "ground_z_m": 2.869999885559082,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9955246048",
+      "distance_m": 1063.6298747253998,
+      "ground_z_m": 2.880000114440918,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1277542337",
+      "distance_m": 1065.2150219154555,
+      "ground_z_m": 2.8499999046325684,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9955287297",
+      "distance_m": 1069.7150742200572,
+      "ground_z_m": 2.880000114440918,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9955287293",
+      "distance_m": 1072.455794350094,
+      "ground_z_m": 2.880000114440918,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9955287295",
+      "distance_m": 1072.9452258401056,
+      "ground_z_m": 2.869999885559082,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9955343860",
+      "distance_m": 1076.3718399628242,
+      "ground_z_m": 2.869999885559082,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9955385964",
+      "distance_m": 1078.1545686552256,
+      "ground_z_m": 2.890000104904175,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9955343862",
+      "distance_m": 1079.907409067746,
+      "ground_z_m": 2.859999895095825,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9955343863",
+      "distance_m": 1081.8558594277138,
+      "ground_z_m": 2.8499999046325684,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9955385967",
+      "distance_m": 1083.080970125563,
+      "ground_z_m": 2.8499999046325684,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9955343864",
+      "distance_m": 1085.753913933223,
+      "ground_z_m": 2.869999885559082,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9955343865",
+      "distance_m": 1088.2568754657345,
+      "ground_z_m": 2.859999895095825,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1277523382",
+      "distance_m": 1094.988882531205,
+      "ground_z_m": 2.890000104904175,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "11975500531",
+      "distance_m": 1124.859048206334,
+      "ground_z_m": 2.940000057220459,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1277523583",
+      "distance_m": 1125.7754708221978,
+      "ground_z_m": 2.940000057220459,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1277523428",
+      "distance_m": 1137.9425458663102,
+      "ground_z_m": 2.9200000762939453,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1277523620",
+      "distance_m": 1154.4587736051033,
+      "ground_z_m": 3.049999952316284,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9956235597",
+      "distance_m": 1171.7941933476586,
+      "ground_z_m": 3.2100000381469727,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "615030130",
+      "distance_m": 1174.936867071853,
+      "ground_z_m": 3.2300000190734863,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "1277523504",
+      "distance_m": 1178.5491246368642,
+      "ground_z_m": 3.2300000190734863,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "11962084953",
+      "distance_m": 1198.0458966414828,
+      "ground_z_m": 3.299999952316284,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9037367001",
+      "distance_m": 1213.9271489925375,
+      "ground_z_m": 3.2300000190734863,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9016006479",
+      "distance_m": 1267.220580172187,
+      "ground_z_m": 3.3399999141693115,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "10795892537",
+      "distance_m": 1276.7075259956407,
+      "ground_z_m": 3.299999952316284,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9037366974",
+      "distance_m": 1278.364976740699,
+      "ground_z_m": 3.3399999141693115,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9749714970",
+      "distance_m": 1295.7883891817644,
+      "ground_z_m": 3.859999895095825,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "9037367007",
+      "distance_m": 1308.8117850198546,
+      "ground_z_m": 4.369999885559082,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "13248371515",
+      "distance_m": 1328.8919480210886,
+      "ground_z_m": 5.269999980926514,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6398_148.tif"
+    },
+    {
+      "node_id": "6139041997",
+      "distance_m": 1388.9371894447752,
+      "ground_z_m": 4.289999961853027,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6399_148.tif"
+    },
+    {
+      "node_id": "6647141290",
+      "distance_m": 1441.6171761128892,
+      "ground_z_m": 2.299999952316284,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6399_148.tif"
+    },
+    {
+      "node_id": "6647141292",
+      "distance_m": 1447.5774443550122,
+      "ground_z_m": 2.490000009536743,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6399_148.tif"
+    },
+    {
+      "node_id": "6647141294",
+      "distance_m": 1457.935914765428,
+      "ground_z_m": 0.5400000214576721,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6399_148.tif"
+    },
+    {
+      "node_id": "6647141296",
+      "distance_m": 1469.4635229242733,
+      "ground_z_m": 1.3300000429153442,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6399_148.tif"
+    },
+    {
+      "node_id": "6647141298",
+      "distance_m": 1480.847523141634,
+      "ground_z_m": 2.4600000381469727,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6399_148.tif"
+    },
+    {
+      "node_id": "6647141300",
+      "distance_m": 1492.0633409899542,
+      "ground_z_m": 2.4200000762939453,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6399_148.tif"
+    },
+    {
+      "node_id": "6647141302",
+      "distance_m": 1524.6654824564482,
+      "ground_z_m": 2.2799999713897705,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6399_148.tif"
+    },
+    {
+      "node_id": "6139041994",
+      "distance_m": 1544.6986383555384,
+      "ground_z_m": 2.25,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6399_148.tif"
+    },
+    {
+      "node_id": "6647141310",
+      "distance_m": 1562.1832527070492,
+      "ground_z_m": 2.359999895095825,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6399_148.tif"
+    },
+    {
+      "node_id": "6139041991",
+      "distance_m": 1575.0108492929517,
+      "ground_z_m": 2.680000066757202,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6399_148.tif"
+    },
+    {
+      "node_id": "6647141323",
+      "distance_m": 1589.2854976072113,
+      "ground_z_m": 0.699999988079071,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6399_148.tif"
+    },
+    {
+      "node_id": "6647141320",
+      "distance_m": 1603.0046704935376,
+      "ground_z_m": 1.8799999952316284,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6399_148.tif"
+    },
+    {
+      "node_id": "6647141322",
+      "distance_m": 1614.6085035788399,
+      "ground_z_m": 4.25,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6399_148.tif"
+    },
+    {
+      "node_id": "6647141318",
+      "distance_m": 1621.1168093375336,
+      "ground_z_m": 4.449999809265137,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6399_148.tif"
+    },
+    {
+      "node_id": "6139041990",
+      "distance_m": 1627.0361366492455,
+      "ground_z_m": 4.619999885559082,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6399_148.tif"
+    },
+    {
+      "node_id": "6647141317",
+      "distance_m": 1636.681446091793,
+      "ground_z_m": 4.980000019073486,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6399_148.tif"
+    },
+    {
+      "node_id": "6647141315",
+      "distance_m": 1647.1864527330235,
+      "ground_z_m": 5.400000095367432,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6399_148.tif"
+    },
+    {
+      "node_id": "6647141313",
+      "distance_m": 1654.7711937038848,
+      "ground_z_m": 5.699999809265137,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6399_148.tif"
+    },
+    {
+      "node_id": "6139041989",
+      "distance_m": 1663.9171322200039,
+      "ground_z_m": 5.920000076293945,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6399_148.tif"
+    },
+    {
+      "node_id": "6647137692",
+      "distance_m": 1762.7578929869019,
+      "ground_z_m": 2.6600000858306885,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6399_148.tif"
+    },
+    {
+      "node_id": "6139041481",
+      "distance_m": 1791.5964218204233,
+      "ground_z_m": 2.240000009536743,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6399_148.tif"
+    },
+    {
+      "node_id": "6139041472",
+      "distance_m": 2196.1994556402865,
+      "ground_z_m": 2.2699999809265137,
+      "rail_z_m": null,
+      "elevated_track": true,
+      "source_tile": "6399_147.tif"
+    },
+    {
+      "node_id": "6139041475",
+      "distance_m": 2244.3000309604467,
+      "ground_z_m": 2.1600000858306885,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6399_147.tif"
+    },
+    {
+      "node_id": "6139041471",
+      "distance_m": 2335.1090408520104,
+      "ground_z_m": 3.549999952316284,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6399_147.tif"
+    },
+    {
+      "node_id": "12640444433",
+      "distance_m": 2349.0630305505365,
+      "ground_z_m": 3.4600000381469727,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6399_147.tif"
+    },
+    {
+      "node_id": "12640444435",
+      "distance_m": 2368.267790741261,
+      "ground_z_m": 3.3399999141693115,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6399_147.tif"
+    },
+    {
+      "node_id": "12640444445",
+      "distance_m": 2376.0328270001582,
+      "ground_z_m": 3.2899999618530273,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6399_147.tif"
+    },
+    {
+      "node_id": "12640444436",
+      "distance_m": 2384.0034545733824,
+      "ground_z_m": 3.259999990463257,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6399_147.tif"
+    },
+    {
+      "node_id": "6139041470",
+      "distance_m": 2394.5536765465,
+      "ground_z_m": 3.200000047683716,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6399_147.tif"
+    },
+    {
+      "node_id": "11399039974",
+      "distance_m": 2417.069596461756,
+      "ground_z_m": 3.0899999141693115,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6399_147.tif"
+    },
+    {
+      "node_id": "6139041469",
+      "distance_m": 2427.8233464548935,
+      "ground_z_m": 3.049999952316284,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6399_147.tif"
+    },
+    {
+      "node_id": "12640444439",
+      "distance_m": 2437.8079998395647,
+      "ground_z_m": 2.9800000190734863,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6399_147.tif"
+    },
+    {
+      "node_id": "12730747954",
+      "distance_m": 2439.883295435301,
+      "ground_z_m": 2.9700000286102295,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6399_147.tif"
+    },
+    {
+      "node_id": "12640444440",
+      "distance_m": 2449.2903668038057,
+      "ground_z_m": 2.930000066757202,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6399_147.tif"
+    },
+    {
+      "node_id": "6139041468",
+      "distance_m": 2490.6831072619916,
+      "ground_z_m": 2.1700000762939453,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6399_147.tif"
+    },
+    {
+      "node_id": "11131444479",
+      "distance_m": 2512.007494961074,
+      "ground_z_m": 1.6200000047683716,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6400_147.tif"
+    },
+    {
+      "node_id": "11131444483",
+      "distance_m": 2545.199626533623,
+      "ground_z_m": 0.7400000095367432,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6400_147.tif"
+    },
+    {
+      "node_id": "6139041466",
+      "distance_m": 2567.781017951765,
+      "ground_z_m": 0.03999999910593033,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6400_147.tif"
+    },
+    {
+      "node_id": "96546380",
+      "distance_m": 2584.0576275111957,
+      "ground_z_m": -0.4300000071525574,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6400_147.tif"
+    },
+    {
+      "node_id": "1312938223",
+      "distance_m": 2604.537661546461,
+      "ground_z_m": -1.059999942779541,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6400_147.tif"
+    },
+    {
+      "node_id": "96546381",
+      "distance_m": 2619.125129238166,
+      "ground_z_m": -1.2999999523162842,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6400_147.tif"
+    },
+    {
+      "node_id": "1312938226",
+      "distance_m": 2632.626009232685,
+      "ground_z_m": -1.4700000286102295,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6400_147.tif"
+    },
+    {
+      "node_id": "96546382",
+      "distance_m": 2646.12874917902,
+      "ground_z_m": -1.4500000476837158,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6400_147.tif"
+    },
+    {
+      "node_id": "1312938267",
+      "distance_m": 2663.1216801079963,
+      "ground_z_m": -1.590000033378601,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6400_147.tif"
+    },
+    {
+      "node_id": "9163431337",
+      "distance_m": 2675.4331808862753,
+      "ground_z_m": -1.5800000429153442,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6400_147.tif"
+    },
+    {
+      "node_id": "96546383",
+      "distance_m": 2690.2992120397566,
+      "ground_z_m": -1.600000023841858,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6400_147.tif"
+    },
+    {
+      "node_id": "1312938310",
+      "distance_m": 2712.8637015662357,
+      "ground_z_m": -1.5800000429153442,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6400_147.tif"
+    },
+    {
+      "node_id": "1312938157",
+      "distance_m": 2730.4598952414144,
+      "ground_z_m": -1.5399999618530273,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6400_147.tif"
+    },
+    {
+      "node_id": "96546384",
+      "distance_m": 2748.5934783570833,
+      "ground_z_m": -1.5,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6400_147.tif"
+    },
+    {
+      "node_id": "1311857215",
+      "distance_m": 2773.585503917691,
+      "ground_z_m": -1.5099999904632568,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6400_147.tif"
+    },
+    {
+      "node_id": "96546386",
+      "distance_m": 2803.1408355142125,
+      "ground_z_m": -1.409999966621399,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6400_147.tif"
+    },
+    {
+      "node_id": "6815963417",
+      "distance_m": 2815.8160586517865,
+      "ground_z_m": -1.4299999475479126,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6400_147.tif"
+    },
+    {
+      "node_id": "6815963412",
+      "distance_m": 2843.49154951664,
+      "ground_z_m": -1.590000033378601,
+      "rail_z_m": null,
+      "elevated_track": false,
+      "source_tile": "6400_147.tif"
+    }
+  ],
+  "warning": "Ground is not rail top. Bridge/raised-track rail elevations require separate dated evidence."
+}

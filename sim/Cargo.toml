@@ -1,0 +1,10 @@
+[package]
+name = "trams-sim"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Headless fixed-step tram driving model"
+publish = false
+
+[lib]
+crate-type = ["rlib", "cdylib"]
