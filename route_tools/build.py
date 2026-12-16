@@ -10,6 +10,7 @@ from pathlib import Path
 from .geometry import Projection, graph, project_segment
 from .gtfs import DataError, Feed
 from .scenery import prepare
+from .path import resample
 
 
 def sha256(path):
@@ -133,6 +134,10 @@ def build(config_path, gtfs_path, osm_path, output):
     if len(ids) < 2 or any(key not in track["nodes"] for key in ids):
         raise DataError("path_nodes must list at least two existing OSM tram-track nodes")
     edges = {(edge["from"], edge["to"]): edge for edge in track["edges"]}
+    sparse_reviews = {tuple(review["edge"]): review for review in config.get("geometry_reviews", [])}
+    for review in sparse_reviews.values():
+        if review.get("file") and sha256(config_path.parent / review["file"]) != review.get("sha256"):
+            raise DataError("Pinned geometry review SHA-256 does not match")
     path = []
     distance = 0.0
     for index, key in enumerate(ids):
@@ -146,14 +151,34 @@ def build(config_path, gtfs_path, osm_path, output):
             else:
                 length = edges[pair]["length_m"]
             if length < 0.1 or length > config.get("max_edge_m", 200):
-                issue("geometry", f"Track edge length {length:.1f} m needs review.", list(pair))
+                review = sparse_reviews.get(pair, {})
+                if length >= 0.1 and evidence(review) and abs(length - review.get("length_m", -1)) < 0.001:
+                    issue("reviewed_sparse_geometry", f"Reviewed {length:.1f} m source edge; sampled path retains the vertical profile.", list(pair), "warning")
+                else:
+                    issue("geometry", f"Track edge length {length:.1f} m needs review.", list(pair))
             distance += length
         path.append({**track["nodes"][key], "distance_m": distance, "z": None,
                      "connected_from_previous": index == 0 or (ids[index - 1], key) in edges})
     if len(set(ids)) != len(ids):
         issue("repeated_track", "Path repeats track nodes; review loops and route transitions.")
     # Profile anchors are explicit rail-top elevations, including bridge decks, in one stated datum.
-    profile = config.get("elevation", {})
+    profile = dict(config.get("elevation", {}))
+    if profile.get("reference_file"):
+        reference_path = config_path.parent / profile["reference_file"]
+        if sha256(reference_path) != profile.get("sha256"):
+            raise DataError("Pinned rail profile reference SHA-256 does not match")
+        reference = read_json(reference_path)
+        if reference["projection"] != projection.metadata() or reference["osm_sha256"] != sources["osm"]["sha256"] or reference["source_path_nodes"] != ids:
+            raise DataError("Rail profile reference belongs to a different source path")
+        if reference["summary"]["missing_rail_matches"] or reference["summary"]["ambiguous_heights"]:
+            raise DataError("Resolve missing or ambiguous rail reference heights before adoption")
+        reviewed = profile.get("review", {})
+        profile["anchors"] = [{**anchor, "confidence": reviewed.get("confidence", "unverified"),
+                               "date": reviewed.get("date", ""),
+                               "accuracy": "Interpolated mapped rail geometry; not a new survey"}
+                              for anchor in reference["anchors"]]
+        if reference["summary"].get("samples_outside_preferred_3m"):
+            issue("source_alignment", "City/OSM rail alignment exceeds 3 m at a retained source comparison; see the review notes.", severity="warning")
     anchors = sorted(profile.get("anchors", []), key=lambda row: row["distance_m"])
     if not profile.get("datum") or len(anchors) < 2:
         issue("missing_elevation", "Rail-top profile and vertical datum are missing; unknown heights remain null.")
@@ -225,10 +250,13 @@ def build(config_path, gtfs_path, osm_path, output):
             "synthetic": config.get("synthetic", False), "projection": projection.metadata(),
             "sources": sources, "trip": {key: trip.get(key, "") for key in
             ("trip_id", "route_id", "service_id", "direction_id", "trip_headsign", "shape_id")},
-            "service_date": config["service_date"], "graph": track, "path": path,
+            "service_date": config["service_date"], "graph": track,
+            "source_path": path, "path": resample(path, anchors) if anchors else path,
+            "path_distance_kind": "horizontal track chainage in metres",
             "reviews": reviews,
             "stops": markers, "shape_guide": shape, "elevation": profile,
             "length_m": distance, "issues": issues,
+            "approximations": config.get("approximations", []),
             "ready_for_scene": not any(row["severity"] == "error" for row in issues)}
     if not pack["trip"]["trip_headsign"] and stops[0].get("stop_headsign"):
         pack["trip"]["trip_headsign"] = stops[0]["stop_headsign"]

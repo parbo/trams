@@ -165,6 +165,7 @@ def profile(survey_path, raster_paths, output):
     from .build import read_json, sha256, write_json
 
     pack = read_json(survey_path)
+    path = pack.get("source_path", pack["path"])
     if not pack["path"]:
         raise DataError("Select a continuous path before sampling ground heights")
     projection = Projection(pack["projection"]["origin_lat"], pack["projection"]["origin_lon"])
@@ -180,14 +181,14 @@ def profile(survey_path, raster_paths, output):
         sources.append({"filename": raster.path.name, **meta})
     edges = {(e["from"], e["to"]): e for e in pack["graph"]["edges"]}
     elevated = set()
-    for a, b in zip(pack["path"], pack["path"][1:]):
+    for a, b in zip(path, path[1:]):
         if not b["connected_from_previous"]:
             raise DataError("Cannot sample a broken route path")
         edge = edges[(a["id"], b["id"])]
         if edge["bridge"] or int(edge["layer"]) != 0:
             elevated.update((a["id"], b["id"]))
     samples = []
-    for point in pack["path"]:
+    for point in path:
         values = []
         for raster in rasters:
             east, north = projection.to_projected(point["x"], point["y"], raster.crs)
@@ -212,13 +213,14 @@ def attach_ground(pack, reference_path):
     from .build import read_json, sha256
 
     reference = read_json(reference_path)
+    path = pack.get("source_path", pack["path"])
     if reference.get("kind") != "ground-reference-only" or reference.get("vertical_datum") != "RH2000":
         raise DataError("Expected an RH2000 ground-only reference profile")
     if reference["projection"] != pack["projection"] or reference["osm_sha256"] != pack["sources"]["osm"]["sha256"]:
         raise DataError("Ground profile coordinate system or map snapshot differs from the selected route")
-    if len(reference["samples"]) != len(pack["path"]) or any(
+    if len(reference["samples"]) != len(path) or any(
         sample["node_id"] != point["id"] or abs(sample["distance_m"] - point["distance_m"]) > 1e-4
-        for sample, point in zip(reference["samples"], pack["path"])
+        for sample, point in zip(reference["samples"], path)
     ):
         raise DataError("Ground reference was sampled along a different path")
     if any(sample["rail_z_m"] is not None for sample in reference["samples"]):

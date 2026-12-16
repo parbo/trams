@@ -287,13 +287,25 @@
     "sha256": "e9f3c0b543b925d3152b99464dbd4968e71984c932429ffd6eb45fd56b5c470d"
   },
   "track_review": {
-    "source": "OSM relation 53646",
+    "source": "outbound.route-review.json plus pinned GTFS trip and OSM ordered route relation",
+    "file": "outbound.route-review.json",
+    "sha256": "980ec1a4da5b5a6a8db9dd85bfefd2eb338557edfb502f88ebf2c2dbff15282d",
     "date": "2026-12-16",
-    "confidence": "approximate"
+    "confidence": "verified",
+    "scope": "Track continuity and route choices checked against independent city transport geometry and the selected service pattern. Map interpolation and stop-board positions remain approximate; signals/operating rules are not inferred."
   },
   "elevation": {
     "datum": "RH2000",
-    "anchors": []
+    "reference_file": "outbound.route-review.json",
+    "sha256": "980ec1a4da5b5a6a8db9dd85bfefd2eb338557edfb502f88ebf2c2dbff15282d",
+    "review": {
+      "source": "outbound.route-review.json plus pinned GTFS trip and OSM ordered route relation",
+      "file": "outbound.route-review.json",
+      "sha256": "980ec1a4da5b5a6a8db9dd85bfefd2eb338557edfb502f88ebf2c2dbff15282d",
+      "date": "2026-12-16",
+      "confidence": "verified",
+      "scope": "Track continuity and route choices checked against independent city transport geometry and the selected service pattern. Map interpolation and stop-board positions remain approximate; signals/operating rules are not inferred."
+    }
   },
   "sources": {
     "gtfs": {
@@ -318,5 +330,25 @@
   "city_review": {
     "file": "outbound.route-review.json",
     "sha256": "980ec1a4da5b5a6a8db9dd85bfefd2eb338557edfb502f88ebf2c2dbff15282d"
-  }
+  },
+  "geometry_reviews": [
+    {
+      "source": "outbound.route-review.json plus pinned GTFS trip and OSM ordered route relation",
+      "file": "outbound.route-review.json",
+      "sha256": "980ec1a4da5b5a6a8db9dd85bfefd2eb338557edfb502f88ebf2c2dbff15282d",
+      "date": "2026-12-16",
+      "confidence": "verified",
+      "scope": "Track continuity and route choices checked against independent city transport geometry and the selected service pattern. Map interpolation and stop-board positions remain approximate; signals/operating rules are not inferred.",
+      "edge": [
+        "6139041481",
+        "6139041472"
+      ],
+      "length_m": 404.60303381986313
+    }
+  ],
+  "approximations": [
+    "Rail heights interpolate mapped city rail lines at 10 m intervals; they are not a new survey.",
+    "Stopping targets use GTFS boarding-location coordinates projected onto their assigned tracks.",
+    "Signals and operating limits in the first playable scenario are simplified game rules."
+  ]
 }

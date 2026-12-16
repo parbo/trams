@@ -107,7 +107,8 @@ class RoutePipelineTests(unittest.TestCase):
         self.config["path_nodes"] = ["1", "2", "7", "4", "5"]
         pack = self.compile(self.config)
         self.assertIn("broken_connection", self.codes(pack))
-        self.assertFalse(pack["path"][2]["connected_from_previous"])
+        self.assertFalse(pack["source_path"][2]["connected_from_previous"])
+        self.assertTrue(any(not point["connected_from_previous"] for point in pack["path"]))
 
     def test_platform_must_be_assigned_to_selected_track(self):
         self.config["platforms"]["middle"]["edge"] = ["6", "7"]
@@ -123,7 +124,7 @@ class RoutePipelineTests(unittest.TestCase):
 
     def test_bridge_profile_and_unknown_elevations(self):
         pack = self.compile()
-        self.assertGreater(pack["path"][3]["z"], pack["path"][0]["z"])
+        self.assertGreater(max(point["z"] for point in pack["path"]), pack["path"][0]["z"])
         self.assertTrue(any(edge["bridge"] for edge in pack["graph"]["edges"]))
         self.config["elevation"] = {}
         pack = self.compile(self.config)
