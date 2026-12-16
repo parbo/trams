@@ -1,6 +1,6 @@
 # Route importer and inspection workbench
 
-Milestone 1 starts here. The toolchain runs offline with Python 3.11+ and its standard library. No JavaScript packages, map tiles, API calls or credentials are required to inspect local inputs. This is route-data tooling; a drivable game has not been built yet.
+The route toolchain runs offline with Python 3.11+ and its standard library. No JavaScript packages, map tiles, API calls or credentials are required to inspect local inputs. For the playable browser game, see the repository README.
 
 ## Try the importer
 
@@ -25,7 +25,7 @@ python -m route_tools build --config data/line2/outbound.json --gtfs data/line2/
 Start-Process build/line2-outbound/inspection.html
 ```
 
-Use `inbound.json` and a separate output directory for the reverse direction. Both still have review blockers: a long source edge on the bridge, the overall track review and adoption of the rail-top profile. The assigned platform sides have now been checked against independent city platform linework and matching OSM platform geometry. These are inspection packs, not drivable game scenes.
+Use `inbound.json` and a separate output directory for the reverse direction. Both pass the recorded scene gates. The long source edge on the bridge has an explicit per-edge geometry review; the adopted city rail profile is resampled to retain its internal height peak. Platform sides are checked against city platform linework and OSM platform geometry. Exact stopping-board positions remain approximate.
 
 The selected full trips are `141010001468542054` (Axel Dahlströms Torg 05:56 → Väderilsgatan 06:32, GTFS direction 1) and `141010001468545503` (Väderilsgatan 06:32 → Axel Dahlströms Torg 07:11, direction 0). The corridor runs Grönsakstorget 06:10 → Frihamnen 06:18 outbound, and Frihamnen 06:46 → Grönsakstorget 06:55 inbound. Both omit Drottningtorget. Intermediate GTFS times with `timepoint=0` remain explicitly marked as interpolated; they are not published timing points. `timetable-review.json` records the public comparisons and the hash of the locally retained timetable page.
 
@@ -139,7 +139,7 @@ python -m route_tools review-route --route build/line2-outbound/route.json --cit
 
 The comparison samples city rail lines at 10 m path intervals, records matching feature IDs, lateral offsets and height disagreements, and compares platform sides from city linework and OSM geometry. A nearest rail match above 3 m remains flagged even though the search retains candidates up to 5 m. This prevents a threshold change from hiding the known 3.18 m inbound discrepancy near Frihamnen. Matching rail heights are a source reference, not a new survey; interpolations remain documented approximations.
 
-The checked platform-side associations are stored in the editable selections with a scope note: door sides are verified from the two map sources, but the GTFS-based stopping-board positions remain approximate. The builder checks their evidence hashes. The city rail candidate is shown in orange in the profile and has not been applied to simulation heights. Its peak inside the long bridge segment must be retained by resampling the shared path before the rail profile is adopted.
+The checked platform-side associations are stored in the editable selections with a scope note: door sides are verified from the two map sources, but the GTFS-based stopping-board positions remain approximate. The builder checks their evidence hashes. The adopted city rail profile is interpolated at the union of original vertices, city reference anchors and 10 m chainages. Original vertices remain in `source_path`; ground-reference associations still refer to those original node IDs.
 
 ## Scenery chunks
 
@@ -169,4 +169,4 @@ Checked 2026-12-16:
 - [OSM copyright and licensing](https://www.openstreetmap.org/copyright) documents ODbL attribution and reuse terms. Two bounded extracts and three completed polygon relations form snapshot v2, with acquisition metadata retained next to it.
 - [City elevation product description](https://opengeodata.goteborg.se/files/hojdmodell/2022/hojdmodell_2022_en.pdf) specifies CC0, EPSG:3007, RH2000, Float32 and 0.5 m ground pixels. Ground data are now sampled along both paths; this does not supply bridge rail-deck heights.
 
-Milestone 1 is **not complete**. Independent platform/junction checks, review of the sparse bridge geometry and sourced rail elevations are still needed. The selected trips, pinned map, terrain reference and importer are now in place. See [building source research](BUILDING_SOURCES.md) for later scenery work.
+Both corridor selections have recorded map/platform and rail-profile reviews. The known inbound city/OSM mismatch remains explicitly flagged, and detailed physical accuracy is not claimed. Full-length routes and finished scenery remain future work. See [development status](PROGRESS.md) and [building source research](BUILDING_SOURCES.md).

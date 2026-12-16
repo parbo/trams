@@ -1,6 +1,6 @@
 # Headless tram simulation
 
-This crate implements a dependency-free fixed-step gameplay model. It has no renderer, asset loader, browser bindings or local-server requirement yet. These are foundations for the first keyboard-drivable build, not a playable release.
+This crate implements a fixed-step gameplay model. Its default build has no dependencies; the optional `web` feature adds serde and wasm-bindgen for the playable browser game in `web/`.
 
 ```powershell
 cargo test --manifest-path sim/Cargo.toml
@@ -19,4 +19,4 @@ Scripted signals have a path distance and absolute service-time release. Crossin
 
 Scheduled mode produces a report only at completion. It includes served/missed stops, stopping error, timing-point punctuality, braking comfort and signal interventions. Intermediate GTFS interpolated times must be passed with `timing_point: false`. For served timing points, departure is recorded when the tram first moves after closing; the final stop uses arrival because no departure is required. Free drive retains the schedule and service mechanics but has no scored report.
 
-The tests cover door and dwell interlocks, holding on grades, moving-door rejection, service versus emergency stopping, signal holding/release, serving and missing stops, route completion, restart, nonfinite data and matching results across frame rates. Browser integration through wasm-bindgen and the real reviewed route adapter remain next steps.
+The tests cover door and dwell interlocks, holding on grades, moving-door rejection, service versus emergency stopping, signal holding/release, serving and missing stops, route completion, restart, nonfinite data and matching results across frame rates. `python tools/game.py prepare` builds the web feature and matching wasm-bindgen bindings. `node web/tests/wasm-smoke.mjs` then completes both real corridors in scheduled and free-drive modes using the actual Wasm module.
