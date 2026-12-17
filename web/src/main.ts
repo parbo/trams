@@ -10,7 +10,7 @@ const pausedDialog=el<HTMLDialogElement>('paused-dialog');
 start.showModal();
 let world:World,simulation:TramSimulation,pack:Pack,paused=true,handle=-4,emergency=false,command=0,reported=false,ready=false;
 type State={clock_s:number;distance_m:number;speed_mps:number;doors:string;door_remaining_s:number;dwell_remaining_s:number;active_stop:number|null;signal_wait:number|null;last_rejection:string|null;door_command_tick:number;finished:boolean};
-let snapshot:{state:State;signals:SignalState[];services:{served:boolean}[];report:null|{served:number;missed:number;points:number;total_stopping_error_m:number;punctuality_error_s:number}};
+let snapshot:{state:State;signals:SignalState[];services:{served:boolean}[];report:null|{served:number;missed:number;points:number;total_stopping_error_m:number;punctuality_error_s:number;braking_comfort_cost:number;signal_interventions:number}};
 let rejectedUntil=0,rejected='',lastFeedbackTick=0;
 const time=(s:number)=>`${String(Math.floor(s/3600)%24).padStart(2,'0')}:${String(Math.floor(s/60)%60).padStart(2,'0')}:${String(Math.floor(s)%60).padStart(2,'0')}`;
 const chapter=el<HTMLSelectElement>('chapter');
@@ -69,7 +69,7 @@ function update(){
   if(s.door_command_tick!==lastFeedbackTick){lastFeedbackTick=s.door_command_tick;rejectedUntil=0;if(s.last_rejection){rejected={moving:'Stop before opening doors',no_platform:'Stop within 7.5 m of the platform marker',wrong_side:'The platform is on the right · use E',dwell_incomplete:'Passengers are still boarding'}[s.last_rejection]??s.last_rejection;rejectedUntil=performance.now()+2400}}
   if(performance.now()<rejectedUntil)hint=rejected;
   el('hint').textContent=hint;
-  if(s.finished&&!reported){reported=true;pause(true);el('report').textContent=snapshot.report?`${snapshot.report.served} of ${pack.stops.length-first} stops served. ${snapshot.report.missed} missed. Score: ${snapshot.report.points}. Total stopping error: ${snapshot.report.total_stopping_error_m.toFixed(1)} m. Timing-point error: ${Math.round(snapshot.report.punctuality_error_s)} s.`:'Free drive complete. Thank you for taking Line 2 across Göteborg.';result.showModal()}
+  if(s.finished&&!reported){reported=true;pause(true);el('report').textContent=snapshot.report?`${snapshot.report.served} of ${pack.stops.length-first} stops served. ${snapshot.report.missed} missed. Score: ${snapshot.report.points}. Total stopping error: ${snapshot.report.total_stopping_error_m.toFixed(1)} m. Timing-point error: ${Math.round(snapshot.report.punctuality_error_s)} s. Braking comfort penalty: ${(2*snapshot.report.braking_comfort_cost).toFixed(1)} points. Signal interventions: ${snapshot.report.signal_interventions}.`:'Free drive complete. Thank you for taking Line 2 across Göteborg.';result.showModal()}
   drawMap();
 }
 function drawMap(){
