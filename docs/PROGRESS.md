@@ -1,6 +1,6 @@
 # Development status
 
-The early playable corridor is [published privately on ChatGPT Sites](https://goteborg-line-two-trams.par-bohrarper.chatgpt.site). Site ID: `appgprj_6b22da5a96a48191aa8588abde7bc3ac`. The overall development goal remains active; finished art, audio, browser/performance coverage and full-length routes remain outstanding.
+The early playable corridor is [published on ChatGPT Sites](https://goteborg-line-two-trams.par-bohrarper.chatgpt.site). Site ID: `appgprj_6b22da5a96a48191aa8588abde7bc3ac`. The overall development goal remains active; finished art, audio, browser/performance coverage and full-length routes remain outstanding.
 
 | Requirement | Current evidence | Remaining work |
 | --- | --- | --- |
@@ -10,9 +10,9 @@ The early playable corridor is [published privately on ChatGPT Sites](https://go
 | Source pinning and attribution | GTFS/city CC0 and OSM ODbL provenance; editable source database shipped with the Site | Review any later models, imagery or sound before shipping |
 | Browser driving | TypeScript/Vite/Three.js and Rust/Wasm; power, braking, grades, doors, dwell, scripted signal, stop transitions, scheduled report/free drive and restart | Refine handling and feedback from user trials |
 | Cab, camera and guidance | Cab/exterior switch, drag look-around in both views, exterior zoom, map, help, pause and keyboard/button controls | Detailed original cab/tram and improved tutorial presentation |
-| Browser verification | Local browser smoke: boarding, door closure, departure under power, cab/exterior switching, drag in both views and pause; deployed Site publication succeeded | Owner-authenticated live play and real Chromium/Firefox/Safari hardware coverage |
+| Browser verification | Local browser smoke: boarding, door closure, departure under power, cab/exterior switching, drag in both views and pause; deployed Site publication succeeded | Full hosted playthrough and real Chromium/Firefox/Safari hardware coverage |
 | Art, sound and performance | Original placeholder tram, OSM footprint massing, source heights where present and estimated heights elsewhere; simplified bridge | Recognizable landmarks, detailed licensed tram, audio and reference-laptop profiling; no 60 FPS claim |
-| Full Line 2 | Full selected schedules pinned; only this corridor is drivable | Both full routes, chapter starts, scheduled AI trams and end-to-end testing |
+| Full Line 2 | Full selected schedules pinned; only this corridor is drivable | Both full routes, scheduled AI trams and end-to-end testing |
 
 Validation: 54 Python tests; eleven Rust tests; Rust formatting and Clippy with warnings denied; production TypeScript/Vite build; actual Wasm smoke runs complete all five stops in both directions, scheduled and free drive, without missed stops or signal interventions. A separate actual-Wasm signal check verifies early red arrival, a paused countdown, release at 1 FPS and departure after green. Browser checks establish the basic interaction loop, not complete route playthrough or cross-browser performance.
 
@@ -20,6 +20,8 @@ After a user reported a red signal that appeared not to clear, a fast-arrival te
 
 Both route packs pass the recorded scene gates. The 404 m OSM bridge edge has an explicit per-edge review rather than a relaxed global threshold. Resampling preserves the city reference's height peak above 16 m inside that edge. Ground reference samples retain their original source-node association; GTFS marker positions retain their documented approximation.
 
-The initial local preview timed out while running inside the restricted sandbox. Restarting the identical Vite build with host networking produced HTTP 200 and a working browser view. The hosted Site is owner-private and requires ChatGPT sign-in; the automation browser reached that sign-in page rather than an authenticated live game.
+The initial local preview timed out while running inside the restricted sandbox. Restarting the identical Vite build with host networking produced HTTP 200 and a working browser view. On 2026-12-17 the Site was already public. The version 3 browser check deliberately passed the first stops at full power to test the reported signal delay. The HUD counted down from ten seconds at 80 m, showed six seconds at the automatic stop, then showed green and movement past the line.
+
+The browser now offers four chapter starts per direction. The Wasm check completed all 16 combinations of chapter, direction and mode. Local browser checks covered starting at Nils Ericsonsplatsen and switching to inbound Brunnsparken via pause. Audio is optional. The sound toggle, boarding, pause and resume were exercised without console errors. Listening tests and Swedish voice availability remain unverified.
 
 The plan was pushed as `b909fc3`. Implementation uses small, focused commits on `codex/line2-foundation`. [Building sources](BUILDING_SOURCES.md) and [tram asset candidates](TRAM_SOURCES.md) remain research inputs; no third-party tram mesh has been shipped.

@@ -1,8 +1,12 @@
 # Trams
 
-A Göteborg tram-driving game. [Try the early version](https://goteborg-line-two-trams.par-bohrarper.chatgpt.site) (sign in with the owner's ChatGPT account).
+A Göteborg tram-driving game. [Try the early version](https://goteborg-line-two-trams.par-bohrarper.chatgpt.site).
 
-The playable corridor covers **Grönsakstorget ↔ Frihamnen**, with five stops in either direction, real pinned route data, a Rust/Wasm driving model and simplified scenery. The full route, finished tram models, detailed landmarks and sound remain in development. See the [development plan](DEVELOPMENT_PLAN.md) and [current status](docs/PROGRESS.md).
+The playable corridor covers **Grönsakstorget ↔ Frihamnen**, with five stops in either direction, real pinned route data, a Rust/Wasm driving model and simplified scenery. The full route, finished tram models, detailed landmarks and audio tuning remain in development. See the [development plan](DEVELOPMENT_PLAN.md) and [current status](docs/PROGRESS.md).
+
+Choose **Start at** to begin at any platform before the last stop. The clock starts at the selected arrival time. Press Escape and choose **Choose another run** to change direction or starting point. On the approach to Brunnsparken, move within 80 m of the signal to start its ten-second countdown.
+
+Select **Sound off** to turn on synthetic motor, track, door and city effects. Stop announcements require a local Swedish voice in your browser.
 
 ## Play locally
 
