@@ -110,6 +110,42 @@ export class World {
     for(const p of samples){const d=(p.x-x)**2+(p.y-y)**2;if(d<best&&p.ground_z_m!==null){best=d;z=p.ground_z_m}}
     return z;
   }
+  private shelter(ring:number[][],shape:T.Shape){
+    const group=new T.Group();
+    const pts=ring.map(([x,y])=>new T.Vector3(x,0,-y));
+    const centre=new T.Box3().setFromPoints(pts).getCenter(new T.Vector3());
+    const rail=this.pack.path.reduce((best,p)=>
+      Math.hypot(p.x-centre.x,p.y+centre.z)<Math.hypot(best.x-centre.x,best.y+centre.z)?p:best);
+    const close=Math.hypot(rail.x-centre.x,rail.y+centre.z)<10;
+    group.position.y=close?rail.z+.18:this.ground(centre.x,-centre.z);
+    const roof=new T.ExtrudeGeometry(shape,{depth:.13,bevelEnabled:false});
+    roof.rotateX(-Math.PI/2);
+    const canopy=new T.Mesh(roof,new T.MeshStandardMaterial({color:'#285563'}));
+    canopy.position.y=2.43;
+    group.add(canopy);
+    const edges=pts.slice(1).map((b,i)=>b.clone().sub(pts[i]));
+    const axis=edges.reduce((a,b)=>a.lengthSq()>b.lengthSq()?a:b).normalize();
+    const back=axis.clone().cross(up);
+    if(back.dot(centre.clone().sub(new T.Vector3(rail.x,0,-rail.y)))<0)back.negate();
+    const length=Math.max(...pts.map(p=>p.clone().sub(centre).dot(axis)))*2;
+    const depth=Math.max(...pts.map(p=>p.clone().sub(centre).dot(back)))*2;
+    const frame=new T.Group();
+    frame.position.copy(centre).addScaledVector(back,depth*.39);
+    frame.rotation.y=Math.atan2(back.x,back.z);
+    group.add(frame);
+    const width=length*.90;
+    for(const x of [-width/2,0,width/2]){
+      this.box(frame,.065,2.44,.065,x,1.22,0,'#254852');
+      if(x)this.box(frame,.065,2.44,.065,x,1.22,-depth*.69,'#254852');
+    }
+    const pane=this.box(frame,width,2.15,.024,0,1.26,0,'#94c9d5');
+    const glass=pane.material as T.MeshStandardMaterial;
+    glass.transparent=true;glass.opacity=.33;glass.depthWrite=false;
+    this.box(frame,width,.055,.04,0,1.37,0,'#e1e9e7');
+    this.box(frame,width*.67,.10,.41,0,.47,-.31,'#af784d');
+    for(const x of [-width/4,width/4])this.box(frame,.095,.46,.31,x,.23,-.31,'#254852');
+    return group;
+  }
   private feature(f:Feature):T.Object3D|null{
     const group=new T.Group();
     if(f.geometry==='LineString'){
@@ -124,7 +160,9 @@ export class World {
         for(const hole of rings)if(hole!==outer&&this.contains(outer,hole[0])&&!outers.includes(hole))shape.holes.push(new T.Path(hole.map(p=>new T.Vector2(p[0],p[1]))));
         const [x,y]=outer[0],z=f.kind==='water'?0:this.ground(x,y)-.25;
         const hash=[...f.id].reduce((a,c)=>a+c.charCodeAt(0),0);
-        if(f.kind==='building'){
+        if(f.tags.amenity==='shelter'&&f.tags.shelter_type==='public_transport'){
+          group.add(this.shelter(outer,shape));
+        }else if(f.kind==='building'){
           const height=f.height_m??(Number(f.tags['building:levels'])*3.2||10+hash%5*3);
           const g=new T.ExtrudeGeometry(shape,{depth:Math.max(3,Math.min(100,height)),bevelEnabled:false});g.rotateX(-Math.PI/2);
           const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color:['#c7b5a1','#b5b4ac','#d4c7b2','#aa9e90','#c1b6ad'][hash%5],roughness:1}));mesh.position.y=z;group.add(mesh);
