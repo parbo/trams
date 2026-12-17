@@ -1,0 +1,174 @@
+{
+  "filename": "line2-20261217.osm.gz",
+  "sha256": "9217a2fd6dc79310dc4ede1e9b7470a0f20abf635ef74e62233b632c21e1a725",
+  "sources": [
+    {
+      "filename": "inbound-20261217.osm",
+      "sha256": "f70784fd810a2d6cfcbab0f148da14b892719b8e50ba62db6c9cde5ae7804538",
+      "url": "https://api.openstreetmap.org/api/0.6/relation/2413519/full",
+      "relation_id": "2413519",
+      "retrieved": "2026-12-17T18:28:47.647093+00:00",
+      "license": "ODbL-1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "attribution": "© OpenStreetMap contributors",
+      "redistribution_reviewed": false,
+      "node_count": 786,
+      "way_count": 82,
+      "relation_count": 1
+    },
+    {
+      "filename": "north-terminal-20261217.osm",
+      "sha256": "72d7b0fc3ae2a8f064a7c6a0a6596d89b1b0948ee8a50f5d5947fdc964da452d",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=11.889,57.722,11.897,57.729",
+      "bbox_west_south_east_north": [
+        11.889,
+        57.722,
+        11.897,
+        57.729
+      ],
+      "retrieved": "2026-12-17T18:29:39.279587+00:00",
+      "license": "ODbL-1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "attribution": "© OpenStreetMap contributors",
+      "redistribution_reviewed": false,
+      "node_count": 7879,
+      "way_count": 1626,
+      "relation_count": 40
+    },
+    {
+      "filename": "outbound-20261217.osm",
+      "sha256": "3b153ec2131f75434fe8d21891a5ae00412ada1763c2c1361756229211c64614",
+      "url": "https://api.openstreetmap.org/api/0.6/relation/53646/full",
+      "relation_id": "53646",
+      "retrieved": "2026-12-17T18:28:38.870445+00:00",
+      "license": "ODbL-1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "attribution": "© OpenStreetMap contributors",
+      "redistribution_reviewed": false,
+      "node_count": 833,
+      "way_count": 88,
+      "relation_count": 1
+    },
+    {
+      "filename": "vag-20261217.osm",
+      "sha256": "28d6c6d30866b494007f2b4fb287cb1eeb579b77e0d4641aee864dd94252fdda",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=11.942,57.719,11.948,57.722",
+      "bbox_west_south_east_north": [
+        11.942,
+        57.719,
+        11.948,
+        57.722
+      ],
+      "retrieved": "2026-12-17T18:29:47.465697+00:00",
+      "license": "ODbL-1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "attribution": "© OpenStreetMap contributors",
+      "redistribution_reviewed": false,
+      "node_count": 2947,
+      "way_count": 591,
+      "relation_count": 62
+    },
+    {
+      "filename": "corridor-20261216-v2.osm.gz",
+      "sha256": "d875415a68b94f29bb1a56f46b4ecccd980cf42c76c318678f48c0a4ab3e8181",
+      "sources": [
+        {
+          "filename": "centre-20261216.osm",
+          "sha256": "a7d4de687380738f01673ba71ff1fb267c23da74d97c02926813d111ecfc804e",
+          "url": "https://api.openstreetmap.org/api/0.6/map?bbox=11.955,57.699,11.975,57.709",
+          "bbox_west_south_east_north": [
+            11.955,
+            57.699,
+            11.975,
+            57.709
+          ],
+          "retrieved": "2026-12-16T17:28:10.095358+00:00",
+          "license": "ODbL-1.0",
+          "license_url": "https://www.openstreetmap.org/copyright",
+          "attribution": "© OpenStreetMap contributors",
+          "redistribution_reviewed": false,
+          "node_count": 29044,
+          "way_count": 4900
+        },
+        {
+          "filename": "bridge-20261216.osm",
+          "sha256": "f2b344bb62694daba2320a7327cacc0eaee51c8c3b538ea13be4eefacbaa064b",
+          "url": "https://api.openstreetmap.org/api/0.6/map?bbox=11.96,57.709,11.98,57.728",
+          "bbox_west_south_east_north": [
+            11.96,
+            57.709,
+            11.98,
+            57.728
+          ],
+          "retrieved": "2026-12-16T17:28:25.758244+00:00",
+          "license": "ODbL-1.0",
+          "license_url": "https://www.openstreetmap.org/copyright",
+          "attribution": "© OpenStreetMap contributors",
+          "redistribution_reviewed": false,
+          "node_count": 25172,
+          "way_count": 4903
+        },
+        {
+          "filename": "water-3329487-20261216.osm",
+          "sha256": "191709f064019231edcc728af60a48298ad062a8dcaaa06c6d78f7c079bbd362",
+          "url": "https://api.openstreetmap.org/api/0.6/relation/3329487/full",
+          "relation_id": "3329487",
+          "retrieved": "2026-12-16T17:37:48.864456+00:00",
+          "license": "ODbL-1.0",
+          "license_url": "https://www.openstreetmap.org/copyright",
+          "attribution": "© OpenStreetMap contributors",
+          "redistribution_reviewed": false,
+          "node_count": 2575,
+          "way_count": 134,
+          "relation_count": 1
+        },
+        {
+          "filename": "water-15093339-20261216.osm",
+          "sha256": "0eb82cf61b519186b592f2108f414e369f978e88dd91910e2636b91907884f8c",
+          "url": "https://api.openstreetmap.org/api/0.6/relation/15093339/full",
+          "relation_id": "15093339",
+          "retrieved": "2026-12-16T17:37:56.952064+00:00",
+          "license": "ODbL-1.0",
+          "license_url": "https://www.openstreetmap.org/copyright",
+          "attribution": "© OpenStreetMap contributors",
+          "redistribution_reviewed": false,
+          "node_count": 422,
+          "way_count": 17,
+          "relation_count": 1
+        },
+        {
+          "filename": "grass-12688631-20261216.osm",
+          "sha256": "26aed8ec93bcd072c0486a60f6d021d0ef28bf27843e1785125c23f1c22a1637",
+          "url": "https://api.openstreetmap.org/api/0.6/relation/12688631/full",
+          "relation_id": "12688631",
+          "retrieved": "2026-12-16T17:37:59.716455+00:00",
+          "license": "ODbL-1.0",
+          "license_url": "https://www.openstreetmap.org/copyright",
+          "attribution": "© OpenStreetMap contributors",
+          "redistribution_reviewed": false,
+          "node_count": 12,
+          "way_count": 3,
+          "relation_count": 1
+        }
+      ],
+      "license": "ODbL-1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "attribution": "© OpenStreetMap contributors",
+      "redistribution_reviewed": false,
+      "counts": {
+        "node": 54198,
+        "way": 9800,
+        "relation": 587
+      }
+    }
+  ],
+  "license": "ODbL-1.0",
+  "license_url": "https://www.openstreetmap.org/copyright",
+  "attribution": "© OpenStreetMap contributors",
+  "redistribution_reviewed": false,
+  "counts": {
+    "node": 65837,
+    "way": 12112,
+    "relation": 640
+  }
+}

@@ -17,3 +17,11 @@ The snapshot itself is the editable source database for the map products made fr
 Signal rules, speed limits and some detailed track geometry remain approximations. Ground below bridges is not a rail-deck profile. The inbound city/OSM rail comparison includes one 3.18 m lateral mismatch near Frihamnen, retained explicitly in the review. This data supports an early game prototype; it is not an authoritative operating or engineering model.
 
 In the hosted prototype the editable map database and its associated selections/reviews are provided under [sources/](sources/snapshots/corridor-20261216-v2.osm.gz). JSON files retain their original source IDs and licence metadata. The renderer uses original placeholder geometry and estimated heights where no source building height exists; these estimates do not alter the source database. Three.js is distributed under the MIT licence; its notice is included with the game.
+
+## Full-length selections, 2026-12-17
+
+The ODbL snapshot `snapshots/line2-20261217.osm.gz` combines the central extract with both complete route relations and bounded northern terminal and Vågmästareplatsen extracts. See its sidecar for requests, hashes and dates. The CC0 city transport extract `network-transport-20261217.json.gz` uses the same Baskarta source as the short route.
+
+Both full selections follow the 27 scheduled stops in order. Door side was checked against the route member platform polygon carrying the GTFS platform code, including where a stop node has a conflicting ref at Vågmästareplatsen or Friskväderstorget. Eight nearest city platform comparisons disagreed or were beyond 15 m. The affected records give the selected OSM way and retain the city comparison in the compressed review. All five sparse edges have matching city rail samples within 0.8 m.
+
+The raw review files preserve 13 missing outbound and 11 missing inbound height samples. Interpolation also omits a crossing-line spike at outbound 7760 m and inbound 5770 m, and the ambiguous inbound sample at 4510 m. Adjacent samples span at most 50 m after omission. The profile is an approximation. Scenery coverage is partial outside the centre. Incomplete polygons are omitted and logged in inspection output.

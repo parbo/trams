@@ -64,11 +64,21 @@ def review(route_path, city_path, osm_path, output, spacing_m=10):
     # Uniform samples avoid turning small lateral/source-selection jitter into
     # artificial steep gradients between almost coincident OSM vertices.
     distances = sorted({0., length, *(i * spacing_m for i in range(1, int(length / spacing_m) + 1))})
+    # Index the full 5 m search envelope, including long edges that cross cells.
+    cells = {}
+    for segment in rails:
+        _, a, b = segment
+        x0, y0 = (math.floor((min(a[i], b[i])-5)/50) for i in (0,1))
+        x1, y1 = (math.floor((max(a[i], b[i])+5)/50) for i in (0,1))
+        for x in range(x0,x1+1):
+            for y in range(y0,y1+1):
+                cells.setdefault((x,y), []).append(segment)
     anchors = []
     for distance in distances:
         point = point_at(path, distance)
         matches = []
-        for identity, a, b in rails:
+        cell = tuple(math.floor(value/50) for value in point)
+        for identity, a, b in cells.get(cell, ()):
             t, _, _, offset = project_segment(point, {"x": a[0], "y": a[1]}, {"x": b[0], "y": b[1]})
             if offset <= 5:
                 matches.append((offset, a[2] + t * (b[2] - a[2]), identity))
