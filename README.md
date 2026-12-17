@@ -10,7 +10,7 @@ Select **Sound off** to turn on synthetic motor, track, door and city effects. S
 
 ## Play locally
 
-Install Python 3.11+, Node 22.12+ and Rust 1.88+ with `rustup target add wasm32-unknown-unknown`. The build helper obtains local npm/wasm-bindgen tools if missing; the first build requires internet access.
+Install Blender 5.3 on PATH for the detailed exterior. Without Blender the game uses a simplified vehicle if no previously exported model exists. Install Python 3.11+, Node 22.12+ and Rust 1.88+ with `rustup target add wasm32-unknown-unknown`. The build helper obtains local npm/wasm-bindgen tools if missing; the first build requires internet access.
 
 ```powershell
 python tools/game.py dev
