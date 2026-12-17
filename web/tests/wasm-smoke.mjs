@@ -6,9 +6,13 @@ import {simulationRoute} from '../src/operations.ts';
 initSync({module:readFileSync(new URL('../src/generated/trams_sim_bg.wasm',import.meta.url))});
 for(const direction of ['outbound','inbound']){
   const p=JSON.parse(readFileSync(new URL(`../public/routes/${direction}/route.json`,import.meta.url),'utf8'));
-  const route=simulationRoute(p);
+  for(let first=0;first<p.stops.length-1;first++){
+  const route=simulationRoute(p,first);
   for(const free of [false,true]){
     const sim=new TramSimulation(JSON.stringify(route),free);
+    const initial=JSON.parse(sim.snapshot());
+    assert.equal(initial.state.clock_s,p.stops[first].arrival_s);
+    assert.equal(initial.signals[0].red,first<2);
     let snap;
     for(let ticks=0;ticks<90000;ticks++){
       snap=JSON.parse(sim.snapshot());const s=snap.state;if(s.finished)break;
@@ -26,11 +30,12 @@ for(const direction of ['outbound','inbound']){
       sim.advance(.02,power,brake,false,doors);
     }
     assert(snap.state.finished,`${direction} completes`);
-    assert.equal(snap.services.filter(s=>s.served).length,5);
+    assert.equal(snap.services.filter(s=>s.served).length,p.stops.length-first);
     assert(snap.services.every(s=>Math.abs(s.stopping_error_m)<7.5));
     if(free)assert.equal(snap.report,null);else {assert.equal(snap.report.missed,0);assert.equal(snap.report.signal_interventions,0)}
-    sim.restart();assert(Math.abs(JSON.parse(sim.snapshot()).state.distance_m-p.stops[0].distance_m)<1e-8);
-    sim.free();console.log(`${direction}: ${free?'free drive':'scheduled'} finished, all 5 stops served`);
+    sim.restart();assert(Math.abs(JSON.parse(sim.snapshot()).state.distance_m-p.stops[first].distance_m)<1e-8);
+    sim.free();console.log(`${direction}: ${free?'free drive':'scheduled'} finished, from ${p.stops[first].name}, all remaining stops served`);
+  }
   }
 }
 
