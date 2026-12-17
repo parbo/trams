@@ -26,7 +26,11 @@ export class Vehicle {
     this.joints=['Bellows','Bellows'].map(part);
     this.wheels=['Motor','Trailer','Trailer','Motor'].map(part);
     this.root.add(...this.bodies,...this.joints,...this.wheels);
-    this.root.traverse(object=>{if(object.name.startsWith('Leaf_'))this.leaves.push(object)});
+    // The exported node carries the slide direction. Its material meshes share its prefix.
+    this.root.traverse(object=>{
+      if(Math.abs(object.userData.slide)===1)this.leaves.push(object);
+    });
+    if(this.leaves.length!==10)throw Error('Expected five pairs of sliding doors');
     this.canvas.width=512;
     this.canvas.height=96;
     this.texture.colorSpace=T.SRGBColorSpace;
