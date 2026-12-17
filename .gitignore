@@ -13,4 +13,5 @@ web/node_modules/
 web/dist/
 web/public/routes/
 web/src/generated/
+web/public/models/line2.glb
 site/

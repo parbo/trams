@@ -9,7 +9,7 @@ const start=el<HTMLDialogElement>('start'),help=el<HTMLDialogElement>('help-dial
 const pausedDialog=el<HTMLDialogElement>('paused-dialog');
 start.showModal();
 let world:World,simulation:TramSimulation,pack:Pack,paused=true,handle=-4,emergency=false,command=0,reported=false,ready=false;
-type State={clock_s:number;distance_m:number;speed_mps:number;doors:string;dwell_remaining_s:number;active_stop:number|null;signal_wait:number|null;last_rejection:string|null;door_command_tick:number;finished:boolean};
+type State={clock_s:number;distance_m:number;speed_mps:number;doors:string;door_remaining_s:number;dwell_remaining_s:number;active_stop:number|null;signal_wait:number|null;last_rejection:string|null;door_command_tick:number;finished:boolean};
 let snapshot:{state:State;signals:SignalState[];services:{served:boolean}[];report:null|{served:number;missed:number;points:number;total_stopping_error_m:number;punctuality_error_s:number}};
 let rejectedUntil=0,rejected='',lastFeedbackTick=0;
 const time=(s:number)=>`${String(Math.floor(s/3600)%24).padStart(2,'0')}:${String(Math.floor(s/60)%60).padStart(2,'0')}:${String(Math.floor(s)%60).padStart(2,'0')}`;
@@ -35,6 +35,7 @@ async function load(){
     await world.load(data,direction);
     if(current!==request)return;
     pack=data;
+    el('headsign').textContent=pack.trip.trip_headsign;
     chapter.replaceChildren(...pack.stops.slice(0,-1).map((stop,i)=>
       new Option(time(stop.arrival_s)+' · '+stop.name,String(i))));
     chapter.disabled=false;
@@ -121,5 +122,5 @@ addEventListener('blur',inactive);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)inactive()});
 help.addEventListener('cancel',()=>pause(false));
 let last=performance.now(),hudTimer=0;
-function frame(now:number){const dt=Math.max(0,Math.min(1,(now-last)/1000));last=now;if(simulation&&ready){if(!paused){simulation.advance(dt,Math.max(0,handle)/4,Math.max(0,-handle)/4,emergency,command);command=0;snapshot=JSON.parse(simulation.snapshot())}world.render(snapshot.state.distance_m,dt,snapshot.signals);hudTimer+=dt;if(hudTimer>.1){update();hudTimer=0}}requestAnimationFrame(frame)}
+function frame(now:number){const dt=Math.max(0,Math.min(1,(now-last)/1000));last=now;if(simulation&&ready){if(!paused){simulation.advance(dt,Math.max(0,handle)/4,Math.max(0,-handle)/4,emergency,command);command=0;snapshot=JSON.parse(simulation.snapshot())}world.render(snapshot.state.distance_m,dt,snapshot.signals,snapshot.state.doors,snapshot.state.door_remaining_s);hudTimer+=dt;if(hudTimer>.1){update();hudTimer=0}}requestAnimationFrame(frame)}
 try{world=new World(el<HTMLCanvasElement>('world'));await init();try{if(localStorage.getItem('trams-exterior')==='true')toggleCamera()}catch{}await load();requestAnimationFrame(frame)}catch(e){el('play').textContent='WebGL 2 is required';el('hint').textContent=String(e);console.error(e)}

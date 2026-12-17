@@ -14,6 +14,13 @@ def run(command, cwd=ROOT):
     subprocess.run([str(x) for x in command], cwd=cwd, check=True)
 
 def prepare():
+    model = ROOT / 'web/public/models/line2.glb'
+    script = ROOT / 'tools/model_tram.py'
+    if not model.exists() or model.stat().st_mtime < script.stat().st_mtime:
+        if shutil.which('blender'):
+            run(['blender','--background','--factory-startup','--python-exit-code','1','--python',script])
+        else:
+            print('Blender unavailable. Using the existing model or a simplified tram.')
     data = ROOT / 'data/line2'
     for direction in ('outbound', 'inbound'):
         out = ROOT / 'build/game' / direction

@@ -1,0 +1,84 @@
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+
+type Sample=(distance:number)=>T.Vector3;
+const forward=new T.Vector3(0,0,-1);
+const spans=[0,11,19.66,30.66];
+const axles=[4,13.03,17.63,26.66];
+
+export class Vehicle {
+  root=new T.Group();
+  private bodies:T.Object3D[]=[];
+  private joints:T.Object3D[]=[];
+  private wheels:T.Object3D[]=[];
+  private leaves:T.Object3D[]=[];
+  private canvas=document.createElement('canvas');
+  private texture=new T.CanvasTexture(this.canvas);
+
+  async build(){
+    const scene=(await new GLTFLoader().loadAsync('/models/line2.glb')).scene;
+    function part(name:string){
+      const object=scene.getObjectByName(name);
+      if(!object)throw Error('Missing tram part '+name);
+      return object.clone();
+    }
+    this.bodies=['Front','Centre','Rear'].map(part);
+    this.joints=['Bellows','Bellows'].map(part);
+    this.wheels=['Motor','Trailer','Trailer','Motor'].map(part);
+    this.root.add(...this.bodies,...this.joints,...this.wheels);
+    this.root.traverse(object=>{if(object.name.startsWith('Leaf_'))this.leaves.push(object)});
+    this.canvas.width=512;
+    this.canvas.height=96;
+    this.texture.colorSpace=T.SRGBColorSpace;
+    const material=new T.MeshBasicMaterial({map:this.texture});
+    for(const end of [-1,1]){
+      const display=new T.Mesh(new T.PlaneGeometry(2.06,.39),material);
+      display.rotation.y=end===1?Math.PI:0;
+      display.position.set(0,2.77,-5.30*end);
+      this.bodies[end===1?0:2].add(display);
+    }
+    const side=new T.Mesh(new T.PlaneGeometry(1.7,.32),material);
+    side.rotation.y=Math.PI/2;
+    side.position.set(1.35,2.64,-.25);
+    this.bodies[0].add(side);
+  }
+
+  destination(name:string){
+    const c=this.canvas.getContext('2d')!;
+    c.fillStyle='#111c21';
+    c.fillRect(0,0,512,96);
+    c.fillStyle='#ffdc48';
+    c.fillRect(5,5,86,86);
+    c.font='bold 72px system-ui';
+    c.fillStyle='#172630';
+    c.fillText('2',27,74);
+    c.fillStyle='#ffe298';
+    c.font='bold 53px system-ui';
+    c.fillText(name,104,67,396);
+    this.texture.needsUpdate=true;
+  }
+
+  pose(front:number,at:Sample,doors:string,remaining:number){
+    const anchors=spans.map(offset=>at(front-offset));
+    this.bodies.forEach((body,i)=>{
+      const a=anchors[i],b=anchors[i+1];
+      body.position.lerpVectors(a,b,.5);
+      body.quaternion.setFromUnitVectors(forward,a.clone().sub(b).normalize());
+    });
+    this.joints.forEach((joint,i)=>{
+      joint.position.copy(anchors[i+1]);
+      joint.quaternion.copy(this.bodies[i].quaternion).slerp(this.bodies[i+1].quaternion,.5);
+      joint.scale.z=.74+this.bodies[i].quaternion.angleTo(this.bodies[i+1].quaternion)*1.4;
+    });
+    this.wheels.forEach((wheel,i)=>{
+      const d=front-axles[i];
+      wheel.position.copy(at(d));
+      wheel.quaternion.setFromUnitVectors(forward,at(d+.9).sub(at(d-.9)).normalize());
+    });
+    const travel=doors==='open'?1:doors==='opening'?1-remaining/1.5:doors==='closing'?remaining/1.5:0;
+    for(const leaf of this.leaves){
+      leaf.position.x=.055*Math.min(1,travel*6);
+      leaf.position.z=-.66*leaf.userData.slide*travel;
+    }
+  }
+}

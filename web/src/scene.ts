@@ -1,9 +1,10 @@
 import * as T from 'three';
+import {Vehicle} from './vehicle';
 import {scriptedSignal, type SignalState} from './operations';
 
 export type Point = {x:number;y:number;z:number;distance_m:number;grade:number};
 export type Stop = {stop_id:string;name:string;distance_m:number;side:string;arrival_s:number;departure_s:number;timepoint:string};
-export type Pack = {title:string;length_m:number;path:Point[];stops:Stop[];ground_reference:{samples:{x:number;y:number;ground_z_m:number}[]}};
+export type Pack = {title:string;trip:{trip_headsign:string};length_m:number;path:Point[];stops:Stop[];ground_reference:{samples:{x:number;y:number;ground_z_m:number}[]}};
 type Feature = {id:string;kind:string;geometry:string;coordinates:number[][]|number[][][];height_m:number|null;tags:Record<string,string>};
 const up=new T.Vector3(0,1,0);
 
@@ -11,6 +12,8 @@ export class World {
   renderer:T.WebGLRenderer; scene=new T.Scene(); camera=new T.PerspectiveCamera(65,1,.15,2200);
   route=new T.Group(); scenery=new T.Group(); tram=new T.Group(); sections:T.Group[]=[];
   pack!:Pack; direction='outbound'; exterior=false; yaw=0; pitch=.12; zoom=34;
+  private vehicle=new Vehicle();
+  private detailed=false;
   private distance=0; private generation=0; private timer=0;
   private chunks:{id:string;url:string;bounds:number[]}[]=[];
   private loaded=new Map<string,string[]>(); private pending=new Set<string>();
@@ -39,6 +42,10 @@ export class World {
       if(i===0){this.box(section,2.25,1.2,.06,0,2.2,-4.28,'#244753');this.box(section,.3,.16,.08,-.85,.9,-4.32,'#fff0bd');this.box(section,.3,.16,.08,.85,.9,-4.32,'#fff0bd');}
       this.tram.add(section);this.sections.push(section);
     }
+    this.vehicle.build().then(()=>{
+      this.scene.add(this.vehicle.root);
+      this.detailed=true;
+    }).catch(error=>console.warn('Using simplified tram',error));
     let drag=false,lastX=0,lastY=0;
     canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
     canvas.addEventListener('pointermove',e=>{if(!drag)return;this.yaw-=(e.clientX-lastX)*.004;this.pitch=Math.max(-.55,Math.min(1.15,this.pitch+(e.clientY-lastY)*.003));lastX=e.clientX;lastY=e.clientY});
@@ -69,6 +76,7 @@ export class World {
   async load(pack:Pack,direction:string){
     this.generation++;this.loaded.clear();this.pending.clear();this.features.clear();this.chunks=[];
     [...this.route.children,...this.scenery.children].forEach(o=>this.dispose(o));
+    this.vehicle.destination(pack.trip.trip_headsign);
     this.pack=pack;this.direction=direction;this.timer=2;this.yaw=0;this.pitch=.1;
     const points=pack.path.map(p=>new T.Vector3(p.x,p.z-.12,-p.y));
     this.ribbon(points,6.5,'#8e9491',this.route);
@@ -141,14 +149,16 @@ export class World {
       }).catch(e=>console.warn(e)).finally(()=>{if(gen===this.generation)this.pending.delete(chunk.id)});
     }
   }
-  toggle(){this.exterior=!this.exterior;this.yaw=0;this.pitch=this.exterior?.3:.06;document.body.classList.toggle('exterior',this.exterior)}
-  render(distance:number,dt:number,signals:SignalState[]){
+  toggle(){this.exterior=!this.exterior;this.yaw=0;this.pitch=this.exterior?.27:.06;this.yaw=this.exterior?-.82:0;document.body.classList.toggle('exterior',this.exterior)}
+  render(distance:number,dt:number,signals:SignalState[],doors:string,remaining:number){
     if(!this.pack)return;this.distance=distance;this.timer+=dt;if(this.timer>1){this.timer=0;this.stream()}
     if(this.lamp)(this.lamp.material as T.MeshBasicMaterial).color.set(signals[0]?.red?'#ee4935':'#49df8a');
-    this.sections.forEach((section,i)=>{const d=distance-4.3-i*9;section.position.copy(this.at(d));const dir=this.tangent(d);section.quaternion.setFromUnitVectors(new T.Vector3(0,0,-1),dir)});
-    this.tram.visible=this.exterior;
+    if(!this.detailed)this.sections.forEach((section,i)=>{const d=distance-4.3-i*9;section.position.copy(this.at(d));const dir=this.tangent(d);section.quaternion.setFromUnitVectors(new T.Vector3(0,0,-1),dir)});
+    this.tram.visible=this.exterior&&!this.detailed;
+    this.vehicle.root.visible=this.exterior&&this.detailed;
+    if(this.vehicle.root.visible)this.vehicle.pose(distance,d=>this.at(d),doors,remaining);
     const front=this.at(distance),dir=this.tangent(distance),heading=Math.atan2(dir.x,-dir.z);
-    if(this.exterior){const angle=heading+this.yaw;const target=this.at(distance-10).add(new T.Vector3(0,1.8,0));this.camera.position.copy(target).add(new T.Vector3(-Math.sin(angle)*this.zoom*Math.cos(this.pitch),Math.sin(this.pitch)*this.zoom+3,Math.cos(angle)*this.zoom*Math.cos(this.pitch)));this.camera.lookAt(target)}
+    if(this.exterior){const angle=heading+this.yaw;const target=this.at(distance-15.33).add(new T.Vector3(0,1.8,0));this.camera.position.copy(target).add(new T.Vector3(-Math.sin(angle)*this.zoom*Math.cos(this.pitch),Math.max(1.2,Math.sin(this.pitch)*this.zoom+2),Math.cos(angle)*this.zoom*Math.cos(this.pitch)));this.camera.lookAt(target)}
     else{this.camera.position.copy(front).addScaledVector(dir,-1).add(new T.Vector3(0,2.3,0));const angle=heading+this.yaw;this.camera.lookAt(this.camera.position.clone().add(new T.Vector3(Math.sin(angle)*Math.cos(this.pitch),Math.sin(-this.pitch),-Math.cos(angle)*Math.cos(this.pitch))))}
     this.renderer.render(this.scene,this.camera);
   }
