@@ -1,4 +1,6 @@
 import './style.css';
+import {TramAudio} from './audio';
+const sound=new TramAudio();
 import init, {TramSimulation} from './generated/trams_sim';
 import {World, type Pack} from './scene';
 import {simulationRoute, type SignalState} from './operations';
@@ -41,13 +43,17 @@ async function load(){
     el<HTMLButtonElement>('play').disabled=false;el('play').textContent='Take the controls';
   }catch(e){if(current!==request)return;ready=false;el('play').textContent='Unable to load';el('hint').textContent=String(e);console.error(e)}
 }
-function reset(){simulation.restart();handle=-4;emergency=false;command=0;reported=false;rejectedUntil=0;lastFeedbackTick=0;snapshot=JSON.parse(simulation.snapshot());result.close();update()}
+function reset(){sound.reset();simulation.restart();handle=-4;emergency=false;command=0;reported=false;rejectedUntil=0;lastFeedbackTick=0;snapshot=JSON.parse(simulation.snapshot());result.close();update()}
 function toggleCamera(){world.toggle();el('camera').textContent=world.exterior?'Cab · V':'Exterior · V';try{localStorage.setItem('trams-exterior',String(world.exterior))}catch{}}
-function pause(value=!paused,explanation?:string){paused=value;emergency=false;last=performance.now();el('pause').textContent=paused?'Resume':'Pause';if(!paused)pausedDialog.close();else if(explanation&&!pausedDialog.open){el('pause-reason').textContent=explanation;pausedDialog.showModal()}}
+function pause(value=!paused,explanation?:string){paused=value;if(paused)sound.silence();emergency=false;last=performance.now();el('pause').textContent=paused?'Resume':'Pause';if(!paused)pausedDialog.close();else if(explanation&&!pausedDialog.open){el('pause-reason').textContent=explanation;pausedDialog.showModal()}}
 function togglePause(){pause(!paused,'The service clock and signal countdown are paused.')}
 function setHandle(delta:number){handle=Math.max(-4,Math.min(4,handle+delta))}
 function update(){
   const s=snapshot.state,index=s.active_stop,stop=index===null?null:pack.stops[first+index],distance=stop?stop.distance_m-s.distance_m:0;
+  if(!paused&&sound.enabled){
+    const bend=world.tangent(s.distance_m-5).angleTo(world.tangent(s.distance_m+5));
+    sound.update(s.speed_mps,handle/4,bend,s.doors,index??-1,stop?.name??'',world.exterior);
+  }
   el('speed').textContent=String(Math.round(s.speed_mps*3.6));el('clock').textContent=time(s.clock_s);
   el('stop-label').textContent=stop&&Math.abs(distance)<7.5?'PLATFORM · RIGHT DOORS':'NEXT STOP';
   el('stop').textContent=stop?.name??'End of the line';el('distance').textContent=stop?`${Math.round(distance)} m · scheduled ${time(stop.arrival_s).slice(0,5)}`:pack.title;
@@ -73,6 +79,14 @@ function drawMap(){
   pack.stops.slice(first).forEach(s=>{const p=world.at(s.distance_m);ctx.fillStyle='#efd34f';ctx.beginPath();ctx.arc(x(p.x),y(-p.z),4,0,Math.PI*2);ctx.fill()});
   const p=world.at(snapshot.state.distance_m);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x(p.x),y(-p.z),6,0,Math.PI*2);ctx.fill();
 }
+el('sound').onclick=()=>{
+  const button=el<HTMLButtonElement>('sound');
+  try{
+    const enabled=sound.toggle();
+    button.textContent=enabled?'Sound on':'Sound off';
+    button.setAttribute('aria-pressed',String(enabled));
+  }catch{button.textContent='Audio unavailable';button.disabled=true}
+};
 el('play').onclick=()=>{if(ready){start.close();pause(false)}};
 el('direction').onchange=()=>load();el('mode').onchange=selectRun;
 chapter.onchange=selectRun;

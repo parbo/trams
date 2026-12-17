@@ -1,0 +1,108 @@
+// Mechanical effects from filtered noise and speed-dependent motor vibration.
+export class TramAudio {
+  private ctx?: AudioContext;
+  private master!: GainNode;
+  private motor!: OscillatorNode;
+  private traction!: GainNode;
+  private roll!: GainNode;
+  private flange!: GainNode;
+  private air!: GainNode;
+  private city!: GainNode;
+  private previous='closed';
+  private stop=-1;
+  enabled=false;
+
+  private setup(){
+    const c=this.ctx=new AudioContext();
+    this.master=c.createGain();
+    this.master.gain.value=0;
+    this.master.connect(c.destination);
+    const layer=(node:AudioNode)=>{
+      const gain=c.createGain();
+      gain.gain.value=0;
+      node.connect(gain).connect(this.master);
+      return gain;
+    };
+    this.motor=c.createOscillator();
+    this.motor.type='triangle';
+    this.traction=layer(this.motor);
+    this.motor.start();
+    const noise=c.createBuffer(1,c.sampleRate*4,c.sampleRate);
+    const samples=noise.getChannelData(0);
+    for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+    const filtered=(hz:number,q:number)=>{
+      const source=c.createBufferSource(),filter=c.createBiquadFilter();
+      source.buffer=noise;
+      source.loop=true;
+      filter.type='bandpass';
+      filter.frequency.value=hz;
+      filter.Q.value=q;
+      source.connect(filter);
+      source.start(0,Math.random()*3);
+      return layer(filter);
+    };
+    this.roll=filtered(230,1.3);
+    this.flange=filtered(2100,38);
+    this.city=filtered(420,.45);
+    this.air=filtered(3600,.8);
+  }
+
+  toggle(){
+    if(!this.ctx)this.setup();
+    if(this.enabled)this.silence();
+    else {
+      this.stop=-1;
+      void this.ctx!.resume();
+    }
+    this.enabled=!this.enabled;
+    return this.enabled;
+  }
+
+  silence(){
+    if(this.ctx)this.master.gain.setTargetAtTime(0,this.ctx.currentTime,.015);
+    if(this.enabled&&this.stop>=0&&'speechSynthesis' in window)window.speechSynthesis.cancel();
+  }
+
+  reset(){
+    this.silence();
+    this.previous='closed';
+    this.stop=-1;
+  }
+
+  update(speed:number,power:number,bend:number,doors:string,index:number,name:string,outside:boolean){
+    const c=this.ctx;
+    if(!this.enabled||!c)return;
+    const now=c.currentTime;
+    const level=(node:GainNode,value:number)=>node.gain.setTargetAtTime(value,now,.055);
+    level(this.master,outside?.55:.38);
+    const moving=Math.min(1,speed/12);
+    this.motor.frequency.setTargetAtTime(38+speed*12,now,.07);
+    level(this.traction,Math.min(1,speed)*(.018+.07*Math.max(0,power)));
+    level(this.roll,.34*moving);
+    level(this.flange,Math.min(1,bend*4)*moving*.22);
+    level(this.city,outside?.05:.022);
+    level(this.air,doors==='closing'||doors==='opening'?.16:0);
+    if(doors==='closing'&&this.previous!=='closing'){
+      // Single warning buzzer at the start of door travel.
+      const buzzer=c.createOscillator(),gain=c.createGain();
+      buzzer.frequency.value=865;
+      gain.gain.setValueAtTime(.065,now);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+.45);
+      buzzer.connect(gain).connect(this.master);
+      buzzer.start(now);
+      buzzer.stop(now+.46);
+    }
+    this.previous=doors;
+    if(index!==this.stop&&name&&'speechSynthesis' in window){
+      const voice=window.speechSynthesis.getVoices().find(v=>v.localService&&/^sv(-|$)/i.test(v.lang));
+      if(voice){
+        const announcement=new SpeechSynthesisUtterance((this.stop<0?'Hållplats. ':'Nästa hållplats. ')+name);
+        announcement.lang=voice.lang;
+        announcement.voice=voice;
+        announcement.volume=.55;
+        window.speechSynthesis.speak(announcement);
+        this.stop=index;
+      }
+    }
+  }
+}
