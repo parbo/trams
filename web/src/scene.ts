@@ -28,7 +28,7 @@ export class World {
     const sun=new T.DirectionalLight('#fff0ce',2.2);sun.position.set(-300,700,400);this.scene.add(sun);
     this.scene.add(this.route,this.scenery,this.tram);
     const ground=new T.Mesh(new T.PlaneGeometry(9000,9000),new T.MeshStandardMaterial({color:'#899b85',roughness:1}));
-    ground.rotation.x=-Math.PI/2;ground.position.y=-.3;this.scene.add(ground);
+    ground.rotation.x=-Math.PI/2;ground.position.y=-5;this.scene.add(ground);
     for(let i=0;i<3;i++){
       const section=new T.Group();
       this.box(section,2.55,2.8,8.5,0,1.75,0,'#e5e9dd');
@@ -97,7 +97,16 @@ export class World {
     this.box(this.route,.15,3,.15,signalPos.x,signalPos.y+1.5,signalPos.z,'#344a51');
     this.lamp=new T.Mesh(new T.SphereGeometry(.3,12,8),new T.MeshBasicMaterial({color:'#e95141'}));this.lamp.position.copy(signalPos).y+=3;this.route.add(this.lamp);
     // An original, deliberately simplified lift-bridge silhouette, positioned at the mapped rail crest.
-    const crest=pack.path.reduce((a,b)=>a.z>b.z?a:b),centre=crest.distance_m;
+    const banks=pack.stops.filter(s=>['Frihamnen','Nils Ericsonsplatsen'].includes(s.name));
+    const crossing=pack.path.filter(p=>p.distance_m>=banks[0].distance_m&&p.distance_m<=banks[1].distance_m);
+    const centre=crossing.reduce((a,b)=>a.z>b.z?a:b).distance_m;
+    if(direction.endsWith('-full')){
+      // Approximate embankments outside the crossing, leaving the river channel open.
+      for(const outer of [points.filter((_,i)=>pack.path[i].distance_m<banks[0].distance_m),
+                          points.filter((_,i)=>pack.path[i].distance_m>banks[1].distance_m)]){
+        this.ribbon(outer.map(p=>p.clone().add(new T.Vector3(0,-.55,0))),60,'#849b77',this.route);
+      }
+    }
     const bridgePoints=pack.path.filter(p=>Math.abs(p.distance_m-centre)<180).map(p=>new T.Vector3(p.x,p.z-.45,-p.y));
     this.ribbon(bridgePoints,28,'#a5b1b1',this.route);
     for(const d of [centre-42,centre+42]){const p=this.at(d),right=this.tangent(d).cross(up).normalize();for(const side of [-1,1]){const q=p.clone().addScaledVector(right,side*13);this.box(this.route,3,36,3,q.x,q.y+17,q.z,'#e2e8e4')}}
@@ -108,6 +117,13 @@ export class World {
   private ground(x:number,y:number){
     const samples=this.pack.ground_reference?.samples??[];let best=Infinity,z=1.5;
     for(const p of samples){const d=(p.x-x)**2+(p.y-y)**2;if(d<best&&p.ground_z_m!==null){best=d;z=p.ground_z_m}}
+    if(best>150*150){
+      let nearest=Infinity;
+      for(const p of this.pack.path){
+        const d=(p.x-x)**2+(p.y-y)**2;
+        if(d<nearest){nearest=d;z=p.z-.12}
+      }
+    }
     return z;
   }
   private shelter(ring:number[][],shape:T.Shape){
@@ -159,6 +175,10 @@ export class World {
         const shape=new T.Shape(outer.map(p=>new T.Vector2(p[0],p[1])));
         for(const hole of rings)if(hole!==outer&&this.contains(outer,hole[0])&&!outers.includes(hole))shape.holes.push(new T.Path(hole.map(p=>new T.Vector2(p[0],p[1]))));
         const [x,y]=outer[0],z=f.kind==='water'?0:this.ground(x,y)-.25;
+        // A flat lawn at one corner's elevation can float across a cutting.
+        // Leave unmeasured grass to the terrain surface in the outer districts.
+        if(f.kind==='green' && this.direction.endsWith('-full') &&
+          !this.pack.ground_reference.samples.some(sample=>Math.hypot(sample.x-x,sample.y-y)<150))continue;
         const hash=[...f.id].reduce((a,c)=>a+c.charCodeAt(0),0);
         if(f.tags.amenity==='shelter'&&f.tags.shelter_type==='public_transport'){
           group.add(this.shelter(outer,shape));

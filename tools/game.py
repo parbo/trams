@@ -13,6 +13,30 @@ from route_tools.build import build
 def run(command, cwd=ROOT):
     subprocess.run([str(x) for x in command], cwd=cwd, check=True)
 
+def pack_scenery(out, dest):
+    # Store every footprint once. Expand each tile's loading bounds to include
+    # every feature assigned to it, including water crossing tile boundaries.
+    index = json.loads((out/'scenery/index.json').read_text(encoding='utf-8'))
+    seen, chunks = set(), []
+    (dest/'scenery').mkdir(exist_ok=True)
+    for tile in index['chunks']:
+        features = []
+        bounds = tile['bounds'].copy()
+        for feature in json.loads((out/tile['url']).read_text(encoding='utf-8'))['features']:
+            if feature['id'] in seen:
+                continue
+            seen.add(feature['id'])
+            for i, value in enumerate(feature['bounds']):
+                bounds[i] = (min if i<2 else max)(bounds[i],value)
+            features.append(feature)
+        if features:
+            chunks.append(dict(id=tile['id'],url=tile['url'],bounds=bounds))
+            (dest/tile['url']).write_text(json.dumps({'features':features},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+    if len(seen)!=index['feature_count']:
+        raise ValueError('Scenery feature count changed during packing')
+    (dest/'scenery/index.json').write_text(json.dumps(dict(chunks=chunks,attribution=index['attribution'],license=index['license'])),encoding='utf-8')
+
+
 def prepare():
     model = ROOT / 'web/public/models/line2.glb'
     script = ROOT / 'tools/model_tram.py'
@@ -22,20 +46,33 @@ def prepare():
         else:
             print('Blender unavailable. Using the existing model or a simplified tram.')
     data = ROOT / 'data/line2'
-    for direction in ('outbound', 'inbound'):
+    for direction in ('outbound', 'inbound', 'outbound-full', 'inbound-full'):
+        full = direction.endswith('-full')
+        osm = 'line2-20261217.osm.gz' if full else 'corridor-20261216-v2.osm.gz'
         out = ROOT / 'build/game' / direction
-        pack = build(data / (direction+'.json'), data/'snapshots/selected-trips-20261216.gtfs.zip', data/'snapshots/corridor-20261216-v2.osm.gz', out)
+        pack = build(data / (direction+'.json'), data/'snapshots/selected-trips-20261216.gtfs.zip', data/'snapshots'/osm, out)
         if not pack['ready_for_scene']:
             raise ValueError('Route review has unresolved blockers: '+direction)
         dest = ROOT / 'web/public/routes' / direction
         dest.mkdir(parents=True, exist_ok=True)
-        runtime = {k:pack[k] for k in ('id','title','trip','service_date','length_m','stops','path','approximations','ground_reference')}
+        runtime = {k:pack[k] for k in ('id','title','trip','service_date','length_m','stops','path','approximations')}
         nodes = {p['id']:p for p in pack['source_path']}
-        runtime['ground_reference'] = {'samples':[
+        if full:
+            short = json.loads((dest.parent/direction.removesuffix('-full')/'route.json').read_text(encoding='utf-8'))
+            source = short['projection']
+            dx = source['origin_easting']-pack['projection']['origin_easting']
+            dy = source['origin_northing']-pack['projection']['origin_northing']
+            runtime['ground_reference'] = {'samples':[dict(x=s['x']+dx,y=s['y']+dy,ground_z_m=s['ground_z_m']) for s in short['ground_reference']['samples']]}
+        else:
+            runtime['ground_reference'] = {'samples':[
             {**sample,'x':nodes[sample['node_id']]['x'],'y':nodes[sample['node_id']]['y']}
             for sample in pack['ground_reference']['samples']]}
+        runtime['projection']=pack['projection']
         (dest/'route.json').write_text(json.dumps(runtime, ensure_ascii=False, separators=(',',':')),encoding='utf-8',newline='\n')
-        shutil.copytree(out/'scenery', dest/'scenery', dirs_exist_ok=True)
+        if full:
+            pack_scenery(out,dest)
+        else:
+            shutil.copytree(out/'scenery', dest/'scenery', dirs_exist_ok=True)
     for name in ('NOTICE.md',):
         source = data / name
         if not source.exists(): source = ROOT / name

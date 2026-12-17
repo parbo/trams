@@ -4,17 +4,19 @@ import assert from 'node:assert/strict';
 import {initSync,TramSimulation} from '../src/generated/trams_sim.js';
 import {simulationRoute} from '../src/operations.ts';
 initSync({module:readFileSync(new URL('../src/generated/trams_sim_bg.wasm',import.meta.url))});
-for(const direction of ['outbound','inbound']){
+for(const direction of ['outbound','inbound','outbound-full','inbound-full']){
   const p=JSON.parse(readFileSync(new URL(`../public/routes/${direction}/route.json`,import.meta.url),'utf8'));
-  for(let first=0;first<p.stops.length-1;first++){
+  const full=direction.endsWith('-full');
+  assert.equal(p.stops.length,full?27:5);
+  for(const first of (full?[0,10,24]:[0,1,2,3])){
   const route=simulationRoute(p,first);
   for(const free of [false,true]){
     const sim=new TramSimulation(JSON.stringify(route),free);
     const initial=JSON.parse(sim.snapshot());
     assert.equal(initial.state.clock_s,p.stops[first].arrival_s);
-    assert.equal(initial.signals[0].red,first<2);
+    assert.equal(initial.signals[0].red,first<p.stops.findIndex(s=>s.name==='Brunnsparken'));
     let snap;
-    for(let ticks=0;ticks<90000;ticks++){
+    for(let ticks=0;ticks<250000;ticks++){
       snap=JSON.parse(sim.snapshot());const s=snap.state;if(s.finished)break;
       const stop=route.stops[s.active_stop];let target=stop.distance_m;
       const signal=snap.signals[0];if(signal.red&&signal.distance_m>=s.distance_m-.1)target=Math.min(target,signal.distance_m-1);
