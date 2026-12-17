@@ -2,7 +2,7 @@
 
 A Göteborg tram-driving game. [Try the early version](https://goteborg-line-two-trams.par-bohrarper.chatgpt.site).
 
-The playable corridor covers **Grönsakstorget ↔ Frihamnen**, with five stops in either direction, real pinned route data, a Rust/Wasm driving model and simplified scenery. The full route, finished tram models, detailed landmarks and audio tuning remain in development. See the [development plan](DEVELOPMENT_PLAN.md) and [current status](docs/PROGRESS.md).
+Drive **Axel Dahlströms Torg ↔ Väderilsgatan** with 27 stops in each direction, or select the five-stop Grönsakstorget ↔ Frihamnen crossing. The full route uses mapped tracks, a pinned weekday timetable and an interpolated city rail profile. Scenery is sparse outside the central crossing. See the [development plan](DEVELOPMENT_PLAN.md) and [current status](docs/PROGRESS.md).
 
 Choose **Start at** to begin at any platform before the last stop. The clock starts at the selected arrival time. Press Escape and choose **Choose another run** to change direction or starting point. On the approach to Brunnsparken, move within 80 m of the signal to start its ten-second countdown.
 

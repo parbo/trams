@@ -1,6 +1,6 @@
 # Development status
 
-The early playable corridor is [published on ChatGPT Sites](https://goteborg-line-two-trams.par-bohrarper.chatgpt.site). Site ID: `appgprj_6b22da5a96a48191aa8588abde7bc3ac`. The overall development goal remains active; finished art, audio, browser/performance coverage and full-length routes remain outstanding.
+The early playable corridor is [published on ChatGPT Sites](https://goteborg-line-two-trams.par-bohrarper.chatgpt.site). Site ID: `appgprj_6b22da5a96a48191aa8588abde7bc3ac`. The overall development goal remains active; finished art, audio, browser/performance coverage and scheduled traffic remain outstanding.
 
 | Requirement | Current evidence | Remaining work |
 | --- | --- | --- |
@@ -12,9 +12,9 @@ The early playable corridor is [published on ChatGPT Sites](https://goteborg-lin
 | Cab, camera and guidance | Cab/exterior switch, drag look-around in both views, exterior zoom, map, help, pause and keyboard/button controls | Detailed original cab/tram and improved tutorial presentation |
 | Browser verification | Local browser smoke: boarding, door closure, departure under power, cab/exterior switching, drag in both views and pause; deployed Site publication succeeded | Full hosted playthrough and real Chromium/Firefox/Safari hardware coverage |
 | Art, sound and performance | Original Blender/glTF exterior with five animated door pairs, destination displays and articulated bodies, mapped transit shelters, OSM footprint massing, source heights where present and estimated heights elsewhere; simplified bridge | Recognizable landmarks, detailed cab, audio tuning and reference-laptop profiling; no 60 FPS claim |
-| Full Line 2 | Full selected schedules pinned; only this corridor is drivable | Both full routes, scheduled AI trams and end-to-end testing |
+| Full Line 2 | Both 27-stop trips pass strict builds and scheduled/free-drive Wasm runs. Both terminal starts checked in the local browser | Scheduled AI trams, outer scenery and full browser runs |
 
-Validation: 54 Python tests; eleven Rust tests; Rust formatting and Clippy with warnings denied; production TypeScript/Vite build; actual Wasm smoke runs complete all five stops in both directions, scheduled and free drive, without missed stops or signal interventions. A separate actual-Wasm signal check verifies early red arrival, a paused countdown, release at 1 FPS and departure after green. Browser checks establish the basic interaction loop, not complete route playthrough or cross-browser performance.
+Validation: 55 Python tests; eleven Rust tests; Rust formatting and Clippy with warnings denied; production TypeScript/Vite build; actual Wasm smoke runs complete all five stops in both directions, scheduled and free drive, without missed stops or signal interventions. A separate actual-Wasm signal check verifies early red arrival, a paused countdown, release at 1 FPS and departure after green. Browser checks establish the basic interaction loop, not complete route playthrough or cross-browser performance.
 
 After a user reported a red signal that appeared not to clear, a fast-arrival test found a 95-second wait in the original fixed timetable-based script. The tutorial now uses a ten-second approach hold. The HUD countdown and rendered aspect come from the simulation snapshot; slow frames retain normal service-time progress down to 1 FPS, and losing focus shows an explicit pause dialog. The exact conditions of the user's original Firefox run were not captured, so this is not a claim to have reproduced that entire incident. Door commands are also queued until the next fixed tick, with persistent command feedback.
 
@@ -25,3 +25,10 @@ The initial local preview timed out while running inside the restricted sandbox.
 The browser now offers four chapter starts per direction. The Wasm check completed all 16 combinations of chapter, direction and mode. Local browser checks covered starting at Nils Ericsonsplatsen and switching to inbound Brunnsparken via pause. Audio is optional. The sound toggle, boarding, pause and resume were exercised without console errors. Listening tests and Swedish voice availability remain unverified.
 
 The plan was pushed as `b909fc3`. Implementation uses small, focused commits on `codex/line2-foundation`. [Building sources](BUILDING_SOURCES.md) and [tram asset candidates](TRAM_SOURCES.md) remain research inputs; no third-party tram mesh has been shipped.
+
+
+## Full route preview
+
+Both directions use `snapshots/line2-20261217.osm.gz` and the existing selected trips ZIP. Use the same build command as the corridor with `outbound-full.json` or `inbound-full.json` and the new map. The original city comparisons remain in the compressed review files. See the [map notice](../data/line2/NOTICE.md) for missing heights, crossings and platform conflicts. The reviews distinguish measured source coordinates from gameplay approximations.
+
+The Wasm smoke driver serves every remaining stop from indices 0, 10 and 24 in both modes and directions on the long runs. In the browser, both terminal menus, clocks, maps and initial boarding were checked. Full-length visual and timetable playthroughs remain open. The outer districts use simplified embankments and have partial footprint coverage. The signal is located relative to Brunnsparken and the bridge relative to the river approaches, independent of route length.
