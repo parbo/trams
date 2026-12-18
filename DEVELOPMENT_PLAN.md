@@ -49,7 +49,7 @@ Make the reaction visible from the cab. Someone about to step onto the rails loo
 
 1. Stop before the switch, secure the tram and inspect the indicated route.
 2. Take the portable switch lever from its holder **inside the tram**. Show the empty holder and the lever in the driver's hand.
-3. Exit the cab and walk to the switch carrying the lever. Keep the driver's walking view separate from the exterior orbit camera.
+3. Exit the cab and walk to the switch carrying the lever. From exterior view, follow the driver in third person. Allow V to change between first and third person on foot. Keep the driver's orbit and zoom separate from the tram's camera.
 4. Insert the carried lever, move the blades to the correct branch and verify that the indicator lights now show the intended direction. Remove the lever and carry it back to the tram.
 5. Re-enter the cab, return the lever to its holder and resume when the route is clear.
 
