@@ -140,7 +140,7 @@ def traffic(data):
 def prepare():
     model = ROOT / 'web/public/models/line2.glb'
     script = ROOT / 'tools/model_tram.py'
-    if not model.exists() or model.stat().st_mtime < script.stat().st_mtime:
+    if not model.exists() or model.stat().st_mtime < max(script.stat().st_mtime, (ROOT/'tools/model_parts.py').stat().st_mtime):
         if shutil.which('blender'):
             run(['blender','--background','--factory-startup','--python-exit-code','1','--python',script])
         else:
