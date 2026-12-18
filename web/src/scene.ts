@@ -1,10 +1,12 @@
 import {Streetscape} from './streetscape';
+import {Walkers} from './walkers';
+import {Crossing} from './crossing';
 import {nearby,position,type Timetable} from './traffic';
 import * as T from 'three';
 import {Vehicle} from './vehicle';
 import {scriptedSignal, type SignalState} from './operations';
 
-export type Point = {x:number;y:number;z:number;distance_m:number;grade:number};
+export type Point = {x:number;y:number;z:number;distance_m:number;grade:number;tags?:Record<string,string>};
 export type Stop = {stop_id:string;name:string;distance_m:number;side:string;arrival_s:number;departure_s:number;timepoint:string};
 export type Pack = {title:string;trip:{trip_headsign:string};length_m:number;path:Point[];stops:Stop[];ground_reference:{samples:{x:number;y:number;ground_z_m:number}[]}};
 type Feature = {id:string;kind:string;geometry:string;coordinates:number[][]|number[][][];height_m:number|null;tags:Record<string,string>};
@@ -15,6 +17,8 @@ export class World {
   route=new T.Group(); scenery=new T.Group(); tram=new T.Group(); sections:T.Group[]=[];
   pack!:Pack; direction='outbound'; exterior=false; yaw=0; pitch=.12; zoom=34;
   private surfaces=new Streetscape();
+  private walkers=new Walkers(this.scene);
+  crossing!:Crossing;
   private timetable?:Timetable;
   private fleet:{tram:Vehicle;ready:boolean;id:string}[]=[];
   private vehicle=new Vehicle();
@@ -222,6 +226,7 @@ export class World {
   }
   toggle(){this.exterior=!this.exterior;this.yaw=0;this.pitch=this.exterior?.27:.06;this.yaw=this.exterior?-.82:0;document.body.classList.toggle('exterior',this.exterior)}
   render(distance:number,dt:number,signals:SignalState[],doors:string,remaining:number,clock:number){
+    this.walkers.render(this,distance,clock,this.crossing);
     this.surfaces.water.uniforms.seconds.value=clock;
     if(!this.pack)return;this.distance=distance;this.timer+=dt;if(this.timer>1){this.timer=0;this.stream()}
     if(this.lamp)(this.lamp.material as T.MeshBasicMaterial).color.set(signals[0]?.red?'#ee4935':'#49df8a');

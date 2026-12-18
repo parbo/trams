@@ -1,4 +1,5 @@
 import './style.css';
+import {Crossing} from './crossing';
 import {TramAudio} from './audio';
 const sound=new TramAudio();
 import init, {TramSimulation} from './generated/trams_sim';
@@ -47,6 +48,7 @@ async function load(){
 const bell=el<HTMLButtonElement>('bell');
 function ring(held:boolean){
   sound.bell(held);
+  if(held)updateCrossing();
   bell.setAttribute('aria-pressed',String(held));
   bell.textContent=held?'Ringing':'Bell · B';
 }
@@ -57,7 +59,13 @@ bell.onpointerdown=e=>{
 };
 bell.onlostpointercapture=bell.onpointercancel=bell.onpointerup=()=>ring(false);
 bell.oncontextmenu=e=>e.preventDefault();
-function reset(){ring(false);sound.reset();simulation.restart();handle=-4;emergency=false;command=0;reported=false;rejectedUntil=0;lastFeedbackTick=0;snapshot=JSON.parse(simulation.snapshot());result.close();update()}
+function updateCrossing(){
+  const s=snapshot.state,c=world.crossing;
+  c.update(s.clock_s,s.distance_m,s.speed_mps,sound.ringing);
+  simulation.set_obstruction(c.limit);
+  if(c.limit!==undefined&&c.limit-s.distance_m<.1)handle=-4;
+}
+function reset(){world.crossing=new Crossing(pack);ring(false);sound.reset();simulation.restart();handle=-4;emergency=false;command=0;reported=false;rejectedUntil=0;lastFeedbackTick=0;snapshot=JSON.parse(simulation.snapshot());result.close();update()}
 function toggleCamera(){world.toggle();el('camera').textContent=world.exterior?'Cab · V':'Exterior · V';try{localStorage.setItem('trams-exterior',String(world.exterior))}catch{}}
 function pause(value=!paused,explanation?:string){paused=value;if(paused){ring(false);sound.silence()}emergency=false;last=performance.now();el('pause').textContent=paused?'Resume':'Pause';if(!paused)pausedDialog.close();else if(explanation&&!pausedDialog.open){el('pause-reason').textContent=explanation;pausedDialog.showModal()}}
 function togglePause(){pause(!paused,'The service clock and signal countdown are paused.')}
@@ -80,6 +88,12 @@ function update(){
   el('signal-status').textContent=signal.red?`Signal red · ${countdown}`:'Signal green';
   let hint=paused?'Paused · press Resume to continue':signalNearby&&!signal.red&&s.speed_mps<.05&&Math.abs(redDistance)<10?'Signal green · tap W to release the brake and apply power':s.signal_wait!==null?`Red signal · ${countdown} · hold the brake`:signal.red&&redDistance>0&&redDistance<150?`Red signal in ${Math.round(redDistance)} m · ${countdown} · brake to a stop`:s.doors==='opening'?'Opening right doors':s.doors==='open'?s.dwell_remaining_s>0?'Passengers boarding…':'Boarding complete · C closes the doors':s.doors==='closing'?'Doors closing · traction interlocked':stop&&Math.abs(distance)<7.5&&s.speed_mps<.05?'E opens the right doors · hold the brake while boarding':stop&&distance<120?`Brake gently for ${stop.name} · aim for the yellow marker`:'W power · S brake · A coast · V camera · drag to look around';
   if(s.door_command_tick!==lastFeedbackTick){lastFeedbackTick=s.door_command_tick;rejectedUntil=0;if(s.last_rejection){rejected={moving:'Stop before opening doors',no_platform:'Stop within 7.5 m of the platform marker',wrong_side:'The platform is on the right · use E',dwell_incomplete:'Passengers are still boarding'}[s.last_rejection]??s.last_rejection;rejectedUntil=performance.now()+2400}}
+  const crossing=world.crossing;
+  if(!paused&&crossing.limit!==undefined&&s.doors==='closed'){
+    const warning=crossing.warned?'Wait for the pedestrian to clear the rails':'Hold B to warn the pedestrian in orange';
+    hint=stop&&stop.name==='Brunnsparken'&&Math.abs(distance)<7.5&&s.speed_mps<.05?
+      'E opens the doors · '+warning:'Brake and yield · '+warning;
+  }
   if(performance.now()<rejectedUntil)hint=rejected;
   el('hint').textContent=hint;
   if(s.finished&&!reported){reported=true;pause(true);el('report').textContent=snapshot.report?`${snapshot.report.served} of ${pack.stops.length-first} stops served. ${snapshot.report.missed} missed. Score: ${snapshot.report.points}. Total stopping error: ${snapshot.report.total_stopping_error_m.toFixed(1)} m. Timing-point error: ${Math.round(snapshot.report.punctuality_error_s)} s. Braking comfort penalty: ${(2*snapshot.report.braking_comfort_cost).toFixed(1)} points. Signal interventions: ${snapshot.report.signal_interventions}.`:'Free drive complete. Thank you for taking Line 2 across Göteborg.';result.showModal()}
@@ -136,5 +150,5 @@ addEventListener('blur',inactive);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)inactive()});
 help.addEventListener('cancel',()=>pause(false));
 let last=performance.now(),hudTimer=0;
-function frame(now:number){const dt=Math.max(0,Math.min(1,(now-last)/1000));last=now;if(simulation&&ready){if(!paused){simulation.advance(dt,Math.max(0,handle)/4,Math.max(0,-handle)/4,emergency,command);command=0;snapshot=JSON.parse(simulation.snapshot())}world.render(snapshot.state.distance_m,dt,snapshot.signals,snapshot.state.doors,snapshot.state.door_remaining_s,snapshot.state.clock_s);hudTimer+=dt;if(hudTimer>.1){update();hudTimer=0}}requestAnimationFrame(frame)}
+function frame(now:number){const dt=Math.max(0,Math.min(1,(now-last)/1000));last=now;if(simulation&&ready){if(!paused){updateCrossing();simulation.advance(dt,Math.max(0,handle)/4,Math.max(0,-handle)/4,emergency,command);command=0;snapshot=JSON.parse(simulation.snapshot())}world.render(snapshot.state.distance_m,dt,snapshot.signals,snapshot.state.doors,snapshot.state.door_remaining_s,snapshot.state.clock_s);hudTimer+=dt;if(hudTimer>.1){update();hudTimer=0}}requestAnimationFrame(frame)}
 try{world=new World(el<HTMLCanvasElement>('world'));await init();try{if(localStorage.getItem('trams-exterior')==='true')toggleCamera()}catch{}await load();requestAnimationFrame(frame)}catch(e){el('play').textContent='WebGL 2 is required';el('hint').textContent=String(e);console.error(e)}
