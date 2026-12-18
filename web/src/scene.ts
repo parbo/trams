@@ -1,3 +1,4 @@
+import {Streetscape} from './streetscape';
 import * as T from 'three';
 import {Vehicle} from './vehicle';
 import {scriptedSignal, type SignalState} from './operations';
@@ -12,6 +13,7 @@ export class World {
   renderer:T.WebGLRenderer; scene=new T.Scene(); camera=new T.PerspectiveCamera(65,1,.15,2200);
   route=new T.Group(); scenery=new T.Group(); tram=new T.Group(); sections:T.Group[]=[];
   pack!:Pack; direction='outbound'; exterior=false; yaw=0; pitch=.12; zoom=34;
+  private surfaces=new Streetscape();
   private vehicle=new Vehicle();
   private detailed=false;
   private distance=0; private generation=0; private timer=0;
@@ -56,7 +58,7 @@ export class World {
   }
   resize(){this.camera.aspect=innerWidth/innerHeight;this.camera.updateProjectionMatrix();this.renderer.setSize(innerWidth,innerHeight)}
   box(group:T.Group,w:number,h:number,l:number,x:number,y:number,z:number,color:string){const m=new T.Mesh(new T.BoxGeometry(w,h,l),new T.MeshStandardMaterial({color,roughness:.85}));m.position.set(x,y,z);group.add(m);return m}
-  dispose(object:T.Object3D){object.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.Line){o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach((m:T.Material)=>{if(m instanceof T.MeshBasicMaterial)m.map?.dispose();m.dispose()})}});object.removeFromParent()}
+  dispose(object:T.Object3D){object.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.Line){o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach((m:T.Material)=>{if(this.surfaces.owns(m))return;if(m instanceof T.MeshBasicMaterial)m.map?.dispose();m.dispose()})}});object.removeFromParent()}
   at(distance:number):T.Vector3 {
     const a=this.pack.path;const d=Math.max(0,Math.min(this.pack.length_m,distance));let lo=0,hi=a.length-1;
     while(lo+1<hi){const mid=(lo+hi)>>1;if(a[mid].distance_m<=d)lo=mid;else hi=mid}
@@ -184,11 +186,11 @@ export class World {
           group.add(this.shelter(outer,shape));
         }else if(f.kind==='building'){
           const height=f.height_m??(Number(f.tags['building:levels'])*3.2||10+hash%5*3);
-          const g=new T.ExtrudeGeometry(shape,{depth:Math.max(3,Math.min(100,height)),bevelEnabled:false});g.rotateX(-Math.PI/2);
-          const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color:['#c7b5a1','#b5b4ac','#d4c7b2','#aa9e90','#c1b6ad'][hash%5],roughness:1}));mesh.position.y=z;group.add(mesh);
-          const edges=new T.LineSegments(new T.EdgesGeometry(g,35),new T.LineBasicMaterial({color:'#62747a',transparent:true,opacity:.3}));edges.position.y=z;group.add(edges);
+          const mesh=this.surfaces.building(shape,Math.max(3,Math.min(100,height)),hash);
+          mesh.position.y=z;
+          group.add(mesh);
         }else{
-          const g=new T.ShapeGeometry(shape);g.rotateX(-Math.PI/2);const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color:f.kind==='water'?'#5c94a7':f.kind==='green'?'#6e966d':'#b8bbb0',roughness:f.kind==='water'?.35:1,side:T.DoubleSide}));mesh.position.y=z;group.add(mesh);
+          const g=new T.ShapeGeometry(shape);g.rotateX(-Math.PI/2);const mesh=new T.Mesh(g,f.kind==='water'?this.surfaces.water:new T.MeshStandardMaterial({color:f.kind==='green'?'#6e966d':'#b8bbb0',side:T.DoubleSide}));mesh.position.y=z;group.add(mesh);
         }
       }
     }
@@ -208,7 +210,8 @@ export class World {
     }
   }
   toggle(){this.exterior=!this.exterior;this.yaw=0;this.pitch=this.exterior?.27:.06;this.yaw=this.exterior?-.82:0;document.body.classList.toggle('exterior',this.exterior)}
-  render(distance:number,dt:number,signals:SignalState[],doors:string,remaining:number){
+  render(distance:number,dt:number,signals:SignalState[],doors:string,remaining:number,clock:number){
+    this.surfaces.water.uniforms.seconds.value=clock;
     if(!this.pack)return;this.distance=distance;this.timer+=dt;if(this.timer>1){this.timer=0;this.stream()}
     if(this.lamp)(this.lamp.material as T.MeshBasicMaterial).color.set(signals[0]?.red?'#ee4935':'#49df8a');
     if(!this.detailed)this.sections.forEach((section,i)=>{const d=distance-4.3-i*9;section.position.copy(this.at(d));const dir=this.tangent(d);section.quaternion.setFromUnitVectors(new T.Vector3(0,0,-1),dir)});
