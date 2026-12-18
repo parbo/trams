@@ -44,9 +44,22 @@ async function load(){
     el<HTMLButtonElement>('play').disabled=false;el('play').textContent='Take the controls';
   }catch(e){if(current!==request)return;ready=false;el('play').textContent='Unable to load';el('hint').textContent=String(e);console.error(e)}
 }
-function reset(){sound.reset();simulation.restart();handle=-4;emergency=false;command=0;reported=false;rejectedUntil=0;lastFeedbackTick=0;snapshot=JSON.parse(simulation.snapshot());result.close();update()}
+const bell=el<HTMLButtonElement>('bell');
+function ring(held:boolean){
+  sound.bell(held);
+  bell.setAttribute('aria-pressed',String(held));
+  bell.textContent=held?'Ringing':'Bell · B';
+}
+bell.onpointerdown=e=>{
+  if(e.button!==0||paused)return;
+  bell.setPointerCapture(e.pointerId);
+  ring(true);
+};
+bell.onlostpointercapture=bell.onpointercancel=bell.onpointerup=()=>ring(false);
+bell.oncontextmenu=e=>e.preventDefault();
+function reset(){ring(false);sound.reset();simulation.restart();handle=-4;emergency=false;command=0;reported=false;rejectedUntil=0;lastFeedbackTick=0;snapshot=JSON.parse(simulation.snapshot());result.close();update()}
 function toggleCamera(){world.toggle();el('camera').textContent=world.exterior?'Cab · V':'Exterior · V';try{localStorage.setItem('trams-exterior',String(world.exterior))}catch{}}
-function pause(value=!paused,explanation?:string){paused=value;if(paused)sound.silence();emergency=false;last=performance.now();el('pause').textContent=paused?'Resume':'Pause';if(!paused)pausedDialog.close();else if(explanation&&!pausedDialog.open){el('pause-reason').textContent=explanation;pausedDialog.showModal()}}
+function pause(value=!paused,explanation?:string){paused=value;if(paused){ring(false);sound.silence()}emergency=false;last=performance.now();el('pause').textContent=paused?'Resume':'Pause';if(!paused)pausedDialog.close();else if(explanation&&!pausedDialog.open){el('pause-reason').textContent=explanation;pausedDialog.showModal()}}
 function togglePause(){pause(!paused,'The service clock and signal countdown are paused.')}
 function setHandle(delta:number){handle=Math.max(-4,Math.min(4,handle+delta))}
 function update(){
@@ -111,12 +124,13 @@ addEventListener('keydown',e=>{
   if(start.open||help.open||result.open||pausedDialog.open||!ready)return;
   const k=e.key.toLowerCase();if([' ','w','s','a','e','o','c','v','m','h','r','escape'].includes(k))e.preventDefault();
   if(k===' '){emergency=true;return}if(e.repeat)return;
+  if(k==='b')ring(true);
   if(k==='w')setHandle(1);if(k==='s')setHandle(-1);if(k==='a')handle=0;
   if(k==='e')command=1;if(k==='o')command=2;if(k==='c')command=3;
   if(k==='v')toggleCamera();if(k==='m')el('map').hidden=!el('map').hidden;
   if(k==='h'){pause(true);help.showModal()}if(k==='r'){reset();pause(false)}if(k==='escape')togglePause();
 });
-addEventListener('keyup',e=>{if(e.key===' '){emergency=false;handle=-4}});
+addEventListener('keyup',e=>{if(e.key.toLowerCase()==='b')ring(false);if(e.key===' '){emergency=false;handle=-4}});
 function inactive(){if(ready&&!paused)pause(true,'The window became inactive. The service clock and signal countdown are paused until you resume.')}
 addEventListener('blur',inactive);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)inactive()});

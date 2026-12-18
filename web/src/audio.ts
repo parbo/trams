@@ -47,6 +47,34 @@ export class TramAudio {
     this.air=filtered(3600,.8);
   }
 
+  private bellTimer?:number;
+  ringing=false;
+
+  bell(held:boolean){
+    if(held===this.ringing)return;
+    this.ringing=held;
+    window.clearInterval(this.bellTimer);
+    if(!held)return;
+    const strike=()=>{
+      const c=this.ctx;
+      if(!this.enabled||!c)return;
+      const now=c.currentTime;
+      // Short hammer impact followed by independently decaying metal resonances.
+      for(const [hz,level,decay] of [[325,.22,.022],[1073,.19,.86],[1791,.105,.63],[2943,.059,.36],[4325,.032,.17]]){
+        const mode=c.createOscillator(),gain=c.createGain();
+        mode.frequency.value=hz;
+        if(decay<.03)mode.type='square';
+        gain.gain.setValueAtTime(level,now);
+        gain.gain.exponentialRampToValueAtTime(.0001,now+decay);
+        mode.connect(gain).connect(this.master);
+        mode.start(now);
+        mode.stop(now+decay);
+      }
+    };
+    strike();
+    this.bellTimer=window.setInterval(strike,210);
+  }
+
   toggle(){
     if(!this.ctx)this.setup();
     if(this.enabled)this.silence();
