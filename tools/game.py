@@ -178,8 +178,10 @@ def prepare():
             pack_scenery(out,dest)
         else:
             shutil.copytree(out/'scenery', dest/'scenery', dirs_exist_ok=True)
-    model_asset('bridge','hisingsbron.glb',[data/'snapshots/line2-20261217.osm.gz',
-                data/'outbound.json',data/'outbound.route-review.json',ROOT/'route_tools/projection.py'])
+    sources = [data/'snapshots/line2-20261217.osm.gz',data/'outbound.json',
+               data/'outbound.route-review.json',ROOT/'route_tools/projection.py']
+    model_asset('bridge','hisingsbron.glb',sources)
+    model_asset('park','brunnsparken.glb',sources)
     traffic(data)
     for name in ('NOTICE.md',):
         source = data / name

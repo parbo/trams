@@ -15,4 +15,5 @@ web/public/routes/
 web/src/generated/
 web/public/models/line2.glb
 web/public/models/hisingsbron.glb
+web/public/models/brunnsparken.glb
 site/

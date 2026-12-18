@@ -10,7 +10,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {scriptedSignal, type SignalState} from './operations';
 
 export type Point = {id:string;x:number;y:number;z:number;distance_m:number;grade:number;tags?:Record<string,string>};
-export type Stop = {stop_id:string;name:string;distance_m:number;side:string;arrival_s:number;departure_s:number;timepoint:string};
+export type Stop = {stop_id:string;name:string;platform_code?:string;distance_m:number;side:string;arrival_s:number;departure_s:number;timepoint:string};
 export type Pack = {projection:{origin_easting:number;origin_northing:number};title:string;trip:{trip_headsign:string};length_m:number;path:Point[];stops:Stop[];ground_reference:{samples:{x:number;y:number;ground_z_m:number}[]}};
 type Feature = {id:string;kind:string;geometry:string;coordinates:number[][]|number[][][];height_m:number|null;tags:Record<string,string>};
 const up=new T.Vector3(0,1,0);
@@ -37,9 +37,31 @@ export class World {
   private timetable?:Timetable;
   private fleet:{tram:Vehicle;ready:boolean;id:string}[]=[];
   private vehicle=new Vehicle();
-  private bridge?:T.Group;
-  private bridgeCentre=0;
-  private bridgeRequest?:Promise<T.Group>;
+  private landmarks=new Map<string,{request:Promise<T.Group>;model?:T.Group;centre:number;range:number}>();
+  private landmark(name:string,centre:number,range:number,fallback:T.Group){
+    const gen=this.generation;
+    let asset=this.landmarks.get(name);
+    if(!asset){
+      const request=new GLTFLoader().loadAsync('/models/'+name.toLowerCase()+'.glb').then(g=>g.scene);
+      asset={request,centre,range};
+      this.landmarks.set(name,asset);
+    }
+    const entry=asset;
+    entry.centre=centre;
+    entry.request.then(group=>{
+      if(gen!==this.generation)return;
+      const {originEasting,originNorthing}=group.getObjectByName(name)!.userData;
+      const projection=this.pack.projection;
+      group.position.set(originEasting-projection.origin_easting,0,projection.origin_northing-originNorthing);
+      if(!entry.model)this.scene.add(group);
+      entry.model=group;
+      this.dispose(fallback);
+    }).catch(error=>{
+      if(gen!==this.generation)return;
+      this.landmarks.delete(name);
+      console.warn('Using simplified '+name,error);
+    });
+  }
   private detailed=false;
   private distance=0; private generation=0; private timer=0;
   get distanceAlongTrack(){return this.distance}
@@ -155,10 +177,18 @@ export class World {
       const p=this.at(stop.distance_m),dir=this.tangent(stop.distance_m),right=dir.clone().cross(up).normalize();
       const platform=new T.Group();platform.position.copy(p);platform.quaternion.setFromUnitVectors(new T.Vector3(0,0,-1),dir);
       this.box(platform,2.8,.28,34,3,.04,13,'#c7c7b9');this.route.add(platform);
+      if(stop.name==='Brunnsparken')this.landmark('Brunnsparken',stop.distance_m,720,platform);
       const pole=new T.Group();pole.position.copy(p).addScaledVector(right,4);this.box(pole,.12,3,.12,0,1.5,0,'#354f5a');
       const canvas=document.createElement('canvas');canvas.width=512;canvas.height=128;const ctx=canvas.getContext('2d')!;
-      ctx.fillStyle='#15394b';ctx.fillRect(0,0,512,128);ctx.fillStyle='#f0d54e';ctx.fillRect(0,0,75,128);ctx.font='bold 54px system-ui';ctx.fillStyle='#122e3c';ctx.fillText('2',22,83);ctx.font='30px system-ui';ctx.fillStyle='#fff';ctx.fillText(stop.name,90,75);
-      const sign=new T.Mesh(new T.PlaneGeometry(4.5,1.125),new T.MeshBasicMaterial({map:new T.CanvasTexture(canvas),side:T.DoubleSide}));sign.position.y=3;sign.quaternion.copy(this.camera.quaternion);pole.add(sign);this.route.add(pole);
+      ctx.fillStyle='#15394b';ctx.fillRect(0,0,512,128);ctx.fillStyle='#f0d54e';ctx.fillRect(0,0,75,128);ctx.font='bold 54px system-ui';ctx.fillStyle='#122e3c';ctx.fillText('2',22,83);ctx.font='30px system-ui';ctx.fillStyle='#fff';ctx.fillText(stop.name,90,75,stop.platform_code?320:410);
+      if(stop.platform_code){
+        ctx.fillStyle='#ffdc48';ctx.font='bold 34px system-ui';ctx.fillText(stop.platform_code,426,76,80);
+      }
+      const sign=new T.Mesh(new T.PlaneGeometry(3.9,.975),new T.MeshBasicMaterial({map:new T.CanvasTexture(canvas)}));
+      sign.position.y=3;sign.rotation.y=Math.atan2(-dir.x,-dir.z);
+      const reverseSign=sign.clone();
+      reverseSign.rotateY(Math.PI);
+      pole.add(sign,reverseSign);this.route.add(pole);
       const marker=new T.Mesh(new T.TorusGeometry(1.8,.08,6,30),new T.MeshBasicMaterial({color:'#f9dc48'}));marker.rotation.x=Math.PI/2;marker.position.copy(p).y+=.07;this.route.add(marker);
     }
     const signalDistance=scriptedSignal(pack).distance_m;
@@ -177,20 +207,11 @@ export class World {
       }
     }
     const gen=this.generation;
-    this.bridgeCentre=centre;
     const fallback=new T.Group();
     this.route.add(fallback);
     this.ribbon(crossing.filter(p=>Math.abs(p.distance_m-centre)<220)
       .map(p=>new T.Vector3(p.x,p.z-.45,-p.y)),40,'#a5b1b1',fallback);
-    this.bridgeRequest??=new GLTFLoader().loadAsync('/models/hisingsbron.glb').then(g=>g.scene);
-    this.bridgeRequest.then(group=>{
-      if(gen!==this.generation)return;
-      const {originEasting,originNorthing}=group.getObjectByName('Hisingsbron')!.userData;
-      group.position.set(originEasting-pack.projection.origin_easting,0,pack.projection.origin_northing-originNorthing);
-      if(!this.bridge)this.scene.add(group);
-      this.bridge=group;
-      this.dispose(fallback);
-    }).catch(error=>{this.bridgeRequest=undefined;console.warn('Using simplified bridge',error)});
+    this.landmark('Hisingsbron',centre,1700,fallback);
     const timetable:Timetable=await fetch(`/routes/${direction}/traffic.json`).then(r=>r.json());
     if(gen!==this.generation)return;
     this.timetable=timetable;
@@ -326,7 +347,9 @@ export class World {
     document.body.classList.toggle('exterior',this.exterior);
   }
   render(distance:number,dt:number,signals:SignalState[],doors:string,remaining:number,clock:number){
-    if(this.bridge)this.bridge.visible=Math.abs(distance-this.bridgeCentre)<1700;
+    for(const entry of this.landmarks.values()){
+      if(entry.model)entry.model.visible=Math.abs(distance-entry.centre)<entry.range;
+    }
     this.walkers.render(this,distance,clock,this.streetState.crossing);
     this.points?.render(this,this.switch,dt);
     this.surfaces.water.uniforms.seconds.value=clock;
