@@ -57,7 +57,8 @@ def traffic(data):
                 if marker['stop_id']!=row['stop_id']:
                     raise ValueError('Traffic platform mismatch')
                 stops.append([row['arrival'], row['departure'], marker['distance_m']])
-            runs.append(dict(id=trip['trip_id'], stops=stops))
+            runs.append(dict(id=trip['trip_id'], stops=stops, line=trip['line'],
+                             destination=trip['destination'], colour=trip['colour']))
         payload = dict(path=path, runs=runs, destination=reverse['trip']['trip_headsign'])
         (root/direction/'traffic.json').write_text(json.dumps(payload,separators=(',',':')),encoding='utf-8')
 

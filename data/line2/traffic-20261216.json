@@ -6,7 +6,263 @@
   "license": "CC0-1.0",
   "outbound": [
     {
+      "trip_id": "141010001468544957",
+      "line": "2",
+      "relation": "53646",
+      "colour": "#FDDD04",
+      "destination": "Biskopsgården",
+      "stops": [
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 23280,
+          "departure": 23280
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 23335,
+          "departure": 23335
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 23400,
+          "departure": 23400
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 23490,
+          "departure": 23490
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 23592,
+          "departure": 23592
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 23700,
+          "departure": 23700
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 23798,
+          "departure": 23798
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 23878,
+          "departure": 23878
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 23926,
+          "departure": 23926
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 24007,
+          "departure": 24007
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 24063,
+          "departure": 24063
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 24120,
+          "departure": 24120
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468549750",
+      "line": "2",
+      "relation": "53646",
+      "colour": "#FDDD04",
+      "destination": "Biskopsgården",
+      "stops": [
+        {
+          "index": 0,
+          "stop_id": "9022014001200001",
+          "arrival": 25560,
+          "departure": 25560
+        },
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 25620,
+          "departure": 25620
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 25740,
+          "departure": 25740
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004510001",
+          "arrival": 25920,
+          "departure": 25920
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014005140003",
+          "arrival": 25982,
+          "departure": 25982
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014005763001",
+          "arrival": 26052,
+          "departure": 26052
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014001745001",
+          "arrival": 26103,
+          "departure": 26103
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014004370001",
+          "arrival": 26180,
+          "departure": 26180
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014007320001",
+          "arrival": 26280,
+          "departure": 26280
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007300003",
+          "arrival": 26340,
+          "departure": 26340
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014002850001",
+          "arrival": 26460,
+          "departure": 26460
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014002130001",
+          "arrival": 26528,
+          "departure": 26528
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014001760004",
+          "arrival": 26700,
+          "departure": 26700
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942002",
+          "arrival": 26820,
+          "departure": 26820
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 27000,
+          "departure": 27000
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 27060,
+          "departure": 27060
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 27115,
+          "departure": 27115
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 27180,
+          "departure": 27180
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 27270,
+          "departure": 27270
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 27372,
+          "departure": 27372
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 27480,
+          "departure": 27480
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 27578,
+          "departure": 27578
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 27658,
+          "departure": 27658
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 27706,
+          "departure": 27706
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 27787,
+          "departure": 27787
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 27843,
+          "departure": 27843
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 27900,
+          "departure": 27900
+        }
+      ]
+    },
+    {
       "trip_id": "141010001468541314",
+      "line": "2",
+      "relation": "53646",
+      "colour": "#FDDD04",
+      "destination": "Biskopsgården",
       "stops": [
         {
           "index": 0,
@@ -173,7 +429,263 @@
       ]
     },
     {
+      "trip_id": "141010001468544696",
+      "line": "2",
+      "relation": "53646",
+      "colour": "#FDDD04",
+      "destination": "Biskopsgården",
+      "stops": [
+        {
+          "index": 0,
+          "stop_id": "9022014001200001",
+          "arrival": 23040,
+          "departure": 23040
+        },
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 23100,
+          "departure": 23100
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 23220,
+          "departure": 23220
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004510001",
+          "arrival": 23400,
+          "departure": 23400
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014005140003",
+          "arrival": 23462,
+          "departure": 23462
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014005763001",
+          "arrival": 23532,
+          "departure": 23532
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014001745001",
+          "arrival": 23583,
+          "departure": 23583
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014004370001",
+          "arrival": 23660,
+          "departure": 23660
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014007320001",
+          "arrival": 23760,
+          "departure": 23760
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007300003",
+          "arrival": 23820,
+          "departure": 23820
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014002850001",
+          "arrival": 23880,
+          "departure": 23880
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014002130001",
+          "arrival": 23948,
+          "departure": 23948
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014001760004",
+          "arrival": 24120,
+          "departure": 24120
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942002",
+          "arrival": 24240,
+          "departure": 24240
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 24420,
+          "departure": 24420
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 24480,
+          "departure": 24480
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 24535,
+          "departure": 24535
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 24600,
+          "departure": 24600
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 24690,
+          "departure": 24690
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 24792,
+          "departure": 24792
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 24900,
+          "departure": 24900
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 24998,
+          "departure": 24998
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 25078,
+          "departure": 25078
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 25126,
+          "departure": 25126
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 25207,
+          "departure": 25207
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 25263,
+          "departure": 25263
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 25320,
+          "departure": 25320
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468546960",
+      "line": "2",
+      "relation": "53646",
+      "colour": "#FDDD04",
+      "destination": "Biskopsgården",
+      "stops": [
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 24240,
+          "departure": 24240
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 24295,
+          "departure": 24295
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 24360,
+          "departure": 24360
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 24450,
+          "departure": 24450
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 24552,
+          "departure": 24552
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 24660,
+          "departure": 24660
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 24758,
+          "departure": 24758
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 24838,
+          "departure": 24838
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 24886,
+          "departure": 24886
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 24967,
+          "departure": 24967
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 25023,
+          "departure": 25023
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 25080,
+          "departure": 25080
+        }
+      ]
+    },
+    {
       "trip_id": "141010001468542054",
+      "line": "2",
+      "relation": "53646",
+      "colour": "#FDDD04",
+      "destination": "Biskopsgården",
       "stops": [
         {
           "index": 0,
@@ -341,6 +853,10 @@
     },
     {
       "trip_id": "141010001468543298",
+      "line": "2",
+      "relation": "53646",
+      "colour": "#FDDD04",
+      "destination": "Biskopsgården",
       "stops": [
         {
           "index": 0,
@@ -507,328 +1023,11 @@
       ]
     },
     {
-      "trip_id": "141010001468544696",
-      "stops": [
-        {
-          "index": 0,
-          "stop_id": "9022014001200001",
-          "arrival": 23040,
-          "departure": 23040
-        },
-        {
-          "index": 1,
-          "stop_id": "9022014004760001",
-          "arrival": 23100,
-          "departure": 23100
-        },
-        {
-          "index": 2,
-          "stop_id": "9022014006370001",
-          "arrival": 23220,
-          "departure": 23220
-        },
-        {
-          "index": 3,
-          "stop_id": "9022014004510001",
-          "arrival": 23400,
-          "departure": 23400
-        },
-        {
-          "index": 4,
-          "stop_id": "9022014005140003",
-          "arrival": 23462,
-          "departure": 23462
-        },
-        {
-          "index": 5,
-          "stop_id": "9022014005763001",
-          "arrival": 23532,
-          "departure": 23532
-        },
-        {
-          "index": 6,
-          "stop_id": "9022014001745001",
-          "arrival": 23583,
-          "departure": 23583
-        },
-        {
-          "index": 7,
-          "stop_id": "9022014004370001",
-          "arrival": 23660,
-          "departure": 23660
-        },
-        {
-          "index": 8,
-          "stop_id": "9022014007320001",
-          "arrival": 23760,
-          "departure": 23760
-        },
-        {
-          "index": 9,
-          "stop_id": "9022014007300003",
-          "arrival": 23820,
-          "departure": 23820
-        },
-        {
-          "index": 10,
-          "stop_id": "9022014002850001",
-          "arrival": 23880,
-          "departure": 23880
-        },
-        {
-          "index": 11,
-          "stop_id": "9022014002130001",
-          "arrival": 23948,
-          "departure": 23948
-        },
-        {
-          "index": 12,
-          "stop_id": "9022014001760004",
-          "arrival": 24120,
-          "departure": 24120
-        },
-        {
-          "index": 13,
-          "stop_id": "9022014004942002",
-          "arrival": 24240,
-          "departure": 24240
-        },
-        {
-          "index": 14,
-          "stop_id": "9022014002470002",
-          "arrival": 24420,
-          "departure": 24420
-        },
-        {
-          "index": 15,
-          "stop_id": "9022014003180002",
-          "arrival": 24480,
-          "departure": 24480
-        },
-        {
-          "index": 16,
-          "stop_id": "9022014007520022",
-          "arrival": 24535,
-          "departure": 24535
-        },
-        {
-          "index": 17,
-          "stop_id": "9022014007430002",
-          "arrival": 24600,
-          "departure": 24600
-        },
-        {
-          "index": 18,
-          "stop_id": "9022014005440002",
-          "arrival": 24690,
-          "departure": 24690
-        },
-        {
-          "index": 19,
-          "stop_id": "9022014002790002",
-          "arrival": 24792,
-          "departure": 24792
-        },
-        {
-          "index": 20,
-          "stop_id": "9022014002190002",
-          "arrival": 24900,
-          "departure": 24900
-        },
-        {
-          "index": 21,
-          "stop_id": "9022014006570002",
-          "arrival": 24998,
-          "departure": 24998
-        },
-        {
-          "index": 22,
-          "stop_id": "9022014007550002",
-          "arrival": 25078,
-          "departure": 25078
-        },
-        {
-          "index": 23,
-          "stop_id": "9022014004810002",
-          "arrival": 25126,
-          "departure": 25126
-        },
-        {
-          "index": 24,
-          "stop_id": "9022014007840002",
-          "arrival": 25207,
-          "departure": 25207
-        },
-        {
-          "index": 25,
-          "stop_id": "9022014002420002",
-          "arrival": 25263,
-          "departure": 25263
-        },
-        {
-          "index": 26,
-          "stop_id": "9022014007560003",
-          "arrival": 25320,
-          "departure": 25320
-        }
-      ]
-    },
-    {
-      "trip_id": "141010001468544957",
-      "stops": [
-        {
-          "index": 15,
-          "stop_id": "9022014003180002",
-          "arrival": 23280,
-          "departure": 23280
-        },
-        {
-          "index": 16,
-          "stop_id": "9022014007520022",
-          "arrival": 23335,
-          "departure": 23335
-        },
-        {
-          "index": 17,
-          "stop_id": "9022014007430002",
-          "arrival": 23400,
-          "departure": 23400
-        },
-        {
-          "index": 18,
-          "stop_id": "9022014005440002",
-          "arrival": 23490,
-          "departure": 23490
-        },
-        {
-          "index": 19,
-          "stop_id": "9022014002790002",
-          "arrival": 23592,
-          "departure": 23592
-        },
-        {
-          "index": 20,
-          "stop_id": "9022014002190002",
-          "arrival": 23700,
-          "departure": 23700
-        },
-        {
-          "index": 21,
-          "stop_id": "9022014006570002",
-          "arrival": 23798,
-          "departure": 23798
-        },
-        {
-          "index": 22,
-          "stop_id": "9022014007550002",
-          "arrival": 23878,
-          "departure": 23878
-        },
-        {
-          "index": 23,
-          "stop_id": "9022014004810002",
-          "arrival": 23926,
-          "departure": 23926
-        },
-        {
-          "index": 24,
-          "stop_id": "9022014007840002",
-          "arrival": 24007,
-          "departure": 24007
-        },
-        {
-          "index": 25,
-          "stop_id": "9022014002420002",
-          "arrival": 24063,
-          "departure": 24063
-        },
-        {
-          "index": 26,
-          "stop_id": "9022014007560003",
-          "arrival": 24120,
-          "departure": 24120
-        }
-      ]
-    },
-    {
-      "trip_id": "141010001468546960",
-      "stops": [
-        {
-          "index": 15,
-          "stop_id": "9022014003180002",
-          "arrival": 24240,
-          "departure": 24240
-        },
-        {
-          "index": 16,
-          "stop_id": "9022014007520022",
-          "arrival": 24295,
-          "departure": 24295
-        },
-        {
-          "index": 17,
-          "stop_id": "9022014007430002",
-          "arrival": 24360,
-          "departure": 24360
-        },
-        {
-          "index": 18,
-          "stop_id": "9022014005440002",
-          "arrival": 24450,
-          "departure": 24450
-        },
-        {
-          "index": 19,
-          "stop_id": "9022014002790002",
-          "arrival": 24552,
-          "departure": 24552
-        },
-        {
-          "index": 20,
-          "stop_id": "9022014002190002",
-          "arrival": 24660,
-          "departure": 24660
-        },
-        {
-          "index": 21,
-          "stop_id": "9022014006570002",
-          "arrival": 24758,
-          "departure": 24758
-        },
-        {
-          "index": 22,
-          "stop_id": "9022014007550002",
-          "arrival": 24838,
-          "departure": 24838
-        },
-        {
-          "index": 23,
-          "stop_id": "9022014004810002",
-          "arrival": 24886,
-          "departure": 24886
-        },
-        {
-          "index": 24,
-          "stop_id": "9022014007840002",
-          "arrival": 24967,
-          "departure": 24967
-        },
-        {
-          "index": 25,
-          "stop_id": "9022014002420002",
-          "arrival": 25023,
-          "departure": 25023
-        },
-        {
-          "index": 26,
-          "stop_id": "9022014007560003",
-          "arrival": 25080,
-          "departure": 25080
-        }
-      ]
-    },
-    {
       "trip_id": "141010001468547443",
+      "line": "2",
+      "relation": "53646",
+      "colour": "#FDDD04",
+      "destination": "Biskopsgården",
       "stops": [
         {
           "index": 0,
@@ -995,174 +1194,11 @@
       ]
     },
     {
-      "trip_id": "141010001468549750",
-      "stops": [
-        {
-          "index": 0,
-          "stop_id": "9022014001200001",
-          "arrival": 25560,
-          "departure": 25560
-        },
-        {
-          "index": 1,
-          "stop_id": "9022014004760001",
-          "arrival": 25620,
-          "departure": 25620
-        },
-        {
-          "index": 2,
-          "stop_id": "9022014006370001",
-          "arrival": 25740,
-          "departure": 25740
-        },
-        {
-          "index": 3,
-          "stop_id": "9022014004510001",
-          "arrival": 25920,
-          "departure": 25920
-        },
-        {
-          "index": 4,
-          "stop_id": "9022014005140003",
-          "arrival": 25982,
-          "departure": 25982
-        },
-        {
-          "index": 5,
-          "stop_id": "9022014005763001",
-          "arrival": 26052,
-          "departure": 26052
-        },
-        {
-          "index": 6,
-          "stop_id": "9022014001745001",
-          "arrival": 26103,
-          "departure": 26103
-        },
-        {
-          "index": 7,
-          "stop_id": "9022014004370001",
-          "arrival": 26180,
-          "departure": 26180
-        },
-        {
-          "index": 8,
-          "stop_id": "9022014007320001",
-          "arrival": 26280,
-          "departure": 26280
-        },
-        {
-          "index": 9,
-          "stop_id": "9022014007300003",
-          "arrival": 26340,
-          "departure": 26340
-        },
-        {
-          "index": 10,
-          "stop_id": "9022014002850001",
-          "arrival": 26460,
-          "departure": 26460
-        },
-        {
-          "index": 11,
-          "stop_id": "9022014002130001",
-          "arrival": 26528,
-          "departure": 26528
-        },
-        {
-          "index": 12,
-          "stop_id": "9022014001760004",
-          "arrival": 26700,
-          "departure": 26700
-        },
-        {
-          "index": 13,
-          "stop_id": "9022014004942002",
-          "arrival": 26820,
-          "departure": 26820
-        },
-        {
-          "index": 14,
-          "stop_id": "9022014002470002",
-          "arrival": 27000,
-          "departure": 27000
-        },
-        {
-          "index": 15,
-          "stop_id": "9022014003180002",
-          "arrival": 27060,
-          "departure": 27060
-        },
-        {
-          "index": 16,
-          "stop_id": "9022014007520022",
-          "arrival": 27115,
-          "departure": 27115
-        },
-        {
-          "index": 17,
-          "stop_id": "9022014007430002",
-          "arrival": 27180,
-          "departure": 27180
-        },
-        {
-          "index": 18,
-          "stop_id": "9022014005440002",
-          "arrival": 27270,
-          "departure": 27270
-        },
-        {
-          "index": 19,
-          "stop_id": "9022014002790002",
-          "arrival": 27372,
-          "departure": 27372
-        },
-        {
-          "index": 20,
-          "stop_id": "9022014002190002",
-          "arrival": 27480,
-          "departure": 27480
-        },
-        {
-          "index": 21,
-          "stop_id": "9022014006570002",
-          "arrival": 27578,
-          "departure": 27578
-        },
-        {
-          "index": 22,
-          "stop_id": "9022014007550002",
-          "arrival": 27658,
-          "departure": 27658
-        },
-        {
-          "index": 23,
-          "stop_id": "9022014004810002",
-          "arrival": 27706,
-          "departure": 27706
-        },
-        {
-          "index": 24,
-          "stop_id": "9022014007840002",
-          "arrival": 27787,
-          "departure": 27787
-        },
-        {
-          "index": 25,
-          "stop_id": "9022014002420002",
-          "arrival": 27843,
-          "departure": 27843
-        },
-        {
-          "index": 26,
-          "stop_id": "9022014007560003",
-          "arrival": 27900,
-          "departure": 27900
-        }
-      ]
-    },
-    {
       "trip_id": "141010001468550683",
+      "line": "2",
+      "relation": "53646",
+      "colour": "#FDDD04",
+      "destination": "Biskopsgården",
       "stops": [
         {
           "index": 0,
@@ -1329,7 +1365,263 @@
       ]
     },
     {
+      "trip_id": "141010001468864224",
+      "line": "2",
+      "relation": "53646",
+      "colour": "#FDDD04",
+      "destination": "Biskopsgården",
+      "stops": [
+        {
+          "index": 0,
+          "stop_id": "9022014001200001",
+          "arrival": 25080,
+          "departure": 25080
+        },
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 25140,
+          "departure": 25140
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 25260,
+          "departure": 25260
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004510001",
+          "arrival": 25440,
+          "departure": 25440
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014005140003",
+          "arrival": 25502,
+          "departure": 25502
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014005763001",
+          "arrival": 25572,
+          "departure": 25572
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014001745001",
+          "arrival": 25623,
+          "departure": 25623
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014004370001",
+          "arrival": 25700,
+          "departure": 25700
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014007320001",
+          "arrival": 25800,
+          "departure": 25800
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007300003",
+          "arrival": 25860,
+          "departure": 25860
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014002850001",
+          "arrival": 25980,
+          "departure": 25980
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014002130001",
+          "arrival": 26048,
+          "departure": 26048
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014001760004",
+          "arrival": 26220,
+          "departure": 26220
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942002",
+          "arrival": 26340,
+          "departure": 26340
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 26520,
+          "departure": 26520
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 26580,
+          "departure": 26580
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 26635,
+          "departure": 26635
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 26700,
+          "departure": 26700
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 26790,
+          "departure": 26790
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 26892,
+          "departure": 26892
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 27000,
+          "departure": 27000
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 27098,
+          "departure": 27098
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 27178,
+          "departure": 27178
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 27226,
+          "departure": 27226
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 27307,
+          "departure": 27307
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 27363,
+          "departure": 27363
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 27420,
+          "departure": 27420
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468864184",
+      "line": "2",
+      "relation": "53646",
+      "colour": "#FDDD04",
+      "destination": "Biskopsgården",
+      "stops": [
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 25020,
+          "departure": 25020
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 25075,
+          "departure": 25075
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 25140,
+          "departure": 25140
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 25230,
+          "departure": 25230
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 25332,
+          "departure": 25332
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 25440,
+          "departure": 25440
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 25538,
+          "departure": 25538
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 25618,
+          "departure": 25618
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 25666,
+          "departure": 25666
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 25747,
+          "departure": 25747
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 25803,
+          "departure": 25803
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 25860,
+          "departure": 25860
+        }
+      ]
+    },
+    {
       "trip_id": "141010001468863988",
+      "line": "2",
+      "relation": "53646",
+      "colour": "#FDDD04",
+      "destination": "Biskopsgården",
       "stops": [
         {
           "index": 0,
@@ -1496,425 +1788,4789 @@
       ]
     },
     {
-      "trip_id": "141010001468864184",
+      "trip_id": "141010001468544046",
+      "line": "5",
+      "relation": "2181885",
+      "colour": "#EB1923",
+      "destination": "Länsmansgården",
       "stops": [
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 24360,
+          "departure": 24360
+        },
         {
           "index": 15,
           "stop_id": "9022014003180002",
-          "arrival": 25020,
-          "departure": 25020
+          "arrival": 24420,
+          "departure": 24420
         },
         {
           "index": 16,
           "stop_id": "9022014007520022",
-          "arrival": 25075,
-          "departure": 25075
+          "arrival": 24475,
+          "departure": 24475
         },
         {
           "index": 17,
           "stop_id": "9022014007430002",
-          "arrival": 25140,
-          "departure": 25140
+          "arrival": 24540,
+          "departure": 24540
         },
         {
           "index": 18,
           "stop_id": "9022014005440002",
-          "arrival": 25230,
-          "departure": 25230
+          "arrival": 24630,
+          "departure": 24630
         },
         {
           "index": 19,
           "stop_id": "9022014002790002",
-          "arrival": 25332,
-          "departure": 25332
+          "arrival": 24732,
+          "departure": 24732
         },
         {
           "index": 20,
           "stop_id": "9022014002190002",
-          "arrival": 25440,
-          "departure": 25440
+          "arrival": 24840,
+          "departure": 24840
         },
         {
           "index": 21,
           "stop_id": "9022014006570002",
-          "arrival": 25538,
-          "departure": 25538
+          "arrival": 24938,
+          "departure": 24938
         },
         {
           "index": 22,
           "stop_id": "9022014007550002",
-          "arrival": 25618,
-          "departure": 25618
+          "arrival": 25018,
+          "departure": 25018
         },
         {
           "index": 23,
           "stop_id": "9022014004810002",
-          "arrival": 25666,
-          "departure": 25666
+          "arrival": 25066,
+          "departure": 25066
         },
         {
           "index": 24,
           "stop_id": "9022014007840002",
-          "arrival": 25747,
-          "departure": 25747
+          "arrival": 25147,
+          "departure": 25147
         },
         {
           "index": 25,
           "stop_id": "9022014002420002",
-          "arrival": 25803,
-          "departure": 25803
+          "arrival": 25203,
+          "departure": 25203
         },
         {
           "index": 26,
           "stop_id": "9022014007560003",
-          "arrival": 25860,
-          "departure": 25860
+          "arrival": 25260,
+          "departure": 25260
         }
       ]
     },
     {
-      "trip_id": "141010001468864224",
+      "trip_id": "141010001468539515",
+      "line": "5",
+      "relation": "2181885",
+      "colour": "#EB1923",
+      "destination": "Länsmansgården",
       "stops": [
-        {
-          "index": 0,
-          "stop_id": "9022014001200001",
-          "arrival": 25080,
-          "departure": 25080
-        },
-        {
-          "index": 1,
-          "stop_id": "9022014004760001",
-          "arrival": 25140,
-          "departure": 25140
-        },
-        {
-          "index": 2,
-          "stop_id": "9022014006370001",
-          "arrival": 25260,
-          "departure": 25260
-        },
-        {
-          "index": 3,
-          "stop_id": "9022014004510001",
-          "arrival": 25440,
-          "departure": 25440
-        },
-        {
-          "index": 4,
-          "stop_id": "9022014005140003",
-          "arrival": 25502,
-          "departure": 25502
-        },
-        {
-          "index": 5,
-          "stop_id": "9022014005763001",
-          "arrival": 25572,
-          "departure": 25572
-        },
-        {
-          "index": 6,
-          "stop_id": "9022014001745001",
-          "arrival": 25623,
-          "departure": 25623
-        },
-        {
-          "index": 7,
-          "stop_id": "9022014004370001",
-          "arrival": 25700,
-          "departure": 25700
-        },
-        {
-          "index": 8,
-          "stop_id": "9022014007320001",
-          "arrival": 25800,
-          "departure": 25800
-        },
-        {
-          "index": 9,
-          "stop_id": "9022014007300003",
-          "arrival": 25860,
-          "departure": 25860
-        },
-        {
-          "index": 10,
-          "stop_id": "9022014002850001",
-          "arrival": 25980,
-          "departure": 25980
-        },
-        {
-          "index": 11,
-          "stop_id": "9022014002130001",
-          "arrival": 26048,
-          "departure": 26048
-        },
-        {
-          "index": 12,
-          "stop_id": "9022014001760004",
-          "arrival": 26220,
-          "departure": 26220
-        },
-        {
-          "index": 13,
-          "stop_id": "9022014004942002",
-          "arrival": 26340,
-          "departure": 26340
-        },
         {
           "index": 14,
           "stop_id": "9022014002470002",
-          "arrival": 26520,
-          "departure": 26520
+          "arrival": 20640,
+          "departure": 20640
         },
         {
           "index": 15,
           "stop_id": "9022014003180002",
-          "arrival": 26580,
-          "departure": 26580
+          "arrival": 20700,
+          "departure": 20700
         },
         {
           "index": 16,
           "stop_id": "9022014007520022",
-          "arrival": 26635,
-          "departure": 26635
+          "arrival": 20755,
+          "departure": 20755
         },
         {
           "index": 17,
           "stop_id": "9022014007430002",
-          "arrival": 26700,
-          "departure": 26700
+          "arrival": 20820,
+          "departure": 20820
         },
         {
           "index": 18,
           "stop_id": "9022014005440002",
-          "arrival": 26790,
-          "departure": 26790
+          "arrival": 20892,
+          "departure": 20892
         },
         {
           "index": 19,
           "stop_id": "9022014002790002",
-          "arrival": 26892,
-          "departure": 26892
+          "arrival": 20974,
+          "departure": 20974
         },
         {
           "index": 20,
           "stop_id": "9022014002190002",
-          "arrival": 27000,
-          "departure": 27000
+          "arrival": 21060,
+          "departure": 21060
         },
         {
           "index": 21,
           "stop_id": "9022014006570002",
-          "arrival": 27098,
-          "departure": 27098
+          "arrival": 21158,
+          "departure": 21158
         },
         {
           "index": 22,
           "stop_id": "9022014007550002",
-          "arrival": 27178,
-          "departure": 27178
+          "arrival": 21238,
+          "departure": 21238
         },
         {
           "index": 23,
           "stop_id": "9022014004810002",
-          "arrival": 27226,
-          "departure": 27226
+          "arrival": 21286,
+          "departure": 21286
         },
         {
           "index": 24,
           "stop_id": "9022014007840002",
-          "arrival": 27307,
-          "departure": 27307
+          "arrival": 21367,
+          "departure": 21367
         },
         {
           "index": 25,
           "stop_id": "9022014002420002",
-          "arrival": 27363,
-          "departure": 27363
+          "arrival": 21423,
+          "departure": 21423
         },
         {
           "index": 26,
           "stop_id": "9022014007560003",
-          "arrival": 27420,
-          "departure": 27420
+          "arrival": 21480,
+          "departure": 21480
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468542233",
+      "line": "5",
+      "relation": "2181885",
+      "colour": "#EB1923",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 23160,
+          "departure": 23160
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 23220,
+          "departure": 23220
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 23275,
+          "departure": 23275
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 23340,
+          "departure": 23340
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 23412,
+          "departure": 23412
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 23494,
+          "departure": 23494
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 23580,
+          "departure": 23580
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 23678,
+          "departure": 23678
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 23758,
+          "departure": 23758
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 23806,
+          "departure": 23806
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 23887,
+          "departure": 23887
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 23943,
+          "departure": 23943
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 24000,
+          "departure": 24000
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468545113",
+      "line": "5",
+      "relation": "2181885",
+      "colour": "#EB1923",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 25020,
+          "departure": 25020
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 25080,
+          "departure": 25080
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 25135,
+          "departure": 25135
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 25200,
+          "departure": 25200
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 25290,
+          "departure": 25290
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 25392,
+          "departure": 25392
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 25500,
+          "departure": 25500
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 25598,
+          "departure": 25598
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 25678,
+          "departure": 25678
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 25726,
+          "departure": 25726
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 25807,
+          "departure": 25807
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 25863,
+          "departure": 25863
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 25920,
+          "departure": 25920
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468546495",
+      "line": "5",
+      "relation": "2181885",
+      "colour": "#EB1923",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 25680,
+          "departure": 25680
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 25740,
+          "departure": 25740
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 25795,
+          "departure": 25795
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 25860,
+          "departure": 25860
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 25950,
+          "departure": 25950
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 26052,
+          "departure": 26052
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 26160,
+          "departure": 26160
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 26258,
+          "departure": 26258
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 26338,
+          "departure": 26338
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 26386,
+          "departure": 26386
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 26467,
+          "departure": 26467
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 26523,
+          "departure": 26523
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 26580,
+          "departure": 26580
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468548228",
+      "line": "5",
+      "relation": "2181885",
+      "colour": "#EB1923",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 24900,
+          "departure": 24900
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 24955,
+          "departure": 24955
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 25020,
+          "departure": 25020
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 25110,
+          "departure": 25110
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 25212,
+          "departure": 25212
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 25320,
+          "departure": 25320
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 25418,
+          "departure": 25418
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 25498,
+          "departure": 25498
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 25546,
+          "departure": 25546
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 25627,
+          "departure": 25627
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 25683,
+          "departure": 25683
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 25740,
+          "departure": 25740
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468540739",
+      "line": "5",
+      "relation": "2181885",
+      "colour": "#EB1923",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 21720,
+          "departure": 21720
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 21780,
+          "departure": 21780
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 21835,
+          "departure": 21835
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 21900,
+          "departure": 21900
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 21972,
+          "departure": 21972
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 22054,
+          "departure": 22054
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 22140,
+          "departure": 22140
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 22238,
+          "departure": 22238
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 22318,
+          "departure": 22318
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 22366,
+          "departure": 22366
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 22447,
+          "departure": 22447
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 22503,
+          "departure": 22503
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 22560,
+          "departure": 22560
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468543012",
+      "line": "5",
+      "relation": "2181885",
+      "colour": "#EB1923",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 23760,
+          "departure": 23760
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 23820,
+          "departure": 23820
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 23875,
+          "departure": 23875
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 23940,
+          "departure": 23940
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 24030,
+          "departure": 24030
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 24132,
+          "departure": 24132
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 24240,
+          "departure": 24240
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 24338,
+          "departure": 24338
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 24418,
+          "departure": 24418
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 24466,
+          "departure": 24466
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 24547,
+          "departure": 24547
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 24603,
+          "departure": 24603
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 24660,
+          "departure": 24660
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468541430",
+      "line": "5",
+      "relation": "2181885",
+      "colour": "#EB1923",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 22500,
+          "departure": 22500
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 22560,
+          "departure": 22560
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 22615,
+          "departure": 22615
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 22680,
+          "departure": 22680
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 22752,
+          "departure": 22752
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 22834,
+          "departure": 22834
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 22920,
+          "departure": 22920
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 23018,
+          "departure": 23018
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 23098,
+          "departure": 23098
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 23146,
+          "departure": 23146
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 23227,
+          "departure": 23227
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 23283,
+          "departure": 23283
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 23340,
+          "departure": 23340
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468543565",
+      "line": "5",
+      "relation": "2181885",
+      "colour": "#EB1923",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 22320,
+          "departure": 22320
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 22375,
+          "departure": 22375
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 22440,
+          "departure": 22440
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 22512,
+          "departure": 22512
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 22594,
+          "departure": 22594
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 22680,
+          "departure": 22680
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 22778,
+          "departure": 22778
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 22858,
+          "departure": 22858
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 22906,
+          "departure": 22906
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 22987,
+          "departure": 22987
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 23043,
+          "departure": 23043
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 23100,
+          "departure": 23100
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468545564",
+      "line": "5",
+      "relation": "2181885",
+      "colour": "#EB1923",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 23520,
+          "departure": 23520
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 23575,
+          "departure": 23575
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 23640,
+          "departure": 23640
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 23730,
+          "departure": 23730
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 23832,
+          "departure": 23832
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 23940,
+          "departure": 23940
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 24038,
+          "departure": 24038
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 24118,
+          "departure": 24118
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 24166,
+          "departure": 24166
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 24247,
+          "departure": 24247
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 24303,
+          "departure": 24303
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 24360,
+          "departure": 24360
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468547769",
+      "line": "5",
+      "relation": "2181885",
+      "colour": "#EB1923",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 26340,
+          "departure": 26340
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 26400,
+          "departure": 26400
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 26455,
+          "departure": 26455
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 26520,
+          "departure": 26520
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 26610,
+          "departure": 26610
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 26712,
+          "departure": 26712
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 26820,
+          "departure": 26820
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 26918,
+          "departure": 26918
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 26998,
+          "departure": 26998
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 27046,
+          "departure": 27046
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 27127,
+          "departure": 27127
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 27183,
+          "departure": 27183
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 27240,
+          "departure": 27240
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468541485",
+      "line": "6",
+      "relation": "2213138",
+      "colour": "#FA8719",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 11,
+          "stop_id": "9022014002130001",
+          "arrival": 23586,
+          "departure": 23586
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014001760004",
+          "arrival": 23760,
+          "departure": 23760
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942002",
+          "arrival": 23880,
+          "departure": 23880
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 24060,
+          "departure": 24060
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 24120,
+          "departure": 24120
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 24175,
+          "departure": 24175
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 24240,
+          "departure": 24240
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 24330,
+          "departure": 24330
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 24432,
+          "departure": 24432
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 24540,
+          "departure": 24540
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 24638,
+          "departure": 24638
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 24718,
+          "departure": 24718
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 24766,
+          "departure": 24766
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 24847,
+          "departure": 24847
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 24903,
+          "departure": 24903
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 24960,
+          "departure": 24960
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468542366",
+      "line": "6",
+      "relation": "2213138",
+      "colour": "#FA8719",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 21480,
+          "departure": 21480
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 21535,
+          "departure": 21535
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 21600,
+          "departure": 21600
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 21672,
+          "departure": 21672
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 21754,
+          "departure": 21754
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 21840,
+          "departure": 21840
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 21938,
+          "departure": 21938
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 22018,
+          "departure": 22018
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 22066,
+          "departure": 22066
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 22147,
+          "departure": 22147
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 22203,
+          "departure": 22203
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 22260,
+          "departure": 22260
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468545941",
+      "line": "6",
+      "relation": "2213138",
+      "colour": "#FA8719",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 23700,
+          "departure": 23700
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 23755,
+          "departure": 23755
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 23820,
+          "departure": 23820
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 23910,
+          "departure": 23910
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 24012,
+          "departure": 24012
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 24120,
+          "departure": 24120
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 24218,
+          "departure": 24218
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 24298,
+          "departure": 24298
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 24346,
+          "departure": 24346
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 24427,
+          "departure": 24427
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 24483,
+          "departure": 24483
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 24540,
+          "departure": 24540
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468550474",
+      "line": "6",
+      "relation": "2213138",
+      "colour": "#FA8719",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 25920,
+          "departure": 25920
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 25975,
+          "departure": 25975
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 26040,
+          "departure": 26040
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 26130,
+          "departure": 26130
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 26232,
+          "departure": 26232
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 26340,
+          "departure": 26340
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 26438,
+          "departure": 26438
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 26518,
+          "departure": 26518
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 26566,
+          "departure": 26566
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 26647,
+          "departure": 26647
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 26703,
+          "departure": 26703
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 26760,
+          "departure": 26760
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468540385",
+      "line": "6",
+      "relation": "2213138",
+      "colour": "#FA8719",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 11,
+          "stop_id": "9022014002130001",
+          "arrival": 22609,
+          "departure": 22609
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014001760004",
+          "arrival": 22740,
+          "departure": 22740
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942002",
+          "arrival": 22860,
+          "departure": 22860
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 23040,
+          "departure": 23040
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 23100,
+          "departure": 23100
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 23155,
+          "departure": 23155
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 23220,
+          "departure": 23220
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 23292,
+          "departure": 23292
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 23374,
+          "departure": 23374
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 23460,
+          "departure": 23460
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 23558,
+          "departure": 23558
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 23638,
+          "departure": 23638
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 23686,
+          "departure": 23686
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 23767,
+          "departure": 23767
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 23823,
+          "departure": 23823
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 23880,
+          "departure": 23880
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468544326",
+      "line": "6",
+      "relation": "2213138",
+      "colour": "#FA8719",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 11,
+          "stop_id": "9022014002130001",
+          "arrival": 25626,
+          "departure": 25626
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014001760004",
+          "arrival": 25800,
+          "departure": 25800
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942002",
+          "arrival": 25920,
+          "departure": 25920
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 26100,
+          "departure": 26100
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 26160,
+          "departure": 26160
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 26215,
+          "departure": 26215
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 26280,
+          "departure": 26280
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 26370,
+          "departure": 26370
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 26472,
+          "departure": 26472
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 26580,
+          "departure": 26580
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 26678,
+          "departure": 26678
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 26758,
+          "departure": 26758
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 26806,
+          "departure": 26806
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 26887,
+          "departure": 26887
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 26943,
+          "departure": 26943
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 27000,
+          "departure": 27000
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468542288",
+      "line": "6",
+      "relation": "2213138",
+      "colour": "#FA8719",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 11,
+          "stop_id": "9022014002130001",
+          "arrival": 24246,
+          "departure": 24246
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014001760004",
+          "arrival": 24420,
+          "departure": 24420
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942002",
+          "arrival": 24540,
+          "departure": 24540
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 24720,
+          "departure": 24720
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 24780,
+          "departure": 24780
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 24835,
+          "departure": 24835
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 24900,
+          "departure": 24900
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 24990,
+          "departure": 24990
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 25092,
+          "departure": 25092
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 25200,
+          "departure": 25200
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 25298,
+          "departure": 25298
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 25378,
+          "departure": 25378
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 25426,
+          "departure": 25426
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 25507,
+          "departure": 25507
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 25563,
+          "departure": 25563
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 25620,
+          "departure": 25620
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468543353",
+      "line": "6",
+      "relation": "2213138",
+      "colour": "#FA8719",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 11,
+          "stop_id": "9022014002130001",
+          "arrival": 24966,
+          "departure": 24966
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014001760004",
+          "arrival": 25140,
+          "departure": 25140
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942002",
+          "arrival": 25260,
+          "departure": 25260
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 25440,
+          "departure": 25440
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 25500,
+          "departure": 25500
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 25555,
+          "departure": 25555
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 25620,
+          "departure": 25620
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 25710,
+          "departure": 25710
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 25812,
+          "departure": 25812
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 25920,
+          "departure": 25920
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 26018,
+          "departure": 26018
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 26098,
+          "departure": 26098
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 26146,
+          "departure": 26146
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 26227,
+          "departure": 26227
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 26283,
+          "departure": 26283
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 26340,
+          "departure": 26340
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468544233",
+      "line": "6",
+      "relation": "2213138",
+      "colour": "#FA8719",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 22800,
+          "departure": 22800
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 22855,
+          "departure": 22855
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 22920,
+          "departure": 22920
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 22992,
+          "departure": 22992
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 23074,
+          "departure": 23074
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 23160,
+          "departure": 23160
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 23258,
+          "departure": 23258
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 23338,
+          "departure": 23338
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 23386,
+          "departure": 23386
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 23467,
+          "departure": 23467
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 23523,
+          "departure": 23523
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 23580,
+          "departure": 23580
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468539408",
+      "line": "6",
+      "relation": "2213138",
+      "colour": "#FA8719",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 11,
+          "stop_id": "9022014002130001",
+          "arrival": 21589,
+          "departure": 21589
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014001760004",
+          "arrival": 21720,
+          "departure": 21720
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942002",
+          "arrival": 21840,
+          "departure": 21840
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 22020,
+          "departure": 22020
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 22080,
+          "departure": 22080
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 22135,
+          "departure": 22135
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 22200,
+          "departure": 22200
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 22272,
+          "departure": 22272
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 22354,
+          "departure": 22354
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 22440,
+          "departure": 22440
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 22538,
+          "departure": 22538
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 22618,
+          "departure": 22618
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 22666,
+          "departure": 22666
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 22747,
+          "departure": 22747
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 22803,
+          "departure": 22803
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 22860,
+          "departure": 22860
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468542805",
+      "line": "6",
+      "relation": "2213138",
+      "colour": "#FA8719",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 21900,
+          "departure": 21900
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 21955,
+          "departure": 21955
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 22020,
+          "departure": 22020
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 22092,
+          "departure": 22092
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 22174,
+          "departure": 22174
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 22260,
+          "departure": 22260
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 22358,
+          "departure": 22358
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 22438,
+          "departure": 22438
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 22486,
+          "departure": 22486
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 22567,
+          "departure": 22567
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 22623,
+          "departure": 22623
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 22680,
+          "departure": 22680
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468545266",
+      "line": "6",
+      "relation": "2213138",
+      "colour": "#FA8719",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 11,
+          "stop_id": "9022014002130001",
+          "arrival": 26286,
+          "departure": 26286
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014001760004",
+          "arrival": 26460,
+          "departure": 26460
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942002",
+          "arrival": 26580,
+          "departure": 26580
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 26760,
+          "departure": 26760
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 26820,
+          "departure": 26820
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 26875,
+          "departure": 26875
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 26940,
+          "departure": 26940
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 27030,
+          "departure": 27030
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 27132,
+          "departure": 27132
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 27240,
+          "departure": 27240
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 27338,
+          "departure": 27338
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 27418,
+          "departure": 27418
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 27466,
+          "departure": 27466
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 27547,
+          "departure": 27547
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 27603,
+          "departure": 27603
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 27660,
+          "departure": 27660
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468864262",
+      "line": "6",
+      "relation": "2213138",
+      "colour": "#FA8719",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 25260,
+          "departure": 25260
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 25315,
+          "departure": 25315
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 25380,
+          "departure": 25380
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 25470,
+          "departure": 25470
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 25572,
+          "departure": 25572
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 25680,
+          "departure": 25680
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 25778,
+          "departure": 25778
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 25858,
+          "departure": 25858
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 25906,
+          "departure": 25906
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 25987,
+          "departure": 25987
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 26043,
+          "departure": 26043
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 26100,
+          "departure": 26100
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001481221567",
+      "line": "6",
+      "relation": "2213138",
+      "colour": "#FA8719",
+      "destination": "Länsmansgården",
+      "stops": [
+        {
+          "index": 13,
+          "stop_id": "9022014004942002",
+          "arrival": 20640,
+          "departure": 20640
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 20820,
+          "departure": 20820
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 20880,
+          "departure": 20880
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 20935,
+          "departure": 20935
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 21000,
+          "departure": 21000
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 21072,
+          "departure": 21072
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 21154,
+          "departure": 21154
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 21240,
+          "departure": 21240
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 21338,
+          "departure": 21338
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 21418,
+          "departure": 21418
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 21466,
+          "departure": 21466
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 21547,
+          "departure": 21547
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 21603,
+          "departure": 21603
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 21660,
+          "departure": 21660
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468546208",
+      "line": "7",
+      "relation": "2247615",
+      "colour": "#7D4313",
+      "destination": "Bergsjön",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 24480,
+          "departure": 24480
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 24600,
+          "departure": 24600
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468548205",
+      "line": "7",
+      "relation": "2247615",
+      "colour": "#7D4313",
+      "destination": "Bergsjön",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 25440,
+          "departure": 25440
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 25560,
+          "departure": 25560
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468541811",
+      "line": "7",
+      "relation": "2247615",
+      "colour": "#7D4313",
+      "destination": "Bergsjön",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 21600,
+          "departure": 21600
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 21720,
+          "departure": 21720
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468547198",
+      "line": "7",
+      "relation": "2247615",
+      "colour": "#7D4313",
+      "destination": "Bergsjön",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 24960,
+          "departure": 24960
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 25080,
+          "departure": 25080
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468544090",
+      "line": "7",
+      "relation": "2247615",
+      "colour": "#7D4313",
+      "destination": "Bergsjön",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 23280,
+          "departure": 23280
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 23400,
+          "departure": 23400
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468545001",
+      "line": "7",
+      "relation": "2247615",
+      "colour": "#7D4313",
+      "destination": "Bergsjön",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 23880,
+          "departure": 23880
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 24000,
+          "departure": 24000
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468550195",
+      "line": "7",
+      "relation": "2247615",
+      "colour": "#7D4313",
+      "destination": "Bergsjön",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 26400,
+          "departure": 26400
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 26520,
+          "departure": 26520
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468542940",
+      "line": "7",
+      "relation": "2247615",
+      "colour": "#7D4313",
+      "destination": "Bergsjön",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 22560,
+          "departure": 22560
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 22680,
+          "departure": 22680
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468549257",
+      "line": "7",
+      "relation": "2247615",
+      "colour": "#7D4313",
+      "destination": "Bergsjön",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 25920,
+          "departure": 25920
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 26040,
+          "departure": 26040
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001485584573",
+      "line": "13",
+      "relation": "2413328",
+      "colour": "#FEE6C2",
+      "destination": "Drottningtorget via Sahlgrenska",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 23160,
+          "departure": 23160
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 23280,
+          "departure": 23280
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001485584816",
+      "line": "13",
+      "relation": "2413328",
+      "colour": "#FEE6C2",
+      "destination": "Drottningtorget via Sahlgrenska",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 24660,
+          "departure": 24660
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 24780,
+          "departure": 24780
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001485585020",
+      "line": "13",
+      "relation": "2413328",
+      "colour": "#FEE6C2",
+      "destination": "Drottningtorget via Sahlgrenska",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 25800,
+          "departure": 25800
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 25920,
+          "departure": 25920
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468548639",
+      "line": "1",
+      "relation": "5455642",
+      "colour": "#FFFFFF",
+      "destination": "Östra Sjukhuset",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 25680,
+          "departure": 25680
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 25800,
+          "departure": 25800
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004510001",
+          "arrival": 25980,
+          "departure": 25980
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468542191",
+      "line": "1",
+      "relation": "5455642",
+      "colour": "#FFFFFF",
+      "destination": "Östra Sjukhuset",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 22080,
+          "departure": 22080
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 22200,
+          "departure": 22200
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004510001",
+          "arrival": 22380,
+          "departure": 22380
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468544513",
+      "line": "1",
+      "relation": "5455642",
+      "colour": "#FFFFFF",
+      "destination": "Östra Sjukhuset",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 23580,
+          "departure": 23580
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 23700,
+          "departure": 23700
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004510001",
+          "arrival": 23880,
+          "departure": 23880
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468545656",
+      "line": "1",
+      "relation": "5455642",
+      "colour": "#FFFFFF",
+      "destination": "Östra Sjukhuset",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 24180,
+          "departure": 24180
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 24300,
+          "departure": 24300
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004510001",
+          "arrival": 24480,
+          "departure": 24480
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468543542",
+      "line": "1",
+      "relation": "5455642",
+      "colour": "#FFFFFF",
+      "destination": "Östra Sjukhuset",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 22920,
+          "departure": 22920
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 23040,
+          "departure": 23040
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004510001",
+          "arrival": 23220,
+          "departure": 23220
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468547706",
+      "line": "1",
+      "relation": "5455642",
+      "colour": "#FFFFFF",
+      "destination": "Östra Sjukhuset",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 25200,
+          "departure": 25200
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 25320,
+          "departure": 25320
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004510001",
+          "arrival": 25500,
+          "departure": 25500
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468546667",
+      "line": "1",
+      "relation": "5455642",
+      "colour": "#FFFFFF",
+      "destination": "Östra Sjukhuset",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 24720,
+          "departure": 24720
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 24840,
+          "departure": 24840
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004510001",
+          "arrival": 25020,
+          "departure": 25020
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468549714",
+      "line": "1",
+      "relation": "5455642",
+      "colour": "#FFFFFF",
+      "destination": "Östra Sjukhuset",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 26160,
+          "departure": 26160
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 26280,
+          "departure": 26280
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004510001",
+          "arrival": 26460,
+          "departure": 26460
         }
       ]
     }
   ],
   "inbound": [
     {
-      "trip_id": "141010001468541005",
+      "trip_id": "141010001468548770",
+      "line": "5",
+      "relation": "2184933",
+      "colour": "#ee3a41",
+      "destination": "Östra Sjukhuset",
       "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 25320,
+          "departure": 25320
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 25378,
+          "departure": 25378
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 25457,
+          "departure": 25457
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 25513,
+          "departure": 25513
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 25604,
+          "departure": 25604
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 25680,
+          "departure": 25680
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 25747,
+          "departure": 25747
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 25807,
+          "departure": 25807
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 25860,
+          "departure": 25860
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 25964,
+          "departure": 25964
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 26040,
+          "departure": 26040
+        },
         {
           "index": 12,
           "stop_id": "9022014002470001",
-          "arrival": 20400,
-          "departure": 20400
-        },
-        {
-          "index": 13,
-          "stop_id": "9022014004942003",
-          "arrival": 20640,
-          "departure": 20640
-        },
-        {
-          "index": 14,
-          "stop_id": "9022014001760005",
-          "arrival": 20760,
-          "departure": 20760
-        },
-        {
-          "index": 15,
-          "stop_id": "9022014002130002",
-          "arrival": 20885,
-          "departure": 20885
-        },
-        {
-          "index": 16,
-          "stop_id": "9022014002850002",
-          "arrival": 20940,
-          "departure": 20940
-        },
-        {
-          "index": 17,
-          "stop_id": "9022014007300004",
-          "arrival": 21000,
-          "departure": 21000
-        },
-        {
-          "index": 18,
-          "stop_id": "9022014007320002",
-          "arrival": 21060,
-          "departure": 21060
-        },
-        {
-          "index": 19,
-          "stop_id": "9022014004370002",
-          "arrival": 21140,
-          "departure": 21140
-        },
-        {
-          "index": 20,
-          "stop_id": "9022014001745002",
-          "arrival": 21234,
-          "departure": 21234
-        },
-        {
-          "index": 21,
-          "stop_id": "9022014005763002",
-          "arrival": 21284,
-          "departure": 21284
-        },
-        {
-          "index": 22,
-          "stop_id": "9022014005140004",
-          "arrival": 21352,
-          "departure": 21352
-        },
-        {
-          "index": 23,
-          "stop_id": "9022014004510002",
-          "arrival": 21420,
-          "departure": 21420
-        },
-        {
-          "index": 24,
-          "stop_id": "9022014006370002",
-          "arrival": 21540,
-          "departure": 21540
-        },
-        {
-          "index": 25,
-          "stop_id": "9022014004760002",
-          "arrival": 21720,
-          "departure": 21720
-        },
-        {
-          "index": 26,
-          "stop_id": "9022014001200004",
-          "arrival": 21840,
-          "departure": 21840
+          "arrival": 26100,
+          "departure": 26100
         }
       ]
     },
     {
-      "trip_id": "141010001468542004",
+      "trip_id": "141010001468543974",
+      "line": "5",
+      "relation": "2184933",
+      "colour": "#ee3a41",
+      "destination": "Östra Sjukhuset",
       "stops": [
         {
-          "index": 15,
-          "stop_id": "9022014002130002",
-          "arrival": 21490,
-          "departure": 21490
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 22800,
+          "departure": 22800
         },
         {
-          "index": 16,
-          "stop_id": "9022014002850002",
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 22858,
+          "departure": 22858
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 22937,
+          "departure": 22937
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 22993,
+          "departure": 22993
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 23084,
+          "departure": 23084
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 23160,
+          "departure": 23160
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 23227,
+          "departure": 23227
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 23287,
+          "departure": 23287
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 23340,
+          "departure": 23340
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 23444,
+          "departure": 23444
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 23520,
+          "departure": 23520
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 23580,
+          "departure": 23580
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468546053",
+      "line": "5",
+      "relation": "2184933",
+      "colour": "#ee3a41",
+      "destination": "Östra Sjukhuset",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 23940,
+          "departure": 23940
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 23998,
+          "departure": 23998
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 24077,
+          "departure": 24077
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 24133,
+          "departure": 24133
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 24224,
+          "departure": 24224
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 24300,
+          "departure": 24300
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 24367,
+          "departure": 24367
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 24427,
+          "departure": 24427
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 24480,
+          "departure": 24480
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 24584,
+          "departure": 24584
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 24660,
+          "departure": 24660
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 24720,
+          "departure": 24720
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468541767",
+      "line": "5",
+      "relation": "2184933",
+      "colour": "#ee3a41",
+      "destination": "Östra Sjukhuset",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 21180,
+          "departure": 21180
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 21238,
+          "departure": 21238
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 21317,
+          "departure": 21317
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 21373,
+          "departure": 21373
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 21464,
+          "departure": 21464
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
           "arrival": 21540,
           "departure": 21540
         },
         {
-          "index": 17,
-          "stop_id": "9022014007300004",
-          "arrival": 21600,
-          "departure": 21600
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 21607,
+          "departure": 21607
         },
         {
-          "index": 18,
-          "stop_id": "9022014007320002",
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 21667,
+          "departure": 21667
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 21720,
+          "departure": 21720
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 21824,
+          "departure": 21824
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 21900,
+          "departure": 21900
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 21960,
+          "departure": 21960
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468549814",
+      "line": "5",
+      "relation": "2184933",
+      "colour": "#ee3a41",
+      "destination": "Östra Sjukhuset",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 25800,
+          "departure": 25800
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 25858,
+          "departure": 25858
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 25937,
+          "departure": 25937
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 25993,
+          "departure": 25993
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 26084,
+          "departure": 26084
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 26160,
+          "departure": 26160
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 26227,
+          "departure": 26227
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 26287,
+          "departure": 26287
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 26340,
+          "departure": 26340
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 26444,
+          "departure": 26444
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 26520,
+          "departure": 26520
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 26580,
+          "departure": 26580
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468550811",
+      "line": "5",
+      "relation": "2184933",
+      "colour": "#ee3a41",
+      "destination": "Östra Sjukhuset",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 26280,
+          "departure": 26280
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 26338,
+          "departure": 26338
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 26417,
+          "departure": 26417
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 26473,
+          "departure": 26473
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 26564,
+          "departure": 26564
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 26640,
+          "departure": 26640
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 26707,
+          "departure": 26707
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 26767,
+          "departure": 26767
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 26820,
+          "departure": 26820
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 26924,
+          "departure": 26924
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 27000,
+          "departure": 27000
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 27060,
+          "departure": 27060
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468542782",
+      "line": "5",
+      "relation": "2184933",
+      "colour": "#ee3a41",
+      "destination": "Östra Sjukhuset",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 22080,
+          "departure": 22080
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 22138,
+          "departure": 22138
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 22217,
+          "departure": 22217
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 22273,
+          "departure": 22273
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 22364,
+          "departure": 22364
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 22440,
+          "departure": 22440
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 22507,
+          "departure": 22507
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 22567,
+          "departure": 22567
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 22620,
+          "departure": 22620
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 22724,
+          "departure": 22724
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 22800,
+          "departure": 22800
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 22860,
+          "departure": 22860
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468544936",
+      "line": "5",
+      "relation": "2184933",
+      "colour": "#ee3a41",
+      "destination": "Östra Sjukhuset",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 23400,
+          "departure": 23400
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 23458,
+          "departure": 23458
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 23537,
+          "departure": 23537
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 23593,
+          "departure": 23593
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 23684,
+          "departure": 23684
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 23760,
+          "departure": 23760
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 23827,
+          "departure": 23827
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 23887,
+          "departure": 23887
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 23940,
+          "departure": 23940
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 24044,
+          "departure": 24044
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 24120,
+          "departure": 24120
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 24180,
+          "departure": 24180
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468547002",
+      "line": "5",
+      "relation": "2184933",
+      "colour": "#ee3a41",
+      "destination": "Östra Sjukhuset",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 24420,
+          "departure": 24420
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 24478,
+          "departure": 24478
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 24557,
+          "departure": 24557
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 24613,
+          "departure": 24613
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 24704,
+          "departure": 24704
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 24780,
+          "departure": 24780
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 24847,
+          "departure": 24847
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 24907,
+          "departure": 24907
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 24960,
+          "departure": 24960
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 25064,
+          "departure": 25064
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 25140,
+          "departure": 25140
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 25200,
+          "departure": 25200
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468547811",
+      "line": "5",
+      "relation": "2184933",
+      "colour": "#ee3a41",
+      "destination": "Östra Sjukhuset",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 24840,
+          "departure": 24840
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 24898,
+          "departure": 24898
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 24977,
+          "departure": 24977
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 25033,
+          "departure": 25033
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 25124,
+          "departure": 25124
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 25200,
+          "departure": 25200
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 25267,
+          "departure": 25267
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 25327,
+          "departure": 25327
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 25380,
+          "departure": 25380
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 25484,
+          "departure": 25484
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 25560,
+          "departure": 25560
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 25620,
+          "departure": 25620
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468541233",
+      "line": "6",
+      "relation": "2213139",
+      "colour": "#f79727",
+      "destination": "Kortedala via Sahlgrenska",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 20760,
+          "departure": 20760
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 20818,
+          "departure": 20818
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 20897,
+          "departure": 20897
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 20953,
+          "departure": 20953
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 21044,
+          "departure": 21044
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 21120,
+          "departure": 21120
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 21187,
+          "departure": 21187
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 21247,
+          "departure": 21247
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 21300,
+          "departure": 21300
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 21404,
+          "departure": 21404
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 21480,
+          "departure": 21480
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 21540,
+          "departure": 21540
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942003",
+          "arrival": 21780,
+          "departure": 21780
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 21900,
+          "departure": 21900
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 22027,
+          "departure": 22027
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468549557",
+      "line": "6",
+      "relation": "2213139",
+      "colour": "#f79727",
+      "destination": "Kortedala via Sahlgrenska",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 25620,
+          "departure": 25620
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 25678,
+          "departure": 25678
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 25757,
+          "departure": 25757
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 25813,
+          "departure": 25813
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 25904,
+          "departure": 25904
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 25980,
+          "departure": 25980
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 26047,
+          "departure": 26047
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 26107,
+          "departure": 26107
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 26160,
+          "departure": 26160
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 26264,
+          "departure": 26264
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 26340,
+          "departure": 26340
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 26400,
+          "departure": 26400
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942003",
+          "arrival": 26700,
+          "departure": 26700
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 26820,
+          "departure": 26820
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 26990,
+          "departure": 26990
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468550451",
+      "line": "6",
+      "relation": "2213139",
+      "colour": "#f79727",
+      "destination": "Kortedala via Sahlgrenska",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 26100,
+          "departure": 26100
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 26158,
+          "departure": 26158
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 26237,
+          "departure": 26237
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 26293,
+          "departure": 26293
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 26384,
+          "departure": 26384
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 26460,
+          "departure": 26460
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 26527,
+          "departure": 26527
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 26587,
+          "departure": 26587
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 26640,
+          "departure": 26640
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 26744,
+          "departure": 26744
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 26820,
+          "departure": 26820
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 26880,
+          "departure": 26880
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942003",
+          "arrival": 27180,
+          "departure": 27180
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 27300,
+          "departure": 27300
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 27470,
+          "departure": 27470
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468545619",
+      "line": "6",
+      "relation": "2213139",
+      "colour": "#f79727",
+      "destination": "Kortedala via Sahlgrenska",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 23700,
+          "departure": 23700
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 23758,
+          "departure": 23758
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 23837,
+          "departure": 23837
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 23893,
+          "departure": 23893
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 23984,
+          "departure": 23984
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 24060,
+          "departure": 24060
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 24127,
+          "departure": 24127
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 24187,
+          "departure": 24187
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 24240,
+          "departure": 24240
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 24344,
+          "departure": 24344
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 24420,
+          "departure": 24420
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 24480,
+          "departure": 24480
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942003",
+          "arrival": 24720,
+          "departure": 24720
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 24840,
+          "departure": 24840
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 24967,
+          "departure": 24967
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468546550",
+      "line": "6",
+      "relation": "2213139",
+      "colour": "#f79727",
+      "destination": "Kortedala via Sahlgrenska",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 24180,
+          "departure": 24180
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 24238,
+          "departure": 24238
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 24317,
+          "departure": 24317
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 24373,
+          "departure": 24373
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 24464,
+          "departure": 24464
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 24540,
+          "departure": 24540
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 24607,
+          "departure": 24607
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 24667,
+          "departure": 24667
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 24720,
+          "departure": 24720
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 24824,
+          "departure": 24824
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 24900,
+          "departure": 24900
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 24960,
+          "departure": 24960
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942003",
+          "arrival": 25200,
+          "departure": 25200
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 25320,
+          "departure": 25320
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 25447,
+          "departure": 25447
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468542343",
+      "line": "6",
+      "relation": "2213139",
+      "colour": "#f79727",
+      "destination": "Kortedala via Sahlgrenska",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
           "arrival": 21660,
           "departure": 21660
         },
         {
-          "index": 19,
-          "stop_id": "9022014004370002",
-          "arrival": 21740,
-          "departure": 21740
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 21718,
+          "departure": 21718
         },
         {
-          "index": 20,
-          "stop_id": "9022014001745002",
-          "arrival": 21834,
-          "departure": 21834
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 21797,
+          "departure": 21797
         },
         {
-          "index": 21,
-          "stop_id": "9022014005763002",
-          "arrival": 21884,
-          "departure": 21884
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 21853,
+          "departure": 21853
         },
         {
-          "index": 22,
-          "stop_id": "9022014005140004",
-          "arrival": 21952,
-          "departure": 21952
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 21944,
+          "departure": 21944
         },
         {
-          "index": 23,
-          "stop_id": "9022014004510002",
+          "index": 6,
+          "stop_id": "9022014002190001",
           "arrival": 22020,
           "departure": 22020
         },
         {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 22087,
+          "departure": 22087
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 22147,
+          "departure": 22147
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 22200,
+          "departure": 22200
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 22304,
+          "departure": 22304
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 22380,
+          "departure": 22380
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 22440,
+          "departure": 22440
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942003",
+          "arrival": 22680,
+          "departure": 22680
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 22800,
+          "departure": 22800
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 22927,
+          "departure": 22927
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468543428",
+      "line": "6",
+      "relation": "2213139",
+      "colour": "#f79727",
+      "destination": "Kortedala via Sahlgrenska",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 22440,
+          "departure": 22440
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 22498,
+          "departure": 22498
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 22577,
+          "departure": 22577
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 22633,
+          "departure": 22633
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 22724,
+          "departure": 22724
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 22800,
+          "departure": 22800
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 22867,
+          "departure": 22867
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 22927,
+          "departure": 22927
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 22980,
+          "departure": 22980
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 23084,
+          "departure": 23084
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 23160,
+          "departure": 23160
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 23220,
+          "departure": 23220
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942003",
+          "arrival": 23460,
+          "departure": 23460
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 23580,
+          "departure": 23580
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 23707,
+          "departure": 23707
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468544568",
+      "line": "6",
+      "relation": "2213139",
+      "colour": "#f79727",
+      "destination": "Kortedala via Sahlgrenska",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 23160,
+          "departure": 23160
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 23218,
+          "departure": 23218
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 23297,
+          "departure": 23297
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 23353,
+          "departure": 23353
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 23444,
+          "departure": 23444
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 23520,
+          "departure": 23520
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 23587,
+          "departure": 23587
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 23647,
+          "departure": 23647
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 23700,
+          "departure": 23700
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 23804,
+          "departure": 23804
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 23880,
+          "departure": 23880
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 23940,
+          "departure": 23940
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942003",
+          "arrival": 24180,
+          "departure": 24180
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 24300,
+          "departure": 24300
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 24427,
+          "departure": 24427
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468547548",
+      "line": "6",
+      "relation": "2213139",
+      "colour": "#f79727",
+      "destination": "Kortedala via Sahlgrenska",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 24660,
+          "departure": 24660
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 24718,
+          "departure": 24718
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 24797,
+          "departure": 24797
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 24853,
+          "departure": 24853
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 24944,
+          "departure": 24944
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 25020,
+          "departure": 25020
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 25087,
+          "departure": 25087
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 25147,
+          "departure": 25147
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 25200,
+          "departure": 25200
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 25304,
+          "departure": 25304
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 25380,
+          "departure": 25380
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 25440,
+          "departure": 25440
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942003",
+          "arrival": 25680,
+          "departure": 25680
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 25800,
+          "departure": 25800
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 25927,
+          "departure": 25927
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468548400",
+      "line": "6",
+      "relation": "2213139",
+      "colour": "#f79727",
+      "destination": "Kortedala via Sahlgrenska",
+      "stops": [
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 25140,
+          "departure": 25140
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 25198,
+          "departure": 25198
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 25277,
+          "departure": 25277
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 25333,
+          "departure": 25333
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 25424,
+          "departure": 25424
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 25500,
+          "departure": 25500
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 25567,
+          "departure": 25567
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 25627,
+          "departure": 25627
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 25680,
+          "departure": 25680
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 25784,
+          "departure": 25784
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 25860,
+          "departure": 25860
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 25920,
+          "departure": 25920
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942003",
+          "arrival": 26160,
+          "departure": 26160
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 26280,
+          "departure": 26280
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 26450,
+          "departure": 26450
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468541101",
+      "line": "7",
+      "relation": "2243292",
+      "colour": "#9c5506",
+      "destination": "Tynnered",
+      "stops": [
+        {
           "index": 24,
           "stop_id": "9022014006370002",
-          "arrival": 22140,
-          "departure": 22140
+          "arrival": 21780,
+          "departure": 21780
         },
         {
           "index": 25,
           "stop_id": "9022014004760002",
+          "arrival": 21960,
+          "departure": 21960
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468544612",
+      "line": "7",
+      "relation": "2243292",
+      "colour": "#9c5506",
+      "destination": "Tynnered",
+      "stops": [
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 25440,
+          "departure": 25440
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 25620,
+          "departure": 25620
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468540452",
+      "line": "7",
+      "relation": "2243292",
+      "colour": "#9c5506",
+      "destination": "Tynnered",
+      "stops": [
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
           "arrival": 22320,
           "departure": 22320
         },
         {
-          "index": 26,
-          "stop_id": "9022014001200004",
-          "arrival": 22440,
-          "departure": 22440
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 22500,
+          "departure": 22500
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468541669",
+      "line": "7",
+      "relation": "2243292",
+      "colour": "#9c5506",
+      "destination": "Tynnered",
+      "stops": [
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 23400,
+          "departure": 23400
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 23580,
+          "departure": 23580
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468542598",
+      "line": "7",
+      "relation": "2243292",
+      "colour": "#9c5506",
+      "destination": "Tynnered",
+      "stops": [
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 24180,
+          "departure": 24180
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 24360,
+          "departure": 24360
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468543609",
+      "line": "7",
+      "relation": "2243292",
+      "colour": "#9c5506",
+      "destination": "Tynnered",
+      "stops": [
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 24840,
+          "departure": 24840
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 25020,
+          "departure": 25020
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468545733",
+      "line": "7",
+      "relation": "2243292",
+      "colour": "#9c5506",
+      "destination": "Tynnered",
+      "stops": [
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 26100,
+          "departure": 26100
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 26280,
+          "departure": 26280
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468863920",
+      "line": "7",
+      "relation": "2243292",
+      "colour": "#9c5506",
+      "destination": "Tynnered",
+      "stops": [
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 24540,
+          "departure": 24540
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 24720,
+          "departure": 24720
         }
       ]
     },
     {
       "trip_id": "141010001468543733",
+      "line": "2",
+      "relation": "2413519",
+      "colour": "#FDDD04",
+      "destination": "Högsbotorp",
       "stops": [
         {
           "index": 14,
@@ -1998,6 +6654,10 @@
     },
     {
       "trip_id": "141010001468545503",
+      "line": "2",
+      "relation": "2413519",
+      "colour": "#FDDD04",
+      "destination": "Högsbotorp",
       "stops": [
         {
           "index": 0,
@@ -2164,257 +6824,11 @@
       ]
     },
     {
-      "trip_id": "141010001468545918",
-      "stops": [
-        {
-          "index": 14,
-          "stop_id": "9022014001760005",
-          "arrival": 23820,
-          "departure": 23820
-        },
-        {
-          "index": 15,
-          "stop_id": "9022014002130002",
-          "arrival": 23945,
-          "departure": 23945
-        },
-        {
-          "index": 16,
-          "stop_id": "9022014002850002",
-          "arrival": 24000,
-          "departure": 24000
-        },
-        {
-          "index": 17,
-          "stop_id": "9022014007300004",
-          "arrival": 24060,
-          "departure": 24060
-        },
-        {
-          "index": 18,
-          "stop_id": "9022014007320002",
-          "arrival": 24120,
-          "departure": 24120
-        },
-        {
-          "index": 19,
-          "stop_id": "9022014004370002",
-          "arrival": 24200,
-          "departure": 24200
-        },
-        {
-          "index": 20,
-          "stop_id": "9022014001745002",
-          "arrival": 24294,
-          "departure": 24294
-        },
-        {
-          "index": 21,
-          "stop_id": "9022014005763002",
-          "arrival": 24344,
-          "departure": 24344
-        },
-        {
-          "index": 22,
-          "stop_id": "9022014005140004",
-          "arrival": 24412,
-          "departure": 24412
-        },
-        {
-          "index": 23,
-          "stop_id": "9022014004510002",
-          "arrival": 24480,
-          "departure": 24480
-        },
-        {
-          "index": 24,
-          "stop_id": "9022014006370002",
-          "arrival": 24600,
-          "departure": 24600
-        },
-        {
-          "index": 25,
-          "stop_id": "9022014004760002",
-          "arrival": 24780,
-          "departure": 24780
-        },
-        {
-          "index": 26,
-          "stop_id": "9022014001200004",
-          "arrival": 24900,
-          "departure": 24900
-        }
-      ]
-    },
-    {
-      "trip_id": "141010001468546453",
-      "stops": [
-        {
-          "index": 0,
-          "stop_id": "9022014007560001",
-          "arrival": 24000,
-          "departure": 24000
-        },
-        {
-          "index": 1,
-          "stop_id": "9022014002420001",
-          "arrival": 24053,
-          "departure": 24053
-        },
-        {
-          "index": 2,
-          "stop_id": "9022014007840001",
-          "arrival": 24112,
-          "departure": 24112
-        },
-        {
-          "index": 3,
-          "stop_id": "9022014004810001",
-          "arrival": 24192,
-          "departure": 24192
-        },
-        {
-          "index": 4,
-          "stop_id": "9022014007550001",
-          "arrival": 24249,
-          "departure": 24249
-        },
-        {
-          "index": 5,
-          "stop_id": "9022014006570001",
-          "arrival": 24342,
-          "departure": 24342
-        },
-        {
-          "index": 6,
-          "stop_id": "9022014002190001",
-          "arrival": 24420,
-          "departure": 24420
-        },
-        {
-          "index": 7,
-          "stop_id": "9022014002790001",
-          "arrival": 24487,
-          "departure": 24487
-        },
-        {
-          "index": 8,
-          "stop_id": "9022014005440001",
-          "arrival": 24547,
-          "departure": 24547
-        },
-        {
-          "index": 9,
-          "stop_id": "9022014007430001",
-          "arrival": 24600,
-          "departure": 24600
-        },
-        {
-          "index": 10,
-          "stop_id": "9022014007520021",
-          "arrival": 24704,
-          "departure": 24704
-        },
-        {
-          "index": 11,
-          "stop_id": "9022014003180001",
-          "arrival": 24780,
-          "departure": 24780
-        },
-        {
-          "index": 12,
-          "stop_id": "9022014002470001",
-          "arrival": 24840,
-          "departure": 24840
-        },
-        {
-          "index": 13,
-          "stop_id": "9022014004942003",
-          "arrival": 25080,
-          "departure": 25080
-        },
-        {
-          "index": 14,
-          "stop_id": "9022014001760005",
-          "arrival": 25200,
-          "departure": 25200
-        },
-        {
-          "index": 15,
-          "stop_id": "9022014002130002",
-          "arrival": 25325,
-          "departure": 25325
-        },
-        {
-          "index": 16,
-          "stop_id": "9022014002850002",
-          "arrival": 25380,
-          "departure": 25380
-        },
-        {
-          "index": 17,
-          "stop_id": "9022014007300004",
-          "arrival": 25440,
-          "departure": 25440
-        },
-        {
-          "index": 18,
-          "stop_id": "9022014007320002",
-          "arrival": 25500,
-          "departure": 25500
-        },
-        {
-          "index": 19,
-          "stop_id": "9022014004370002",
-          "arrival": 25593,
-          "departure": 25593
-        },
-        {
-          "index": 20,
-          "stop_id": "9022014001745002",
-          "arrival": 25704,
-          "departure": 25704
-        },
-        {
-          "index": 21,
-          "stop_id": "9022014005763002",
-          "arrival": 25762,
-          "departure": 25762
-        },
-        {
-          "index": 22,
-          "stop_id": "9022014005140004",
-          "arrival": 25840,
-          "departure": 25840
-        },
-        {
-          "index": 23,
-          "stop_id": "9022014004510002",
-          "arrival": 25920,
-          "departure": 25920
-        },
-        {
-          "index": 24,
-          "stop_id": "9022014006370002",
-          "arrival": 26040,
-          "departure": 26040
-        },
-        {
-          "index": 25,
-          "stop_id": "9022014004760002",
-          "arrival": 26220,
-          "departure": 26220
-        },
-        {
-          "index": 26,
-          "stop_id": "9022014001200004",
-          "arrival": 26340,
-          "departure": 26340
-        }
-      ]
-    },
-    {
       "trip_id": "141010001468547407",
+      "line": "2",
+      "relation": "2413519",
+      "colour": "#FDDD04",
+      "destination": "Högsbotorp",
       "stops": [
         {
           "index": 0,
@@ -2581,7 +6995,263 @@
       ]
     },
     {
+      "trip_id": "141010001468546453",
+      "line": "2",
+      "relation": "2413519",
+      "colour": "#FDDD04",
+      "destination": "Högsbotorp",
+      "stops": [
+        {
+          "index": 0,
+          "stop_id": "9022014007560001",
+          "arrival": 24000,
+          "departure": 24000
+        },
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 24053,
+          "departure": 24053
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 24112,
+          "departure": 24112
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 24192,
+          "departure": 24192
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 24249,
+          "departure": 24249
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 24342,
+          "departure": 24342
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 24420,
+          "departure": 24420
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 24487,
+          "departure": 24487
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 24547,
+          "departure": 24547
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 24600,
+          "departure": 24600
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 24704,
+          "departure": 24704
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 24780,
+          "departure": 24780
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 24840,
+          "departure": 24840
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942003",
+          "arrival": 25080,
+          "departure": 25080
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 25200,
+          "departure": 25200
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 25325,
+          "departure": 25325
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014002850002",
+          "arrival": 25380,
+          "departure": 25380
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007300004",
+          "arrival": 25440,
+          "departure": 25440
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014007320002",
+          "arrival": 25500,
+          "departure": 25500
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014004370002",
+          "arrival": 25593,
+          "departure": 25593
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014001745002",
+          "arrival": 25704,
+          "departure": 25704
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014005763002",
+          "arrival": 25762,
+          "departure": 25762
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014005140004",
+          "arrival": 25840,
+          "departure": 25840
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 25920,
+          "departure": 25920
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 26040,
+          "departure": 26040
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 26220,
+          "departure": 26220
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014001200004",
+          "arrival": 26340,
+          "departure": 26340
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468542004",
+      "line": "2",
+      "relation": "2413519",
+      "colour": "#FDDD04",
+      "destination": "Högsbotorp",
+      "stops": [
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 21490,
+          "departure": 21490
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014002850002",
+          "arrival": 21540,
+          "departure": 21540
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007300004",
+          "arrival": 21600,
+          "departure": 21600
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014007320002",
+          "arrival": 21660,
+          "departure": 21660
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014004370002",
+          "arrival": 21740,
+          "departure": 21740
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014001745002",
+          "arrival": 21834,
+          "departure": 21834
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014005763002",
+          "arrival": 21884,
+          "departure": 21884
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014005140004",
+          "arrival": 21952,
+          "departure": 21952
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 22020,
+          "departure": 22020
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 22140,
+          "departure": 22140
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 22320,
+          "departure": 22320
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014001200004",
+          "arrival": 22440,
+          "departure": 22440
+        }
+      ]
+    },
+    {
       "trip_id": "141010001468548315",
+      "line": "2",
+      "relation": "2413519",
+      "colour": "#FDDD04",
+      "destination": "Högsbotorp",
       "stops": [
         {
           "index": 0,
@@ -2749,6 +7419,10 @@
     },
     {
       "trip_id": "141010001468549417",
+      "line": "2",
+      "relation": "2413519",
+      "colour": "#FDDD04",
+      "destination": "Högsbotorp",
       "stops": [
         {
           "index": 0,
@@ -2915,7 +7589,197 @@
       ]
     },
     {
+      "trip_id": "141010001468541005",
+      "line": "2",
+      "relation": "2413519",
+      "colour": "#FDDD04",
+      "destination": "Högsbotorp",
+      "stops": [
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 20400,
+          "departure": 20400
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942003",
+          "arrival": 20640,
+          "departure": 20640
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 20760,
+          "departure": 20760
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 20885,
+          "departure": 20885
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014002850002",
+          "arrival": 20940,
+          "departure": 20940
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007300004",
+          "arrival": 21000,
+          "departure": 21000
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014007320002",
+          "arrival": 21060,
+          "departure": 21060
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014004370002",
+          "arrival": 21140,
+          "departure": 21140
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014001745002",
+          "arrival": 21234,
+          "departure": 21234
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014005763002",
+          "arrival": 21284,
+          "departure": 21284
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014005140004",
+          "arrival": 21352,
+          "departure": 21352
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 21420,
+          "departure": 21420
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 21540,
+          "departure": 21540
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 21720,
+          "departure": 21720
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014001200004",
+          "arrival": 21840,
+          "departure": 21840
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468545918",
+      "line": "2",
+      "relation": "2413519",
+      "colour": "#FDDD04",
+      "destination": "Högsbotorp",
+      "stops": [
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 23820,
+          "departure": 23820
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 23945,
+          "departure": 23945
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014002850002",
+          "arrival": 24000,
+          "departure": 24000
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007300004",
+          "arrival": 24060,
+          "departure": 24060
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014007320002",
+          "arrival": 24120,
+          "departure": 24120
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014004370002",
+          "arrival": 24200,
+          "departure": 24200
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014001745002",
+          "arrival": 24294,
+          "departure": 24294
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014005763002",
+          "arrival": 24344,
+          "departure": 24344
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014005140004",
+          "arrival": 24412,
+          "departure": 24412
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 24480,
+          "departure": 24480
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 24600,
+          "departure": 24600
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 24780,
+          "departure": 24780
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014001200004",
+          "arrival": 24900,
+          "departure": 24900
+        }
+      ]
+    },
+    {
       "trip_id": "141010001468550366",
+      "line": "2",
+      "relation": "2413519",
+      "colour": "#FDDD04",
+      "destination": "Högsbotorp",
       "stops": [
         {
           "index": 0,
@@ -3082,102 +7946,11 @@
       ]
     },
     {
-      "trip_id": "141010001468863757",
-      "stops": [
-        {
-          "index": 12,
-          "stop_id": "9022014002470001",
-          "arrival": 22020,
-          "departure": 22020
-        },
-        {
-          "index": 13,
-          "stop_id": "9022014004942003",
-          "arrival": 22260,
-          "departure": 22260
-        },
-        {
-          "index": 14,
-          "stop_id": "9022014001760005",
-          "arrival": 22380,
-          "departure": 22380
-        },
-        {
-          "index": 15,
-          "stop_id": "9022014002130002",
-          "arrival": 22505,
-          "departure": 22505
-        },
-        {
-          "index": 16,
-          "stop_id": "9022014002850002",
-          "arrival": 22560,
-          "departure": 22560
-        },
-        {
-          "index": 17,
-          "stop_id": "9022014007300004",
-          "arrival": 22620,
-          "departure": 22620
-        },
-        {
-          "index": 18,
-          "stop_id": "9022014007320002",
-          "arrival": 22680,
-          "departure": 22680
-        },
-        {
-          "index": 19,
-          "stop_id": "9022014004370002",
-          "arrival": 22760,
-          "departure": 22760
-        },
-        {
-          "index": 20,
-          "stop_id": "9022014001745002",
-          "arrival": 22854,
-          "departure": 22854
-        },
-        {
-          "index": 21,
-          "stop_id": "9022014005763002",
-          "arrival": 22904,
-          "departure": 22904
-        },
-        {
-          "index": 22,
-          "stop_id": "9022014005140004",
-          "arrival": 22972,
-          "departure": 22972
-        },
-        {
-          "index": 23,
-          "stop_id": "9022014004510002",
-          "arrival": 23040,
-          "departure": 23040
-        },
-        {
-          "index": 24,
-          "stop_id": "9022014006370002",
-          "arrival": 23160,
-          "departure": 23160
-        },
-        {
-          "index": 25,
-          "stop_id": "9022014004760002",
-          "arrival": 23340,
-          "departure": 23340
-        },
-        {
-          "index": 26,
-          "stop_id": "9022014001200004",
-          "arrival": 23460,
-          "departure": 23460
-        }
-      ]
-    },
-    {
       "trip_id": "141010001468864448",
+      "line": "2",
+      "relation": "2413519",
+      "colour": "#FDDD04",
+      "destination": "Högsbotorp",
       "stops": [
         {
           "index": 0,
@@ -3340,6 +8113,402 @@
           "stop_id": "9022014001200004",
           "arrival": 28860,
           "departure": 28860
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468863757",
+      "line": "2",
+      "relation": "2413519",
+      "colour": "#FDDD04",
+      "destination": "Högsbotorp",
+      "stops": [
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 22020,
+          "departure": 22020
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942003",
+          "arrival": 22260,
+          "departure": 22260
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 22380,
+          "departure": 22380
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 22505,
+          "departure": 22505
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014002850002",
+          "arrival": 22560,
+          "departure": 22560
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007300004",
+          "arrival": 22620,
+          "departure": 22620
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014007320002",
+          "arrival": 22680,
+          "departure": 22680
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014004370002",
+          "arrival": 22760,
+          "departure": 22760
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014001745002",
+          "arrival": 22854,
+          "departure": 22854
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014005763002",
+          "arrival": 22904,
+          "departure": 22904
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014005140004",
+          "arrival": 22972,
+          "departure": 22972
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 23040,
+          "departure": 23040
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 23160,
+          "departure": 23160
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 23340,
+          "departure": 23340
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014001200004",
+          "arrival": 23460,
+          "departure": 23460
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468539938",
+      "line": "1",
+      "relation": "5455643",
+      "colour": "#FFFFFF",
+      "destination": "Tynnered",
+      "stops": [
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 21060,
+          "departure": 21060
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 21180,
+          "departure": 21180
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 21360,
+          "departure": 21360
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468540965",
+      "line": "1",
+      "relation": "5455643",
+      "colour": "#FFFFFF",
+      "destination": "Tynnered",
+      "stops": [
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 21960,
+          "departure": 21960
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 22080,
+          "departure": 22080
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 22260,
+          "departure": 22260
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468543117",
+      "line": "1",
+      "relation": "5455643",
+      "colour": "#FFFFFF",
+      "destination": "Tynnered",
+      "stops": [
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 23820,
+          "departure": 23820
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 23940,
+          "departure": 23940
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 24120,
+          "departure": 24120
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468540837",
+      "line": "1",
+      "relation": "5455643",
+      "colour": "#FFFFFF",
+      "destination": "Marklandsgatan",
+      "stops": [
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 21240,
+          "departure": 21240
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 21360,
+          "departure": 21360
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 21540,
+          "departure": 21540
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468541982",
+      "line": "1",
+      "relation": "5455643",
+      "colour": "#FFFFFF",
+      "destination": "Tynnered",
+      "stops": [
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 22860,
+          "departure": 22860
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 22980,
+          "departure": 22980
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 23160,
+          "departure": 23160
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468544476",
+      "line": "1",
+      "relation": "5455643",
+      "colour": "#FFFFFF",
+      "destination": "Tynnered",
+      "stops": [
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 24660,
+          "departure": 24660
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 24780,
+          "departure": 24780
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 24960,
+          "departure": 24960
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468543788",
+      "line": "1",
+      "relation": "5455643",
+      "colour": "#FFFFFF",
+      "destination": "Tynnered",
+      "stops": [
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 23400,
+          "departure": 23400
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 23520,
+          "departure": 23520
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 23700,
+          "departure": 23700
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468546115",
+      "line": "1",
+      "relation": "5455643",
+      "colour": "#FFFFFF",
+      "destination": "Tynnered",
+      "stops": [
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 25500,
+          "departure": 25500
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 25620,
+          "departure": 25620
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 25800,
+          "departure": 25800
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468547371",
+      "line": "1",
+      "relation": "5455643",
+      "colour": "#FFFFFF",
+      "destination": "Tynnered",
+      "stops": [
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 26160,
+          "departure": 26160
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 26280,
+          "departure": 26280
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 26460,
+          "departure": 26460
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468542537",
+      "line": "1",
+      "relation": "5455643",
+      "colour": "#FFFFFF",
+      "destination": "Marklandsgatan",
+      "stops": [
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 22560,
+          "departure": 22560
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 22680,
+          "departure": 22680
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 22860,
+          "departure": 22860
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468864156",
+      "line": "1",
+      "relation": "5455643",
+      "colour": "#FFFFFF",
+      "destination": "Tynnered",
+      "stops": [
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 25800,
+          "departure": 25800
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 25920,
+          "departure": 25920
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 26100,
+          "departure": 26100
         }
       ]
     }
