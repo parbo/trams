@@ -99,8 +99,9 @@ function equipment(){
   document.body.classList.toggle('walking',sw.outside);
   el('rack').hidden=!sw.secured||sw.outside;
   el('rack').classList.toggle('empty',sw.lever!=='holder');
-  el('carried').hidden=sw.lever!=='hand';
-  el<HTMLButtonElement>('camera').disabled=sw.secured;
+  el('carried').hidden=sw.lever!=='hand'||world.exterior;
+  el('camera').textContent=sw.outside?(world.exterior?'First person · V':'Third person · V'):
+    (world.exterior?'Cab · V':'Exterior · V');
   for(const id of ['less','more','open','close','bell'])el<HTMLButtonElement>(id).disabled=sw.secured;
 }
 function reset(){
@@ -109,7 +110,11 @@ function reset(){
   world.yaw=world.exterior?-.82:0;world.pitch=world.exterior?.27:.1;
   equipment();
   world.crossing=new Crossing(pack);ring(false);sound.reset();simulation.restart();handle=-4;emergency=false;command=0;reported=false;rejectedUntil=0;lastFeedbackTick=0;snapshot=JSON.parse(simulation.snapshot());result.close();update()}
-function toggleCamera(){world.toggle();el('camera').textContent=world.exterior?'Cab · V':'Exterior · V';try{localStorage.setItem('trams-exterior',String(world.exterior))}catch{}}
+function toggleCamera(){
+  world.toggle();
+  if(world.switch)equipment();
+  try{localStorage.setItem('trams-exterior',String(world.exterior))}catch{}
+}
 function pause(value=!paused,explanation?:string){paused=value;if(paused){walk=0;ring(false);sound.silence()}emergency=false;last=performance.now();el('pause').textContent=paused?'Resume':'Pause';if(!paused)pausedDialog.close();else if(explanation&&!pausedDialog.open){el('pause-reason').textContent=explanation;pausedDialog.showModal()}}
 function togglePause(){pause(!paused,'The service clock and signal countdown are paused.')}
 function setHandle(delta:number){handle=Math.max(-4,Math.min(4,handle+delta))}
@@ -197,15 +202,15 @@ addEventListener('keydown',e=>{
   const sw=world.switch,s=snapshot.state;
   if(!e.repeat&&['k','l','f'].includes(k)){
     if(k==='k'&&world.reservation?.occupied&&!sw.secured)return;
+    const wasOutside=sw.outside;
     sw.action(k,s.distance_m,s.speed_mps,handle<0);
+    if(!wasOutside&&sw.outside)world.centreWalk();
     if(sw.secured){
-      if(world.exterior)toggleCamera();
       ring(false);walk=0;handle=-4;command=0;
-      world.yaw=0;world.pitch=.1;
     }
     equipment();update();return;
   }
-  if(sw.secured&&!['r','escape','h','m'].includes(k)){
+  if(sw.secured&&!['r','escape','h','m','v'].includes(k)){
     if(sw.outside&&(k==='w'||k==='s'))walk=k==='w'?1:-1;
     return;
   }

@@ -38,9 +38,25 @@ export class World {
   private vehicle=new Vehicle();
   private detailed=false;
   private distance=0; private generation=0; private timer=0;
+  get distanceAlongTrack(){return this.distance}
+  footView={yaw:0,pitch:.1,zoom:4.7};
+  centreWalk(){
+    this.footView={yaw:this.exterior?-.63:0,pitch:this.exterior?.33:.1,zoom:4.7};
+  }
   private chunks:{id:string;url:string;bounds:number[]}[]=[];
   private loaded=new Map<string,string[]>(); private pending=new Set<string>();
   private features=new Map<string,{object:T.Object3D;refs:number}>();
+  private sightline=new T.Raycaster();
+  aimExterior(target:T.Vector3){
+    const camera=this.camera,ray=this.sightline;
+    const delta=camera.position.clone().sub(target);
+    ray.far=delta.length()+.5;
+    ray.set(target,delta.normalize());
+    const buildings=this.scenery.children.filter(o=>o.userData.building);
+    const [hit]=ray.intersectObjects(buildings);
+    if(hit)camera.position.copy(target).addScaledVector(delta,Math.max(1,hit.distance-.55));
+    camera.lookAt(target);
+  }
   private lamp:T.Mesh|null=null;
   constructor(canvas:HTMLCanvasElement){
     this.renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
@@ -71,10 +87,25 @@ export class World {
     }).catch(error=>console.warn('Using simplified tram',error));
     let drag=false,lastX=0,lastY=0;
     canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
-    canvas.addEventListener('pointermove',e=>{if(!drag)return;this.yaw-=(e.clientX-lastX)*.004;this.pitch=Math.max(-.55,Math.min(1.15,this.pitch+(e.clientY-lastY)*.003));lastX=e.clientX;lastY=e.clientY});
+    canvas.addEventListener('pointermove',e=>{
+      if(!drag)return;
+      const view=this.switch?.outside?this.footView:this;
+      view.yaw-=(e.clientX-lastX)*.004;
+      const minimum=this.switch?.outside&&this.exterior?.02:-.55;
+      view.pitch=Math.max(minimum,Math.min(1.15,view.pitch+(e.clientY-lastY)*.003));
+      lastX=e.clientX;lastY=e.clientY;
+    });
     canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
-    canvas.addEventListener('dblclick',()=>{this.yaw=0;this.pitch=this.exterior?.3:.06});
-    canvas.addEventListener('wheel',e=>{if(this.exterior){e.preventDefault();this.zoom=Math.max(9,Math.min(100,this.zoom+e.deltaY*.04))}},{passive:false});
+    canvas.addEventListener('dblclick',()=>{
+      if(this.switch?.outside)return this.centreWalk();
+      this.yaw=0;this.pitch=this.exterior?.3:.06;
+    });
+    canvas.addEventListener('wheel',e=>{
+      if(!this.exterior)return;
+      e.preventDefault();
+      if(this.switch?.outside)this.footView.zoom=T.MathUtils.clamp(this.footView.zoom+e.deltaY*.005,2.8,9);
+      else this.zoom=T.MathUtils.clamp(this.zoom+e.deltaY*.04,9,100);
+    },{passive:false});
     addEventListener('resize',()=>this.resize());this.resize();
   }
   resize(){this.camera.aspect=innerWidth/innerHeight;this.camera.updateProjectionMatrix();this.renderer.setSize(innerWidth,innerHeight)}
@@ -247,9 +278,11 @@ export class World {
         if(f.tags.amenity==='shelter'&&f.tags.shelter_type==='public_transport'){
           group.add(this.shelter(outer,shape));
         }else if(f.kind==='building'){
+          group.userData.building=true;
           const height=f.height_m??(Number(f.tags['building:levels'])*3.2||10+hash%5*3);
           const mesh=this.surfaces.building(shape,Math.max(3,Math.min(100,height)),hash);
           mesh.position.y=z;
+          mesh.updateMatrixWorld();
           group.add(mesh);
         }else{
           const g=new T.ShapeGeometry(shape);g.rotateX(-Math.PI/2);const mesh=new T.Mesh(g,f.kind==='water'?this.surfaces.water:new T.MeshStandardMaterial({color:f.kind==='green'?'#6e966d':'#b8bbb0',side:T.DoubleSide}));mesh.position.y=z;group.add(mesh);
@@ -271,10 +304,15 @@ export class World {
       }).catch(e=>console.warn(e)).finally(()=>{if(gen===this.generation)this.pending.delete(chunk.id)});
     }
   }
-  toggle(){this.exterior=!this.exterior;this.yaw=0;this.pitch=this.exterior?.27:.06;this.yaw=this.exterior?-.82:0;document.body.classList.toggle('exterior',this.exterior)}
+  toggle(){
+    this.exterior=!this.exterior;
+    this.pitch=this.exterior?.27:.06;this.yaw=this.exterior?-.82:0;
+    this.centreWalk();
+    document.body.classList.toggle('exterior',this.exterior);
+  }
   render(distance:number,dt:number,signals:SignalState[],doors:string,remaining:number,clock:number){
     this.walkers.render(this,distance,clock,this.crossing);
-    this.points?.render(this.switch);
+    this.points?.render(this,this.switch,dt);
     this.surfaces.water.uniforms.seconds.value=clock;
     if(!this.pack)return;this.distance=distance;this.timer+=dt;if(this.timer>1){this.timer=0;this.stream()}
     if(this.lamp)(this.lamp.material as T.MeshBasicMaterial).color.set(signals[0]?.red?'#ee4935':'#49df8a');
@@ -284,7 +322,7 @@ export class World {
     if(this.vehicle.root.visible)this.vehicle.pose(distance,d=>this.at(d),doors,remaining);
     const front=this.at(distance),dir=this.tangent(distance),heading=Math.atan2(dir.x,-dir.z);
     if(this.timetable&&this.detailed)this.renderTraffic(this.timetable,clock,front);
-    if(this.exterior){const angle=heading+this.yaw;const target=this.at(distance-15.33).add(new T.Vector3(0,1.8,0));this.camera.position.copy(target).add(new T.Vector3(-Math.sin(angle)*this.zoom*Math.cos(this.pitch),Math.max(1.2,Math.sin(this.pitch)*this.zoom+2),Math.cos(angle)*this.zoom*Math.cos(this.pitch)));this.camera.lookAt(target)}
+    if(this.exterior){const angle=heading+this.yaw;const target=this.at(distance-15.33).add(new T.Vector3(0,1.8,0));this.camera.position.copy(target).add(new T.Vector3(-Math.sin(angle)*this.zoom*Math.cos(this.pitch),Math.max(1.2,Math.sin(this.pitch)*this.zoom+2),Math.cos(angle)*this.zoom*Math.cos(this.pitch)));this.aimExterior(target)}
     else{this.camera.position.copy(front).addScaledVector(dir,-1).add(new T.Vector3(0,2.3,0));const angle=heading+this.yaw;this.camera.lookAt(this.camera.position.clone().add(new T.Vector3(Math.sin(angle)*Math.cos(this.pitch),Math.sin(-this.pitch),-Math.cos(angle)*Math.cos(this.pitch))))}
     if(this.switch.outside)this.points?.walk(this,this.switch);
     this.renderer.render(this.scene,this.camera);
