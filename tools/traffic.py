@@ -9,6 +9,24 @@ from route_tools.gtfs import Feed, seconds
 from route_tools.osm import read, tags
 
 
+def lilla_bommen(trip, direction, stops):
+    """Only extend services that actually call at the adjacent platform."""
+    inbound = direction == 'inbound'
+    end = stops[-1 if inbound else 0]
+    if end['index'] != (12 if inbound else 14):
+        return {}
+    rows = trip['stops']
+    at = next(i for i, row in enumerate(rows) if row['stop_id'] == end['stop_id'])
+    adjacent = at + (1 if inbound else -1)
+    if not 0 <= adjacent < len(rows):
+        return {}
+    row = rows[adjacent]
+    if row['stop_id'] != ('9022014004380001' if inbound else '9022014004380002'):
+        return {}
+    return dict(lilla_bommen=dict(stop_id=row['stop_id'], arrival=seconds(row['arrival_time']),
+                                 departure=seconds(row['departure_time'])))
+
+
 def segments(rows, platforms, allowed=None):
     indices = {key:i for i,key in enumerate(platforms)}
     run = []
@@ -76,7 +94,7 @@ def extract(source):
                         runs.append(dict(trip_id=trip['trip_id'],line=line,relation=rel.get('id'),
                                          colour=props.get('colour','#f7d433'),
                                          destination=head.get('stop_headsign') or trip.get('trip_headsign') or props['to'],
-                                         stops=stops))
+                                         stops=stops, **(lilla_bommen(trip,direction,stops) if line=='5' else {})))
         result[direction] = runs
         print(direction,len(runs))
     write_json(data/'traffic-20261216.json',result)

@@ -1,5 +1,6 @@
 """Build the real-data browser game: python tools/game.py [prepare|build|dev]."""
 import json
+import math
 from pathlib import Path
 import shutil
 import subprocess
@@ -9,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.bootstrap_web import npm, wasm_bindgen
 from route_tools.build import build
+from route_tools.osm import read
 
 def run(command, cwd=ROOT):
     subprocess.run([str(x) for x in command], cwd=cwd, check=True)
@@ -37,8 +39,82 @@ def pack_scenery(out, dest):
     (dest/'scenery/index.json').write_text(json.dumps(dict(chunks=chunks,attribution=index['attribution'],license=index['license'])),encoding='utf-8')
 
 
+def line_five_branch(osm, graph, current, inbound):
+    """Follow directed OSM relation members between the fork and Lilla Bommen."""
+    relation, fork, stop = (('2184933','6139041988','1517531575') if inbound else
+                            ('2181885','6139041994','283253430'))
+    first, last = (fork, stop) if inbound else (stop, fork)
+    ways = {w['id']:w['nodes'] for w in graph['ways']}
+    edges = {(e['way_id'],e['from'],e['to']) for e in graph['edges']}
+    nodes = []
+    for member in osm.find(f"relation[@id='{relation}']").findall('member'):
+        if member.get('type')!='way' or member.get('role'):
+            continue
+        key = member.get('ref')
+        way = ways.get(key, [])
+        if not nodes:
+            if first not in way or first==way[-1]:
+                continue
+            way = way[way.index(first):]
+            nodes.append(first)
+        if not way or way[0]!=nodes[-1]:
+            raise ValueError('Gap on Line 5 branch')
+        for a,b in zip(way,way[1:]):
+            if (key,a,b) not in edges:
+                raise ValueError('Invalid Line 5 travel direction')
+            nodes.append(b)
+            if b==last:
+                break
+        if nodes[-1]==last:
+            break
+    if not nodes or nodes[-1]!=last or graph['nodes'][stop]['tags']['name']!='Lilla Bommen':
+        raise ValueError('Missing Line 5 branch')
+    anchor = next(p for p in current['path'] if p['id']==fork)
+    origin = graph['nodes'][fork]
+    points = []
+    distance = 0
+    for key in nodes:
+        p = graph['nodes'][key]
+        x,y = p['x']-origin['x']+anchor['x'], p['y']-origin['y']+anchor['y']
+        if points:
+            distance += math.hypot(x-points[-1][1],y+points[-1][3])
+        points.append([distance,x,0,-y])
+    # Interpolate from the bridge deck to an approximate street elevation.
+    for p in points:
+        fraction = p[0]/distance if inbound else 1-p[0]/distance
+        p[2] = anchor['z']+(2.2-anchor['z'])*fraction
+        p[0] += anchor['distance_m']-(0 if inbound else distance)
+    return dict(path=points, junction=anchor['distance_m'], exit=inbound, relation=relation)
+
+
+def services(trips, route, offset=0, exclude=None, branch=None):
+    runs = []
+    for trip in trips:
+        if trip['trip_id']==exclude:
+            continue
+        stops = []
+        for row in trip['stops']:
+            marker = route['stops'][row['index']]
+            if marker['stop_id']!=row['stop_id']:
+                raise ValueError('Traffic platform mismatch')
+            stops.append([row['arrival'], row['departure'], marker['distance_m']-offset])
+        run = dict(id=trip['trip_id'], stops=stops, line=trip['line'],
+                   destination=trip['destination'], colour=trip['colour'])
+        if branch and 'lilla_bommen' in trip:
+            if trip['relation']!=branch['relation']:
+                raise ValueError('Line 5 branch relation mismatch')
+            row = trip['lilla_bommen']
+            point = branch['path'][-1 if branch['exit'] else 0]
+            stops.insert(len(stops) if branch['exit'] else 0,[row['arrival'],row['departure'],point[0]])
+            run['branch'] = True
+        runs.append(run)
+    return runs
+
+
 def traffic(data):
     root = ROOT/'web/public/routes'
+    osm = read(data/'snapshots/line2-20261217.osm.gz')
+    graph = json.loads((ROOT/'build/game/inbound-full/route.json').read_text(encoding='utf-8'))['graph']
     schedule = json.loads((data/'traffic-20261216.json').read_text(encoding='utf-8'))
     for direction in ('outbound','inbound','outbound-full','inbound-full'):
         opposite = 'inbound' if direction.startswith('outbound') else 'outbound'
@@ -49,17 +125,15 @@ def traffic(data):
         dx = reverse['projection']['origin_easting']-current['projection']['origin_easting']
         dy = reverse['projection']['origin_northing']-current['projection']['origin_northing']
         path = [[p['distance_m'],p['x']+dx,p['z'],-p['y']-dy] for p in reverse['path']]
-        runs = []
-        for trip in schedule[opposite]:
-            stops = []
-            for row in trip['stops']:
-                marker = reverse['stops'][row['index']]
-                if marker['stop_id']!=row['stop_id']:
-                    raise ValueError('Traffic platform mismatch')
-                stops.append([row['arrival'], row['departure'], marker['distance_m']])
-            runs.append(dict(id=trip['trip_id'], stops=stops, line=trip['line'],
-                             destination=trip['destination'], colour=trip['colour']))
-        payload = dict(path=path, runs=runs, destination=reverse['trip']['trip_headsign'])
+        name = direction.removesuffix('-full')
+        full = json.loads((root/(name+'-full')/'route.json').read_text(encoding='utf-8'))
+        start = current['stops'][0]
+        offset = next(s['distance_m'] for s in full['stops'] if s['stop_id']==start['stop_id'])-start['distance_m']
+        branch = line_five_branch(osm,graph,current,name=='inbound')
+        shared = services(schedule[name],full,offset,current['trip']['trip_id'],branch)
+        shared = [r for r in shared if r['stops'][-1][2]>0 and r['stops'][0][2]<current['length_m']]
+        payload = dict(path=path, runs=services(schedule[opposite],reverse), branch=branch,
+                       shared=shared, destination=reverse['trip']['trip_headsign'])
         (root/direction/'traffic.json').write_text(json.dumps(payload,separators=(',',':')),encoding='utf-8')
 
 

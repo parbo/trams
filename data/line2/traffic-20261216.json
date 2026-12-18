@@ -1872,7 +1872,12 @@
           "arrival": 25260,
           "departure": 25260
         }
-      ]
+      ],
+      "lilla_bommen": {
+        "stop_id": "9022014004380002",
+        "arrival": 24125,
+        "departure": 24125
+      }
     },
     {
       "trip_id": "141010001468539515",
@@ -1959,7 +1964,12 @@
           "arrival": 21480,
           "departure": 21480
         }
-      ]
+      ],
+      "lilla_bommen": {
+        "stop_id": "9022014004380002",
+        "arrival": 20405,
+        "departure": 20405
+      }
     },
     {
       "trip_id": "141010001468542233",
@@ -2046,7 +2056,12 @@
           "arrival": 24000,
           "departure": 24000
         }
-      ]
+      ],
+      "lilla_bommen": {
+        "stop_id": "9022014004380002",
+        "arrival": 22925,
+        "departure": 22925
+      }
     },
     {
       "trip_id": "141010001468545113",
@@ -2133,7 +2148,12 @@
           "arrival": 25920,
           "departure": 25920
         }
-      ]
+      ],
+      "lilla_bommen": {
+        "stop_id": "9022014004380002",
+        "arrival": 24785,
+        "departure": 24785
+      }
     },
     {
       "trip_id": "141010001468546495",
@@ -2220,7 +2240,12 @@
           "arrival": 26580,
           "departure": 26580
         }
-      ]
+      ],
+      "lilla_bommen": {
+        "stop_id": "9022014004380002",
+        "arrival": 25445,
+        "departure": 25445
+      }
     },
     {
       "trip_id": "141010001468548228",
@@ -2388,7 +2413,12 @@
           "arrival": 22560,
           "departure": 22560
         }
-      ]
+      ],
+      "lilla_bommen": {
+        "stop_id": "9022014004380002",
+        "arrival": 21485,
+        "departure": 21485
+      }
     },
     {
       "trip_id": "141010001468543012",
@@ -2475,7 +2505,12 @@
           "arrival": 24660,
           "departure": 24660
         }
-      ]
+      ],
+      "lilla_bommen": {
+        "stop_id": "9022014004380002",
+        "arrival": 23525,
+        "departure": 23525
+      }
     },
     {
       "trip_id": "141010001468541430",
@@ -2562,7 +2597,12 @@
           "arrival": 23340,
           "departure": 23340
         }
-      ]
+      ],
+      "lilla_bommen": {
+        "stop_id": "9022014004380002",
+        "arrival": 22265,
+        "departure": 22265
+      }
     },
     {
       "trip_id": "141010001468543565",
@@ -2811,7 +2851,12 @@
           "arrival": 27240,
           "departure": 27240
         }
-      ]
+      ],
+      "lilla_bommen": {
+        "stop_id": "9022014004380002",
+        "arrival": 26105,
+        "departure": 26105
+      }
     },
     {
       "trip_id": "141010001468541485",
@@ -4676,7 +4721,12 @@
           "arrival": 26100,
           "departure": 26100
         }
-      ]
+      ],
+      "lilla_bommen": {
+        "stop_id": "9022014004380001",
+        "arrival": 26415,
+        "departure": 26415
+      }
     },
     {
       "trip_id": "141010001468543974",
@@ -4757,7 +4807,12 @@
           "arrival": 23580,
           "departure": 23580
         }
-      ]
+      ],
+      "lilla_bommen": {
+        "stop_id": "9022014004380001",
+        "arrival": 23842,
+        "departure": 23842
+      }
     },
     {
       "trip_id": "141010001468546053",
@@ -4838,7 +4893,12 @@
           "arrival": 24720,
           "departure": 24720
         }
-      ]
+      ],
+      "lilla_bommen": {
+        "stop_id": "9022014004380001",
+        "arrival": 24982,
+        "departure": 24982
+      }
     },
     {
       "trip_id": "141010001468541767",
@@ -4919,7 +4979,12 @@
           "arrival": 21960,
           "departure": 21960
         }
-      ]
+      ],
+      "lilla_bommen": {
+        "stop_id": "9022014004380001",
+        "arrival": 22222,
+        "departure": 22222
+      }
     },
     {
       "trip_id": "141010001468549814",
@@ -5000,7 +5065,12 @@
           "arrival": 26580,
           "departure": 26580
         }
-      ]
+      ],
+      "lilla_bommen": {
+        "stop_id": "9022014004380001",
+        "arrival": 26895,
+        "departure": 26895
+      }
     },
     {
       "trip_id": "141010001468550811",
@@ -5081,7 +5151,12 @@
           "arrival": 27060,
           "departure": 27060
         }
-      ]
+      ],
+      "lilla_bommen": {
+        "stop_id": "9022014004380001",
+        "arrival": 27375,
+        "departure": 27375
+      }
     },
     {
       "trip_id": "141010001468542782",
@@ -5162,7 +5237,12 @@
           "arrival": 22860,
           "departure": 22860
         }
-      ]
+      ],
+      "lilla_bommen": {
+        "stop_id": "9022014004380001",
+        "arrival": 23122,
+        "departure": 23122
+      }
     },
     {
       "trip_id": "141010001468544936",
@@ -5243,7 +5323,12 @@
           "arrival": 24180,
           "departure": 24180
         }
-      ]
+      ],
+      "lilla_bommen": {
+        "stop_id": "9022014004380001",
+        "arrival": 24442,
+        "departure": 24442
+      }
     },
     {
       "trip_id": "141010001468547002",
@@ -5324,7 +5409,12 @@
           "arrival": 25200,
           "departure": 25200
         }
-      ]
+      ],
+      "lilla_bommen": {
+        "stop_id": "9022014004380001",
+        "arrival": 25462,
+        "departure": 25462
+      }
     },
     {
       "trip_id": "141010001468547811",
@@ -5405,7 +5495,12 @@
           "arrival": 25620,
           "departure": 25620
         }
-      ]
+      ],
+      "lilla_bommen": {
+        "stop_id": "9022014004380001",
+        "arrival": 25882,
+        "departure": 25882
+      }
     },
     {
       "trip_id": "141010001468541233",
