@@ -2,6 +2,7 @@ import {Streetscape} from './streetscape';
 import {Walkers} from './walkers';
 import {Crossing} from './crossing';
 import {Points} from './points';
+import {SharedTrack} from './shared';
 import type {Switch} from './switch';
 import {nearby,position,Reservation,type Timetable} from './traffic';
 import * as T from 'three';
@@ -24,9 +25,11 @@ export class World {
   crossing!:Crossing;
   private points?:Points;
   reservation?:Reservation;
+  shared!:SharedTrack;
   switch!:Switch;
   setSwitch(sw:Switch){
     this.switch=sw;
+    this.shared=new SharedTrack(this.timetable!);
     this.reservation=this.timetable?new Reservation(this.timetable.path,this.at(sw.distance)):undefined;
     this.points??=new Points(this,sw);
   }
@@ -145,6 +148,9 @@ export class World {
     const timetable:Timetable=await fetch(`/routes/${direction}/traffic.json`).then(r=>r.json());
     if(gen!==this.generation)return;
     this.timetable=timetable;
+    const branch=timetable.branch.path.map(([,x,y,z])=>new T.Vector3(x,y,z));
+    this.ribbon(branch.map(p=>p.clone().addScaledVector(up,-.13)),3.2,'#8e9491',this.route);
+    for(const offset of [-.7175,.7175])this.ribbon(branch.map(p=>p.clone().addScaledVector(up,.025)),.065,'#dce4e5',this.route,offset);
     const reverse=timetable.path.map(([,x,y,z])=>new T.Vector3(x,y,z));
     this.ribbon(reverse.map(p=>p.clone().add(new T.Vector3(0,-.14,0))),3.1,'#8e9491',this.route);
     for(const offset of [-.7175,.7175])this.ribbon(reverse,.065,'#dce4e5',this.route,offset);
@@ -287,7 +293,15 @@ export class World {
   private renderTraffic(data:Timetable,clock:number,player:T.Vector3){
     const gap=this.switch.distance-this.distance;
     this.reservation?.update(data,clock,this.switch.failed&&gap<125&&gap>-65);
-    const visible=nearby(data,clock,player,this.reservation);
+    const visible=nearby(data,clock,player,this.reservation).map(entry=>({
+      ...entry,sample:(d:number)=>position(data.path,d)
+    }));
+    for(const {run,pose} of this.shared.actors){
+      const sample=(d:number)=>this.shared.sample(run,d)??this.at(d);
+      if(!this.shared.sample(run,pose.distance)&&(pose.distance<31||pose.distance>this.pack.length_m))continue;
+      const range=sample(pose.distance).distanceTo(player);
+      if(range<500)visible.push({run,pose,range,sample});
+    }
     while(this.fleet.length<visible.length){
       const slot={tram:new Vehicle(),ready:false,id:''};
       this.fleet.push(slot);
@@ -304,7 +318,7 @@ export class World {
         slot.tram.destination(run.destination,run.line,run.colour);
         slot.id=run.id;
       }
-      slot.tram.pose(pose.distance,d=>position(data.path,d),pose.doors,pose.remaining);
+      slot.tram.pose(pose.distance,entry.sample,pose.doors,pose.remaining);
     });
   }
 }

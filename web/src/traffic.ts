@@ -1,7 +1,10 @@
 import * as T from 'three';
 
-export type Run={id:string;line:string;colour:string;destination:string;stops:[number,number,number][]};
-export type Timetable={path:[number,number,number,number][];runs:Run[]};
+export type Run={id:string;line:string;colour:string;destination:string;stops:[number,number,number][];branch?:boolean};
+type Path=[number,number,number,number][];
+type Opposing={path:Path;runs:Run[]};
+export type Branch={path:Path;junction:number;exit:boolean};
+export type Timetable=Opposing & {shared:Run[];branch:Branch};
 
 export function position(path:Timetable['path'],d:number){
   let low=0,high=path.length-1;
@@ -49,7 +52,7 @@ export class Reservation {
     this.boundary=path.reduce((a,b)=>range(a)<range(b)?a:b)[0]-42;
   }
   time(run:Run,clock:number){return clock-(this.delays.get(run)??0)}
-  update(data:Timetable,clock:number,reserved:boolean){
+  update(data:Opposing,clock:number,reserved:boolean){
     const dt=clock-(this.previous??clock);
     this.previous=clock;
     this.occupied=false;
@@ -72,7 +75,7 @@ export class Reservation {
   }
 }
 
-export function nearby(data:Timetable,clock:number,player:T.Vector3,reservation?:Reservation){
+export function nearby(data:Opposing,clock:number,player:T.Vector3,reservation?:Reservation){
   const active=[];
   for(const run of data.runs){
     const pose=movement(run,reservation?.time(run,clock)??clock);

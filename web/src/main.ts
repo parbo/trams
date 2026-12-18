@@ -16,18 +16,36 @@ let snapshot:{state:State;signals:SignalState[];services:{served:boolean}[];repo
 let rejectedUntil=0,rejected='',lastFeedbackTick=0;
 const time=(s:number)=>`${String(Math.floor(s/3600)%24).padStart(2,'0')}:${String(Math.floor(s/60)%60).padStart(2,'0')}:${String(Math.floor(s)%60).padStart(2,'0')}`;
 const chapter=el<HTMLSelectElement>('chapter');
+const directionSelect=el<HTMLSelectElement>('direction'),mode=el<HTMLSelectElement>('mode');
+const follow=()=>mode.value==='follow';
 let first=0,request=0,seed=0,walk=0;
 const practice=()=>el<HTMLSelectElement>('mode').value==='practice';
 function selectRun(){
   if(!ready)return;
   seed=crypto.getRandomValues(new Uint32Array(1))[0];
-  chapter.disabled=practice();
+  if(follow()&&!directionSelect.value.startsWith('inbound')){
+    directionSelect.value=directionSelect.value.endsWith('-full')?'inbound-full':'inbound';
+    void load();
+    return;
+  }
+  chapter.disabled=practice()||follow();
+  const frihamnen=pack.stops.findIndex(s=>s.name==='Frihamnen');
+  if(frihamnen<chapter.length){
+    const stop=pack.stops[frihamnen];
+    chapter.options[frihamnen].text=time(stop.arrival_s-(follow()?150:0))+' · '+stop.name;
+    if(follow())chapter.value=String(frihamnen);
+  }
   if(practice()){
     const junction=new Switch(pack,0,true,seed);
     chapter.value=String(pack.stops.findIndex(s=>s.distance_m>=junction.distance-40)-1);
   }
   first=Number(chapter.value);
-  const next=new TramSimulation(JSON.stringify(simulationRoute(pack,first)),el<HTMLSelectElement>('mode').value!=='scheduled');
+  const route=simulationRoute(pack,first);
+  if(follow()){
+    route.stops[0].arrival_s-=150;
+    route.stops[0].departure_s-=150;
+  }
+  const next=new TramSimulation(JSON.stringify(route),mode.value!=='scheduled');
   simulation?.free();
   simulation=next;
   el('route-title').textContent=pack.stops[first].name+' → '+pack.stops.at(-1)!.name;
@@ -71,10 +89,10 @@ function updateCrossing(){
   const s=snapshot.state,c=world.crossing;
   c.update(s.clock_s,s.distance_m,s.speed_mps,sound.ringing);
   const sw=world.switch;
-  const limit=Math.min(c.limit??Infinity,sw.limit??Infinity);
+  world.shared.update(s.clock_s,s.distance_m);
+  const limit=Math.min(c.limit??Infinity,sw.limit??Infinity,world.shared.limit);
   simulation.set_obstruction(Number.isFinite(limit)?limit:undefined);
-  if(sw.limit!==undefined&&sw.limit-s.distance_m<.1)handle=-4;
-  if(c.limit!==undefined&&c.limit-s.distance_m<.1)handle=-4;
+  if(limit-s.distance_m<.1)handle=-4;
 }
 function equipment(){
   const sw=world.switch;
@@ -124,6 +142,11 @@ function update(){
   if(!paused&&world.switch.failed&&world.reservation?.occupied&&
     Math.abs(world.switch.distance-s.distance_m)<35)hint='Hold the brake · waiting for the junction to clear';
   if(world.switch.secured)el('handle-label').textContent='Parking brake';
+  const ahead=world.shared.leader,room=world.shared.limit-s.distance_m;
+  if(!paused&&ahead&&!world.switch.secured&&s.doors==='closed'&&room<Math.max(75,s.speed_mps**2*.65+20)
+    &&room<(crossing.limit??Infinity)-s.distance_m&&room<(world.switch.limit??Infinity)-s.distance_m)
+    hint='Line '+ahead.run.line+' ahead · '+(room<2?'hold the brake until clear':
+      s.speed_mps<.05?'W to follow at a distance':'brake within '+Math.floor(room)+' m');
   if(performance.now()<rejectedUntil)hint=rejected;
   el('hint').textContent=hint;
   if(s.finished&&!reported){reported=true;pause(true);el('report').textContent=snapshot.report?`${snapshot.report.served} of ${pack.stops.length-first} stops served. ${snapshot.report.missed} missed. Score: ${snapshot.report.points}. Total stopping error: ${snapshot.report.total_stopping_error_m.toFixed(1)} m. Timing-point error: ${Math.round(snapshot.report.punctuality_error_s)} s. Braking comfort penalty: ${(2*snapshot.report.braking_comfort_cost).toFixed(1)} points. Signal interventions: ${snapshot.report.signal_interventions}.`:'Free drive complete. Thank you for taking Line 2 across Göteborg.';result.showModal()}
@@ -146,7 +169,11 @@ el('sound').onclick=()=>{
   }catch{button.textContent='Audio unavailable';button.disabled=true}
 };
 el('play').onclick=()=>{if(ready){start.close();pause(false)}};
-el('direction').onchange=()=>load();el('mode').onchange=selectRun;
+directionSelect.onchange=()=>{
+  if(follow()&&!directionSelect.value.startsWith('inbound'))mode.value='scheduled';
+  void load();
+};
+mode.onchange=selectRun;
 chapter.onchange=selectRun;
 start.addEventListener('cancel',e=>e.preventDefault());
 result.addEventListener('cancel',e=>e.preventDefault());
@@ -195,8 +222,25 @@ addEventListener('blur',inactive);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)inactive()});
 help.addEventListener('cancel',()=>pause(false));
 let last=performance.now(),hudTimer=0;
-function frame(now:number){const dt=Math.max(0,Math.min(1,(now-last)/1000));last=now;if(simulation&&ready){if(!paused){
-  const s=snapshot.state;
-  world.switch.update(s.clock_s,s.distance_m,walk,dt);
-  updateCrossing();simulation.advance(dt,Math.max(0,handle)/4,Math.max(0,-handle)/4,emergency,command);command=0;snapshot=JSON.parse(simulation.snapshot())}world.render(snapshot.state.distance_m,dt,snapshot.signals,snapshot.state.doors,snapshot.state.door_remaining_s,snapshot.state.clock_s);hudTimer+=dt;if(hudTimer>.1){update();hudTimer=0}}requestAnimationFrame(frame)}
+function frame(now:number){
+  const dt=Math.max(0,Math.min(1,(now-last)/1000));
+  last=now;
+  if(simulation&&ready){
+    if(!paused){
+      const s=snapshot.state;
+      world.switch.update(s.clock_s,s.distance_m,walk,dt);
+      updateCrossing();
+      simulation.advance(dt,Math.max(0,handle)/4,Math.max(0,-handle)/4,emergency,command);
+      command=0;
+      snapshot=JSON.parse(simulation.snapshot());
+      // Check the old boundary before the leader advances again.
+      if(world.shared.limit-snapshot.state.distance_m<.01)handle=-4;
+    }
+    const s=snapshot.state;
+    world.render(s.distance_m,dt,snapshot.signals,s.doors,s.door_remaining_s,s.clock_s);
+    hudTimer+=dt;
+    if(hudTimer>.1){update();hudTimer=0}
+  }
+  requestAnimationFrame(frame);
+}
 try{world=new World(el<HTMLCanvasElement>('world'));await init();try{if(localStorage.getItem('trams-exterior')==='true')toggleCamera()}catch{}await load();requestAnimationFrame(frame)}catch(e){el('play').textContent='WebGL 2 is required';el('hint').textContent=String(e);console.error(e)}
