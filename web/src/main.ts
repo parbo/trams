@@ -1,4 +1,5 @@
 import './style.css';
+import {Switch} from './switch';
 import {Crossing} from './crossing';
 import {TramAudio} from './audio';
 const sound=new TramAudio();
@@ -15,11 +16,18 @@ let snapshot:{state:State;signals:SignalState[];services:{served:boolean}[];repo
 let rejectedUntil=0,rejected='',lastFeedbackTick=0;
 const time=(s:number)=>`${String(Math.floor(s/3600)%24).padStart(2,'0')}:${String(Math.floor(s/60)%60).padStart(2,'0')}:${String(Math.floor(s)%60).padStart(2,'0')}`;
 const chapter=el<HTMLSelectElement>('chapter');
-let first=0,request=0;
+let first=0,request=0,seed=0,walk=0;
+const practice=()=>el<HTMLSelectElement>('mode').value==='practice';
 function selectRun(){
   if(!ready)return;
+  seed=crypto.getRandomValues(new Uint32Array(1))[0];
+  chapter.disabled=practice();
+  if(practice()){
+    const junction=new Switch(pack,0,true,seed);
+    chapter.value=String(pack.stops.findIndex(s=>s.distance_m>=junction.distance-40)-1);
+  }
   first=Number(chapter.value);
-  const next=new TramSimulation(JSON.stringify(simulationRoute(pack,first)),el<HTMLSelectElement>('mode').value==='free');
+  const next=new TramSimulation(JSON.stringify(simulationRoute(pack,first)),el<HTMLSelectElement>('mode').value!=='scheduled');
   simulation?.free();
   simulation=next;
   el('route-title').textContent=pack.stops[first].name+' → '+pack.stops.at(-1)!.name;
@@ -62,12 +70,29 @@ bell.oncontextmenu=e=>e.preventDefault();
 function updateCrossing(){
   const s=snapshot.state,c=world.crossing;
   c.update(s.clock_s,s.distance_m,s.speed_mps,sound.ringing);
-  simulation.set_obstruction(c.limit);
+  const sw=world.switch;
+  const limit=Math.min(c.limit??Infinity,sw.limit??Infinity);
+  simulation.set_obstruction(Number.isFinite(limit)?limit:undefined);
+  if(sw.limit!==undefined&&sw.limit-s.distance_m<.1)handle=-4;
   if(c.limit!==undefined&&c.limit-s.distance_m<.1)handle=-4;
 }
-function reset(){world.crossing=new Crossing(pack);ring(false);sound.reset();simulation.restart();handle=-4;emergency=false;command=0;reported=false;rejectedUntil=0;lastFeedbackTick=0;snapshot=JSON.parse(simulation.snapshot());result.close();update()}
+function equipment(){
+  const sw=world.switch;
+  document.body.classList.toggle('walking',sw.outside);
+  el('rack').hidden=!sw.secured||sw.outside;
+  el('rack').classList.toggle('empty',sw.lever!=='holder');
+  el('carried').hidden=sw.lever!=='hand';
+  el<HTMLButtonElement>('camera').disabled=sw.secured;
+  for(const id of ['less','more','open','close','bell'])el<HTMLButtonElement>(id).disabled=sw.secured;
+}
+function reset(){
+  walk=0;
+  world.setSwitch(new Switch(pack,first,practice(),seed));
+  world.yaw=world.exterior?-.82:0;world.pitch=world.exterior?.27:.1;
+  equipment();
+  world.crossing=new Crossing(pack);ring(false);sound.reset();simulation.restart();handle=-4;emergency=false;command=0;reported=false;rejectedUntil=0;lastFeedbackTick=0;snapshot=JSON.parse(simulation.snapshot());result.close();update()}
 function toggleCamera(){world.toggle();el('camera').textContent=world.exterior?'Cab · V':'Exterior · V';try{localStorage.setItem('trams-exterior',String(world.exterior))}catch{}}
-function pause(value=!paused,explanation?:string){paused=value;if(paused){ring(false);sound.silence()}emergency=false;last=performance.now();el('pause').textContent=paused?'Resume':'Pause';if(!paused)pausedDialog.close();else if(explanation&&!pausedDialog.open){el('pause-reason').textContent=explanation;pausedDialog.showModal()}}
+function pause(value=!paused,explanation?:string){paused=value;if(paused){walk=0;ring(false);sound.silence()}emergency=false;last=performance.now();el('pause').textContent=paused?'Resume':'Pause';if(!paused)pausedDialog.close();else if(explanation&&!pausedDialog.open){el('pause-reason').textContent=explanation;pausedDialog.showModal()}}
 function togglePause(){pause(!paused,'The service clock and signal countdown are paused.')}
 function setHandle(delta:number){handle=Math.max(-4,Math.min(4,handle+delta))}
 function update(){
@@ -94,6 +119,9 @@ function update(){
     hint=stop&&stop.name==='Brunnsparken'&&Math.abs(distance)<7.5&&s.speed_mps<.05?
       'E opens the doors · '+warning:'Brake and yield · '+warning;
   }
+  const switchHint=world.switch.hint(s.distance_m,s.speed_mps,handle<0);
+  if(!paused&&switchHint)hint=switchHint;
+  if(world.switch.secured)el('handle-label').textContent='Parking brake';
   if(performance.now()<rejectedUntil)hint=rejected;
   el('hint').textContent=hint;
   if(s.finished&&!reported){reported=true;pause(true);el('report').textContent=snapshot.report?`${snapshot.report.served} of ${pack.stops.length-first} stops served. ${snapshot.report.missed} missed. Score: ${snapshot.report.points}. Total stopping error: ${snapshot.report.total_stopping_error_m.toFixed(1)} m. Timing-point error: ${Math.round(snapshot.report.punctuality_error_s)} s. Braking comfort penalty: ${(2*snapshot.report.braking_comfort_cost).toFixed(1)} points. Signal interventions: ${snapshot.report.signal_interventions}.`:'Free drive complete. Thank you for taking Line 2 across Göteborg.';result.showModal()}
@@ -137,6 +165,20 @@ el('again').onclick=()=>{reset();pause(false)};
 addEventListener('keydown',e=>{
   if(start.open||help.open||result.open||pausedDialog.open||!ready)return;
   const k=e.key.toLowerCase();if([' ','w','s','a','e','o','c','v','m','h','r','escape'].includes(k))e.preventDefault();
+  const sw=world.switch,s=snapshot.state;
+  if(!e.repeat&&['k','l','f'].includes(k)){
+    sw.action(k,s.distance_m,s.speed_mps,handle<0);
+    if(sw.secured){
+      if(world.exterior)toggleCamera();
+      ring(false);walk=0;handle=-4;command=0;
+      world.yaw=0;world.pitch=.1;
+    }
+    equipment();update();return;
+  }
+  if(sw.secured&&!['r','escape','h','m'].includes(k)){
+    if(sw.outside&&(k==='w'||k==='s'))walk=k==='w'?1:-1;
+    return;
+  }
   if(k===' '){emergency=true;return}if(e.repeat)return;
   if(k==='b')ring(true);
   if(k==='w')setHandle(1);if(k==='s')setHandle(-1);if(k==='a')handle=0;
@@ -144,11 +186,14 @@ addEventListener('keydown',e=>{
   if(k==='v')toggleCamera();if(k==='m')el('map').hidden=!el('map').hidden;
   if(k==='h'){pause(true);help.showModal()}if(k==='r'){reset();pause(false)}if(k==='escape')togglePause();
 });
-addEventListener('keyup',e=>{if(e.key.toLowerCase()==='b')ring(false);if(e.key===' '){emergency=false;handle=-4}});
+addEventListener('keyup',e=>{if(['w','s'].includes(e.key.toLowerCase()))walk=0;if(e.key.toLowerCase()==='b')ring(false);if(e.key===' '){emergency=false;handle=-4}});
 function inactive(){if(ready&&!paused)pause(true,'The window became inactive. The service clock and signal countdown are paused until you resume.')}
 addEventListener('blur',inactive);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)inactive()});
 help.addEventListener('cancel',()=>pause(false));
 let last=performance.now(),hudTimer=0;
-function frame(now:number){const dt=Math.max(0,Math.min(1,(now-last)/1000));last=now;if(simulation&&ready){if(!paused){updateCrossing();simulation.advance(dt,Math.max(0,handle)/4,Math.max(0,-handle)/4,emergency,command);command=0;snapshot=JSON.parse(simulation.snapshot())}world.render(snapshot.state.distance_m,dt,snapshot.signals,snapshot.state.doors,snapshot.state.door_remaining_s,snapshot.state.clock_s);hudTimer+=dt;if(hudTimer>.1){update();hudTimer=0}}requestAnimationFrame(frame)}
+function frame(now:number){const dt=Math.max(0,Math.min(1,(now-last)/1000));last=now;if(simulation&&ready){if(!paused){
+  const s=snapshot.state;
+  world.switch.update(s.clock_s,s.distance_m,walk,dt);
+  updateCrossing();simulation.advance(dt,Math.max(0,handle)/4,Math.max(0,-handle)/4,emergency,command);command=0;snapshot=JSON.parse(simulation.snapshot())}world.render(snapshot.state.distance_m,dt,snapshot.signals,snapshot.state.doors,snapshot.state.door_remaining_s,snapshot.state.clock_s);hudTimer+=dt;if(hudTimer>.1){update();hudTimer=0}}requestAnimationFrame(frame)}
 try{world=new World(el<HTMLCanvasElement>('world'));await init();try{if(localStorage.getItem('trams-exterior')==='true')toggleCamera()}catch{}await load();requestAnimationFrame(frame)}catch(e){el('play').textContent='WebGL 2 is required';el('hint').textContent=String(e);console.error(e)}

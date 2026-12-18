@@ -41,7 +41,7 @@ export class Switch {
   }
   action(key:string,front:number,speed:number,braked:boolean){
     if(!this.secured){
-      if(key!=='k'||speed!==0||!braked||this.aligned||front<this.distance-30||front>this.distance-8)return;
+      if(key!=='k'||!this.failed||speed!==0||!braked||this.aligned||front<this.distance-30||front>this.distance-8)return;
       this.secured=true;
       this.door=front-2;
       return;
@@ -73,6 +73,7 @@ export class Switch {
     }
     if(gap>100||gap<0)return '';
     if(this.aligned)return 'Switch locked · '+this.confirmed;
+    if(!this.failed)return 'Switch request · waiting for confirmation';
     if(gap<=30&&speed===0&&braked)return 'Wrong branch · K secures the tram';
     return 'Switch shows '+this.confirmed+' · need '+this.site.required+' · brake before the points ('+Math.round(gap)+' m)';
   }

@@ -1,6 +1,8 @@
 import {Streetscape} from './streetscape';
 import {Walkers} from './walkers';
 import {Crossing} from './crossing';
+import {Points} from './points';
+import type {Switch} from './switch';
 import {nearby,position,type Timetable} from './traffic';
 import * as T from 'three';
 import {Vehicle} from './vehicle';
@@ -20,6 +22,12 @@ export class World {
   private nearbyRails=new Map<string,Point[]>();
   private walkers=new Walkers(this.scene);
   crossing!:Crossing;
+  private points?:Points;
+  switch!:Switch;
+  setSwitch(sw:Switch){
+    this.switch=sw;
+    this.points??=new Points(this,sw);
+  }
   private timetable?:Timetable;
   private fleet:{tram:Vehicle;ready:boolean;id:string}[]=[];
   private vehicle=new Vehicle();
@@ -84,6 +92,7 @@ export class World {
     const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color,side:T.DoubleSide,roughness:.85}));group.add(mesh);return mesh;
   }
   async load(pack:Pack,direction:string){
+    this.points=undefined;
     this.timetable=undefined;
     for(const slot of this.fleet)slot.tram.root.visible=false;
     this.generation++;this.loaded.clear();this.pending.clear();this.features.clear();this.chunks=[];
@@ -257,17 +266,19 @@ export class World {
   toggle(){this.exterior=!this.exterior;this.yaw=0;this.pitch=this.exterior?.27:.06;this.yaw=this.exterior?-.82:0;document.body.classList.toggle('exterior',this.exterior)}
   render(distance:number,dt:number,signals:SignalState[],doors:string,remaining:number,clock:number){
     this.walkers.render(this,distance,clock,this.crossing);
+    this.points?.render(this.switch);
     this.surfaces.water.uniforms.seconds.value=clock;
     if(!this.pack)return;this.distance=distance;this.timer+=dt;if(this.timer>1){this.timer=0;this.stream()}
     if(this.lamp)(this.lamp.material as T.MeshBasicMaterial).color.set(signals[0]?.red?'#ee4935':'#49df8a');
     if(!this.detailed)this.sections.forEach((section,i)=>{const d=distance-4.3-i*9;section.position.copy(this.at(d));const dir=this.tangent(d);section.quaternion.setFromUnitVectors(new T.Vector3(0,0,-1),dir)});
-    this.tram.visible=this.exterior&&!this.detailed;
-    this.vehicle.root.visible=this.exterior&&this.detailed;
+    this.tram.visible=(this.exterior||this.switch.outside)&&!this.detailed;
+    this.vehicle.root.visible=(this.exterior||this.switch.outside)&&this.detailed;
     if(this.vehicle.root.visible)this.vehicle.pose(distance,d=>this.at(d),doors,remaining);
     const front=this.at(distance),dir=this.tangent(distance),heading=Math.atan2(dir.x,-dir.z);
     if(this.timetable&&this.detailed)this.renderTraffic(this.timetable,clock,front);
     if(this.exterior){const angle=heading+this.yaw;const target=this.at(distance-15.33).add(new T.Vector3(0,1.8,0));this.camera.position.copy(target).add(new T.Vector3(-Math.sin(angle)*this.zoom*Math.cos(this.pitch),Math.max(1.2,Math.sin(this.pitch)*this.zoom+2),Math.cos(angle)*this.zoom*Math.cos(this.pitch)));this.camera.lookAt(target)}
     else{this.camera.position.copy(front).addScaledVector(dir,-1).add(new T.Vector3(0,2.3,0));const angle=heading+this.yaw;this.camera.lookAt(this.camera.position.clone().add(new T.Vector3(Math.sin(angle)*Math.cos(this.pitch),Math.sin(-this.pitch),-Math.cos(angle)*Math.cos(this.pitch))))}
+    if(this.switch.outside)this.points?.walk(this,this.switch);
     this.renderer.render(this.scene,this.camera);
   }
 
