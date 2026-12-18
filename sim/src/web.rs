@@ -48,6 +48,10 @@ impl TramSimulation {
         );
     }
 
+    pub fn set_obstruction(&mut self, limit_m: Option<f64>) {
+        self.runner.simulation.set_obstruction(limit_m);
+    }
+
     pub fn snapshot(&self) -> String {
         let clock = self.runner.simulation.state().clock_s;
         let signals: Vec<_> = self

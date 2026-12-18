@@ -233,6 +233,7 @@ pub struct Simulation {
     interventions: Vec<bool>,
     signal_releases: Vec<Option<f64>>,
     comfort_cost: f64,
+    obstruction_m: Option<f64>,
 }
 
 impl Simulation {
@@ -271,6 +272,7 @@ impl Simulation {
             pending_departure: None,
             services: Vec::new(),
             comfort_cost: 0.,
+            obstruction_m: None,
         })
     }
 
@@ -418,6 +420,11 @@ impl Simulation {
         }
     }
 
+    /// Last safe position for the front of the tram while the track is occupied.
+    pub fn set_obstruction(&mut self, limit: Option<f64>) {
+        self.obstruction_m = limit.filter(|d| d.is_finite() && *d >= self.state.distance_m);
+    }
+
     fn move_vehicle(&mut self, input: Input) {
         self.state.signal_wait = None;
         // Door interlocks include a holding brake so grades cannot move the tram during boarding.
@@ -479,6 +486,11 @@ impl Simulation {
                 self.state.signal_wait = Some(index);
                 break;
             }
+        }
+        if let Some(limit) = self.obstruction_m.filter(|d| next_distance >= *d) {
+            next_distance = limit;
+            self.state.speed_mps = 0.;
+            self.state.acceleration_mps2 = 0.;
         }
         self.state.distance_m = next_distance.min(self.route.length_m);
         if self.state.signal_wait.is_none() {
@@ -920,6 +932,22 @@ mod tests {
         assert_eq!(runner.simulation.state().doors, DoorPhase::Closed);
         assert_eq!(runner.simulation.state().door_command_tick, 0);
         assert_eq!(runner.simulation.state().last_rejection, None);
+    }
+
+    #[test]
+    fn occupied_track_holds_until_clear_and_resets_on_restart() {
+        let mut sim = Simulation::new(route(), Mode::FreeDrive).unwrap();
+        sim.set_obstruction(Some(32.));
+        ticks(&mut sim, 600, drive());
+        assert_eq!(sim.state().distance_m, 32.);
+        assert_eq!(sim.state().speed_mps, 0.);
+        sim.set_obstruction(None);
+        ticks(&mut sim, 50, drive());
+        assert!(sim.state().distance_m > 32.);
+        sim.set_obstruction(Some(40.));
+        sim.restart();
+        ticks(&mut sim, 600, drive());
+        assert!(sim.state().distance_m > 40.);
     }
 
     #[test]
