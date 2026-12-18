@@ -1,10 +1,9 @@
 import {Streetscape} from './streetscape';
 import {Walkers} from './walkers';
-import {Crossing} from './crossing';
+import {Street} from './street';
 import {Points} from './points';
-import {SharedTrack} from './shared';
 import type {Switch} from './switch';
-import {nearby,position,Reservation,type Timetable} from './traffic';
+import {nearby,position,type Timetable} from './traffic';
 import * as T from 'three';
 import {Vehicle} from './vehicle';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -27,15 +26,12 @@ export class World {
   private surfaces=new Streetscape();
   private nearbyRails=new Map<string,Point[]>();
   private walkers=new Walkers(this.scene);
-  crossing!:Crossing;
+  streetState!:Street;
   private points?:Points;
-  reservation?:Reservation;
-  shared!:SharedTrack;
-  switch!:Switch;
+  get shared(){return this.streetState.shared}
+  get switch(){return this.streetState?.points}
   setSwitch(sw:Switch){
-    this.switch=sw;
-    this.shared=new SharedTrack(this.timetable!);
-    this.reservation=this.timetable?new Reservation(this.timetable.path,this.at(sw.distance)):undefined;
+    this.streetState=new Street(this.pack,this.timetable!,sw);
     this.points??=new Points(this,sw);
   }
   private timetable?:Timetable;
@@ -331,7 +327,7 @@ export class World {
   }
   render(distance:number,dt:number,signals:SignalState[],doors:string,remaining:number,clock:number){
     if(this.bridge)this.bridge.visible=Math.abs(distance-this.bridgeCentre)<1700;
-    this.walkers.render(this,distance,clock,this.crossing);
+    this.walkers.render(this,distance,clock,this.streetState.crossing);
     this.points?.render(this,this.switch,dt);
     this.surfaces.water.uniforms.seconds.value=clock;
     if(!this.pack)return;this.distance=distance;this.timer+=dt;if(this.timer>1){this.timer=0;this.stream()}
@@ -349,9 +345,7 @@ export class World {
   }
 
   private renderTraffic(data:Timetable,clock:number,player:T.Vector3){
-    const gap=this.switch.distance-this.distance;
-    this.reservation?.update(data,clock,this.switch.failed&&gap<125&&gap>-65);
-    const visible=nearby(data,clock,player,this.reservation).map(entry=>({
+    const visible=nearby(data,clock,player,this.streetState.reservation).map(entry=>({
       ...entry,sample:(d:number)=>position(data.path,d)
     }));
     for(const {run,pose} of this.shared.actors){

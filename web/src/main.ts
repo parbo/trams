@@ -1,6 +1,5 @@
 import './style.css';
 import {Switch} from './switch';
-import {Crossing} from './crossing';
 import {TramAudio} from './audio';
 const sound=new TramAudio();
 import init, {TramSimulation} from './generated/trams_sim';
@@ -74,7 +73,7 @@ async function load(){
 const bell=el<HTMLButtonElement>('bell');
 function ring(held:boolean){
   sound.bell(held);
-  if(held)updateCrossing();
+  if(held)updateStreet(0);
   bell.setAttribute('aria-pressed',String(held));
   bell.textContent=held?'Ringing':'Bell · B';
 }
@@ -85,12 +84,9 @@ bell.onpointerdown=e=>{
 };
 bell.onlostpointercapture=bell.onpointercancel=bell.onpointerup=()=>ring(false);
 bell.oncontextmenu=e=>e.preventDefault();
-function updateCrossing(){
-  const s=snapshot.state,c=world.crossing;
-  c.update(s.clock_s,s.distance_m,s.speed_mps,sound.ringing);
-  const sw=world.switch;
-  world.shared.update(s.clock_s,s.distance_m);
-  const limit=Math.min(c.limit??Infinity,sw.limit??Infinity,world.shared.limit);
+function updateStreet(dt:number){
+  const s=snapshot.state;
+  const limit=world.streetState.update(s,dt,walk,sound.ringing);
   simulation.set_obstruction(Number.isFinite(limit)?limit:undefined);
   if(limit-s.distance_m<.1)handle=-4;
 }
@@ -109,7 +105,7 @@ function reset(){
   world.setSwitch(new Switch(pack,first,practice(),seed));
   world.yaw=world.exterior?-.82:0;world.pitch=world.exterior?.27:.1;
   equipment();
-  world.crossing=new Crossing(pack);ring(false);sound.reset();simulation.restart();handle=-4;emergency=false;command=0;reported=false;rejectedUntil=0;lastFeedbackTick=0;snapshot=JSON.parse(simulation.snapshot());result.close();update()}
+  ring(false);sound.reset();simulation.restart();handle=-4;emergency=false;command=0;reported=false;rejectedUntil=0;lastFeedbackTick=0;snapshot=JSON.parse(simulation.snapshot());result.close();update()}
 function toggleCamera(){
   world.toggle();
   if(world.switch)equipment();
@@ -136,7 +132,7 @@ function update(){
   el('signal-status').textContent=signal.red?`Signal red · ${countdown}`:'Signal green';
   let hint=paused?'Paused · press Resume to continue':signalNearby&&!signal.red&&s.speed_mps<.05&&Math.abs(redDistance)<10?'Signal green · tap W to release the brake and apply power':s.signal_wait!==null?`Red signal · ${countdown} · hold the brake`:signal.red&&redDistance>0&&redDistance<150?`Red signal in ${Math.round(redDistance)} m · ${countdown} · brake to a stop`:s.doors==='opening'?'Opening right doors':s.doors==='open'?s.dwell_remaining_s>0?'Passengers boarding…':'Boarding complete · C closes the doors':s.doors==='closing'?'Doors closing · traction interlocked':stop&&Math.abs(distance)<7.5&&s.speed_mps<.05?'E opens the right doors · hold the brake while boarding':stop&&distance<120?`Brake gently for ${stop.name} · aim for the yellow marker`:'W power · S brake · A coast · V camera · drag to look around';
   if(s.door_command_tick!==lastFeedbackTick){lastFeedbackTick=s.door_command_tick;rejectedUntil=0;if(s.last_rejection){rejected={moving:'Stop before opening doors',no_platform:'Stop within 7.5 m of the platform marker',wrong_side:'The platform is on the right · use E',dwell_incomplete:'Passengers are still boarding'}[s.last_rejection]??s.last_rejection;rejectedUntil=performance.now()+2400}}
-  const crossing=world.crossing;
+  const crossing=world.streetState.crossing;
   if(!paused&&crossing.limit!==undefined&&s.doors==='closed'){
     const warning=crossing.warned?'Wait for the pedestrian to clear the rails':'Hold B to warn the pedestrian in orange';
     hint=stop&&stop.name==='Brunnsparken'&&Math.abs(distance)<7.5&&s.speed_mps<.05?
@@ -144,7 +140,7 @@ function update(){
   }
   const switchHint=world.switch.hint(s.distance_m,s.speed_mps,handle<0);
   if(!paused&&switchHint)hint=switchHint;
-  if(!paused&&world.switch.failed&&world.reservation?.occupied&&
+  if(!paused&&world.switch.failed&&world.streetState.occupied&&
     Math.abs(world.switch.distance-s.distance_m)<35)hint='Hold the brake · waiting for the junction to clear';
   if(world.switch.secured)el('handle-label').textContent='Parking brake';
   const ahead=world.shared.leader,room=world.shared.limit-s.distance_m;
@@ -201,9 +197,8 @@ addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();if([' ','w','s','a','e','o','c','v','m','h','r','escape'].includes(k))e.preventDefault();
   const sw=world.switch,s=snapshot.state;
   if(!e.repeat&&['k','l','f'].includes(k)){
-    if(k==='k'&&world.reservation?.occupied&&!sw.secured)return;
     const wasOutside=sw.outside;
-    sw.action(k,s.distance_m,s.speed_mps,handle<0);
+    world.streetState.action(k,s,handle<0);
     if(!wasOutside&&sw.outside)world.centreWalk();
     if(sw.secured){
       ring(false);walk=0;handle=-4;command=0;
@@ -232,9 +227,7 @@ function frame(now:number){
   last=now;
   if(simulation&&ready){
     if(!paused){
-      const s=snapshot.state;
-      world.switch.update(s.clock_s,s.distance_m,walk,dt);
-      updateCrossing();
+      updateStreet(dt);
       simulation.advance(dt,Math.max(0,handle)/4,Math.max(0,-handle)/4,emergency,command);
       command=0;
       snapshot=JSON.parse(simulation.snapshot());
