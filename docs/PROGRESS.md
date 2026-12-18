@@ -54,3 +54,11 @@ Run `node web/tests/bell.mjs`, `node web/tests/crossing.mjs`, `node web/tests/sw
 Select **Follow Line 5** to start a free drive at Frihamnen at 06:43:30, 150 seconds before the scheduled Line 2 arrival. The 06:43 Line 5 to Östra Sjukhuset is already heading across Hisingsbron. Its next scheduled stop is Lilla Bommen. The mapped branch splits from Line 2 after the bridge. Nine outbound and ten inbound trips use this connection. The red panel identifies Line 5 on the common tram model.
 
 The simulation reserves 40 m between tram fronts, including the 30.66 m vehicle length. Waiting services retain their delays. The player cannot enter the fork while a leading tram is still clearing the junction. Run `node web/tests/shared.mjs` to check spacing, platform queues and the fork in both inbound route packs. Run `node web/tests/vehicle.mjs` for roll on gradients and `node web/tests/driver.mjs` for camera and lever checks.
+
+## Hisingsbron
+
+`tools/model_bridge.py` builds an original closed bridge in Blender using the outbound rail profile. The centre comes from OSM paths 1363879307 and 1363879308. The glTF stores its local projection origin so the four packs can use the same structure. Geometry includes the central lift span, supports, side roads, paths, overhead equipment and the curved city viaduct. The simple deck remains available when the asset is missing. The lift does not operate.
+
+The [architect's photographs and project description](https://dissingweitling.com/en/project/hising-bridge) informed the layout and tapered silhouette. The [city's pylon assembly notes](https://www.mynewsdesk.com/se/goteborgsstad/pressreleases/pylontopparna-monteras-paa-hisingsbron-3056033) informed the tower height. Dimensions, equipment, clearances and transitions into surrounding streets are approximate. No reference photos are distributed.
+
+After building with Blender, run `node web/tests/bridge.mjs`. It loads the actual glTF and checks for deck support, overhead clearance and lateral obstructions along both track directions. Browser checks covered the cab and exterior crossing in both directions. The city skyline, terrain at the road approaches and shoreline need further detailing.

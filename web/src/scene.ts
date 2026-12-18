@@ -7,13 +7,18 @@ import type {Switch} from './switch';
 import {nearby,position,Reservation,type Timetable} from './traffic';
 import * as T from 'three';
 import {Vehicle} from './vehicle';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {scriptedSignal, type SignalState} from './operations';
 
 export type Point = {id:string;x:number;y:number;z:number;distance_m:number;grade:number;tags?:Record<string,string>};
 export type Stop = {stop_id:string;name:string;distance_m:number;side:string;arrival_s:number;departure_s:number;timepoint:string};
-export type Pack = {title:string;trip:{trip_headsign:string};length_m:number;path:Point[];stops:Stop[];ground_reference:{samples:{x:number;y:number;ground_z_m:number}[]}};
+export type Pack = {projection:{origin_easting:number;origin_northing:number};title:string;trip:{trip_headsign:string};length_m:number;path:Point[];stops:Stop[];ground_reference:{samples:{x:number;y:number;ground_z_m:number}[]}};
 type Feature = {id:string;kind:string;geometry:string;coordinates:number[][]|number[][][];height_m:number|null;tags:Record<string,string>};
 const up=new T.Vector3(0,1,0);
+// The modeled Arpeggio deck already includes these streets and paths.
+const deckWays=new Set(['480082394','480082395','480082401','480082404',
+  '1363879304','1363879305','1363879306','1363879307','1363879308','1363879309',
+  '1443773288','941019067','941019073','941019074','969808750'].map(id=>'way/'+id));
 
 export class World {
   renderer:T.WebGLRenderer; scene=new T.Scene(); camera=new T.PerspectiveCamera(65,1,.15,2200);
@@ -36,6 +41,9 @@ export class World {
   private timetable?:Timetable;
   private fleet:{tram:Vehicle;ready:boolean;id:string}[]=[];
   private vehicle=new Vehicle();
+  private bridge?:T.Group;
+  private bridgeCentre=0;
+  private bridgeRequest?:Promise<T.Group>;
   private detailed=false;
   private distance=0; private generation=0; private timer=0;
   get distanceAlongTrack(){return this.distance}
@@ -161,7 +169,7 @@ export class World {
     const signalPos=this.at(signalDistance).addScaledVector(this.tangent(signalDistance).cross(up).normalize(),2.5);
     this.box(this.route,.15,3,.15,signalPos.x,signalPos.y+1.5,signalPos.z,'#344a51');
     this.lamp=new T.Mesh(new T.SphereGeometry(.3,12,8),new T.MeshBasicMaterial({color:'#e95141'}));this.lamp.position.copy(signalPos).y+=3;this.route.add(this.lamp);
-    // An original, deliberately simplified lift-bridge silhouette, positioned at the mapped rail crest.
+    // Both track directions use the same surveyed grid and bridge model.
     const banks=pack.stops.filter(s=>['Frihamnen','Nils Ericsonsplatsen'].includes(s.name));
     const crossing=pack.path.filter(p=>p.distance_m>=banks[0].distance_m&&p.distance_m<=banks[1].distance_m);
     const centre=crossing.reduce((a,b)=>a.z>b.z?a:b).distance_m;
@@ -172,10 +180,21 @@ export class World {
         this.ribbon(outer.map(p=>p.clone().add(new T.Vector3(0,-.55,0))),60,'#849b77',this.route);
       }
     }
-    const bridgePoints=pack.path.filter(p=>Math.abs(p.distance_m-centre)<180).map(p=>new T.Vector3(p.x,p.z-.45,-p.y));
-    this.ribbon(bridgePoints,28,'#a5b1b1',this.route);
-    for(const d of [centre-42,centre+42]){const p=this.at(d),right=this.tangent(d).cross(up).normalize();for(const side of [-1,1]){const q=p.clone().addScaledVector(right,side*13);this.box(this.route,3,36,3,q.x,q.y+17,q.z,'#e2e8e4')}}
     const gen=this.generation;
+    this.bridgeCentre=centre;
+    const fallback=new T.Group();
+    this.route.add(fallback);
+    this.ribbon(crossing.filter(p=>Math.abs(p.distance_m-centre)<220)
+      .map(p=>new T.Vector3(p.x,p.z-.45,-p.y)),40,'#a5b1b1',fallback);
+    this.bridgeRequest??=new GLTFLoader().loadAsync('/models/hisingsbron.glb').then(g=>g.scene);
+    this.bridgeRequest.then(group=>{
+      if(gen!==this.generation)return;
+      const {originEasting,originNorthing}=group.getObjectByName('Hisingsbron')!.userData;
+      group.position.set(originEasting-pack.projection.origin_easting,0,pack.projection.origin_northing-originNorthing);
+      if(!this.bridge)this.scene.add(group);
+      this.bridge=group;
+      this.dispose(fallback);
+    }).catch(error=>{this.bridgeRequest=undefined;console.warn('Using simplified bridge',error)});
     const timetable:Timetable=await fetch(`/routes/${direction}/traffic.json`).then(r=>r.json());
     if(gen!==this.generation)return;
     this.timetable=timetable;
@@ -260,7 +279,7 @@ export class World {
   private feature(f:Feature):T.Object3D|null{
     const group=new T.Group();
     if(f.geometry==='LineString'){
-      if(f.kind!=='street')return null;
+      if(f.kind!=='street'||deckWays.has(f.id))return null;
       const coords=f.coordinates as number[][];
       this.ribbon(this.street(coords),f.tags.highway==='footway'?2.5:6,'#a4aaa5',group);
     }else{
@@ -311,6 +330,7 @@ export class World {
     document.body.classList.toggle('exterior',this.exterior);
   }
   render(distance:number,dt:number,signals:SignalState[],doors:string,remaining:number,clock:number){
+    if(this.bridge)this.bridge.visible=Math.abs(distance-this.bridgeCentre)<1700;
     this.walkers.render(this,distance,clock,this.crossing);
     this.points?.render(this,this.switch,dt);
     this.surfaces.water.uniforms.seconds.value=clock;

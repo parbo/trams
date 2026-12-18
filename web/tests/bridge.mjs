@@ -1,0 +1,42 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {Box3,Raycaster,Vector3} from 'three';
+
+const bytes=readFileSync(new URL('../public/models/hisingsbron.glb',import.meta.url));
+const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+const tower=scene.getObjectByName('Hisingsbron'),deck=scene.getObjectByName('Arpeggio');
+const {originEasting,originNorthing}=tower.userData;
+assert(Math.abs(new Box3().setFromObject(tower).max.y-53)<.5);
+for(const name of ['inbound','outbound','inbound-full','outbound-full']){
+  const p=JSON.parse(readFileSync(new URL('../public/routes/'+name+'/route.json',import.meta.url)));
+  scene.position.set(originEasting-p.projection.origin_easting,0,p.projection.origin_northing-originNorthing);
+  scene.updateMatrixWorld(true);
+  const stops=p.stops.filter(s=>['Frihamnen','Nils Ericsonsplatsen'].includes(s.name));
+  const crossing=p.path.filter(q=>q.distance_m>=stops[0].distance_m&&q.distance_m<=stops[1].distance_m);
+  const crest=crossing.reduce((a,b)=>a.z>b.z?a:b);
+  const ray=new Raycaster();
+  const gaps=[];
+  for(const q of crossing){
+    const along=(q.distance_m-crest.distance_m)*(name.startsWith('outbound')?1:-1);
+    if(along < -645 || along > 365)continue;
+    const origin=new Vector3(q.x,q.z+2,-q.y);
+    const index=crossing.indexOf(q),next=crossing[index+1];
+    const right=new Vector3(next.y-q.y,0,next.x-q.x).normalize();
+    for(const side of [-1,1]){
+      ray.set(origin,right.clone().multiplyScalar(side));
+      const [edge]=ray.intersectObject(scene);
+      if(edge)assert(edge.distance>1.55,'Track obstruction '+name+' '+q.distance_m+' '+edge.distance);
+    }
+    ray.set(origin,new Vector3(0,-1,0));
+    const [hit]=ray.intersectObjects([deck,scene.getObjectByName('City_tram_viaduct')]);
+    assert(hit,'Missing deck at '+q.distance_m);
+    gaps.push(hit.distance-2);
+    ray.set(origin,new Vector3(0,1,0));
+    const [overhead]=ray.intersectObject(scene);
+    if(overhead)assert(overhead.distance>3.1,'Insufficient clearance at '+q.distance_m);
+  }
+  console.log(name,gaps.length,Math.min(...gaps),Math.max(...gaps));
+  assert(gaps.length>100);
+  assert(Math.min(...gaps)>.01&&Math.max(...gaps)<.45);
+}

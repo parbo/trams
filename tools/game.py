@@ -137,14 +137,19 @@ def traffic(data):
         (root/direction/'traffic.json').write_text(json.dumps(payload,separators=(',',':')),encoding='utf-8')
 
 
-def prepare():
-    model = ROOT / 'web/public/models/line2.glb'
-    script = ROOT / 'tools/model_tram.py'
-    if not model.exists() or model.stat().st_mtime < max(script.stat().st_mtime, (ROOT/'tools/model_parts.py').stat().st_mtime):
+def model_asset(name, filename, dependencies=()):
+    model = ROOT/'web/public/models'/filename
+    script = ROOT/'tools'/f'model_{name}.py'
+    inputs = [script, ROOT/'tools/model_parts.py', *dependencies]
+    if not model.exists() or model.stat().st_mtime < max(path.stat().st_mtime for path in inputs):
         if shutil.which('blender'):
             run(['blender','--background','--factory-startup','--python-exit-code','1','--python',script])
         else:
-            print('Blender unavailable. Using the existing model or a simplified tram.')
+            print(f'Blender unavailable. Using the existing model or a simplified {name}.')
+
+
+def prepare():
+    model_asset('tram','line2.glb')
     data = ROOT / 'data/line2'
     for direction in ('outbound', 'inbound', 'outbound-full', 'inbound-full'):
         full = direction.endswith('-full')
@@ -173,6 +178,8 @@ def prepare():
             pack_scenery(out,dest)
         else:
             shutil.copytree(out/'scenery', dest/'scenery', dirs_exist_ok=True)
+    model_asset('bridge','hisingsbron.glb',[data/'snapshots/line2-20261217.osm.gz',
+                data/'outbound.json',data/'outbound.route-review.json',ROOT/'route_tools/projection.py'])
     traffic(data)
     for name in ('NOTICE.md',):
         source = data / name
