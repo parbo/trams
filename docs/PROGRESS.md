@@ -32,3 +32,9 @@ The plan was pushed as `b909fc3`. Implementation uses small, focused commits on 
 Both directions use `snapshots/line2-20261217.osm.gz` and the existing selected trips ZIP. Use the same build command as the corridor with `outbound-full.json` or `inbound-full.json` and the new map. The original city comparisons remain in the compressed review files. See the [map notice](../data/line2/NOTICE.md) for missing heights, crossings and platform conflicts. The reviews distinguish measured source coordinates from gameplay approximations.
 
 The Wasm smoke driver serves every remaining stop from indices 0, 10 and 24 in both modes and directions on the long runs. In the browser, both terminal menus, clocks, maps and initial boarding were checked. Full-length visual and timetable playthroughs remain open. The outer districts use simplified embankments and have partial footprint coverage. The signal is located relative to Brunnsparken and the bridge relative to the river approaches, independent of route length.
+
+## Opposing services and city surfaces
+
+The renderer samples scheduled opposing services on matching platform sequences and ordered rail ways. The timetable contains 51 movements on the inbound track and 58 on the outbound track, including partial journeys. The inbound Frihamnen chapter shows a red Line 5 at the opposite platform. Run `node web/tests/traffic.mjs` after preparing route packs. Services appear and disappear at shared-section endpoints. Junction turns, player interaction, same-direction spacing and propagated delays still need implementation. The fleet shares one model.
+
+The procedural palette includes masonry, windows, storefronts and roof panels. Water uses the service clock, with ripples and approximate sky reflections. Reference-specific façades, additional shoreline geometry and a comprehensive performance check remain outstanding.

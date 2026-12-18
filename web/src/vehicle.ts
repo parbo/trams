@@ -5,6 +5,7 @@ type Sample=(distance:number)=>T.Vector3;
 const forward=new T.Vector3(0,0,-1);
 const spans=[0,11,19.66,30.66];
 const axles=[4,13.03,17.63,26.66];
+let model:Promise<T.Group>|undefined;
 
 export class Vehicle {
   root=new T.Group();
@@ -16,7 +17,7 @@ export class Vehicle {
   private texture=new T.CanvasTexture(this.canvas);
 
   async build(){
-    const scene=(await new GLTFLoader().loadAsync('/models/line2.glb')).scene;
+    const scene=await (model??=new GLTFLoader().loadAsync('/models/line2.glb').then(g=>g.scene));
     function part(name:string){
       const object=scene.getObjectByName(name);
       if(!object)throw Error('Missing tram part '+name);
@@ -47,15 +48,15 @@ export class Vehicle {
     this.bodies[0].add(side);
   }
 
-  destination(name:string){
+  destination(name:string,line='2',colour='#ffdc48'){
     const c=this.canvas.getContext('2d')!;
     c.fillStyle='#111c21';
     c.fillRect(0,0,512,96);
-    c.fillStyle='#ffdc48';
+    c.fillStyle=colour;
     c.fillRect(5,5,86,86);
     c.font='bold 72px system-ui';
-    c.fillStyle='#172630';
-    c.fillText('2',27,74);
+    c.fillStyle=new T.Color(colour).getHSL({h:0,s:0,l:0}).l<.32?'#fff':'#172630';
+    c.fillText(line, line.length===1?27:9,74,78);
     c.fillStyle='#ffe298';
     c.font='bold 53px system-ui';
     c.fillText(name,104,67,396);

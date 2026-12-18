@@ -1,4 +1,5 @@
 import {Streetscape} from './streetscape';
+import {nearby,position,type Timetable} from './traffic';
 import * as T from 'three';
 import {Vehicle} from './vehicle';
 import {scriptedSignal, type SignalState} from './operations';
@@ -14,6 +15,8 @@ export class World {
   route=new T.Group(); scenery=new T.Group(); tram=new T.Group(); sections:T.Group[]=[];
   pack!:Pack; direction='outbound'; exterior=false; yaw=0; pitch=.12; zoom=34;
   private surfaces=new Streetscape();
+  private timetable?:Timetable;
+  private fleet:{tram:Vehicle;ready:boolean;id:string}[]=[];
   private vehicle=new Vehicle();
   private detailed=false;
   private distance=0; private generation=0; private timer=0;
@@ -76,6 +79,8 @@ export class World {
     const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color,side:T.DoubleSide,roughness:.85}));group.add(mesh);return mesh;
   }
   async load(pack:Pack,direction:string){
+    this.timetable=undefined;
+    for(const slot of this.fleet)slot.tram.root.visible=false;
     this.generation++;this.loaded.clear();this.pending.clear();this.features.clear();this.chunks=[];
     [...this.route.children,...this.scenery.children].forEach(o=>this.dispose(o));
     this.vehicle.destination(pack.trip.trip_headsign);
@@ -113,6 +118,12 @@ export class World {
     this.ribbon(bridgePoints,28,'#a5b1b1',this.route);
     for(const d of [centre-42,centre+42]){const p=this.at(d),right=this.tangent(d).cross(up).normalize();for(const side of [-1,1]){const q=p.clone().addScaledVector(right,side*13);this.box(this.route,3,36,3,q.x,q.y+17,q.z,'#e2e8e4')}}
     const gen=this.generation;
+    const timetable:Timetable=await fetch(`/routes/${direction}/traffic.json`).then(r=>r.json());
+    if(gen!==this.generation)return;
+    this.timetable=timetable;
+    const reverse=timetable.path.map(([,x,y,z])=>new T.Vector3(x,y,z));
+    this.ribbon(reverse.map(p=>p.clone().add(new T.Vector3(0,-.14,0))),3.1,'#8e9491',this.route);
+    for(const offset of [-.7175,.7175])this.ribbon(reverse,.065,'#dce4e5',this.route,offset);
     const response=await fetch(`/routes/${direction}/scenery/index.json`);if(!response.ok)throw Error('Scenery index could not load');
     const index=await response.json();if(gen===this.generation)this.chunks=index.chunks;
   }
@@ -219,8 +230,31 @@ export class World {
     this.vehicle.root.visible=this.exterior&&this.detailed;
     if(this.vehicle.root.visible)this.vehicle.pose(distance,d=>this.at(d),doors,remaining);
     const front=this.at(distance),dir=this.tangent(distance),heading=Math.atan2(dir.x,-dir.z);
+    if(this.timetable&&this.detailed)this.renderTraffic(this.timetable,clock,front);
     if(this.exterior){const angle=heading+this.yaw;const target=this.at(distance-15.33).add(new T.Vector3(0,1.8,0));this.camera.position.copy(target).add(new T.Vector3(-Math.sin(angle)*this.zoom*Math.cos(this.pitch),Math.max(1.2,Math.sin(this.pitch)*this.zoom+2),Math.cos(angle)*this.zoom*Math.cos(this.pitch)));this.camera.lookAt(target)}
     else{this.camera.position.copy(front).addScaledVector(dir,-1).add(new T.Vector3(0,2.3,0));const angle=heading+this.yaw;this.camera.lookAt(this.camera.position.clone().add(new T.Vector3(Math.sin(angle)*Math.cos(this.pitch),Math.sin(-this.pitch),-Math.cos(angle)*Math.cos(this.pitch))))}
     this.renderer.render(this.scene,this.camera);
+  }
+
+  private renderTraffic(data:Timetable,clock:number,player:T.Vector3){
+    const visible=nearby(data,clock,player);
+    while(this.fleet.length<visible.length){
+      const slot={tram:new Vehicle(),ready:false,id:''};
+      this.fleet.push(slot);
+      slot.tram.root.visible=false;
+      this.scene.add(slot.tram.root);
+      slot.tram.build().then(()=>slot.ready=true).catch(error=>console.warn(error));
+    }
+    this.fleet.forEach((slot,i)=>{
+      const entry=visible[i];
+      slot.tram.root.visible=slot.ready&&!!entry;
+      if(!entry||!slot.ready)return;
+      const {run,pose}=entry;
+      if(slot.id!==run.id){
+        slot.tram.destination(run.destination,run.line,run.colour);
+        slot.id=run.id;
+      }
+      slot.tram.pose(pose.distance,d=>position(data.path,d),pose.doors,pose.remaining);
+    });
   }
 }
