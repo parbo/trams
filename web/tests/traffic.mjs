@@ -1,7 +1,26 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {Vector3} from 'three';
-import {movement,nearby,position} from '../src/traffic.ts';
+import {movement,nearby,position,Reservation} from '../src/traffic.ts';
+
+{
+  const path=[[0,0,0,0],[242,242,0,0],[500,500,0,0]];
+  const runs=[0,12,24].map(t=>({stops:[[t,t,0],[t+100,t+100,500]]}));
+  const lock=new Reservation(path,new Vector3(242,0,0));
+  const front=(i,t)=>movement(runs[i],lock.time(runs[i],t)).distance;
+  for(let t=0;t<=100;t++){
+    lock.update({path,runs},t,t>=50);
+    if(t===50)assert.ok(lock.occupied);
+    if(t>=55){
+      assert.ok(front(1,t)<=200);
+      assert.ok(front(2,t)<=front(1,t)-40);
+    }
+  }
+  assert.equal(lock.occupied,false);
+  for(let t=101;t<=108;t++)lock.update({path,runs},t,false);
+  assert.ok(front(1,108)>200);
+  assert.ok(front(2,108)<=front(1,108)-40);
+}
 
 for(const name of ['outbound','inbound','outbound-full','inbound-full']){
   const load=file=>JSON.parse(readFileSync(new URL('../public/routes/'+name+'/'+file+'.json',import.meta.url)));

@@ -121,6 +121,8 @@ function update(){
   }
   const switchHint=world.switch.hint(s.distance_m,s.speed_mps,handle<0);
   if(!paused&&switchHint)hint=switchHint;
+  if(!paused&&world.switch.failed&&world.reservation?.occupied&&
+    Math.abs(world.switch.distance-s.distance_m)<35)hint='Hold the brake · waiting for the junction to clear';
   if(world.switch.secured)el('handle-label').textContent='Parking brake';
   if(performance.now()<rejectedUntil)hint=rejected;
   el('hint').textContent=hint;
@@ -167,6 +169,7 @@ addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();if([' ','w','s','a','e','o','c','v','m','h','r','escape'].includes(k))e.preventDefault();
   const sw=world.switch,s=snapshot.state;
   if(!e.repeat&&['k','l','f'].includes(k)){
+    if(k==='k'&&world.reservation?.occupied&&!sw.secured)return;
     sw.action(k,s.distance_m,s.speed_mps,handle<0);
     if(sw.secured){
       if(world.exterior)toggleCamera();

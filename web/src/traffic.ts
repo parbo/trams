@@ -36,10 +36,46 @@ export function movement(run:Run,clock:number){
   }
 }
 
-export function nearby(data:Timetable,clock:number,player:T.Vector3){
+// Freeze the affected services' individual clocks at the approach, including
+// followers. A service already in the junction must finish clearing it first.
+export class Reservation {
+  private boundary:number;
+  private delays=new Map<Run,number>();
+  private previous?:number;
+  occupied=false;
+  constructor(path:Timetable['path'],junction:T.Vector3){
+    const range=([,x,y,z]:Timetable['path'][number])=>
+      (x-junction.x)**2+(y-junction.y)**2+(z-junction.z)**2;
+    this.boundary=path.reduce((a,b)=>range(a)<range(b)?a:b)[0]-42;
+  }
+  time(run:Run,clock:number){return clock-(this.delays.get(run)??0)}
+  update(data:Timetable,clock:number,reserved:boolean){
+    const dt=clock-(this.previous??clock);
+    this.previous=clock;
+    this.occupied=false;
+    if(!reserved&&!this.delays.size)return;
+    const active=data.runs.flatMap(run=>{
+      const time=this.time(run,clock);
+      const before=movement(run,time-dt),next=movement(run,time);
+      if(!before||!next)return [];
+      return [{run,before:before.distance,next:next.distance}];
+    }).sort((a,b)=>b.before-a.before);
+    let limit=Infinity;
+    for(const {run,before,next} of active){
+      if(reserved&&before<=this.boundary)limit=Math.min(limit,this.boundary);
+      const held=next>limit;
+      if(held)this.delays.set(run,(this.delays.get(run)??0)+dt);
+      const front=held?before:next;
+      if(front>this.boundary&&front<this.boundary+110)this.occupied=true;
+      limit=front-40;
+    }
+  }
+}
+
+export function nearby(data:Timetable,clock:number,player:T.Vector3,reservation?:Reservation){
   const active=[];
   for(const run of data.runs){
-    const pose=movement(run,clock);
+    const pose=movement(run,reservation?.time(run,clock)??clock);
     if(!pose)continue;
     const range=position(data.path,pose.distance).distanceTo(player);
     if(range<500)active.push({run,pose,range});

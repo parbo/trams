@@ -3,7 +3,7 @@ import {Walkers} from './walkers';
 import {Crossing} from './crossing';
 import {Points} from './points';
 import type {Switch} from './switch';
-import {nearby,position,type Timetable} from './traffic';
+import {nearby,position,Reservation,type Timetable} from './traffic';
 import * as T from 'three';
 import {Vehicle} from './vehicle';
 import {scriptedSignal, type SignalState} from './operations';
@@ -23,9 +23,11 @@ export class World {
   private walkers=new Walkers(this.scene);
   crossing!:Crossing;
   private points?:Points;
+  reservation?:Reservation;
   switch!:Switch;
   setSwitch(sw:Switch){
     this.switch=sw;
+    this.reservation=this.timetable?new Reservation(this.timetable.path,this.at(sw.distance)):undefined;
     this.points??=new Points(this,sw);
   }
   private timetable?:Timetable;
@@ -283,7 +285,9 @@ export class World {
   }
 
   private renderTraffic(data:Timetable,clock:number,player:T.Vector3){
-    const visible=nearby(data,clock,player);
+    const gap=this.switch.distance-this.distance;
+    this.reservation?.update(data,clock,this.switch.failed&&gap<125&&gap>-65);
+    const visible=nearby(data,clock,player,this.reservation);
     while(this.fleet.length<visible.length){
       const slot={tram:new Vehicle(),ready:false,id:''};
       this.fleet.push(slot);
