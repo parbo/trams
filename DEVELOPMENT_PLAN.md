@@ -35,14 +35,39 @@ Generate an inspection map and flag broken connections, implausible geometry, pl
 
 Model one blue-and-white tram and a legible cab. The M31 is the first candidate, subject to confirming a representative assignment for the selected trip. Spend the scenery budget where the driver looks: the curve and platforms at Brunnsparken, the change in skyline on Hisingsbron, real platform layouts and shelters, and the differences between embedded rails downtown and the approaches toward Hisingen. Use Swedish stop names and original announcements, a recorded or recreated door chime and curve squeal, and one overcast lighting setup with damp rails. [Göteborgs Spårvägar fleet](https://goteborgssparvagar.se/om-oss/sparvagnar/)
 
+## Street life and driver interactions
+
+**Pedestrians and bell.** People walk along pavements, approach platforms and cross the rails at marked crossings and other mapped pedestrian paths. Start at Brunnsparken. Use the track geometry and tram speed to identify a crossing conflict early enough for the driver to react. At some crossings a distracted pedestrian requires a bell warning. Hold **B** or the cab bell control to operate an electromechanical repeating bell. The first strike is immediate. Further strikes continue while held, with a mechanical clack and overlapping metallic decay. Releasing the control stops new strikes and lets the last strike fade. Use a distinct sound from the door buzzer. Stop the repeat on pause, loss of focus or restart.
+
+Make the reaction visible from the cab. Someone about to step onto the rails looks up and waits. Someone already crossing continues to the nearest safe edge. Other pedestrians keep walking. The driver must brake and yield while the path is occupied. Teach the warning in a repeatable scenario, including a visual indication when sound is muted. Test timely, late and missed warnings, a person already on the tracks, and an empty crossing.
+
+**Other tram lines.** Populate shared rails with scheduled trams from other Göteborg lines as well as Line 2. Identify common directed track edges from route relations and check each service against the same GTFS date. Preserve each tram's line number, colour, destination, stop pattern and timetable. Show it joining, following, stopping and diverging at the correct junctions. Start with one shared central section where the player can follow another line and see it turn away. Render the connecting tracks so the transition is visible. Use separate tracks for opposing traffic and enforce spacing, platform occupancy and junction reservations. A delay should propagate to following traffic. Test from both directions and from a mid-route chapter.
+
+**Occasional automatic switch failures.** Most switches set automatically. Occasionally a switch stays aligned for the wrong branch. The driver can see the switch indication and the blades from the approach. Provide a repeatable practice event and a seeded failure schedule for normal runs. Keep the affected junction reserved throughout recovery, including when another line approaches.
+
+1. Stop before the switch, secure the tram and inspect the indicated route.
+2. Take the portable switch lever from its holder **inside the tram**. Show the empty holder and the lever in the driver's hand.
+3. Exit the cab and walk to the switch carrying the lever. Keep the driver's walking view separate from the exterior orbit camera.
+4. Insert the carried lever, move the blades to the correct branch and check the new alignment. Remove the lever and carry it back to the tram.
+5. Re-enter the cab, return the lever to its holder and resume when the route is clear.
+
+Track the same lever through every step. It cannot appear at the switch by itself or be used while still on board. Keep the tram stationary while the driver is outside. Allow the driver to go back for a forgotten lever. Test an ordinary automatic change, a forced failure, attempting to use the switch empty-handed, returning to the cab with the lever, and restarting mid-recovery. Verify that no lever is duplicated or lost and no conflicting tram enters the junction. This sequence is a simplified game mechanic.
+
+## Building surfaces and animated water
+
+**Building textures.** Give street-facing buildings textured façades, windows, entrances, roofs and ground-floor shopfronts. Use original or redistributable materials with recorded provenance. Match texture scale to metres and floor heights, vary nearby buildings, and hand-author recognizable frontage around Brunnsparken. Share texture atlases and use mipmaps for distant blocks. Check for stretched windows, seams, flicker and abrupt changes when scenery chunks load.
+
+**Animated water.** Animate Göta älv and the city canals within their mapped shorelines. Combine broad moving ripples, finer wind detail and shifting reflections under the overcast sky. Keep banks, islands and bridge structures fixed. Use a shared world-space animation clock so waves meet across chunk boundaries, pause with the game and resume without jumping. Inspect the river from the cab and exterior camera on Hisingsbron in both directions. Check canal edges, distant shimmer and frame time at 1080p.
+
 ## Milestones
 
 | Milestone | Work | Ready when |
 | --- | --- | --- |
 | 1. Route and data | Pin one weekday trip per direction, check terms, assemble the track graph and output an inspection map. | The first section has continuous track, verified stop order and platform sides, and a plausible elevation profile across the bridge. The importer can reproduce it from the pinned inputs. |
 | 2. First playable run | Build the cab camera, traction and braking, doors, passenger dwell, a scripted signal hold, map, tutorial and restart. Use simple geometry at first. | A new player can complete Grönsakstorget → Frihamnen on keyboard from a hosted URL, serving each scheduled stop. Repeatable tests cover stopping, interlocks and route transitions. |
-| 3. Göteborg art and sound | Finish one tram, hand-model the key street scenes, add Swedish announcements, tune braking and dwell, and profile scenery loading. | Someone familiar with Göteborg can recognize Brunnsparken and Hisingsbron from the cab. Aim for 60 FPS at 1080p on a recorded reference laptop and verify the run on the target browsers. |
+| 3. Göteborg art and sound | Finish one tram, hand-model the key street scenes, texture buildings, animate water, add Swedish announcements, tune braking and dwell, and profile scenery loading. | Someone familiar with Göteborg can recognize Brunnsparken and Hisingsbron from the cab. Textures and water remain continuous through scenery loads. Aim for 60 FPS at 1080p on a recorded reference laptop and verify the run on the target browsers. |
 | 4. Full Line 2 | Extend to both termini, verify both directions, add chapter starts and a few scheduled AI trams, then test full-length runs. | Both directions can be driven end to end. Scheduled stops and platform sides match the selected trips. Map, signals, stop logic and scenery remain consistent through a full run. |
+| 5. Street operations | Introduce pedestrians, the repeating bell, scheduled services from other lines and occasional manual switch recovery. | Complete a run that requires a bell warning, following another line on shared rails and carrying the onboard lever out and back to recover a failed switch. Recheck junction safety, restart behavior and performance with all features enabled. |
 
 Later releases can add other tram models, more service patterns, rain and night driving, and denser traffic. Reuse the route pack format for future lines.
 
