@@ -17,6 +17,7 @@ export class World {
   route=new T.Group(); scenery=new T.Group(); tram=new T.Group(); sections:T.Group[]=[];
   pack!:Pack; direction='outbound'; exterior=false; yaw=0; pitch=.12; zoom=34;
   private surfaces=new Streetscape();
+  private nearbyRails=new Map<string,Point[]>();
   private walkers=new Walkers(this.scene);
   crossing!:Crossing;
   private timetable?:Timetable;
@@ -89,6 +90,14 @@ export class World {
     [...this.route.children,...this.scenery.children].forEach(o=>this.dispose(o));
     this.vehicle.destination(pack.trip.trip_headsign);
     this.pack=pack;this.direction=direction;this.timer=2;this.yaw=0;this.pitch=.1;
+    this.nearbyRails.clear();
+    for(const p of pack.path){
+      for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
+        const key=[Math.floor(p.x/16)+i,Math.floor(p.y/16)+j].join(',');
+        if(!this.nearbyRails.has(key))this.nearbyRails.set(key,[]);
+        this.nearbyRails.get(key)!.push(p);
+      }
+    }
     const points=pack.path.map(p=>new T.Vector3(p.x,p.z-.12,-p.y));
     this.ribbon(points,6.5,'#8e9491',this.route);
     this.ribbon(points.map(p=>p.clone().add(new T.Vector3(0,.14,0))),.065,'#dce4e5',this.route,.7175);
@@ -179,12 +188,33 @@ export class World {
     for(const x of [-width/4,width/4])this.box(frame,.095,.46,.31,x,.23,-.31,'#254852');
     return group;
   }
+  private street(coords:number[][]){
+    // Sample long road edges too, so a lane crossing the rails cannot bridge over them.
+    const points:T.Vector3[]=[];
+    for(let i=0;i<coords.length;i++){
+      const [x,y]=coords[i],[a,b]=coords[Math.max(0,i-1)];
+      const n=Math.max(1,Math.ceil(Math.hypot(x-a,y-b)/6));
+      for(let j=1;j<=n;j++){
+        const u=a+(x-a)*j/n,v=b+(y-b)*j/n;
+        const rails=this.nearbyRails.get([Math.floor(u/16),Math.floor(v/16)].join(','));
+        let height=this.ground(u,v)-.15,best=12**2;
+        let rail:Point|undefined;
+        if(rails)for(const p of rails){
+          const d=(p.x-u)**2+(p.y-v)**2;
+          if(d<best){best=d;rail=p}
+        }
+        if(rail)height=Math.min(height,rail.z-.17);
+        points.push(new T.Vector3(u,height,-v));
+      }
+    }
+    return points;
+  }
   private feature(f:Feature):T.Object3D|null{
     const group=new T.Group();
     if(f.geometry==='LineString'){
       if(f.kind!=='street')return null;
       const coords=f.coordinates as number[][];
-      this.ribbon(coords.map(p=>new T.Vector3(p[0],this.ground(p[0],p[1])-.15,-p[1])),f.tags.highway==='footway'?2.5:6,'#a4aaa5',group);
+      this.ribbon(this.street(coords),f.tags.highway==='footway'?2.5:6,'#a4aaa5',group);
     }else{
       const rings=f.coordinates as number[][][];if(!rings.length)return null;
       const outers=rings.filter((_,i)=>!rings.some((r,j)=>i!==j&&this.contains(r,rings[i][0])));
