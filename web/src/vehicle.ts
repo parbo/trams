@@ -2,7 +2,13 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 
 type Sample=(distance:number)=>T.Vector3;
-const forward=new T.Vector3(0,0,-1);
+const up=new T.Vector3(0,1,0);
+const rotation=new T.Matrix4();
+
+export function trackOrientation(target:T.Quaternion,front:T.Vector3,rear:T.Vector3){
+  // The model faces -Z. Constrain roll even when a slope points almost due south.
+  target.setFromRotationMatrix(rotation.lookAt(rear,front,up));
+}
 const spans=[0,11,19.66,30.66];
 const axles=[4,13.03,17.63,26.66];
 let model:Promise<T.Group>|undefined;
@@ -68,7 +74,7 @@ export class Vehicle {
     this.bodies.forEach((body,i)=>{
       const a=anchors[i],b=anchors[i+1];
       body.position.lerpVectors(a,b,.5);
-      body.quaternion.setFromUnitVectors(forward,a.clone().sub(b).normalize());
+      trackOrientation(body.quaternion,a,b);
     });
     this.joints.forEach((joint,i)=>{
       joint.position.copy(anchors[i+1]);
@@ -78,7 +84,7 @@ export class Vehicle {
     this.wheels.forEach((wheel,i)=>{
       const d=front-axles[i];
       wheel.position.copy(at(d));
-      wheel.quaternion.setFromUnitVectors(forward,at(d+.9).sub(at(d-.9)).normalize());
+      trackOrientation(wheel.quaternion,at(d+.9),at(d-.9));
     });
     const travel=doors==='open'?1:doors==='opening'?1-remaining/1.5:doors==='closing'?remaining/1.5:0;
     for(const leaf of this.leaves){
