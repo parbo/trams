@@ -50,9 +50,7 @@ for(const name of ['inbound','outbound','inbound-full','outbound-full']){
   }
   if(!branch.exit)continue;
   const first=pack.stops.findIndex(s=>s.name==='Frihamnen');
-  const route=simulationRoute(pack,first);
-  route.stops[0].arrival_s-=150;
-  route.stops[0].departure_s-=150;
+  const route=simulationRoute(pack,first,true);
   const sim=new TramSimulation(JSON.stringify(route),true);
   let followed=false,turned=false,passed=false;
   for(let i=0;i<260;i++){

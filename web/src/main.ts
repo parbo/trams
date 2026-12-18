@@ -4,7 +4,7 @@ import {TramAudio} from './audio';
 const sound=new TramAudio();
 import init, {TramSimulation} from './generated/trams_sim';
 import {World, type Pack} from './scene';
-import {simulationRoute, type SignalState} from './operations';
+import {followLeadSeconds,simulationRoute, type SignalState} from './operations';
 const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const start=el<HTMLDialogElement>('start'),help=el<HTMLDialogElement>('help-dialog'),result=el<HTMLDialogElement>('result');
 const pausedDialog=el<HTMLDialogElement>('paused-dialog');
@@ -16,9 +16,9 @@ let rejectedUntil=0,rejected='',lastFeedbackTick=0;
 const time=(s:number)=>`${String(Math.floor(s/3600)%24).padStart(2,'0')}:${String(Math.floor(s/60)%60).padStart(2,'0')}:${String(Math.floor(s)%60).padStart(2,'0')}`;
 const chapter=el<HTMLSelectElement>('chapter');
 const directionSelect=el<HTMLSelectElement>('direction'),mode=el<HTMLSelectElement>('mode');
-const follow=()=>mode.value==='follow';
+const follow=()=>mode.value==='follow'||mode.value==='street';
 let first=0,request=0,seed=0,walk=0;
-const practice=()=>el<HTMLSelectElement>('mode').value==='practice';
+const practice=()=>mode.value==='practice';
 function selectRun(){
   if(!ready)return;
   seed=crypto.getRandomValues(new Uint32Array(1))[0];
@@ -29,9 +29,9 @@ function selectRun(){
   }
   chapter.disabled=practice()||follow();
   const frihamnen=pack.stops.findIndex(s=>s.name==='Frihamnen');
-  if(frihamnen<chapter.length){
+  if(frihamnen>=0&&frihamnen<chapter.length){
     const stop=pack.stops[frihamnen];
-    chapter.options[frihamnen].text=time(stop.arrival_s-(follow()?150:0))+' · '+stop.name;
+    chapter.options[frihamnen].text=time(stop.arrival_s-(follow()?followLeadSeconds:0))+' · '+stop.name;
     if(follow())chapter.value=String(frihamnen);
   }
   if(practice()){
@@ -39,11 +39,7 @@ function selectRun(){
     chapter.value=String(pack.stops.findIndex(s=>s.distance_m>=junction.distance-40)-1);
   }
   first=Number(chapter.value);
-  const route=simulationRoute(pack,first);
-  if(follow()){
-    route.stops[0].arrival_s-=150;
-    route.stops[0].departure_s-=150;
-  }
+  const route=simulationRoute(pack,first,follow());
   const next=new TramSimulation(JSON.stringify(route),mode.value!=='scheduled');
   simulation?.free();
   simulation=next;
@@ -102,7 +98,7 @@ function equipment(){
 }
 function reset(){
   walk=0;
-  world.setSwitch(new Switch(pack,first,practice(),seed));
+  world.setSwitch(new Switch(pack,first,practice()||mode.value==='street',seed));
   world.yaw=world.exterior?-.82:0;world.pitch=world.exterior?.27:.1;
   equipment();
   ring(false);sound.reset();simulation.restart();handle=-4;emergency=false;command=0;reported=false;rejectedUntil=0;lastFeedbackTick=0;snapshot=JSON.parse(simulation.snapshot());result.close();update()}
@@ -122,7 +118,7 @@ function update(){
   }
   el('speed').textContent=String(Math.round(s.speed_mps*3.6));el('clock').textContent=time(s.clock_s);
   el('stop-label').textContent=stop&&Math.abs(distance)<7.5?'PLATFORM · RIGHT DOORS':'NEXT STOP';
-  el('stop').textContent=stop?.name??'End of the line';el('distance').textContent=stop?`${Math.round(distance)} m · scheduled ${time(stop.arrival_s).slice(0,5)}`:pack.title;
+  el('stop').textContent=stop?.name??'End of the line';el('distance').textContent=stop?`${Math.round(distance)} m · ${follow()&&index===0?'practice 06:43:30':'scheduled '+time(stop.arrival_s).slice(0,5)}`:pack.title;
   el('doors').textContent=`Doors ${s.doors}${s.dwell_remaining_s>0?' · boarding '+Math.ceil(s.dwell_remaining_s)+'s':''}`;
   el('handle-label').textContent=emergency?'Emergency brake':handle<0?`Brake ${-handle}`:handle>0?`Power ${handle}`:'Coasting';
   const signal=snapshot.signals[0],redDistance=signal.distance_m-s.distance_m;

@@ -51,6 +51,8 @@ Run `node web/tests/bell.mjs`, `node web/tests/crossing.mjs`, `node web/tests/sw
 
 ## Following Line 5
 
+Select **Street practice** for the same start with a guaranteed switch failure after the bell exercise at Brunnsparken. Run `node web/tests/street.mjs` to exercise the browser's Wasm and street logic together. The test serves every stop on the short and full routes in both directions. It also checks the two inbound practice journeys from Frihamnen, including a Line 5 encounter and a complete return of the switch lever. Driver inputs in this test are automated. Visual and performance checks across the full route remain separate work.
+
 Select **Follow Line 5** to start a free drive at Frihamnen at 06:43:30, 150 seconds before the scheduled Line 2 arrival. The 06:43 Line 5 to Östra Sjukhuset is already heading across Hisingsbron. Its next scheduled stop is Lilla Bommen. The mapped branch splits from Line 2 after the bridge. Nine outbound and ten inbound trips use this connection. The red panel identifies Line 5 on the common tram model.
 
 The simulation reserves 40 m between tram fronts, including the 30.66 m vehicle length. Waiting services retain their delays. The player cannot enter the fork while a leading tram is still clearing the junction. Run `node web/tests/shared.mjs` to check spacing, platform queues and the fork in both inbound route packs. Run `node web/tests/vehicle.mjs` for roll on gradients and `node web/tests/driver.mjs` for camera and lever checks.

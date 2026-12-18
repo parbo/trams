@@ -12,11 +12,8 @@ for(const name of ['inbound','outbound','inbound-full','outbound-full']){
   const pack=load(name,'route'),data=load(name,'traffic');
   for(const follow of name.startsWith('inbound')?[true,false]:[false]){
     const first=follow?pack.stops.findIndex(s=>s.name==='Frihamnen'):0;
-    const route=simulationRoute(pack,first);
-    if(follow){
-      route.stops[0].arrival_s-=150;
-      route.stops[0].departure_s-=150;
-    }
+    const route=simulationRoute(pack,first,follow);
+    if(follow)assert.equal(route.stops[0].arrival_s,24210);
     const sim=new TramSimulation(JSON.stringify(route),follow);
     const sw=new Switch(pack,first,true,0);
     const street=new Street(pack,data,sw);
