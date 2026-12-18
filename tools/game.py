@@ -37,6 +37,31 @@ def pack_scenery(out, dest):
     (dest/'scenery/index.json').write_text(json.dumps(dict(chunks=chunks,attribution=index['attribution'],license=index['license'])),encoding='utf-8')
 
 
+def traffic(data):
+    root = ROOT/'web/public/routes'
+    schedule = json.loads((data/'traffic-20261216.json').read_text(encoding='utf-8'))
+    for direction in ('outbound','inbound','outbound-full','inbound-full'):
+        opposite = 'inbound' if direction.startswith('outbound') else 'outbound'
+        current = json.loads((root/direction/'route.json').read_text(encoding='utf-8'))
+        reverse = json.loads((root/(opposite+'-full')/'route.json').read_text(encoding='utf-8'))
+        if current['service_date']!=schedule['service_date'] or current['trip']['route_id']!=schedule['route_id']:
+            raise ValueError('Traffic timetable does not match the player trip')
+        dx = reverse['projection']['origin_easting']-current['projection']['origin_easting']
+        dy = reverse['projection']['origin_northing']-current['projection']['origin_northing']
+        path = [[p['distance_m'],p['x']+dx,p['z'],-p['y']-dy] for p in reverse['path']]
+        runs = []
+        for trip in schedule[opposite]:
+            stops = []
+            for row in trip['stops']:
+                marker = reverse['stops'][row['index']]
+                if marker['stop_id']!=row['stop_id']:
+                    raise ValueError('Traffic platform mismatch')
+                stops.append([row['arrival'], row['departure'], marker['distance_m']])
+            runs.append(dict(id=trip['trip_id'], stops=stops))
+        payload = dict(path=path, runs=runs, destination=reverse['trip']['trip_headsign'])
+        (root/direction/'traffic.json').write_text(json.dumps(payload,separators=(',',':')),encoding='utf-8')
+
+
 def prepare():
     model = ROOT / 'web/public/models/line2.glb'
     script = ROOT / 'tools/model_tram.py'
@@ -73,6 +98,7 @@ def prepare():
             pack_scenery(out,dest)
         else:
             shutil.copytree(out/'scenery', dest/'scenery', dirs_exist_ok=True)
+    traffic(data)
     for name in ('NOTICE.md',):
         source = data / name
         if not source.exists(): source = ROOT / name

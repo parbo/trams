@@ -1,0 +1,3347 @@
+{
+  "service_date": "2026-12-16",
+  "route_id": "9011014500200000",
+  "source_sha256": "ec0643cc10ece11ab36ac1157b873738d96122eeaca9d1666d1049fcffb01786",
+  "attribution": "Samtrafiken / Västtrafik · GTFS Regional",
+  "license": "CC0-1.0",
+  "outbound": [
+    {
+      "trip_id": "141010001468541314",
+      "stops": [
+        {
+          "index": 0,
+          "stop_id": "9022014001200001",
+          "arrival": 20640,
+          "departure": 20640
+        },
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 20700,
+          "departure": 20700
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 20820,
+          "departure": 20820
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004510001",
+          "arrival": 21000,
+          "departure": 21000
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014005140003",
+          "arrival": 21062,
+          "departure": 21062
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014005763001",
+          "arrival": 21132,
+          "departure": 21132
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014001745001",
+          "arrival": 21183,
+          "departure": 21183
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014004370001",
+          "arrival": 21260,
+          "departure": 21260
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014007320001",
+          "arrival": 21360,
+          "departure": 21360
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007300003",
+          "arrival": 21420,
+          "departure": 21420
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014002850001",
+          "arrival": 21480,
+          "departure": 21480
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014002130001",
+          "arrival": 21531,
+          "departure": 21531
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014001760004",
+          "arrival": 21660,
+          "departure": 21660
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942002",
+          "arrival": 21780,
+          "departure": 21780
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 21960,
+          "departure": 21960
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 22020,
+          "departure": 22020
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 22075,
+          "departure": 22075
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 22140,
+          "departure": 22140
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 22212,
+          "departure": 22212
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 22294,
+          "departure": 22294
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 22380,
+          "departure": 22380
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 22478,
+          "departure": 22478
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 22558,
+          "departure": 22558
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 22606,
+          "departure": 22606
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 22687,
+          "departure": 22687
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 22743,
+          "departure": 22743
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 22800,
+          "departure": 22800
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468542054",
+      "stops": [
+        {
+          "index": 0,
+          "stop_id": "9022014001200001",
+          "arrival": 21360,
+          "departure": 21360
+        },
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 21420,
+          "departure": 21420
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 21540,
+          "departure": 21540
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004510001",
+          "arrival": 21720,
+          "departure": 21720
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014005140003",
+          "arrival": 21782,
+          "departure": 21782
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014005763001",
+          "arrival": 21852,
+          "departure": 21852
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014001745001",
+          "arrival": 21903,
+          "departure": 21903
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014004370001",
+          "arrival": 21980,
+          "departure": 21980
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014007320001",
+          "arrival": 22080,
+          "departure": 22080
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007300003",
+          "arrival": 22140,
+          "departure": 22140
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014002850001",
+          "arrival": 22200,
+          "departure": 22200
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014002130001",
+          "arrival": 22251,
+          "departure": 22251
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014001760004",
+          "arrival": 22380,
+          "departure": 22380
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942002",
+          "arrival": 22500,
+          "departure": 22500
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 22680,
+          "departure": 22680
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 22740,
+          "departure": 22740
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 22795,
+          "departure": 22795
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 22860,
+          "departure": 22860
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 22932,
+          "departure": 22932
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 23014,
+          "departure": 23014
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 23100,
+          "departure": 23100
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 23198,
+          "departure": 23198
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 23278,
+          "departure": 23278
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 23326,
+          "departure": 23326
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 23407,
+          "departure": 23407
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 23463,
+          "departure": 23463
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 23520,
+          "departure": 23520
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468543298",
+      "stops": [
+        {
+          "index": 0,
+          "stop_id": "9022014001200001",
+          "arrival": 22200,
+          "departure": 22200
+        },
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 22260,
+          "departure": 22260
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 22380,
+          "departure": 22380
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004510001",
+          "arrival": 22560,
+          "departure": 22560
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014005140003",
+          "arrival": 22622,
+          "departure": 22622
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014005763001",
+          "arrival": 22692,
+          "departure": 22692
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014001745001",
+          "arrival": 22743,
+          "departure": 22743
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014004370001",
+          "arrival": 22820,
+          "departure": 22820
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014007320001",
+          "arrival": 22920,
+          "departure": 22920
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007300003",
+          "arrival": 22980,
+          "departure": 22980
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014002850001",
+          "arrival": 23040,
+          "departure": 23040
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014002130001",
+          "arrival": 23091,
+          "departure": 23091
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014001760004",
+          "arrival": 23220,
+          "departure": 23220
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942002",
+          "arrival": 23340,
+          "departure": 23340
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 23520,
+          "departure": 23520
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 23580,
+          "departure": 23580
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 23635,
+          "departure": 23635
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 23700,
+          "departure": 23700
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 23790,
+          "departure": 23790
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 23892,
+          "departure": 23892
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 24000,
+          "departure": 24000
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 24098,
+          "departure": 24098
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 24178,
+          "departure": 24178
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 24226,
+          "departure": 24226
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 24307,
+          "departure": 24307
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 24363,
+          "departure": 24363
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 24420,
+          "departure": 24420
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468544696",
+      "stops": [
+        {
+          "index": 0,
+          "stop_id": "9022014001200001",
+          "arrival": 23040,
+          "departure": 23040
+        },
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 23100,
+          "departure": 23100
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 23220,
+          "departure": 23220
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004510001",
+          "arrival": 23400,
+          "departure": 23400
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014005140003",
+          "arrival": 23462,
+          "departure": 23462
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014005763001",
+          "arrival": 23532,
+          "departure": 23532
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014001745001",
+          "arrival": 23583,
+          "departure": 23583
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014004370001",
+          "arrival": 23660,
+          "departure": 23660
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014007320001",
+          "arrival": 23760,
+          "departure": 23760
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007300003",
+          "arrival": 23820,
+          "departure": 23820
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014002850001",
+          "arrival": 23880,
+          "departure": 23880
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014002130001",
+          "arrival": 23948,
+          "departure": 23948
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014001760004",
+          "arrival": 24120,
+          "departure": 24120
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942002",
+          "arrival": 24240,
+          "departure": 24240
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 24420,
+          "departure": 24420
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 24480,
+          "departure": 24480
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 24535,
+          "departure": 24535
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 24600,
+          "departure": 24600
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 24690,
+          "departure": 24690
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 24792,
+          "departure": 24792
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 24900,
+          "departure": 24900
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 24998,
+          "departure": 24998
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 25078,
+          "departure": 25078
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 25126,
+          "departure": 25126
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 25207,
+          "departure": 25207
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 25263,
+          "departure": 25263
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 25320,
+          "departure": 25320
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468544957",
+      "stops": [
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 23280,
+          "departure": 23280
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 23335,
+          "departure": 23335
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 23400,
+          "departure": 23400
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 23490,
+          "departure": 23490
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 23592,
+          "departure": 23592
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 23700,
+          "departure": 23700
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 23798,
+          "departure": 23798
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 23878,
+          "departure": 23878
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 23926,
+          "departure": 23926
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 24007,
+          "departure": 24007
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 24063,
+          "departure": 24063
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 24120,
+          "departure": 24120
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468546960",
+      "stops": [
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 24240,
+          "departure": 24240
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 24295,
+          "departure": 24295
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 24360,
+          "departure": 24360
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 24450,
+          "departure": 24450
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 24552,
+          "departure": 24552
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 24660,
+          "departure": 24660
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 24758,
+          "departure": 24758
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 24838,
+          "departure": 24838
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 24886,
+          "departure": 24886
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 24967,
+          "departure": 24967
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 25023,
+          "departure": 25023
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 25080,
+          "departure": 25080
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468547443",
+      "stops": [
+        {
+          "index": 0,
+          "stop_id": "9022014001200001",
+          "arrival": 24480,
+          "departure": 24480
+        },
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 24540,
+          "departure": 24540
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 24660,
+          "departure": 24660
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004510001",
+          "arrival": 24840,
+          "departure": 24840
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014005140003",
+          "arrival": 24902,
+          "departure": 24902
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014005763001",
+          "arrival": 24972,
+          "departure": 24972
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014001745001",
+          "arrival": 25023,
+          "departure": 25023
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014004370001",
+          "arrival": 25100,
+          "departure": 25100
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014007320001",
+          "arrival": 25200,
+          "departure": 25200
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007300003",
+          "arrival": 25260,
+          "departure": 25260
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014002850001",
+          "arrival": 25380,
+          "departure": 25380
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014002130001",
+          "arrival": 25448,
+          "departure": 25448
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014001760004",
+          "arrival": 25620,
+          "departure": 25620
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942002",
+          "arrival": 25740,
+          "departure": 25740
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 25920,
+          "departure": 25920
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 25980,
+          "departure": 25980
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 26035,
+          "departure": 26035
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 26100,
+          "departure": 26100
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 26190,
+          "departure": 26190
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 26292,
+          "departure": 26292
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 26400,
+          "departure": 26400
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 26498,
+          "departure": 26498
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 26578,
+          "departure": 26578
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 26626,
+          "departure": 26626
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 26707,
+          "departure": 26707
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 26763,
+          "departure": 26763
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 26820,
+          "departure": 26820
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468549750",
+      "stops": [
+        {
+          "index": 0,
+          "stop_id": "9022014001200001",
+          "arrival": 25560,
+          "departure": 25560
+        },
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 25620,
+          "departure": 25620
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 25740,
+          "departure": 25740
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004510001",
+          "arrival": 25920,
+          "departure": 25920
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014005140003",
+          "arrival": 25982,
+          "departure": 25982
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014005763001",
+          "arrival": 26052,
+          "departure": 26052
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014001745001",
+          "arrival": 26103,
+          "departure": 26103
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014004370001",
+          "arrival": 26180,
+          "departure": 26180
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014007320001",
+          "arrival": 26280,
+          "departure": 26280
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007300003",
+          "arrival": 26340,
+          "departure": 26340
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014002850001",
+          "arrival": 26460,
+          "departure": 26460
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014002130001",
+          "arrival": 26528,
+          "departure": 26528
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014001760004",
+          "arrival": 26700,
+          "departure": 26700
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942002",
+          "arrival": 26820,
+          "departure": 26820
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 27000,
+          "departure": 27000
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 27060,
+          "departure": 27060
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 27115,
+          "departure": 27115
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 27180,
+          "departure": 27180
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 27270,
+          "departure": 27270
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 27372,
+          "departure": 27372
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 27480,
+          "departure": 27480
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 27578,
+          "departure": 27578
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 27658,
+          "departure": 27658
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 27706,
+          "departure": 27706
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 27787,
+          "departure": 27787
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 27843,
+          "departure": 27843
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 27900,
+          "departure": 27900
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468550683",
+      "stops": [
+        {
+          "index": 0,
+          "stop_id": "9022014001200001",
+          "arrival": 26040,
+          "departure": 26040
+        },
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 26100,
+          "departure": 26100
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 26220,
+          "departure": 26220
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004510001",
+          "arrival": 26400,
+          "departure": 26400
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014005140003",
+          "arrival": 26462,
+          "departure": 26462
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014005763001",
+          "arrival": 26532,
+          "departure": 26532
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014001745001",
+          "arrival": 26583,
+          "departure": 26583
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014004370001",
+          "arrival": 26660,
+          "departure": 26660
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014007320001",
+          "arrival": 26760,
+          "departure": 26760
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007300003",
+          "arrival": 26820,
+          "departure": 26820
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014002850001",
+          "arrival": 26940,
+          "departure": 26940
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014002130001",
+          "arrival": 27008,
+          "departure": 27008
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014001760004",
+          "arrival": 27180,
+          "departure": 27180
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942002",
+          "arrival": 27300,
+          "departure": 27300
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 27480,
+          "departure": 27480
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 27540,
+          "departure": 27540
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 27595,
+          "departure": 27595
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 27660,
+          "departure": 27660
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 27750,
+          "departure": 27750
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 27852,
+          "departure": 27852
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 27960,
+          "departure": 27960
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 28058,
+          "departure": 28058
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 28138,
+          "departure": 28138
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 28186,
+          "departure": 28186
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 28267,
+          "departure": 28267
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 28323,
+          "departure": 28323
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 28380,
+          "departure": 28380
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468863988",
+      "stops": [
+        {
+          "index": 0,
+          "stop_id": "9022014001200001",
+          "arrival": 23760,
+          "departure": 23760
+        },
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 23820,
+          "departure": 23820
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 23940,
+          "departure": 23940
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004510001",
+          "arrival": 24120,
+          "departure": 24120
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014005140003",
+          "arrival": 24182,
+          "departure": 24182
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014005763001",
+          "arrival": 24252,
+          "departure": 24252
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014001745001",
+          "arrival": 24303,
+          "departure": 24303
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014004370001",
+          "arrival": 24380,
+          "departure": 24380
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014007320001",
+          "arrival": 24480,
+          "departure": 24480
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007300003",
+          "arrival": 24540,
+          "departure": 24540
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014002850001",
+          "arrival": 24600,
+          "departure": 24600
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014002130001",
+          "arrival": 24668,
+          "departure": 24668
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014001760004",
+          "arrival": 24840,
+          "departure": 24840
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942002",
+          "arrival": 24960,
+          "departure": 24960
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 25140,
+          "departure": 25140
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 25200,
+          "departure": 25200
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 25255,
+          "departure": 25255
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 25320,
+          "departure": 25320
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 25410,
+          "departure": 25410
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 25512,
+          "departure": 25512
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 25620,
+          "departure": 25620
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 25718,
+          "departure": 25718
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 25798,
+          "departure": 25798
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 25846,
+          "departure": 25846
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 25927,
+          "departure": 25927
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 25983,
+          "departure": 25983
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 26040,
+          "departure": 26040
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468864184",
+      "stops": [
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 25020,
+          "departure": 25020
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 25075,
+          "departure": 25075
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 25140,
+          "departure": 25140
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 25230,
+          "departure": 25230
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 25332,
+          "departure": 25332
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 25440,
+          "departure": 25440
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 25538,
+          "departure": 25538
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 25618,
+          "departure": 25618
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 25666,
+          "departure": 25666
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 25747,
+          "departure": 25747
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 25803,
+          "departure": 25803
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 25860,
+          "departure": 25860
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468864224",
+      "stops": [
+        {
+          "index": 0,
+          "stop_id": "9022014001200001",
+          "arrival": 25080,
+          "departure": 25080
+        },
+        {
+          "index": 1,
+          "stop_id": "9022014004760001",
+          "arrival": 25140,
+          "departure": 25140
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014006370001",
+          "arrival": 25260,
+          "departure": 25260
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004510001",
+          "arrival": 25440,
+          "departure": 25440
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014005140003",
+          "arrival": 25502,
+          "departure": 25502
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014005763001",
+          "arrival": 25572,
+          "departure": 25572
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014001745001",
+          "arrival": 25623,
+          "departure": 25623
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014004370001",
+          "arrival": 25700,
+          "departure": 25700
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014007320001",
+          "arrival": 25800,
+          "departure": 25800
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007300003",
+          "arrival": 25860,
+          "departure": 25860
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014002850001",
+          "arrival": 25980,
+          "departure": 25980
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014002130001",
+          "arrival": 26048,
+          "departure": 26048
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014001760004",
+          "arrival": 26220,
+          "departure": 26220
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942002",
+          "arrival": 26340,
+          "departure": 26340
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014002470002",
+          "arrival": 26520,
+          "departure": 26520
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014003180002",
+          "arrival": 26580,
+          "departure": 26580
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014007520022",
+          "arrival": 26635,
+          "departure": 26635
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007430002",
+          "arrival": 26700,
+          "departure": 26700
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014005440002",
+          "arrival": 26790,
+          "departure": 26790
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014002790002",
+          "arrival": 26892,
+          "departure": 26892
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014002190002",
+          "arrival": 27000,
+          "departure": 27000
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014006570002",
+          "arrival": 27098,
+          "departure": 27098
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014007550002",
+          "arrival": 27178,
+          "departure": 27178
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004810002",
+          "arrival": 27226,
+          "departure": 27226
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014007840002",
+          "arrival": 27307,
+          "departure": 27307
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014002420002",
+          "arrival": 27363,
+          "departure": 27363
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014007560003",
+          "arrival": 27420,
+          "departure": 27420
+        }
+      ]
+    }
+  ],
+  "inbound": [
+    {
+      "trip_id": "141010001468541005",
+      "stops": [
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 20400,
+          "departure": 20400
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942003",
+          "arrival": 20640,
+          "departure": 20640
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 20760,
+          "departure": 20760
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 20885,
+          "departure": 20885
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014002850002",
+          "arrival": 20940,
+          "departure": 20940
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007300004",
+          "arrival": 21000,
+          "departure": 21000
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014007320002",
+          "arrival": 21060,
+          "departure": 21060
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014004370002",
+          "arrival": 21140,
+          "departure": 21140
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014001745002",
+          "arrival": 21234,
+          "departure": 21234
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014005763002",
+          "arrival": 21284,
+          "departure": 21284
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014005140004",
+          "arrival": 21352,
+          "departure": 21352
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 21420,
+          "departure": 21420
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 21540,
+          "departure": 21540
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 21720,
+          "departure": 21720
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014001200004",
+          "arrival": 21840,
+          "departure": 21840
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468542004",
+      "stops": [
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 21490,
+          "departure": 21490
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014002850002",
+          "arrival": 21540,
+          "departure": 21540
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007300004",
+          "arrival": 21600,
+          "departure": 21600
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014007320002",
+          "arrival": 21660,
+          "departure": 21660
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014004370002",
+          "arrival": 21740,
+          "departure": 21740
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014001745002",
+          "arrival": 21834,
+          "departure": 21834
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014005763002",
+          "arrival": 21884,
+          "departure": 21884
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014005140004",
+          "arrival": 21952,
+          "departure": 21952
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 22020,
+          "departure": 22020
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 22140,
+          "departure": 22140
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 22320,
+          "departure": 22320
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014001200004",
+          "arrival": 22440,
+          "departure": 22440
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468543733",
+      "stops": [
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 22560,
+          "departure": 22560
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 22685,
+          "departure": 22685
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014002850002",
+          "arrival": 22740,
+          "departure": 22740
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007300004",
+          "arrival": 22800,
+          "departure": 22800
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014007320002",
+          "arrival": 22860,
+          "departure": 22860
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014004370002",
+          "arrival": 22940,
+          "departure": 22940
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014001745002",
+          "arrival": 23034,
+          "departure": 23034
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014005763002",
+          "arrival": 23084,
+          "departure": 23084
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014005140004",
+          "arrival": 23152,
+          "departure": 23152
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 23220,
+          "departure": 23220
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 23340,
+          "departure": 23340
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 23520,
+          "departure": 23520
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014001200004",
+          "arrival": 23640,
+          "departure": 23640
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468545503",
+      "stops": [
+        {
+          "index": 0,
+          "stop_id": "9022014007560001",
+          "arrival": 23520,
+          "departure": 23520
+        },
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 23573,
+          "departure": 23573
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 23632,
+          "departure": 23632
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 23712,
+          "departure": 23712
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 23769,
+          "departure": 23769
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 23862,
+          "departure": 23862
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 23940,
+          "departure": 23940
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 24007,
+          "departure": 24007
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 24067,
+          "departure": 24067
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 24120,
+          "departure": 24120
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 24224,
+          "departure": 24224
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 24300,
+          "departure": 24300
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 24360,
+          "departure": 24360
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942003",
+          "arrival": 24600,
+          "departure": 24600
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 24720,
+          "departure": 24720
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 24845,
+          "departure": 24845
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014002850002",
+          "arrival": 24900,
+          "departure": 24900
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007300004",
+          "arrival": 24960,
+          "departure": 24960
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014007320002",
+          "arrival": 25020,
+          "departure": 25020
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014004370002",
+          "arrival": 25113,
+          "departure": 25113
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014001745002",
+          "arrival": 25224,
+          "departure": 25224
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014005763002",
+          "arrival": 25282,
+          "departure": 25282
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014005140004",
+          "arrival": 25360,
+          "departure": 25360
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 25440,
+          "departure": 25440
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 25560,
+          "departure": 25560
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 25740,
+          "departure": 25740
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014001200004",
+          "arrival": 25860,
+          "departure": 25860
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468545918",
+      "stops": [
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 23820,
+          "departure": 23820
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 23945,
+          "departure": 23945
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014002850002",
+          "arrival": 24000,
+          "departure": 24000
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007300004",
+          "arrival": 24060,
+          "departure": 24060
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014007320002",
+          "arrival": 24120,
+          "departure": 24120
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014004370002",
+          "arrival": 24200,
+          "departure": 24200
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014001745002",
+          "arrival": 24294,
+          "departure": 24294
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014005763002",
+          "arrival": 24344,
+          "departure": 24344
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014005140004",
+          "arrival": 24412,
+          "departure": 24412
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 24480,
+          "departure": 24480
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 24600,
+          "departure": 24600
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 24780,
+          "departure": 24780
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014001200004",
+          "arrival": 24900,
+          "departure": 24900
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468546453",
+      "stops": [
+        {
+          "index": 0,
+          "stop_id": "9022014007560001",
+          "arrival": 24000,
+          "departure": 24000
+        },
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 24053,
+          "departure": 24053
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 24112,
+          "departure": 24112
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 24192,
+          "departure": 24192
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 24249,
+          "departure": 24249
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 24342,
+          "departure": 24342
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 24420,
+          "departure": 24420
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 24487,
+          "departure": 24487
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 24547,
+          "departure": 24547
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 24600,
+          "departure": 24600
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 24704,
+          "departure": 24704
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 24780,
+          "departure": 24780
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 24840,
+          "departure": 24840
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942003",
+          "arrival": 25080,
+          "departure": 25080
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 25200,
+          "departure": 25200
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 25325,
+          "departure": 25325
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014002850002",
+          "arrival": 25380,
+          "departure": 25380
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007300004",
+          "arrival": 25440,
+          "departure": 25440
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014007320002",
+          "arrival": 25500,
+          "departure": 25500
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014004370002",
+          "arrival": 25593,
+          "departure": 25593
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014001745002",
+          "arrival": 25704,
+          "departure": 25704
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014005763002",
+          "arrival": 25762,
+          "departure": 25762
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014005140004",
+          "arrival": 25840,
+          "departure": 25840
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 25920,
+          "departure": 25920
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 26040,
+          "departure": 26040
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 26220,
+          "departure": 26220
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014001200004",
+          "arrival": 26340,
+          "departure": 26340
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468547407",
+      "stops": [
+        {
+          "index": 0,
+          "stop_id": "9022014007560001",
+          "arrival": 24480,
+          "departure": 24480
+        },
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 24533,
+          "departure": 24533
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 24592,
+          "departure": 24592
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 24672,
+          "departure": 24672
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 24729,
+          "departure": 24729
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 24822,
+          "departure": 24822
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 24900,
+          "departure": 24900
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 24967,
+          "departure": 24967
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 25027,
+          "departure": 25027
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 25080,
+          "departure": 25080
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 25184,
+          "departure": 25184
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 25260,
+          "departure": 25260
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 25320,
+          "departure": 25320
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942003",
+          "arrival": 25560,
+          "departure": 25560
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 25680,
+          "departure": 25680
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 25805,
+          "departure": 25805
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014002850002",
+          "arrival": 25860,
+          "departure": 25860
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007300004",
+          "arrival": 25920,
+          "departure": 25920
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014007320002",
+          "arrival": 25980,
+          "departure": 25980
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014004370002",
+          "arrival": 26073,
+          "departure": 26073
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014001745002",
+          "arrival": 26184,
+          "departure": 26184
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014005763002",
+          "arrival": 26242,
+          "departure": 26242
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014005140004",
+          "arrival": 26320,
+          "departure": 26320
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 26400,
+          "departure": 26400
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 26520,
+          "departure": 26520
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 26700,
+          "departure": 26700
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014001200004",
+          "arrival": 26820,
+          "departure": 26820
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468548315",
+      "stops": [
+        {
+          "index": 0,
+          "stop_id": "9022014007560001",
+          "arrival": 24960,
+          "departure": 24960
+        },
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 25013,
+          "departure": 25013
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 25072,
+          "departure": 25072
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 25152,
+          "departure": 25152
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 25209,
+          "departure": 25209
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 25302,
+          "departure": 25302
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 25380,
+          "departure": 25380
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 25447,
+          "departure": 25447
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 25507,
+          "departure": 25507
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 25560,
+          "departure": 25560
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 25664,
+          "departure": 25664
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 25740,
+          "departure": 25740
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 25800,
+          "departure": 25800
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942003",
+          "arrival": 26040,
+          "departure": 26040
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 26160,
+          "departure": 26160
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 26327,
+          "departure": 26327
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014002850002",
+          "arrival": 26400,
+          "departure": 26400
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007300004",
+          "arrival": 26460,
+          "departure": 26460
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014007320002",
+          "arrival": 26520,
+          "departure": 26520
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014004370002",
+          "arrival": 26613,
+          "departure": 26613
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014001745002",
+          "arrival": 26724,
+          "departure": 26724
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014005763002",
+          "arrival": 26782,
+          "departure": 26782
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014005140004",
+          "arrival": 26860,
+          "departure": 26860
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 26940,
+          "departure": 26940
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 27060,
+          "departure": 27060
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 27240,
+          "departure": 27240
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014001200004",
+          "arrival": 27360,
+          "departure": 27360
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468549417",
+      "stops": [
+        {
+          "index": 0,
+          "stop_id": "9022014007560001",
+          "arrival": 25440,
+          "departure": 25440
+        },
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 25493,
+          "departure": 25493
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 25552,
+          "departure": 25552
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 25632,
+          "departure": 25632
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 25689,
+          "departure": 25689
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 25782,
+          "departure": 25782
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 25860,
+          "departure": 25860
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 25927,
+          "departure": 25927
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 25987,
+          "departure": 25987
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 26040,
+          "departure": 26040
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 26144,
+          "departure": 26144
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 26220,
+          "departure": 26220
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 26280,
+          "departure": 26280
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942003",
+          "arrival": 26580,
+          "departure": 26580
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 26700,
+          "departure": 26700
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 26867,
+          "departure": 26867
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014002850002",
+          "arrival": 26940,
+          "departure": 26940
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007300004",
+          "arrival": 27000,
+          "departure": 27000
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014007320002",
+          "arrival": 27060,
+          "departure": 27060
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014004370002",
+          "arrival": 27153,
+          "departure": 27153
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014001745002",
+          "arrival": 27264,
+          "departure": 27264
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014005763002",
+          "arrival": 27322,
+          "departure": 27322
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014005140004",
+          "arrival": 27400,
+          "departure": 27400
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 27480,
+          "departure": 27480
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 27600,
+          "departure": 27600
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 27780,
+          "departure": 27780
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014001200004",
+          "arrival": 27900,
+          "departure": 27900
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468550366",
+      "stops": [
+        {
+          "index": 0,
+          "stop_id": "9022014007560001",
+          "arrival": 25920,
+          "departure": 25920
+        },
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 25973,
+          "departure": 25973
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 26032,
+          "departure": 26032
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 26112,
+          "departure": 26112
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 26169,
+          "departure": 26169
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 26262,
+          "departure": 26262
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 26340,
+          "departure": 26340
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 26407,
+          "departure": 26407
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 26467,
+          "departure": 26467
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 26520,
+          "departure": 26520
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 26624,
+          "departure": 26624
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 26700,
+          "departure": 26700
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 26760,
+          "departure": 26760
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942003",
+          "arrival": 27060,
+          "departure": 27060
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 27180,
+          "departure": 27180
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 27347,
+          "departure": 27347
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014002850002",
+          "arrival": 27420,
+          "departure": 27420
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007300004",
+          "arrival": 27480,
+          "departure": 27480
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014007320002",
+          "arrival": 27540,
+          "departure": 27540
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014004370002",
+          "arrival": 27633,
+          "departure": 27633
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014001745002",
+          "arrival": 27744,
+          "departure": 27744
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014005763002",
+          "arrival": 27802,
+          "departure": 27802
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014005140004",
+          "arrival": 27880,
+          "departure": 27880
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 27960,
+          "departure": 27960
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 28080,
+          "departure": 28080
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 28260,
+          "departure": 28260
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014001200004",
+          "arrival": 28380,
+          "departure": 28380
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468863757",
+      "stops": [
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 22020,
+          "departure": 22020
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942003",
+          "arrival": 22260,
+          "departure": 22260
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 22380,
+          "departure": 22380
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 22505,
+          "departure": 22505
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014002850002",
+          "arrival": 22560,
+          "departure": 22560
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007300004",
+          "arrival": 22620,
+          "departure": 22620
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014007320002",
+          "arrival": 22680,
+          "departure": 22680
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014004370002",
+          "arrival": 22760,
+          "departure": 22760
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014001745002",
+          "arrival": 22854,
+          "departure": 22854
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014005763002",
+          "arrival": 22904,
+          "departure": 22904
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014005140004",
+          "arrival": 22972,
+          "departure": 22972
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 23040,
+          "departure": 23040
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 23160,
+          "departure": 23160
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 23340,
+          "departure": 23340
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014001200004",
+          "arrival": 23460,
+          "departure": 23460
+        }
+      ]
+    },
+    {
+      "trip_id": "141010001468864448",
+      "stops": [
+        {
+          "index": 0,
+          "stop_id": "9022014007560001",
+          "arrival": 26400,
+          "departure": 26400
+        },
+        {
+          "index": 1,
+          "stop_id": "9022014002420001",
+          "arrival": 26453,
+          "departure": 26453
+        },
+        {
+          "index": 2,
+          "stop_id": "9022014007840001",
+          "arrival": 26512,
+          "departure": 26512
+        },
+        {
+          "index": 3,
+          "stop_id": "9022014004810001",
+          "arrival": 26592,
+          "departure": 26592
+        },
+        {
+          "index": 4,
+          "stop_id": "9022014007550001",
+          "arrival": 26649,
+          "departure": 26649
+        },
+        {
+          "index": 5,
+          "stop_id": "9022014006570001",
+          "arrival": 26742,
+          "departure": 26742
+        },
+        {
+          "index": 6,
+          "stop_id": "9022014002190001",
+          "arrival": 26820,
+          "departure": 26820
+        },
+        {
+          "index": 7,
+          "stop_id": "9022014002790001",
+          "arrival": 26887,
+          "departure": 26887
+        },
+        {
+          "index": 8,
+          "stop_id": "9022014005440001",
+          "arrival": 26947,
+          "departure": 26947
+        },
+        {
+          "index": 9,
+          "stop_id": "9022014007430001",
+          "arrival": 27000,
+          "departure": 27000
+        },
+        {
+          "index": 10,
+          "stop_id": "9022014007520021",
+          "arrival": 27104,
+          "departure": 27104
+        },
+        {
+          "index": 11,
+          "stop_id": "9022014003180001",
+          "arrival": 27180,
+          "departure": 27180
+        },
+        {
+          "index": 12,
+          "stop_id": "9022014002470001",
+          "arrival": 27240,
+          "departure": 27240
+        },
+        {
+          "index": 13,
+          "stop_id": "9022014004942003",
+          "arrival": 27540,
+          "departure": 27540
+        },
+        {
+          "index": 14,
+          "stop_id": "9022014001760005",
+          "arrival": 27660,
+          "departure": 27660
+        },
+        {
+          "index": 15,
+          "stop_id": "9022014002130002",
+          "arrival": 27827,
+          "departure": 27827
+        },
+        {
+          "index": 16,
+          "stop_id": "9022014002850002",
+          "arrival": 27900,
+          "departure": 27900
+        },
+        {
+          "index": 17,
+          "stop_id": "9022014007300004",
+          "arrival": 27960,
+          "departure": 27960
+        },
+        {
+          "index": 18,
+          "stop_id": "9022014007320002",
+          "arrival": 28020,
+          "departure": 28020
+        },
+        {
+          "index": 19,
+          "stop_id": "9022014004370002",
+          "arrival": 28113,
+          "departure": 28113
+        },
+        {
+          "index": 20,
+          "stop_id": "9022014001745002",
+          "arrival": 28224,
+          "departure": 28224
+        },
+        {
+          "index": 21,
+          "stop_id": "9022014005763002",
+          "arrival": 28282,
+          "departure": 28282
+        },
+        {
+          "index": 22,
+          "stop_id": "9022014005140004",
+          "arrival": 28360,
+          "departure": 28360
+        },
+        {
+          "index": 23,
+          "stop_id": "9022014004510002",
+          "arrival": 28440,
+          "departure": 28440
+        },
+        {
+          "index": 24,
+          "stop_id": "9022014006370002",
+          "arrival": 28560,
+          "departure": 28560
+        },
+        {
+          "index": 25,
+          "stop_id": "9022014004760002",
+          "arrival": 28740,
+          "departure": 28740
+        },
+        {
+          "index": 26,
+          "stop_id": "9022014001200004",
+          "arrival": 28860,
+          "departure": 28860
+        }
+      ]
+    }
+  ]
+}
