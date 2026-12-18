@@ -6,7 +6,7 @@ import * as T from 'three';
 import {Vehicle} from './vehicle';
 import {scriptedSignal, type SignalState} from './operations';
 
-export type Point = {x:number;y:number;z:number;distance_m:number;grade:number;tags?:Record<string,string>};
+export type Point = {id:string;x:number;y:number;z:number;distance_m:number;grade:number;tags?:Record<string,string>};
 export type Stop = {stop_id:string;name:string;distance_m:number;side:string;arrival_s:number;departure_s:number;timepoint:string};
 export type Pack = {title:string;trip:{trip_headsign:string};length_m:number;path:Point[];stops:Stop[];ground_reference:{samples:{x:number;y:number;ground_z_m:number}[]}};
 type Feature = {id:string;kind:string;geometry:string;coordinates:number[][]|number[][][];height_m:number|null;tags:Record<string,string>};
