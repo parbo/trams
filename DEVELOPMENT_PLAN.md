@@ -63,6 +63,8 @@ Track the same lever through every step. It cannot appear at the switch by itsel
 
 ## Driver feedback and acceptance checks
 
+- **Look controls (2, 5).** Drag right to look right and down to look down. Orbit around the tram or walking driver in exterior view. Check independent axis reversal, saved preferences, pointer cancellation and immediate response after hitting a pitch limit.
+
 - **Domkyrkan (3).** Match the west façade and clock to the cathedral photograph, preserve the columned entrance, pale brick and copper roof, and verify the view from both platforms. Find oblique references for the side bays and apse to replace reused front details.
 
 - **Building flicker (3, 4).** Resolve overlapping mapped buildings and their parts before streaming. Check for duplicate outward-facing edges across tile boundaries in all four packs. Keep distinct neighbouring buildings with shared party walls. Inspect the result as the camera moves past Nordstan and Centralhuset.

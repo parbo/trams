@@ -3,6 +3,17 @@ import {FrameWindow} from './profile';
 import {Switch} from './switch';
 import {TramAudio} from './audio';
 const sound=new TramAudio();
+function cameraPreferences(world:World){
+  for(const key of ['invertX','invertY'] as const){
+    const option=el<HTMLInputElement>(key);
+    try{option.checked=localStorage.getItem('trams-'+key)==='true'}catch{}
+    world[key]=option.checked;
+    option.onchange=()=>{
+      world[key]=option.checked;
+      try{localStorage.setItem('trams-'+key,String(option.checked))}catch{}
+    };
+  }
+}
 import init, {TramSimulation} from './generated/trams_sim';
 import {World, type Pack} from './scene';
 import {dwellSeconds,followLeadSeconds,simulationRoute, type SignalState} from './operations';
@@ -311,4 +322,4 @@ function frame(now:number){
   }
   requestAnimationFrame(frame);
 }
-try{world=new World(el<HTMLCanvasElement>('world'));await init();try{if(localStorage.getItem('trams-exterior')==='true')toggleCamera()}catch{}await load();requestAnimationFrame(frame)}catch(e){el('play').textContent='WebGL 2 is required';el('hint').textContent=String(e);console.error(e)}
+try{world=new World(el<HTMLCanvasElement>('world'));cameraPreferences(world);await init();try{if(localStorage.getItem('trams-exterior')==='true')toggleCamera()}catch{}await load();requestAnimationFrame(frame)}catch(e){el('play').textContent='WebGL 2 is required';el('hint').textContent=String(e);console.error(e)}

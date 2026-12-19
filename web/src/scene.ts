@@ -1,5 +1,6 @@
 import {Streetscape} from './streetscape';
 import {cathedral} from './cathedral';
+import {dragLook} from './look';
 import {Walkers} from './walkers';
 import {Street} from './street';
 import {Points} from './points';
@@ -79,6 +80,8 @@ export class World {
   private distance=0; private generation=0; private timer=0;
   get distanceAlongTrack(){return this.distance}
   footView={yaw:0,pitch:.1,zoom:4.7};
+  invertX=false;
+  invertY=false;
   centreWalk(){
     this.footView={yaw:this.exterior?-.63:0,pitch:this.exterior?.33:.1,zoom:4.7};
   }
@@ -130,17 +133,18 @@ export class World {
       this.scene.add(this.vehicle.root);
       this.detailed=true;
     }).catch(error=>console.warn('Using simplified tram',error));
-    let drag=false,lastX=0,lastY=0;
-    canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+    let drag:number|undefined,lastX=0,lastY=0;
+    canvas.addEventListener('pointerdown',e=>{
+      if(drag!==undefined||e.button!==0)return;
+      drag=e.pointerId;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);
+    });
     canvas.addEventListener('pointermove',e=>{
-      if(!drag)return;
+      if(drag!==e.pointerId)return;
       const view=this.switch?.outside?this.footView:this;
-      view.yaw-=(e.clientX-lastX)*.004;
-      const minimum=this.switch?.outside&&this.exterior?.02:-.55;
-      view.pitch=Math.max(minimum,Math.min(1.15,view.pitch+(e.clientY-lastY)*.003));
+      dragLook(view,e.clientX-lastX,e.clientY-lastY,this.exterior,!!this.switch?.outside,this.invertX,this.invertY);
       lastX=e.clientX;lastY=e.clientY;
     });
-    canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
+    canvas.addEventListener('lostpointercapture',e=>{if(e.pointerId===drag)drag=undefined});
     canvas.addEventListener('dblclick',()=>{
       if(this.switch?.outside)return this.centreWalk();
       this.yaw=0;this.pitch=this.exterior?.3:.06;
