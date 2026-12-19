@@ -1,11 +1,31 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {Switch} from '../src/switch.ts';
+import {Street} from '../src/street.ts';
 
 for(const name of ['outbound','inbound','outbound-full','inbound-full']){
   const pack=JSON.parse(readFileSync(new URL('../public/routes/'+name+'/route.json',import.meta.url)));
   const auto=new Switch(pack,0,false,1);
   const front=auto.distance-8;
+  for(const midway of [false,true]){
+    const points=new Switch(pack,0,true,1);
+    for(const args of [[front,1,true],[front,0,false],[front-25,0,true],[front+1,0,true]]){
+      points.action('q',...args);
+      assert(!points.aligned);
+    }
+    if(midway){
+      for(const k of ['k','l','f'])points.action(k,front,0,true);
+      points.update(0,front,1,20);
+      points.action('l',front,0,true);
+      assert.equal(points.lever,'socket');
+    }
+    for(const occupied of [true,false]){
+      Street.prototype.action.call({points,occupied},'q',{distance_m:front,speed_mps:0},true);
+      assert.equal(points.aligned,!occupied);
+    }
+    assert(!points.outside&&!points.secured&&points.atDoor);
+    assert.equal(points.lever,'holder');
+  }
   auto.update(0,front-80,0,0);
   assert.equal(auto.confirmed,auto.site.other);
   auto.update(1,front-75,0,0);

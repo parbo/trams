@@ -27,7 +27,7 @@ export class Street {
       pose.distance>=this.points.distance-7&&pose.distance<=this.points.distance+36);
   }
   action(key:string,s:State,braked:boolean){
-    if(key==='k'&&!this.points.secured&&this.occupied)return;
+    if((key==='q'||key==='k'&&!this.points.secured)&&this.occupied)return;
     this.points.action(key,s.distance_m,s.speed_mps,braked);
   }
   update(s:State,dt:number,walk:number,bell:boolean){

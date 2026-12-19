@@ -138,6 +138,7 @@ function update(){
       'E opens the doors · '+warning:'Brake and yield · '+warning;
   }
   const switchHint=world.switch.hint(s.distance_m,s.speed_mps,handle<0);
+  el('recovery').hidden=paused||world.streetState.occupied||!world.switch.canRecover(s.distance_m,s.speed_mps,handle<0);
   if(!paused&&switchHint)hint=switchHint;
   if(!paused&&world.switch.failed&&world.streetState.occupied&&
     Math.abs(world.switch.distance-s.distance_m)<35)hint='Hold the brake · waiting for the junction to clear';
@@ -191,18 +192,24 @@ el('pause').onclick=()=>togglePause();el('help').onclick=()=>{pause(true);help.s
 el('resume-run').onclick=()=>pause(false);
 pausedDialog.addEventListener('cancel',e=>{e.preventDefault();pause(false)});
 el('again').onclick=()=>{reset();pause(false)};
+function switchAction(key:string){
+  if(paused)return;
+  const sw=world.switch,wasOutside=sw.outside;
+  world.streetState.action(key,snapshot.state,handle<0);
+  if(!wasOutside&&sw.outside)world.centreWalk();
+  if(sw.secured||key==='q'&&sw.aligned){
+    ring(false);walk=0;handle=-4;command=0;emergency=false;
+  }
+  equipment();update();
+}
+el('quick').onclick=()=>switchAction('q');
 addEventListener('keydown',e=>{
   if(start.open||help.open||result.open||pausedDialog.open||!ready)return;
   const k=e.key.toLowerCase();if([' ','w','s','a','e','o','c','v','m','h','r','escape'].includes(k))e.preventDefault();
-  const sw=world.switch,s=snapshot.state;
-  if(!e.repeat&&['k','l','f'].includes(k)){
-    const wasOutside=sw.outside;
-    world.streetState.action(k,s,handle<0);
-    if(!wasOutside&&sw.outside)world.centreWalk();
-    if(sw.secured){
-      ring(false);walk=0;handle=-4;command=0;
-    }
-    equipment();update();return;
+  const sw=world.switch;
+  if(!e.repeat&&['k','l','f','q'].includes(k)){
+    if(k!=='q'||!el('recovery').hidden)switchAction(k);
+    return;
   }
   if(k==='p'&&!e.repeat){
     stats.hidden=!stats.hidden;

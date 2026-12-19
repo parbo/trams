@@ -39,9 +39,20 @@ export class Switch {
     if(this.outside&&this.lever!=='socket')
       this.walked=Math.max(0,Math.min(this.distance-this.door,this.walked+walk*dt*1.65));
   }
+  canRecover(front:number,speed:number,braked:boolean){
+    return this.failed&&speed===0&&braked&&(!this.aligned||this.secured)
+      &&front>=this.distance-30&&front<=this.distance-8;
+  }
   action(key:string,front:number,speed:number,braked:boolean){
+    if(key==='q'&&this.canRecover(front,speed,braked)){
+      this.confirmed=this.site.required;
+      this.walked=0;
+      this.lever='holder';
+      this.outside=this.secured=false;
+      return;
+    }
     if(!this.secured){
-      if(key!=='k'||!this.failed||speed!==0||!braked||this.aligned||front<this.distance-30||front>this.distance-8)return;
+      if(key!=='k'||!this.canRecover(front,speed,braked))return;
       this.secured=true;
       this.door=front-2;
       return;
