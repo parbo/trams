@@ -63,6 +63,8 @@ Track the same lever through every step. It cannot appear at the switch by itsel
 
 ## Driver feedback and acceptance checks
 
+- **Building flicker (3, 4).** Resolve overlapping mapped buildings and their parts before streaming. Check for duplicate outward-facing edges across tile boundaries in all four packs. Keep distinct neighbouring buildings with shared party walls. Inspect the result as the camera moves past Nordstan and Centralhuset.
+
 - **Rail alignment (2, 4).** Drive distance along the track with the existing traction and brakes. Derive each car's pose directly from its bogies and articulation, with no free roll. Test both directions at speed on tight curves, grades and transitions through due south. Check the cab, exterior, simplified model and other trams.
 - **Photographic façades (3).** Start with the Brunnsparken entrance to Nordstan and an address-matched frontage on Östra Hamngatan. Use [the source register](docs/BUILDING_SOURCES.md) to verify viewpoint, attribution and licence for each wall. Inspect window scale and seams at street level and exclude baked-in pedestrians and vehicles.
 - **Touch driving (2, 5).** Provide thumb-sized controls in portrait and landscape, including coast, emergency braking, the repeating bell and switch recovery. Keep the track visible and the next stop readable. Test drag look, interrupted holds, pause and restart without a keyboard.

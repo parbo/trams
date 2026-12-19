@@ -71,6 +71,7 @@ export class World {
       console.warn('Using simplified '+name,error);
     });
   }
+  private hiddenBuildings=new Set<string>();
   private detailed=false;
   private distance=0; private generation=0; private timer=0;
   get distanceAlongTrack(){return this.distance}
@@ -168,7 +169,8 @@ export class World {
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.setIndex(indices);g.computeVertexNormals();
     const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color,side:T.DoubleSide,roughness:.85}));group.add(mesh);return mesh;
   }
-  async load(pack:Pack,direction:string){
+  async load(pack:Pack & {hidden_buildings?:string[]},direction:string){
+    this.hiddenBuildings=new Set(pack.hidden_buildings);
     this.points=undefined;
     this.timetable=undefined;
     for(const slot of this.fleet)slot.tram.root.visible=false;
@@ -311,6 +313,7 @@ export class World {
     return points;
   }
   private feature(f:Feature):T.Object3D|null{
+    if(this.hiddenBuildings.has(f.id))return null;
     const group=new T.Group();
     if(f.geometry==='LineString'){
       if(f.kind!=='street'||deckWays.has(f.id))return null;

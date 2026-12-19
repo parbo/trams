@@ -15,6 +15,40 @@ from route_tools.osm import read
 def run(command, cwd=ROOT):
     subprocess.run([str(x) for x in command], cwd=cwd, check=True)
 
+def hidden_buildings(out):
+    """Keep the enclosing shell when OSM also maps its internal sections.
+
+    Compare edges in consistent winding so adjacent buildings sharing a
+    party wall stay separate. Resolve across tile boundaries before streaming.
+    """
+    index = json.loads((out/'scenery/index.json').read_bytes())
+    buildings = {f['id']: f for chunk in index['chunks']
+                 for f in json.loads((out/chunk['url']).read_bytes())['features']
+                 if f['kind'] == 'building'}
+    shells, walls, hidden = [], set(), []
+    def part(f):
+        return f['tags'].get('building:part','no') != 'no'
+    def priority(f):
+        x,y,a,b = f['bounds']
+        return part(f), -(a-x)*(b-y), f['id']
+    for f in sorted(buildings.values(), key=priority):
+        x,y,a,b = f['bounds']
+        ring = f['coordinates'][0]
+        if sum(u*j-v*i for (u,v),(i,j) in zip(ring,ring[1:])) < 0:
+            ring = ring[::-1]
+        edges = {(tuple(p),tuple(q)) for p,q in zip(ring,ring[1:]) if p != q}
+        enclosed = any(left<=x and bottom<=y and right>=a and top>=b
+                       for left,bottom,right,top in shells)
+        shared = not walls.isdisjoint(edges)
+        if (part(f) and (enclosed or shared)) or (shared and enclosed):
+            hidden.append(f['id'])
+            continue
+        walls.update(edges)
+        if not part(f):
+            shells.append(f['bounds'])
+    return sorted(hidden)
+
+
 def pack_scenery(out, dest):
     # Store every footprint once. Expand each tile's loading bounds to include
     # every feature assigned to it, including water crossing tile boundaries.
@@ -173,6 +207,7 @@ def prepare():
             {**sample,'x':nodes[sample['node_id']]['x'],'y':nodes[sample['node_id']]['y']}
             for sample in pack['ground_reference']['samples']]}
         runtime['projection']=pack['projection']
+        runtime['hidden_buildings']=hidden_buildings(out)
         (dest/'route.json').write_text(json.dumps(runtime, ensure_ascii=False, separators=(',',':')),encoding='utf-8',newline='\n')
         if full:
             pack_scenery(out,dest)
