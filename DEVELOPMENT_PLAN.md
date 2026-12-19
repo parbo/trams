@@ -61,6 +61,15 @@ Track the same lever through every step. It cannot appear at the switch by itsel
 
 **Animated water.** Animate Göta älv and the city canals within their mapped shorelines. Combine broad moving ripples, finer wind detail and shifting reflections under the overcast sky. Keep banks, islands and bridge structures fixed. Use a shared world-space animation clock so waves meet across chunk boundaries, pause with the game and resume without jumping. Inspect the river from the cab and exterior camera on Hisingsbron in both directions. Check canal edges, distant shimmer and frame time at 1080p.
 
+## Driver feedback and acceptance checks
+
+- **Rail alignment (2, 4).** Drive distance along the track with the existing traction and brakes. Derive each car's pose directly from its bogies and articulation, with no free roll. Test both directions at speed on tight curves, grades and transitions through due south. Check the cab, exterior, simplified model and other trams.
+- **Photographic façades (3).** Start with the Brunnsparken entrance to Nordstan and an address-matched frontage on Östra Hamngatan. Use [the source register](docs/BUILDING_SOURCES.md) to verify viewpoint, attribution and licence for each wall. Inspect window scale and seams at street level and exclude baked-in pedestrians and vehicles.
+- **Touch driving (2, 5).** Provide thumb-sized controls in portrait and landscape, including coast, emergency braking, the repeating bell and switch recovery. Keep the track visible and the next stop readable. Test drag look, interrupted holds, pause and restart without a keyboard.
+- **Swedish announcements (3).** Use a Swedish speech model for every stop in both directions. Check names with a Swedish speaker, document voice provenance, handle devices without an installed Swedish voice, and prevent speech after mute, pause or restart.
+- **Platform passengers (2, 5).** Let riders step off first, then let waiting passengers board through open right-hand doors. Use the actual stopping position and service clock. Check short dwells, early close attempts, pausing, restarting and both termini from outside.
+- **Optional quick switch recovery (5).** Keep the full lever sequence playable. Offer a shortcut once stopped and braked at clear points, including partway through recovery. Finish with the correct indicator, driver in the cab, lever stowed and brakes applied. Verify that neither speed nor conflicting traffic can bypass the interlock.
+
 ## Milestones
 
 | Milestone | Work | Ready when |
