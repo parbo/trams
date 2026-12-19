@@ -124,7 +124,7 @@ function reset(){
   profiler.reset();
   walk=0;
   world.setSwitch(new Switch(pack,first,practice()||mode.value==='street',seed));
-  world.yaw=world.exterior?-.82:0;world.pitch=world.exterior?.27:.1;
+  world.yaw=world.exterior?-.82:0;world.pitch=world.exterior?.27:world.cabPitch;
   equipment();
   ring(false);sound.reset();simulation.restart();handle=-4;emergency=false;command=0;reported=false;rejectedUntil=0;lastFeedbackTick=0;snapshot=JSON.parse(simulation.snapshot());result.close();update()}
 function toggleCamera(){
@@ -137,6 +137,10 @@ function togglePause(){pause(!paused,'The service clock and signal countdown are
 function setHandle(delta:number){handle=Math.max(-4,Math.min(4,handle+delta))}
 function update(){
   const s=snapshot.state,index=s.active_stop,stop=index===null?null:pack.stops[first+index],distance=stop?stop.distance_m-s.distance_m:0;
+  if(!world.exterior&&!world.switch.outside)world.cab.update({
+    speed:Math.round(s.speed_mps*3.6),clock:time(s.clock_s),name:stop?.name??'Slutstation',
+    distance:Math.round(distance),handle,doors:s.doors,emergency,secured:world.switch.secured,bell:sound.ringing,
+  });
   if(!paused&&sound.enabled){
     const bend=world.tangent(s.distance_m-5).angleTo(world.tangent(s.distance_m+5));
     sound.update(s.speed_mps,handle/4,bend,s.doors,index??-1,stop?.name??'',world.exterior);
@@ -266,6 +270,11 @@ addEventListener('keydown',e=>{
   if(start.open||help.open||result.open||pausedDialog.open||!ready)return;
   const k=e.key.toLowerCase();if([' ','w','s','a','e','o','c','v','m','h','r','escape'].includes(k))e.preventDefault();
   const sw=world.switch;
+  if(k==='i'&&!e.repeat&&!sw.outside&&!world.exterior){
+    document.body.classList.toggle('instruments-only');
+    world.pitch=world.cabPitch;
+    return;
+  }
   if(!e.repeat&&['k','l','f','q'].includes(k)){
     if(k!=='q'||!el('recovery').hidden)switchAction(k);
     return;

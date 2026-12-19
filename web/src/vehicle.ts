@@ -37,7 +37,7 @@ export class Vehicle {
   private canvas=document.createElement('canvas');
   private texture=new T.CanvasTexture(this.canvas);
 
-  async build(){
+  async build(interior?:(room:T.Object3D,handle:T.Object3D)=>void){
     const scene=await (model??=new GLTFLoader().loadAsync('/models/line2.glb').then(g=>g.scene));
     function part(name:string){
       const object=scene.getObjectByName(name);
@@ -45,6 +45,7 @@ export class Vehicle {
       return object.clone();
     }
     this.bodies=['Front','Centre','Rear'].map(part);
+    if(interior)interior(part('Cab'),part('TractionHandle'));
     this.joints=['Bellows','Bellows'].map(part);
     this.wheels=['Motor','Trailer','Trailer','Motor'].map(part);
     this.root.add(...this.bodies,...this.joints,...this.wheels);
@@ -83,6 +84,8 @@ export class Vehicle {
     c.fillText(name,104,67,396);
     this.texture.needsUpdate=true;
   }
+
+  get cars(){return this.bodies}
 
   pose(front:number,at:Sample,doors:string,remaining:number){
     const {bogies,hinges}=placeCars(this.bodies,front,at);

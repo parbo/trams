@@ -1,4 +1,5 @@
 import {Streetscape} from './streetscape';
+import {Cab} from './cab';
 import {lightCity} from './weather';
 import {Terrain,pavingHeight} from './terrain';
 import {vessel} from './harbour';
@@ -45,6 +46,8 @@ export class World {
   private timetable?:Timetable;
   private fleet:{tram:Vehicle;ready:boolean;id:string}[]=[];
   private vehicle=new Vehicle();
+  readonly cab=new Cab();
+  get cabPitch(){return document.body.classList.contains('instruments-only')?.32:.08}
   private landmarks=new Map<string,{request:Promise<T.Group>;model?:T.Group;centre:number;range:number}>();
   private landmark(name:string,centre:number,range:number,fallback:T.Group){
     const gen=this.generation;
@@ -138,8 +141,8 @@ export class World {
       if(i===0){this.box(section,2.25,1.2,.06,0,2.2,-4.28,'#244753');this.box(section,.3,.16,.08,-.85,.9,-4.32,'#fff0bd');this.box(section,.3,.16,.08,.85,.9,-4.32,'#fff0bd');}
       this.tram.add(section);this.sections.push(section);
     }
-    this.vehicle.build().then(()=>{
-      this.scene.add(this.vehicle.root);
+    this.vehicle.build((room,lever)=>this.cab.install(room,lever)).then(()=>{
+      this.scene.add(this.vehicle.root,this.cab.root);
       this.detailed=true;
     }).catch(error=>console.warn('Using simplified tram',error));
     let drag:number|undefined,lastX=0,lastY=0;
@@ -156,7 +159,7 @@ export class World {
     canvas.addEventListener('lostpointercapture',e=>{if(e.pointerId===drag)drag=undefined});
     canvas.addEventListener('dblclick',()=>{
       if(this.switch?.outside)return this.centreWalk();
-      this.yaw=0;this.pitch=this.exterior?.3:.06;
+      this.yaw=0;this.pitch=this.exterior?.3:this.cabPitch;
     });
     canvas.addEventListener('wheel',e=>{
       if(!this.exterior)return;
@@ -399,7 +402,7 @@ export class World {
   }
   toggle(){
     this.exterior=!this.exterior;
-    this.pitch=this.exterior?.27:.06;this.yaw=this.exterior?-.82:0;
+    this.pitch=this.exterior?.27:this.cabPitch;this.yaw=this.exterior?-.82:0;
     this.centreWalk();
     document.body.classList.toggle('exterior',this.exterior);
   }
@@ -414,12 +417,18 @@ export class World {
     if(this.lamp)(this.lamp.material as T.MeshBasicMaterial).color.set(signals[0]?.red?'#ee4935':'#49df8a');
     if(!this.detailed)this.sections.forEach((section,i)=>{const d=distance-4.3-i*9;section.position.copy(this.at(d));trackOrientation(section.quaternion,this.at(d+4),this.at(d-4))});
     this.tram.visible=(this.exterior||this.switch.outside)&&!this.detailed;
-    this.vehicle.root.visible=(this.exterior||this.switch.outside)&&this.detailed;
+    this.vehicle.root.visible=this.detailed;
     if(this.vehicle.root.visible)this.vehicle.pose(distance,d=>this.at(d),doors,remaining);
     const front=this.at(distance),dir=this.at(distance-4).sub(this.at(distance-11)).normalize(),heading=Math.atan2(dir.x,-dir.z);
     if(this.timetable&&this.detailed)this.renderTraffic(this.timetable,clock,front);
     if(this.exterior){const angle=heading+this.yaw;const target=this.at(distance-15.33).add(new T.Vector3(0,1.8,0));this.camera.position.copy(target).add(new T.Vector3(-Math.sin(angle)*this.zoom*Math.cos(this.pitch),Math.max(1.2,Math.sin(this.pitch)*this.zoom+2),Math.cos(angle)*this.zoom*Math.cos(this.pitch)));this.aimExterior(target)}
     else{this.camera.position.copy(front).addScaledVector(dir,-1).add(new T.Vector3(0,2.3,0));const angle=heading+this.yaw;this.camera.lookAt(this.camera.position.clone().add(new T.Vector3(Math.sin(angle)*Math.cos(this.pitch),Math.sin(-this.pitch),-Math.cos(angle)*Math.cos(this.pitch))))}
+    this.cab.root.visible=this.detailed&&!this.exterior&&!this.switch.outside;
+    if(this.cab.root.visible){
+      this.cab.place(this.vehicle.cars[0],this.camera,this.yaw,this.pitch);
+      this.cab.reflect(this.renderer,this.scene,clock);
+      this.vehicle.root.visible=false;
+    }
     if(this.switch.outside)this.points?.walk(this,this.switch);
     this.renderer.render(this.scene,this.camera);
   }
