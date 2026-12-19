@@ -182,6 +182,44 @@ def model_asset(name, filename, dependencies=()):
             print(f'Blender unavailable. Using the existing model or a simplified {name}.')
 
 
+def central_terrain(data, out, dest):
+    """Keep the original CC0 observations separate from the OSM shoreline cut."""
+    grid = json.loads((data/'central-ground.json').read_bytes())
+    route = json.loads((dest/'route.json').read_bytes())
+    index = json.loads((out/'scenery/index.json').read_bytes())
+    water = {f['id']: f['coordinates'] for chunk in index['chunks']
+             for f in json.loads((out/chunk['url']).read_bytes())['features']
+             if f['kind']=='water' and f['geometry']=='PolygonRings'}
+    rows = grid['centimetres']
+    step = grid['spacing_m']
+    west = grid['easting'] - route['projection']['origin_easting']
+    south = grid['northing'] - route['projection']['origin_northing']
+    wet = set()
+    for rings in water.values():
+        # Even-odd scanlines retain islands inside multipolygons. Cut all
+        # four corners of cells touched by a bank, including narrow canals.
+        crossings = [[] for _ in rows]
+        for ring in rings:
+            for (x,y),(a,b) in zip(ring,ring[1:]):
+                u,v = (x-west)/step,(y-south)/step
+                du,dv = (a-x)/step,(b-y)/step
+                count = max(1,math.ceil(max(abs(du),abs(dv))*2))
+                for k in range(count):
+                    i,j = math.floor(u+du*k/count),math.floor(v+dv*k/count)
+                    if -1<=i<len(rows[0]) and -1<=j<len(rows):
+                        wet.update(((i,j),(i+1,j),(i,j+1),(i+1,j+1)))
+                for j in range(max(0,math.ceil(min(v,v+dv))),min(len(rows),math.ceil(max(v,v+dv)))):
+                    crossings[j].append(u+du*(j-v)/dv)
+        for j,hits in enumerate(crossings):
+            hits.sort()
+            for left,right in zip(hits[::2],hits[1::2],strict=True):
+                wet.update((i,j) for i in range(max(0,math.ceil(left)),min(len(rows[0]),math.ceil(right))))
+    for i,j in wet:
+        if 0<=j<len(rows) and 0<=i<len(rows[0]):
+            rows[j][i]=-35
+    (dest.parent/'terrain.json').write_text(json.dumps(grid,separators=(',',':')),encoding='utf8')
+
+
 def prepare():
     model_asset('tram','line2.glb')
     data = ROOT / 'data/line2'
@@ -209,6 +247,8 @@ def prepare():
         runtime['projection']=pack['projection']
         runtime['hidden_buildings']=hidden_buildings(out)
         (dest/'route.json').write_text(json.dumps(runtime, ensure_ascii=False, separators=(',',':')),encoding='utf-8',newline='\n')
+        if direction=='outbound':
+            central_terrain(data,out,dest)
         if full:
             pack_scenery(out,dest)
         else:
