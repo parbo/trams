@@ -63,6 +63,8 @@ Track the same lever through every step. It cannot appear at the switch by itsel
 
 ## Driver feedback and acceptance checks
 
+- **M31 controls and rear visibility (2, 3).** Keep the accessible tap controls. Offer a separate spring-return setting, with the controller on the left and door buttons on the right. Check the right-side mirror at curved platforms from the cab. Offer optional live door views as a game aid. Verify that only the mirror runs when that aid is off, and stop the auxiliary feeds when the doors close. See [the cab research notes](docs/PROGRESS.md#m31-cab-reference).
+
 - **Läppstiftet (3).** Place Lilla Bommen 1 beside the bridge with its stepped red and white façades, angled crown and rooftop lookout. Verify its outline from both approaches and keep the generic building visible only as a loading fallback.
 - **Swedish pronunciation (3).** Restore “Nästa hållplats” before upcoming stops and keep the initial platform separate. Review soft consonants, vowel length and compound stress against local feedback, especially Domkyrkan and Brunnsparken.
 

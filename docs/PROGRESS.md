@@ -86,6 +86,12 @@ On 19 December 2026 the in-app browser used a 1920 × 1080 drawing buffer agains
 
 These samples measure browser callbacks. They do not measure display presentation, GPU execution time or the slowest frame across the entire route. Reference laptop and cross-browser checks remain open.
 
+## M31 cab reference
+
+[Statens haverikommission, SHK 2026:06, pp. 19–22](https://shk.se/download/18.1c5445f119e0959a131ba/1778566092199/SHK%202026_06%20-%20Slutrapport%20Sp%C3%A5rvagnsolycka%20i%20G%C3%B6teborg.pdf#page=20) documents the left-hand controller, right-hand door controls, foot pedal and safety grip on the M31. Figures 9–12 show the cab hardware. Forward traction returns to neutral on release. Ordinary braking is rearward and blends electrical and mechanical braking. The extreme rearward danger brake and forward panic brake are distinct. The safety grip can be maintained by hand or pedal. Passenger door release also applies mechanical braking.
+
+The game uses a single simplified emergency command and stepped keyboard controls. Its instrument artwork and geometry are original approximations. The right-hand mirror renders the actual tram and platform from a fixed rearward viewpoint at up to 12 updates per simulated second. Press I on desktop to read the instruments without the driving overlay. The report discusses onboard security cameras but does not establish a driver-facing live door monitor layout. Treat any additional feeds as a game aid.
+
 ## Harbour and speech update
 
 The central ground mesh uses 8 m city samples, a conservative cut around OSM water and a height limit below both rails. This is a coarse approximation near quay edges. It leaves the tram's surveyed vertical alignment unchanged. The full route uses the central mesh where available and estimated embankments farther out. After the terrain and overcast pass, a 1920 × 1080 cab sample on the approach from Nils Ericsonsplatsen showed 60.0 FPS with 16.8 ms at the 95th percentile, a 16.9 ms peak and 223,022 triangles on the same desktop.
