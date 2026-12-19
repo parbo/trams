@@ -123,14 +123,27 @@ for key,side,width in [(163986936,-1,4.0),(163986941,1,4.9),(166511768,1,4.12),(
     for i in range(1,round(b-a)):
         box('seam',a+i,y+slope*i+side*width*.5,.184,.023,width-.12,.005)
 
-# The two parallel tram tracks on the far sides of the B and C platforms.
-for key in [112395158,124540196]:
-    path=sorted(way(key))
+# Adjacent B and C tracks and the west junction. Only the player and
+# opposing Line 2 centre lines are already drawn by the game.
+rails=Part('Connecting tracks')
+def junction_height(x,y):
+    if x>=-70:return height(x)
+    if x<-110:return max(2,2.32+.019*(x+110))
+    return 2.19+.15*min(1,abs(x+96)/16)+.16*min(1,max(0,(y+23)/14))
+
+for key in [112395158,124540196,25965162,124540205,207325285,207325288,
+            207325289,207325290,207325291,207325292,207325293,207325294,
+            207325296,207325297,207325298,207339518,1087521827]:
+    path=way(key)
     for (a,y),(b,q) in zip(path,path[1:]):
-        if b<-80 or a>105:continue
-        for off,w,z,col in [(0,3.2,-.12,'seam'),(-.7175,.066,.023,'silver'),(.7175,.066,.023,'silver')]:
-            park.solid(*[[(a,y+off-w/2,h),(b,q+off-w/2,h),(b,q+off+w/2,h),(a,y+off+w/2,h)]
-                         for h in (z-.065,z)],col)
+        if max(y,q)>75 or min(y,q)<-92 or min(a,b)>105:continue
+        length=((b-a)**2+(q-y)**2)**.5
+        def corner(x,t,off,z):
+            return (x+off*(q-y)/length,t-off*(b-a)/length,junction_height(x,t)+z)
+        for off,w,z,col in [(0,3.2,-.16,'seam'),(-.7175,.07,.032,'silver'),(.7175,.07,.032,'silver')]:
+            rails.solid(*[[corner(a,y,off+w/2,h),corner(b,q,off+w/2,h),
+                           corner(b,q,off-w/2,h),corner(a,y,off-w/2,h)] for h in (z-.065,z)],col)
+bake(rails,False)
 box('paving',-29,-32.56,-.052,91,28,.32)
 for y in range(-46,-18,2):
     box('granite',-29,y,.115,91,.032,.02)
@@ -201,6 +214,127 @@ for x,y,w,d in [(-53,-23,18,4),(-24,-23,27,4),(-20,-31,17,5),(-47,-38,15,4),(-23
         crown(garden,rng.choice(['sage','lime','leaf']),x+rng.uniform(-w/2+.63,w/2-.63),
               y+rng.uniform(-d/2+.67,d/2-.67),.87,.69,rng.uniform(.4,.8),5)
 bake(garden)
+
+# Suspension cables and contact wires along the two platform streets.
+wire=Part('Overhead')
+for rail_y,second_y,slope in [(0,3.53,0),(-52.99,-55.53,-.018)]:
+    for x in [-67,-39,-9,21,51,81,106]:
+        y=rail_y+slope*x
+        a,b=(y-4.9,y+8.38) if not slope else (y-7.9,y+4.94)
+        for t in [a,b]:
+            taper(wire,'iron',x,t,-.2,.105,.069,7.23,7)
+            taper(wire,'iron',x,t,.16,.17,.14,.76,7)
+        wire.rod('dark',(x,a,6.83),(x,b,6.83),.025,5)
+        for t in [y,second_y]:
+            wire.rod('iron',(x,t,5.4),(x,t,6.83),.029,5)
+    for x in range(-67,105,4):
+        for y,tilt in [(rail_y,slope),(second_y,0)]:
+            wire.rod('dark',(x,y+tilt*x,5.41),(x+4,y+tilt*(x+4),5.41),.025,5)
+bake(wire)
+
+# The recessed portal faces Fredsbron. Use the two mapped corners of the
+# opening rather than distributing a repeating shop texture across it.
+mall=Part('Nordstan')
+box=mall.box
+front=[(x,y) for x,y in way(26251811) if 9<y<11]
+west=max(x for x,y in front if x<12)
+east=min(x for x,y in front if x>12)
+centre=(east+west)*.5
+span=east-west
+for left,right in [(min(x for x,y in front),west),(east,max(x for x,y in front))]:
+    mid=(left+right)*.5
+    width=right-left
+    count=round(width/3.45)
+    bay=width/count
+    box('stone',mid,9.87,18.93,width,1.05,35.04)
+    box('dark',mid,9.29,4.87,width,.16,6.1)
+    box('stone',mid,9.2,36.46,width+.22,.89,.41)
+    for i in range(count):
+        x=left+(i+.5)*bay
+        # Shop glazing, reveals, recessed entry doors, canopy and soffit.
+        box('shops',x,9.12,4.06,bay-.14,.18,4.37)
+        box('glass',x,9.02,4.81,bay-.29,.06,2.4)
+        box('silver',x,8.96,4.2,.06,.085,4.36)
+        if i%4==1:
+            box('dark',x,8.93,3.54,2.25,.12,3.1)
+            for dx in [-.54,.54]:
+                box('glass',x+dx,8.84,3.53,.99,.1,2.83)
+                box('silver',x+dx*.27,8.76,3.34,.04,.055,.83)
+        if i%3==0:
+            box('stone',x-bay/2,9.09,4.82,.38,.54,6.14)
+        for floor in range(7):
+            z=9.95+floor*3.97
+            colour=rng.choice(['reflected','glass','glass','shops'])
+            box(colour,x,9.302,z,bay-.47,.135,3.29)
+            box('iron',x,9.21,z,.079,.12,3.28)
+            box('edge',x,9.19,z-1.65,bay-.37,.23,.087)
+            if (i+floor)%4==0:box('silver',x,9.21,z+1.23,bay-.47,.1,.79)
+    for z in [6.43,7.85,20,36.45]:
+        box('iron',mid,9.06,z,width,.68,.18)
+    for i in range(count//4):
+        x=left+(i*4+2)*bay
+        box('dark',x,8.82,6.52,bay*3.87,.88,.25)
+        box('light',x,8.47,6.37,bay*3.75,.14,.05)
+
+box('shops',centre,10.72,12.92,span+.11,.39,22)
+box('dark',centre,10.3,4.1,span,.3,4.42)
+for i in range(7):
+    x=west+(i+.5)*span/7
+    box('glass',x,10.04,3.88,span/7-.1,.21,3.55)
+    box('silver',x+span/14,9.94,3.92,.1,.23,3.8)
+box('silver',centre,9.91,5.92,span+.16,1.48,.21)
+for i in range(13):
+    x=west+i*span/12
+    roof=23.92+1.7*sin(tau*i/24)
+    box('iron',x,10.38,(roof+6)/2,.068,.25,roof-6)
+    if i<12:
+        box('glass' if i%3 else 'reflected',x+span/24,10.46,(roof+6)/2,span/12,.069,roof-6)
+        mall.rod('edge',(x,10.35,roof),(x+span/12,10.35,23.92+1.7*sin(tau*(i+1)/24)),.124)
+for i in range(7):
+    box('dark',centre,10.26,6.2+2.89*i,span,.1,.09)
+for i in range(8):
+    def rib(j):
+        z=6+j*.5
+        return (west+(.5+i)*span/8+(-1)**i*.39*sin((z-6)*.91),10.02,z)
+    for j in range(36):
+        mall.rod('silver',rib(j),rib(j+1),.093,5)
+box('dark',centre,9.72,17.87,span*.85,.35,2.42)
+label('nordstan',centre,9.51,15.92,2.27,'red')
+for x in [west+.4,east-.4]:
+    box('stone',x,10.2,13,.44,1.97,22.58)
+    box('iron',x,9.19,13,.075,.22,22.58)
+bake(mall,False)
+
+# Canal-side block across from Nordstan. Use raised trim and window recesses
+# along the mapped long face, leaving its other elevations to the tile mesh.
+canal=Part('Canal frontage')
+box=canal.box
+wall=way(44500667)
+lo,hi=min(x for x,y in wall),max(x for x,y in wall)
+mid=(lo+hi)/2
+width=hi-lo
+box('stone',mid,-18.54,8.29,width,.59,13.8)
+for z in [2.4,6.37,6.71,10.67,14.61,15.11]:
+    box('cream',mid,-18.13,z,width+.13,.46,.21)
+for i in range(20):
+    x=lo+(i+.5)*width/20
+    box('iron',x,-18.15,4.19,2.72,.23,3.82)
+    box('glass',x,-18,4.18,2.48,.1,3.53)
+    box('bronze',x,-17.85,5.95,2.93,1.12,.26)
+    for z in [8.6,12.52]:
+        box('cream',x,-18.18,z,1.92,.25,2.98)
+        box('shops',x,-18.02,z,1.59,.135,2.75)
+        for side in [-1,1]:
+            box('glass',x+.37*side,-17.93,z,.66,.085,2.52)
+        box('cream',x,-17.85,z+.55,1.49,.065,.078)
+        box('edge',x,-17.95,z-1.48,2.22,.51,.19)
+for i in range(11):
+    x=lo+i*width/10
+    box('edge',x,-18.11,8.54,.44,.44,12.02)
+    box('cream',x,-18,14.35,.76,.53,.42)
+box('bronze',mid,-18.85,15.59,width+.47,2,.81)
+box('dark',mid,-18.68,15.22,width+.53,2.16,.19)
+bake(canal,False)
 
 output=public/'models/brunnsparken.glb'
 output.parent.mkdir(parents=True,exist_ok=True)

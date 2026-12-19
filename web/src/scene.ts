@@ -178,14 +178,16 @@ export class World {
       const platform=new T.Group();platform.position.copy(p);platform.quaternion.setFromUnitVectors(new T.Vector3(0,0,-1),dir);
       this.box(platform,2.8,.28,34,3,.04,13,'#c7c7b9');this.route.add(platform);
       if(stop.name==='Brunnsparken')this.landmark('Brunnsparken',stop.distance_m,720,platform);
-      const pole=new T.Group();pole.position.copy(p).addScaledVector(right,4);this.box(pole,.12,3,.12,0,1.5,0,'#354f5a');
+      const pole=new T.Group();
+      pole.position.copy(this.at(stop.distance_m-(stop.name==='Brunnsparken'?8:0))).addScaledVector(right,4);
+      this.box(pole,.12,2.52,.12,0,1.26,0,'#354f5a');
       const canvas=document.createElement('canvas');canvas.width=512;canvas.height=128;const ctx=canvas.getContext('2d')!;
       ctx.fillStyle='#15394b';ctx.fillRect(0,0,512,128);ctx.fillStyle='#f0d54e';ctx.fillRect(0,0,75,128);ctx.font='bold 54px system-ui';ctx.fillStyle='#122e3c';ctx.fillText('2',22,83);ctx.font='30px system-ui';ctx.fillStyle='#fff';ctx.fillText(stop.name,90,75,stop.platform_code?320:410);
       if(stop.platform_code){
         ctx.fillStyle='#ffdc48';ctx.font='bold 34px system-ui';ctx.fillText(stop.platform_code,426,76,80);
       }
-      const sign=new T.Mesh(new T.PlaneGeometry(3.9,.975),new T.MeshBasicMaterial({map:new T.CanvasTexture(canvas)}));
-      sign.position.y=3;sign.rotation.y=Math.atan2(-dir.x,-dir.z);
+      const sign=new T.Mesh(new T.PlaneGeometry(3.2,.8),new T.MeshBasicMaterial({map:new T.CanvasTexture(canvas)}));
+      sign.position.y=2.91;sign.rotation.y=Math.atan2(-dir.x,-dir.z);
       const reverseSign=sign.clone();
       reverseSign.rotateY(Math.PI);
       pole.add(sign,reverseSign);this.route.add(pole);
