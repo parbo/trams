@@ -70,6 +70,12 @@ export class World {
         this.scene.add(group);
       }
       entry.model=group;
+      if(name==='Hisingsbron'&&group.getObjectByName('Lappstiftet')){
+        const id='way/175648796';
+        this.hiddenBuildings.add(id);
+        const placeholder=this.features.get(id);
+        if(placeholder)placeholder.object.visible=false;
+      }
       this.dispose(fallback);
     }).catch(error=>{
       if(gen!==this.generation)return;

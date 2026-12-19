@@ -28,6 +28,10 @@ Checked 2026-12-19. These Commons photographs have reuse licences suitable for a
 
 Göteborg's [open geodata terms](https://catalog.goteborg.se/store/6/resource/971#page=1) state that its open geodata use CC0 and may be reused, adapted and used commercially. The city's [Ortofoto 2019 product description](https://catalog.goteborg.se/store/6/resource/1435#page=1) specifies CC0, full Göteborg coverage, April 2019 capture, GeoTIFF and 0.25 m/pixel. This is overhead orthophotography, not side-on building photography; it is useful for streets, roofs, park layout and route alignment but cannot provide façade texture pixels. Treat each dataset's own product sheet as the licence/coverage authority rather than assuming every city-held image is open.
 
+### Läppstiftet
+
+The original Blender geometry follows OSM part 1589919338 inside way 175648796. [Vasakronan](https://vasakronan.se/kontorserbjudande/lagen/lilla-bommen/lappstiftet/) gives 86 m and 22 floors. [Skanska](https://www.skanska.com/se/sv/bygg-infrastruktur/referensprojekt/lilla-bommen-goteborg) describes the maritime design. The [2012 harbour view](https://commons.wikimedia.org/wiki/File:Skanskaskrapan_september_2012.jpg) and [2010 skyline](https://commons.wikimedia.org/wiki/File:Skanskaskrapan_goteborg_sweden_20100717.jpg) informed the glazing, sloped crown and observation gallery. No photo pixels are embedded. The bands, roof structure, mast and +2 m RH2000 base are estimates.
+
 ### Practical first pass
 
 Test the Nordstan entrance photo and the Tony Webster Nordstan image as small, localized atlas entries on the corresponding focal faces. Keep the unmodified source plus a text attribution record (author, source URL, licence URL, retrieval date and edits) with assets. If an asset pipeline cannot comply with CC BY-SA for adapted work, limit use to CC BY/public-domain photos or use the photos only as modeling reference and make an original material.

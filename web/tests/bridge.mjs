@@ -6,6 +6,11 @@ import {Box3,Raycaster,Vector3} from 'three';
 const bytes=readFileSync(new URL('../public/models/hisingsbron.glb',import.meta.url));
 const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
 const tower=scene.getObjectByName('Hisingsbron'),deck=scene.getObjectByName('Arpeggio');
+const lipstick=scene.getObjectByName('Lappstiftet');
+const bounds=new Box3().setFromObject(lipstick);
+assert(Math.abs(bounds.max.y-88)<.01);
+assert(Math.abs(bounds.min.x-183.7)<1&&Math.abs(bounds.max.x-225.3)<1);
+assert(Math.abs(bounds.min.z+1212)<1&&Math.abs(bounds.max.z+1166)<1);
 const {originEasting,originNorthing}=tower.userData;
 assert(Math.abs(new Box3().setFromObject(tower).max.y-53)<.5);
 for(const name of ['inbound','outbound','inbound-full','outbound-full']){
@@ -15,6 +20,9 @@ for(const name of ['inbound','outbound','inbound-full','outbound-full']){
   const stops=p.stops.filter(s=>['Frihamnen','Nils Ericsonsplatsen'].includes(s.name));
   const crossing=p.path.filter(q=>q.distance_m>=stops[0].distance_m&&q.distance_m<=stops[1].distance_m);
   const crest=crossing.reduce((a,b)=>a.z>b.z?a:b);
+  const centre=new Box3().setFromObject(lipstick).getCenter(new Vector3());
+  const approach=Math.min(...crossing.map(q=>Math.hypot(q.x-centre.x,q.y+centre.z)));
+  assert(approach>90&&approach<180,name+' tower offset '+approach);
   const ray=new Raycaster();
   const gaps=[];
   for(const q of crossing){

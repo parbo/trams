@@ -63,6 +63,9 @@ Track the same lever through every step. It cannot appear at the switch by itsel
 
 ## Driver feedback and acceptance checks
 
+- **Läppstiftet (3).** Place Lilla Bommen 1 beside the bridge with its stepped red and white façades, angled crown and rooftop lookout. Verify its outline from both approaches and keep the generic building visible only as a loading fallback.
+- **Swedish pronunciation (3).** Restore “Nästa hållplats” before upcoming stops and keep the initial platform separate. Review soft consonants, vowel length and compound stress against local feedback, especially Domkyrkan and Brunnsparken.
+
 - **Look controls (2, 5).** Drag right to look right and down to look down. Orbit around the tram or walking driver in exterior view. Check independent axis reversal, saved preferences, pointer cancellation and immediate response after hitting a pitch limit.
 
 - **Domkyrkan (3).** Match the west façade and clock to the cathedral photograph, preserve the columned entrance, pale brick and copper roof, and verify the view from both platforms. Find oblique references for the side bays and apse to replace reused front details.

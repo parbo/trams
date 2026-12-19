@@ -196,6 +196,8 @@ for i,p in enumerate(path[:-1]):
     for x in [0,-4]:
         approach.rod('dark',point(i,x,5.42),point(i+1,x,5.42),.019,5)
 approach.finish()
+from tools.model_lipstick import build_lipstick
+build_lipstick(osm,node)
 output = public/'models/hisingsbron.glb'
 output.parent.mkdir(parents=True,exist_ok=True)
 bpy.ops.export_scene.gltf(filepath=str(output),export_format='GLB',export_extras=True,export_yup=True)
