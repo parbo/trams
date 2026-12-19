@@ -69,11 +69,21 @@ async function load(){
   }catch(e){if(current!==request)return;ready=false;el('play').textContent='Unable to load';el('hint').textContent=String(e);console.error(e)}
 }
 const bell=el<HTMLButtonElement>('bell');
+const mobile=matchMedia('(pointer:coarse), (max-width:950px), (max-height:540px)');
+function layout(){
+  el('map').hidden=mobile.matches;
+  for(const [id,name,key] of [['less','Brake','S'],['more','Power','W'],['open','Open','E'],['close','Close','C'],
+    ['map-toggle','Map','M'],['help','Help','H'],['bell','Bell','B'],['quick','Quick fix','Q']])
+    el(id).textContent=name+(mobile.matches?'':' · '+key);
+  if(ready)equipment();
+}
+layout();
+mobile.onchange=layout;
 function ring(held:boolean){
   sound.bell(held);
   if(held)updateStreet(0);
   bell.setAttribute('aria-pressed',String(held));
-  bell.textContent=held?'Ringing':'Bell · B';
+  bell.textContent=held?'Ringing':mobile.matches?'Bell':'Bell · B';
 }
 bell.onpointerdown=e=>{
   if(e.button!==0||paused)return;
@@ -94,8 +104,9 @@ function equipment(){
   el('rack').hidden=!sw.secured||sw.outside;
   el('rack').classList.toggle('empty',sw.lever!=='holder');
   el('carried').hidden=sw.lever!=='hand'||world.exterior;
-  el('camera').textContent=sw.outside?(world.exterior?'First person · V':'Third person · V'):
-    (world.exterior?'Cab · V':'Exterior · V');
+  el('camera').textContent=mobile.matches?(sw.outside?(world.exterior?'First':'Third'):(world.exterior?'Cab':'Outside')):
+    sw.outside?(world.exterior?'First person · V':'Third person · V'):(world.exterior?'Cab · V':'Exterior · V');
+  document.body.classList.toggle('secured',sw.secured);
   for(const id of ['less','more','open','close','bell'])el<HTMLButtonElement>(id).disabled=sw.secured;
 }
 function reset(){
@@ -138,7 +149,18 @@ function update(){
       'E opens the doors · '+warning:'Brake and yield · '+warning;
   }
   const switchHint=world.switch.hint(s.distance_m,s.speed_mps,handle<0);
-  el('recovery').hidden=paused||world.streetState.occupied||!world.switch.canRecover(s.distance_m,s.speed_mps,handle<0);
+  const sw=world.switch;
+  el('recovery').hidden=paused||(!sw.secured&&(!sw.canRecover(s.distance_m,s.speed_mps,handle<0)||world.streetState.occupied));
+  if(!el('recovery').hidden){
+    el('quick').hidden=world.streetState.occupied;
+    el('secure').hidden=sw.secured&&(sw.outside||!sw.aligned||sw.lever!=='holder');
+    el('secure').textContent=sw.secured?'Release':'Secure';
+    el('enter').hidden=!sw.secured||sw.outside&&!sw.atDoor;
+    el('enter').textContent=sw.outside?'Enter':'Exit';
+    el('lever').hidden=!sw.secured||(sw.outside?(!sw.atPoints||sw.lever==='holder'||sw.aligned&&sw.lever==='hand'):sw.aligned&&sw.lever==='holder');
+    el('lever').textContent=sw.outside?(sw.lever==='socket'?(sw.aligned?'Remove':'Throw'):'Insert'):(sw.lever==='holder'?'Take lever':'Stow lever');
+    el('back').hidden=el('forward').hidden=!sw.outside||sw.lever==='socket';
+  }
   if(!paused&&switchHint)hint=switchHint;
   if(!paused&&world.switch.failed&&world.streetState.occupied&&
     Math.abs(world.switch.distance-s.distance_m)<35)hint='Hold the brake · waiting for the junction to clear';
@@ -149,6 +171,14 @@ function update(){
     hint='Line '+ahead.run.line+' ahead · '+(room<2?'hold the brake until clear':
       s.speed_mps<.05?'W to follow at a distance':'brake within '+Math.floor(room)+' m');
   if(performance.now()<rejectedUntil)hint=rejected;
+  if(mobile.matches){
+    if(hint.startsWith('W power'))hint='Drag to look around · Hold Emergency for a full stop';
+    else if(sw.secured)hint=sw.outside?(sw.lever==='socket'?(sw.aligned?'Check the indicator and remove the lever':'Throw the switch'):
+      sw.aligned||sw.lever==='holder'?(sw.atDoor?'Enter the cab':'Hold Walk back to return'):(sw.atPoints?'Insert the lever':'Hold Walk out to reach the switch')):
+      sw.aligned?(sw.lever==='holder'?'Release the parking brake':'Stow the switch lever'):(sw.lever==='holder'?'Take the lever before leaving':'Exit with the lever');
+    else hint=hint.replace('K secures the tram','Secure or use Quick fix').replace('Hold B ','Hold Bell ')
+      .replace('E opens','Open unlocks').replace('C closes the doors','Tap Close').replace('tap W','tap Power').replace('W to follow','Power to follow');
+  }
   el('hint').textContent=hint;
   if(s.finished&&!reported){reported=true;pause(true);el('report').textContent=snapshot.report?`${snapshot.report.served} of ${pack.stops.length-first} stops served. ${snapshot.report.missed} missed. Score: ${snapshot.report.points}. Total stopping error: ${snapshot.report.total_stopping_error_m.toFixed(1)} m. Timing-point error: ${Math.round(snapshot.report.punctuality_error_s)} s. Braking comfort penalty: ${(2*snapshot.report.braking_comfort_cost).toFixed(1)} points. Signal interventions: ${snapshot.report.signal_interventions}.`:'Free drive complete. Thank you for taking Line 2 across Göteborg.';result.showModal()}
   drawMap();
@@ -203,6 +233,24 @@ function switchAction(key:string){
   equipment();update();
 }
 el('quick').onclick=()=>switchAction('q');
+el('secure').onclick=()=>switchAction('k');
+el('lever').onclick=()=>switchAction('l');
+el('enter').onclick=()=>switchAction('f');
+el('coast').onclick=()=>{if(!paused&&!world.switch.secured)handle=0};
+for(const id of ['back','forward','emergency']){
+  const button=el(id);
+  button.oncontextmenu=e=>e.preventDefault();
+  button.onpointerdown=e=>{
+    if(e.button!==0||paused)return;
+    button.setPointerCapture(e.pointerId);
+    if(id==='emergency'){emergency=true;handle=-4}
+    else walk=id==='forward'?1:-1;
+  };
+  button.onpointerup=button.onpointercancel=button.onlostpointercapture=()=>{
+    if(id==='emergency'){emergency=false;handle=-4}
+    else walk=0;
+  };
+}
 addEventListener('keydown',e=>{
   if(start.open||help.open||result.open||pausedDialog.open||!ready)return;
   const k=e.key.toLowerCase();if([' ','w','s','a','e','o','c','v','m','h','r','escape'].includes(k))e.preventDefault();
