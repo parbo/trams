@@ -57,6 +57,8 @@ export class World {
       if(!entry.model){
         const glass=group.getObjectByName('NordstanGlass');
         if(glass instanceof T.Mesh)new T.TextureLoader().load('/nordstan.jpg',map=>{
+          // Blender's glTF export already flipped the vertical texture coordinate.
+          map.flipY=false;
           map.colorSpace=T.SRGBColorSpace;
           map.anisotropy=Math.min(8,this.renderer.capabilities.getMaxAnisotropy());
           glass.material=new T.MeshBasicMaterial({map});
