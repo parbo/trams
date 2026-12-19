@@ -1,6 +1,6 @@
 import {Streetscape} from './streetscape';
 import {lightCity} from './weather';
-import {Terrain} from './terrain';
+import {Terrain,pavingHeight} from './terrain';
 import {vessel} from './harbour';
 import {runningRails,steel} from './rails';
 import {cathedral} from './cathedral';
@@ -372,7 +372,13 @@ export class World {
           mesh.updateMatrixWorld();
           group.add(mesh);
         }else{
-          const g=new T.ShapeGeometry(shape);g.rotateX(-Math.PI/2);const mesh=new T.Mesh(g,f.kind==='water'?this.surfaces.water:new T.MeshStandardMaterial({color:f.kind==='green'?'#6e966d':'#b8bbb0',side:T.DoubleSide}));mesh.position.y=z;group.add(mesh);
+          const g=new T.ShapeGeometry(shape);
+          g.rotateX(-Math.PI/2);
+          const mesh=new T.Mesh(g,f.kind==='water'?this.surfaces.water:
+            new T.MeshStandardMaterial({color:f.kind==='green'?'#6e966d':'#b8bbb0',side:T.DoubleSide}));
+          mesh.position.y=f.kind==='street'||f.kind==='green'?
+            pavingHeight(outer,z,this.pack.path,this.timetable!.path):z;
+          group.add(mesh);
         }
       }
     }

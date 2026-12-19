@@ -5,6 +5,22 @@ import type {Timetable} from './traffic';
 type Grid={spacing_m:number;easting:number;northing:number;centimetres:(number|null)[][]};
 const base=-5;
 
+// Mapped squares can span the whole street. A corner on a higher pavement
+// must not lift the entire polygon through either track.
+export function pavingHeight(ring:number[][],height:number,path:Pack['path'],reverse:Timetable['path']){
+  let west=Infinity,south=Infinity,east=-Infinity,north=-Infinity;
+  for(const [x,y] of ring){
+    west=Math.min(west,x);east=Math.max(east,x);
+    south=Math.min(south,y);north=Math.max(north,y);
+  }
+  const clip=(x:number,y:number,z:number)=>{
+    if(x>=west-3&&x<=east+3&&y>=south-3&&y<=north+3)height=Math.min(height,z-.18);
+  };
+  for(const p of path)clip(p.x,p.y,p.z);
+  for(const [,x,z,s] of reverse)clip(x,-s,z);
+  return height;
+}
+
 export class Terrain {
   private west:number;
   private south:number;

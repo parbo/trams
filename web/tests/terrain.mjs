@@ -1,13 +1,20 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Raycaster,Vector3} from 'three';
-import {Terrain} from '../src/terrain.ts';
+import {Terrain,pavingHeight} from '../src/terrain.ts';
 
 const load=path=>JSON.parse(readFileSync(new URL('../public/routes/'+path+'.json',import.meta.url)));
 const grid=load('terrain');
 for(const name of ['outbound','inbound','outbound-full','inbound-full']){
   const pack=load(name+'/route'),traffic=load(name+'/traffic');
   const terrain=new Terrain(grid,pack,traffic);
+  const crossing=pack.path.find(p=>p.tags?.railway==='crossing'&&
+    Math.abs(p.distance_m-pack.stops.find(s=>s.name==='Brunnsparken').distance_m)<50);
+  assert(crossing);
+  const {x,y,z}=crossing;
+  const square=[[x-5,y-7],[x+5,y-7],[x+5,y+7],[x-5,y+7]];
+  assert(pavingHeight(square,z+2,pack.path,traffic.path)<=z-.18);
+  assert.equal(pavingHeight(square,z-20,pack.path,traffic.path),z-20);
   const root=terrain.build();
   root.updateMatrixWorld();
   const ray=new Raycaster(),down=new Vector3(0,-1,0);
