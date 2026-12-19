@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {Group,PerspectiveCamera,Vector3,Mesh,BoxGeometry} from 'three';
 import {Points} from '../src/points.ts';
+import {runningRails} from '../src/rails.ts';
 import {Switch} from '../src/switch.ts';
 
 for(const id of ['1386005645','1386002022']){
@@ -12,6 +13,11 @@ for(const id of ['1386005645','1386002022']){
     at:d=>new Vector3(0,0,-d),tangent:()=>new Vector3(0,0,-1),
     aimExterior(target){this.camera.lookAt(target)},
     ribbon(){},
+    rails(path,group){
+      const geometry=runningRails(path);
+      assert.equal(geometry.index.count,12*(sw.site.branch.length-1));
+      group.add(new Mesh(geometry));
+    },
     box(group,w,h,d,x,y,z){
       const m=new Mesh(new BoxGeometry(w,h,d));m.position.set(x,y,z);group.add(m);
     }
