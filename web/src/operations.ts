@@ -9,6 +9,7 @@ export function scriptedSignal(pack:Pack){
 }
 
 export const followLeadSeconds=150;
+export const dwellSeconds=(name:string,i:number)=>name==='Brunnsparken'?16:12+i%5*2;
 
 export function simulationRoute(pack:Pack, first=0, follow=false){
   if(!Number.isInteger(first)||first<0||first>=pack.stops.length-1)
@@ -19,7 +20,7 @@ export function simulationRoute(pack:Pack, first=0, follow=false){
     length_m:pack.length_m,
     stops:pack.stops.map((s,i)=>({id:s.stop_id,distance_m:s.distance_m,side:s.side,
       arrival_s:s.arrival_s,departure_s:s.departure_s,timing_point:s.timepoint==='1',
-      dwell_s:s.name==='Brunnsparken'?16:12+i%5*2,passengers:12+i*7%31})).slice(first),
+      dwell_s:dwellSeconds(s.name,i),passengers:12+i*7%31})).slice(first),
     grades:pack.path.map(p=>({distance_m:p.distance_m,slope:p.grade})),
     signals:[passed ? {distance_m:signal.distance_m,release_s:0} : signal],
   };

@@ -31,6 +31,7 @@ export class World {
   get shared(){return this.streetState.shared}
   get switch(){return this.streetState?.points}
   setSwitch(sw:Switch){
+    this.walkers.reset();
     this.streetState=new Street(this.pack,this.timetable!,sw);
     this.points??=new Points(this,sw);
   }
@@ -362,11 +363,11 @@ export class World {
     this.centreWalk();
     document.body.classList.toggle('exterior',this.exterior);
   }
-  render(distance:number,dt:number,signals:SignalState[],doors:string,remaining:number,clock:number){
+  render(distance:number,dt:number,signals:SignalState[],doors:string,remaining:number,clock:number,elapsed:number){
     for(const entry of this.landmarks.values()){
       if(entry.model)entry.model.visible=Math.abs(distance-entry.centre)<entry.range;
     }
-    this.walkers.render(this,distance,clock,this.streetState.crossing);
+    this.walkers.render(this,distance,clock,this.streetState.crossing,doors,elapsed);
     this.points?.render(this,this.switch,dt);
     this.surfaces.water.uniforms.seconds.value=clock;
     if(!this.pack)return;this.distance=distance;this.timer+=dt;if(this.timer>1){this.timer=0;this.stream()}

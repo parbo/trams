@@ -5,7 +5,7 @@ import {TramAudio} from './audio';
 const sound=new TramAudio();
 import init, {TramSimulation} from './generated/trams_sim';
 import {World, type Pack} from './scene';
-import {followLeadSeconds,simulationRoute, type SignalState} from './operations';
+import {dwellSeconds,followLeadSeconds,simulationRoute, type SignalState} from './operations';
 const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const start=el<HTMLDialogElement>('start'),help=el<HTMLDialogElement>('help-dialog'),result=el<HTMLDialogElement>('result');
 const pausedDialog=el<HTMLDialogElement>('paused-dialog');
@@ -247,7 +247,9 @@ function frame(now:number){
       if(world.shared.limit-snapshot.state.distance_m<.01)handle=-4;
     }
     const s=snapshot.state;
-    world.render(s.distance_m,dt,snapshot.signals,s.doors,s.door_remaining_s,s.clock_s);
+    const index=s.active_stop===null?-1:first+s.active_stop;
+    const elapsed=s.doors==='open'?dwellSeconds(pack.stops[index].name,index)-s.dwell_remaining_s:0;
+    world.render(s.distance_m,dt,snapshot.signals,s.doors,s.door_remaining_s,s.clock_s,elapsed);
     if(!stats.hidden){
       if(paused)profiler.reset();
       else{
