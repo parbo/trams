@@ -38,6 +38,8 @@ The raw review files preserve 13 missing outbound and 11 missing inbound height 
 
 ## Swedish stop announcements
 
+The local pronunciation dictionary in `tools/swedish-phonemes.json` supplies Piper symbols directly. The `next` entry says “Nästa hållplats”. The game plays it before each upcoming stop, and announces the initial platform by name alone. To regenerate individual clips, pass their names to the script, for example `python tools/announcements.py Domkyrkan Brunnsparken`.
+
 The stop-name recordings are synthetic speech made locally with [Piper 2023.11.14-2](https://github.com/rhasspy/piper/releases/tag/2023.11.14-2) and [sv_SE-nst-medium](https://huggingface.co/rhasspy/piper-voices/tree/main/sv/sv_SE/nst/medium), trained by KBLab at the National Library of Sweden on CC0 NST speech. No official transit recordings are used. To reproduce, extract the Windows archive under `build/voice/`, put the ONNX file and its JSON beside it in `build/`, and run `python tools/announcements.py` with FFmpeg on PATH after building the routes.
 
 ## Scheduled traffic

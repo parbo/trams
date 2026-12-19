@@ -10,7 +10,8 @@ export class TramAudio {
   private city!: GainNode;
   private previous='closed';
   private stop=-1;
-  private voice?:AudioBufferSourceNode;
+  private voices:AudioBufferSourceNode[]=[];
+  private prefix?:AudioBuffer;
   private sequence=0;
   enabled=false;
 
@@ -90,23 +91,37 @@ export class TramAudio {
 
   silence(){
     if(this.ctx)this.master.gain.setTargetAtTime(0,this.ctx.currentTime,.015);
-    this.sequence++;
-    this.voice?.stop();
-    this.voice=undefined;
+    this.cancelSpeech();
   }
 
-  private async announce(c:AudioContext,name:string){
-    const sequence=++this.sequence;
-    this.voice?.stop();
-    try{
-      const response=await fetch('/sv/'+encodeURIComponent(name)+'.mp3');
+  private cancelSpeech(){
+    this.sequence++;
+    for(const voice of this.voices)voice.stop();
+    this.voices=[];
+  }
+
+  private async announce(c:AudioContext,name:string,upcoming:boolean){
+    this.cancelSpeech();
+    const sequence=this.sequence;
+    const load=async (clip:string)=>{
+      const response=await fetch('/sv/'+encodeURIComponent(clip)+'.mp3');
       if(!response.ok)throw Error(response.statusText);
-      const buffer=await c.decodeAudioData(await response.arrayBuffer());
+      return c.decodeAudioData(await response.arrayBuffer());
+    };
+    try{
+      const [stop,prefix]=await Promise.all([load(name),upcoming?
+        this.prefix??load('next').catch(()=>undefined):undefined]);
       if(sequence!==this.sequence)return;
-      const voice=this.voice=c.createBufferSource();
-      voice.buffer=buffer;
-      voice.connect(this.master);
-      voice.start();
+      if(prefix)this.prefix=prefix;
+      let when=c.currentTime;
+      for(const buffer of prefix?[prefix,stop]:[stop]){
+        const voice=c.createBufferSource();
+        this.voices.push(voice);
+        voice.buffer=buffer;
+        voice.connect(this.master);
+        voice.start(when);
+        when+=buffer.duration;
+      }
     }catch(error){console.warn('Stop announcement unavailable',name,error)}
   }
 
@@ -142,7 +157,8 @@ export class TramAudio {
     this.previous=doors;
     if(index!==this.stop&&name){
       this.stop=index;
-      void this.announce(c,name);
+      // Stop zero is the selected departure platform, even for chapter starts.
+      void this.announce(c,name,index>0);
     }
   }
 }
