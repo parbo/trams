@@ -18,6 +18,8 @@ Signal rules, speed limits and some detailed track geometry remain approximation
 
 In the hosted prototype the editable map database and its associated selections/reviews are provided under [sources/](sources/snapshots/corridor-20261216-v2.osm.gz). JSON files retain their original source IDs and licence metadata. The renderer uses original placeholder geometry and estimated heights where no source building height exists; these estimates do not alter the source database. Three.js is distributed under the MIT licence; its notice is included with the game.
 
+The central terrain source `central-ground.json` is a CC0 extract of Göteborgs Stad Höjdmodell 2022. Reproduce it with `python tools/central_ground.py` using the five TIFFs named and hashed in `outbound.ground.json` under `data/private/elevation`. Rows run south to north in the EPSG:3006 grid, columns west to east at 8 m intervals. Values are median RH2000 centimetres sampled at the centre and four offsets of ±2 m in the source grid. Missing coverage remains null. Treat these as ground estimates only, especially near abutments and cuttings.
+
 ## Full-length selections, 2026-12-17
 
 The ODbL snapshot `snapshots/line2-20261217.osm.gz` combines the central extract with both complete route relations and bounded northern terminal and Vågmästareplatsen extracts. See its sidecar for requests, hashes and dates. The CC0 city transport extract `network-transport-20261217.json.gz` uses the same Baskarta source as the short route.
