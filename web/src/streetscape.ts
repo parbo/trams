@@ -121,10 +121,16 @@ export class Streetscape {
   });
   owns(m:T.Material){return m===this.water||m===this.roof||this.walls.some(w=>w===m)}
 
-  building(shape:T.Shape,height:number,hash:number){
-    const g=new T.ExtrudeGeometry(shape,{depth:height,bevelEnabled:false});
+  building(shape:T.Shape,height:number,hash:number,foundation:number){
+    // Keep windows at their original heights and extend a solid plinth
+    // below sloping lots, all within the existing wall draw.
+    const g=new T.ExtrudeGeometry(shape,{depth:2,steps:2,bevelEnabled:false});
     g.rotateX(-Math.PI/2);
     const pos=g.getAttribute('position'),uv=g.getAttribute('uv');
+    for(let i=0;i<pos.count;i++){
+      const level=Math.round(pos.getY(i));
+      pos.setY(i,level===0?-foundation:level===1?0:height);
+    }
     const floors=Math.max(1,Math.min(16,Math.round(height/3.25)));
     for(const group of g.groups){
       const end=group.start+group.count;
@@ -134,6 +140,10 @@ export class Streetscape {
       }
       // Each wall is a pair of triangles. Fit complete window bays to the edge.
       for(let i=group.start;i<end;i+=6){
+        if(pos.getY(i)<0){
+          for(let j=i;j<i+6;j++)uv.setXY(j,.55,.09);
+          continue;
+        }
         const x=pos.getX(i),z=pos.getZ(i);
         const length=Math.hypot(pos.getX(i+1)-x,pos.getZ(i+1)-z);
         const bays=Math.max(1,Math.round(length/3));

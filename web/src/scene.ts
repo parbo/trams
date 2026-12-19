@@ -1,5 +1,6 @@
 import {Streetscape} from './streetscape';
 import {lightCity} from './weather';
+import {Terrain} from './terrain';
 import {runningRails,steel} from './rails';
 import {cathedral} from './cathedral';
 import {dragLook} from './look';
@@ -28,6 +29,7 @@ export class World {
   route=new T.Group(); scenery=new T.Group(); tram=new T.Group(); sections:T.Group[]=[];
   pack!:Pack; direction='outbound'; exterior=false; yaw=0; pitch=.12; zoom=34;
   private surfaces=new Streetscape();
+  private terrain?:Terrain;
   private nearbyRails=new Map<string,Point[]>();
   private walkers=new Walkers(this.scene);
   streetState!:Street;
@@ -120,7 +122,7 @@ export class World {
     this.renderer.outputColorSpace=T.SRGBColorSpace;
     lightCity(this.scene);
     this.scene.add(this.route,this.scenery,this.tram);
-    const ground=new T.Mesh(new T.PlaneGeometry(9000,9000),new T.MeshStandardMaterial({color:'#899b85',roughness:1}));
+    const ground=new T.Mesh(new T.PlaneGeometry(18000,18000),new T.MeshStandardMaterial({color:'#899b85',roughness:1}));
     ground.rotation.x=-Math.PI/2;ground.position.y=-5;this.scene.add(ground);
     for(let i=0;i<3;i++){
       const section=new T.Group();
@@ -246,9 +248,14 @@ export class World {
     this.ribbon(crossing.filter(p=>Math.abs(p.distance_m-centre)<220)
       .map(p=>new T.Vector3(p.x,p.z-.45,-p.y)),40,'#a5b1b1',fallback);
     this.landmark('Hisingsbron',centre,1700,fallback);
-    const timetable:Timetable=await fetch(`/routes/${direction}/traffic.json`).then(r=>r.json());
+    const [timetable,grid]=await Promise.all([
+      fetch(`/routes/${direction}/traffic.json`).then(r=>r.json() as Promise<Timetable>),
+      fetch('/routes/terrain.json').then(r=>r.json()).catch(()=>null)
+    ]);
     if(gen!==this.generation)return;
     this.timetable=timetable;
+    this.terrain=grid?new Terrain(grid,pack,timetable):undefined;
+    if(this.terrain)this.route.add(this.terrain.build());
     const branch=timetable.branch.path.map(([,x,y,z])=>new T.Vector3(x,y,z));
     this.ribbon(branch.map(p=>p.clone().addScaledVector(up,-.13)),3.2,'#8e9491',this.route);
     this.rails(branch.map(p=>p.clone().addScaledVector(up,.025)),this.route);
@@ -259,6 +266,8 @@ export class World {
     const index=await response.json();if(gen===this.generation)this.chunks=index.chunks;
   }
   private ground(x:number,y:number){
+    const measured=this.terrain?.ground(x,y);
+    if(measured!==undefined)return measured;
     const samples=this.pack.ground_reference?.samples??[];let best=Infinity,z=1.5;
     for(const p of samples){const d=(p.x-x)**2+(p.y-y)**2;if(d<best&&p.ground_z_m!==null){best=d;z=p.ground_z_m}}
     if(best>150*150){
@@ -355,7 +364,7 @@ export class World {
             continue;
           }
           const height=f.height_m??(Number(f.tags['building:levels'])*3.2||10+hash%5*3);
-          const mesh=this.surfaces.building(shape,Math.max(3,Math.min(100,height)),hash);
+          const mesh=this.surfaces.building(shape,Math.max(3,Math.min(100,height)),hash,Math.max(.5,z+5.1));
           mesh.position.y=z;
           mesh.updateMatrixWorld();
           group.add(mesh);

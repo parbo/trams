@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {Raycaster,Vector3} from 'three';
+import {Terrain} from '../src/terrain.ts';
+
+const load=path=>JSON.parse(readFileSync(new URL('../public/routes/'+path+'.json',import.meta.url)));
+const grid=load('terrain');
+for(const name of ['outbound','inbound','outbound-full','inbound-full']){
+  const pack=load(name+'/route'),traffic=load(name+'/traffic');
+  const terrain=new Terrain(grid,pack,traffic);
+  const root=terrain.build();
+  root.updateMatrixWorld();
+  const ray=new Raycaster(),down=new Vector3(0,-1,0);
+  const tiles=root.children;
+  assert(tiles.length>40);
+  let samples=0;
+  const paths=[pack.path.map(p=>[p.x,p.z,-p.y]),
+    ...[traffic.path,traffic.branch.path].map(path=>path.map(p=>p.slice(1)))];
+  for(const path of paths){
+    for(let i=1;i<path.length;i++){
+      const start=new Vector3(...path[i-1]),end=new Vector3(...path[i]);
+      const right=end.clone().sub(start).cross(new Vector3(0,1,0)).normalize();
+      for(let j=0;j<start.distanceTo(end);j+=4){
+        const centre=start.clone().lerp(end,j/start.distanceTo(end));
+        if(terrain.ground(centre.x,-centre.z)===undefined)continue;
+        if(centre.y>15.9&&centre.y<16.1&&name.length<10)
+          assert(terrain.ground(centre.x,-centre.z)<0,'Bridge crest should be over water');
+        for(const offset of [-.7175,.7175]){
+          const point=centre.clone().addScaledVector(right,offset);
+          ray.set(point.clone().setY(100),down);
+          const [hit]=ray.intersectObjects(tiles.filter(mesh=>{
+            const {min,max}=mesh.geometry.boundingBox;
+            return point.x>=min.x&&point.x<=max.x&&point.z>=min.z&&point.z<=max.z;
+          }));
+          assert(hit,name+' missing terrain '+point.toArray());
+          assert(hit.point.y<point.y-.1,name+' buried rail '+point.toArray());
+          samples++;
+        }
+      }
+    }
+  }
+  assert(samples>2000);
+  console.log(name,samples,'rail clearance probes');
+}
