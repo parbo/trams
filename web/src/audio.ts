@@ -10,6 +10,8 @@ export class TramAudio {
   private city!: GainNode;
   private previous='closed';
   private stop=-1;
+  private voice?:AudioBufferSourceNode;
+  private sequence=0;
   enabled=false;
 
   private setup(){
@@ -88,7 +90,24 @@ export class TramAudio {
 
   silence(){
     if(this.ctx)this.master.gain.setTargetAtTime(0,this.ctx.currentTime,.015);
-    if(this.enabled&&this.stop>=0&&'speechSynthesis' in window)window.speechSynthesis.cancel();
+    this.sequence++;
+    this.voice?.stop();
+    this.voice=undefined;
+  }
+
+  private async announce(c:AudioContext,name:string){
+    const sequence=++this.sequence;
+    this.voice?.stop();
+    try{
+      const response=await fetch('/sv/'+encodeURIComponent(name)+'.mp3');
+      if(!response.ok)throw Error(response.statusText);
+      const buffer=await c.decodeAudioData(await response.arrayBuffer());
+      if(sequence!==this.sequence)return;
+      const voice=this.voice=c.createBufferSource();
+      voice.buffer=buffer;
+      voice.connect(this.master);
+      voice.start();
+    }catch(error){console.warn('Stop announcement unavailable',name,error)}
   }
 
   reset(){
@@ -121,16 +140,9 @@ export class TramAudio {
       buzzer.stop(now+.46);
     }
     this.previous=doors;
-    if(index!==this.stop&&name&&'speechSynthesis' in window){
-      const voice=window.speechSynthesis.getVoices().find(v=>v.localService&&/^sv(-|$)/i.test(v.lang));
-      if(voice){
-        const announcement=new SpeechSynthesisUtterance((this.stop<0?'Hållplats. ':'Nästa hållplats. ')+name);
-        announcement.lang=voice.lang;
-        announcement.voice=voice;
-        announcement.volume=.55;
-        window.speechSynthesis.speak(announcement);
-        this.stop=index;
-      }
+    if(index!==this.stop&&name){
+      this.stop=index;
+      void this.announce(c,name);
     }
   }
 }

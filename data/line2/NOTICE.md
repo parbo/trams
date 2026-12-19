@@ -26,6 +26,10 @@ Both full selections follow the 27 scheduled stops in order. Door side was check
 
 The raw review files preserve 13 missing outbound and 11 missing inbound height samples. Interpolation also omits a crossing-line spike at outbound 7760 m and inbound 5770 m, and the ambiguous inbound sample at 4510 m. Adjacent samples span at most 50 m after omission. The profile is an approximation. Scenery coverage is partial outside the centre. Incomplete polygons are omitted and logged in inspection output.
 
+## Swedish stop announcements
+
+The stop-name recordings are synthetic speech made locally with [Piper 2023.11.14-2](https://github.com/rhasspy/piper/releases/tag/2023.11.14-2) and [sv_SE-nst-medium](https://huggingface.co/rhasspy/piper-voices/tree/main/sv/sv_SE/nst/medium), trained by KBLab at the National Library of Sweden on CC0 NST speech. No official transit recordings are used. To reproduce, extract the Windows archive under `build/voice/`, put the ONNX file and its JSON beside it in `build/`, and run `python tools/announcements.py` with FFmpeg on PATH after building the routes.
+
 ## Scheduled traffic
 
 The traffic snapshot uses Samtrafiken / Västtrafik GTFS Regional (CC0), service day 2026-12-16. The associated OSM route IDs, colours, ordered shared ways and stop associations are covered by the ODbL notice above. Run `python tools/traffic.py` with the original regional ZIP and both full route builds present to recreate the schedule. The overlay selects consecutive GTFS platforms on shared OSM ways. Times between platforms, boarding duration and vehicle assignments are approximations. Line 5 uses the connecting track between Lilla Bommen and Hisingsbron in both directions for same-direction traffic. Branch heights interpolate to an approximate street elevation. Other segments end at their last matching stop. Original procedural building textures and water effects are independent artwork.
