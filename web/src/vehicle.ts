@@ -9,8 +9,23 @@ export function trackOrientation(target:T.Quaternion,front:T.Vector3,rear:T.Vect
   // The model faces -Z. Constrain roll even when a slope points almost due south.
   target.setFromRotationMatrix(rotation.lookAt(rear,front,up));
 }
-const spans=[0,11,19.66,30.66];
 const axles=[4,13.03,17.63,26.66];
+// Rail distance alone determines the pose. The middle car rides on two
+// trailers. Each end car pivots on its motor bogie towards the shared hinge.
+export function placeCars(bodies:T.Object3D[],front:number,at:Sample){
+  const bogies=axles.map(offset=>at(front-offset));
+  const centre=bodies[1];
+  centre.position.lerpVectors(bogies[1],bogies[2],.5);
+  trackOrientation(centre.quaternion,bogies[1],bogies[2]);
+  const hinges=[1,-1].map((sign,i)=>{
+    const hinge=new T.Vector3(0,0,-sign*4.33).applyQuaternion(centre.quaternion).add(centre.position);
+    const body=bodies[i*2],pivot=bogies[i*3];
+    trackOrientation(body.quaternion,i?hinge:pivot,i?pivot:hinge);
+    body.position.set(0,0,sign*1.5).applyQuaternion(body.quaternion).add(pivot);
+    return hinge;
+  });
+  return {bogies,hinges};
+}
 let model:Promise<T.Group>|undefined;
 
 export class Vehicle {
@@ -70,20 +85,15 @@ export class Vehicle {
   }
 
   pose(front:number,at:Sample,doors:string,remaining:number){
-    const anchors=spans.map(offset=>at(front-offset));
-    this.bodies.forEach((body,i)=>{
-      const a=anchors[i],b=anchors[i+1];
-      body.position.lerpVectors(a,b,.5);
-      trackOrientation(body.quaternion,a,b);
-    });
+    const {bogies,hinges}=placeCars(this.bodies,front,at);
     this.joints.forEach((joint,i)=>{
-      joint.position.copy(anchors[i+1]);
+      joint.position.copy(hinges[i]);
       joint.quaternion.copy(this.bodies[i].quaternion).slerp(this.bodies[i+1].quaternion,.5);
       joint.scale.z=.74+this.bodies[i].quaternion.angleTo(this.bodies[i+1].quaternion)*1.4;
     });
     this.wheels.forEach((wheel,i)=>{
       const d=front-axles[i];
-      wheel.position.copy(at(d));
+      wheel.position.copy(bogies[i]);
       trackOrientation(wheel.quaternion,at(d+.9),at(d-.9));
     });
     const travel=doors==='open'?1:doors==='opening'?1-remaining/1.5:doors==='closing'?remaining/1.5:0;

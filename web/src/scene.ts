@@ -5,7 +5,7 @@ import {Points} from './points';
 import type {Switch} from './switch';
 import {nearby,position,type Timetable} from './traffic';
 import * as T from 'three';
-import {Vehicle} from './vehicle';
+import {Vehicle,trackOrientation} from './vehicle';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {scriptedSignal, type SignalState} from './operations';
 
@@ -181,7 +181,7 @@ export class World {
     this.ribbon(points.map(p=>p.clone().add(new T.Vector3(0,.14,0))),.065,'#dce4e5',this.route,-.7175);
     for(const stop of pack.stops){
       const p=this.at(stop.distance_m),dir=this.tangent(stop.distance_m),right=dir.clone().cross(up).normalize();
-      const platform=new T.Group();platform.position.copy(p);platform.quaternion.setFromUnitVectors(new T.Vector3(0,0,-1),dir);
+      const platform=new T.Group();platform.position.copy(p);trackOrientation(platform.quaternion,dir,new T.Vector3());
       this.box(platform,2.8,.28,34,3,.04,13,'#c7c7b9');this.route.add(platform);
       if(stop.name==='Brunnsparken')this.landmark('Brunnsparken',stop.distance_m,720,platform);
       const pole=new T.Group();
@@ -363,11 +363,11 @@ export class World {
     this.surfaces.water.uniforms.seconds.value=clock;
     if(!this.pack)return;this.distance=distance;this.timer+=dt;if(this.timer>1){this.timer=0;this.stream()}
     if(this.lamp)(this.lamp.material as T.MeshBasicMaterial).color.set(signals[0]?.red?'#ee4935':'#49df8a');
-    if(!this.detailed)this.sections.forEach((section,i)=>{const d=distance-4.3-i*9;section.position.copy(this.at(d));const dir=this.tangent(d);section.quaternion.setFromUnitVectors(new T.Vector3(0,0,-1),dir)});
+    if(!this.detailed)this.sections.forEach((section,i)=>{const d=distance-4.3-i*9;section.position.copy(this.at(d));trackOrientation(section.quaternion,this.at(d+4),this.at(d-4))});
     this.tram.visible=(this.exterior||this.switch.outside)&&!this.detailed;
     this.vehicle.root.visible=(this.exterior||this.switch.outside)&&this.detailed;
     if(this.vehicle.root.visible)this.vehicle.pose(distance,d=>this.at(d),doors,remaining);
-    const front=this.at(distance),dir=this.tangent(distance),heading=Math.atan2(dir.x,-dir.z);
+    const front=this.at(distance),dir=this.at(distance-4).sub(this.at(distance-11)).normalize(),heading=Math.atan2(dir.x,-dir.z);
     if(this.timetable&&this.detailed)this.renderTraffic(this.timetable,clock,front);
     if(this.exterior){const angle=heading+this.yaw;const target=this.at(distance-15.33).add(new T.Vector3(0,1.8,0));this.camera.position.copy(target).add(new T.Vector3(-Math.sin(angle)*this.zoom*Math.cos(this.pitch),Math.max(1.2,Math.sin(this.pitch)*this.zoom+2),Math.cos(angle)*this.zoom*Math.cos(this.pitch)));this.aimExterior(target)}
     else{this.camera.position.copy(front).addScaledVector(dir,-1).add(new T.Vector3(0,2.3,0));const angle=heading+this.yaw;this.camera.lookAt(this.camera.position.clone().add(new T.Vector3(Math.sin(angle)*Math.cos(this.pitch),Math.sin(-this.pitch),-Math.cos(angle)*Math.cos(this.pitch))))}
