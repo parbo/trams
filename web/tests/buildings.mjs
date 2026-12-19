@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Box3,Raycaster,Texture,Vector3} from 'three';
 import {cathedral} from '../src/cathedral.ts';
+import {vessel} from '../src/harbour.ts';
 
 for(const name of ['outbound','inbound','outbound-full','inbound-full']){
   const load=file=>JSON.parse(readFileSync(new URL('../public/routes/'+name+'/'+file,import.meta.url)));
@@ -12,6 +13,14 @@ for(const name of ['outbound','inbound','outbound-full','inbound-full']){
       if(f.kind!=='building'||hidden.has(f.id)||seen.has(f.id))continue;
       seen.add(f.id);
       const ring=f.coordinates[0];
+      if(['ship','houseboat'].includes(f.tags.building)){
+        const ship=vessel(ring,f.id,f.tags.building==='houseboat');
+        const bounds=new Box3().setFromObject(ship,true);
+        assert(bounds.min.y<0&&bounds.max.y>0);
+        if(f.id==='way/108655115')assert(bounds.max.y>=47);
+        if(f.tags.building==='houseboat')assert(bounds.max.y<4);
+        for(const [x,y] of ring)assert(bounds.clone().expandByScalar(.01).containsPoint(new Vector3(x,0,-y)));
+      }
       if(f.id==='way/24059735'){
         const model=cathedral(ring,0,new Texture());
         const bounds=new Box3().setFromObject(model);

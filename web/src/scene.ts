@@ -1,6 +1,7 @@
 import {Streetscape} from './streetscape';
 import {lightCity} from './weather';
 import {Terrain} from './terrain';
+import {vessel} from './harbour';
 import {runningRails,steel} from './rails';
 import {cathedral} from './cathedral';
 import {dragLook} from './look';
@@ -355,7 +356,9 @@ export class World {
         if(f.kind==='green' && this.direction.endsWith('-full') &&
           !this.pack.ground_reference.samples.some(sample=>Math.hypot(sample.x-x,sample.y-y)<150))continue;
         const hash=[...f.id].reduce((a,c)=>a+c.charCodeAt(0),0);
-        if(f.tags.amenity==='shelter'&&f.tags.shelter_type==='public_transport'){
+        if(f.tags.building==='ship'||f.tags.building==='houseboat'){
+          group.add(vessel(outer,f.id,f.tags.building==='houseboat'));
+        }else if(f.tags.amenity==='shelter'&&f.tags.shelter_type==='public_transport'){
           group.add(this.shelter(outer,shape));
         }else if(f.kind==='building'){
           group.userData.building=true;
