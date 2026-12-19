@@ -70,3 +70,18 @@ After building with Blender, run `node web/tests/bridge.mjs`. It loads the actua
 Start at 06:13 outbound for B2 alongside the canal, or 06:52 inbound for C1 next to the park. Drag left in the inbound cab to look right toward Johanna. The platform signs show the selected GTFS platform code. The detailed model includes the Nordstan entrance, the opposite canal frontage, the three crossings, platform edges, connecting rails, lamps, trees, benches and a stylized fountain. The western connecting rails are scenery only.
 
 `tools/model_park.py` projects the pinned OSM geometry into the outbound rail grid. Building details, lamp dimensions, secondary track elevations and plantings are artistic approximations. Visual references include [White Arkitekter’s park project](https://whitearkitekter.com/se/projekt/brunnsparken-goteborg/) and [Ann-Sophie Qvarnström’s 2023 Nordstan entrance photograph](https://commons.wikimedia.org/wiki/File%3AEntrance_to_Nordstan_from_Brunnsparken_in_Gothenburg.jpg). The original meshes use no photographic textures. Run `node web/tests/park.mjs` after building with Blender to check boarding surfaces and lateral clearances in all four packs.
+
+## Frame sampling
+
+Press P during a drive for a five-second frame sample. Frame rate is the number of animation frame intervals divided by elapsed time. The 95th percentile and maximum interval use uncapped animation timestamps. Draw and triangle counts describe the last WebGL frame of each sample. Pause and restart reset the window. Run `node web/tests/profile.mjs` to check the calculations.
+
+On 19 December 2026 the in-app browser used a 1920 × 1080 drawing buffer against the local Vite development server. Host hardware was a Gigabyte B650I AX desktop with a Ryzen 7 9700X, GeForce RTX 2060 and integrated Radeon graphics. The browser's active adapter was not identified. Sampled windows during a run from B2 toward Frihamnen gave the following results before the overcast lighting pass.
+
+| Scene | FPS | 95th percentile | Peak | Draws | Triangles | Loaded tiles |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| B2 cab | 60.0 | 16.8 ms | 17.0 ms | 746 | 98,749 | 16 |
+| B2 exterior | 60.0 | 16.8 ms | 16.9 ms | 1,235 | 242,092 | 16 |
+| Nils Ericsonsplatsen cab | 60.0 | 16.8 ms | 17.0 ms | 818 | 160,235 | 20 |
+| Hisingsbron exterior | 60.0 | 16.8 ms | 16.9 ms | 260 | 136,700 | 16 |
+
+These samples measure browser callbacks. They do not measure display presentation, GPU execution time or the slowest frame across the entire route. Reference laptop and cross-browser checks remain open.

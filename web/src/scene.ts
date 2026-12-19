@@ -84,6 +84,12 @@ export class World {
     camera.lookAt(target);
   }
   private lamp:T.Mesh|null=null;
+  renderStats(){
+    const {width,height}=this.renderer.domElement;
+    const {calls,triangles}=this.renderer.info.render;
+    return width+'×'+height+' · '+calls+' draws · '+triangles+' triangles · '+
+      this.loaded.size+' tiles · '+this.pending.size+' pending';
+  }
   constructor(canvas:HTMLCanvasElement){
     this.renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
     this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));

@@ -1,4 +1,5 @@
 import './style.css';
+import {FrameWindow} from './profile';
 import {Switch} from './switch';
 import {TramAudio} from './audio';
 const sound=new TramAudio();
@@ -8,6 +9,7 @@ import {followLeadSeconds,simulationRoute, type SignalState} from './operations'
 const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const start=el<HTMLDialogElement>('start'),help=el<HTMLDialogElement>('help-dialog'),result=el<HTMLDialogElement>('result');
 const pausedDialog=el<HTMLDialogElement>('paused-dialog');
+const profiler=new FrameWindow(),stats=el('stats');
 start.showModal();
 let world:World,simulation:TramSimulation,pack:Pack,paused=true,handle=-4,emergency=false,command=0,reported=false,ready=false;
 type State={clock_s:number;distance_m:number;speed_mps:number;doors:string;door_remaining_s:number;dwell_remaining_s:number;active_stop:number|null;signal_wait:number|null;last_rejection:string|null;door_command_tick:number;finished:boolean};
@@ -97,6 +99,7 @@ function equipment(){
   for(const id of ['less','more','open','close','bell'])el<HTMLButtonElement>(id).disabled=sw.secured;
 }
 function reset(){
+  profiler.reset();
   walk=0;
   world.setSwitch(new Switch(pack,first,practice()||mode.value==='street',seed));
   world.yaw=world.exterior?-.82:0;world.pitch=world.exterior?.27:.1;
@@ -201,6 +204,12 @@ addEventListener('keydown',e=>{
     }
     equipment();update();return;
   }
+  if(k==='p'&&!e.repeat){
+    stats.hidden=!stats.hidden;
+    stats.textContent='Measuring frames for 5 seconds…';
+    profiler.reset();
+    return;
+  }
   if(sw.secured&&!['r','escape','h','m','v'].includes(k)){
     if(sw.outside&&(k==='w'||k==='s'))walk=k==='w'?1:-1;
     return;
@@ -232,6 +241,14 @@ function frame(now:number){
     }
     const s=snapshot.state;
     world.render(s.distance_m,dt,snapshot.signals,s.doors,s.door_remaining_s,s.clock_s);
+    if(!stats.hidden){
+      if(paused)profiler.reset();
+      else{
+        const sample=profiler.sample(now);
+        if(sample)stats.textContent=sample.fps.toFixed(1)+' FPS · 95th percentile '+sample.p95.toFixed(1)+
+          ' ms · peak '+sample.worst.toFixed(1)+' ms\n'+world.renderStats();
+      }
+    }
     hudTimer+=dt;
     if(hudTimer>.1){update();hudTimer=0}
   }

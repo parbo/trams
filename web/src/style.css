@@ -12,3 +12,4 @@
 #carried:after{content:'';position:absolute;bottom:25%;left:32%;height:24%;width:75%;border-radius:29%;background:repeating-linear-gradient(#bb896a,#e1b194 22%,#8c6145 25%);box-shadow:2vh 6vh 0 1vh #213947}
 .walking .buttons{display:none}.walking #hud{opacity:.82}.walking #carried{right:7%}
 .walking #hud{display:none}.walking #hint{bottom:6vh}
+#stats{position:absolute;top:92px;left:2vw;z-index:5;pointer-events:none;white-space:pre-line;background:#112b36e8;border-radius:6px;padding:.6em 1em;color:#e5f7fb;font:13px/1.6 monospace}

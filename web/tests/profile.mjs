@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {FrameWindow} from '../src/profile.ts';
+const w=new FrameWindow();
+for(let i=0;i<250;i++)assert.equal(w.sample(i*20),undefined);
+assert.deepEqual(w.sample(5000),{fps:50,p95:20,worst:20});
+for(let i=1;i<=200;i++)w.sample(5000+i*15);
+assert.deepEqual(w.sample(10000),{fps:40.2,p95:15,worst:2000});
+w.reset();
+assert.equal(w.sample(1e6),undefined);
+assert.deepEqual(w.sample(1e6+5000),{fps:.2,p95:5000,worst:5000});
