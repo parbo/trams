@@ -1,4 +1,5 @@
 import {Streetscape} from './streetscape';
+import {lightCity} from './weather';
 import {cathedral} from './cathedral';
 import {dragLook} from './look';
 import {Walkers} from './walkers';
@@ -110,9 +111,7 @@ export class World {
     this.renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
     this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
     this.renderer.outputColorSpace=T.SRGBColorSpace;
-    this.scene.background=new T.Color('#b6d2e0'); this.scene.fog=new T.Fog('#b6d2e0',550,1750);
-    this.scene.add(new T.HemisphereLight('#edf7ff','#6b7b68',2.4));
-    const sun=new T.DirectionalLight('#fff0ce',2.2);sun.position.set(-300,700,400);this.scene.add(sun);
+    lightCity(this.scene);
     this.scene.add(this.route,this.scenery,this.tram);
     const ground=new T.Mesh(new T.PlaneGeometry(9000,9000),new T.MeshStandardMaterial({color:'#899b85',roughness:1}));
     ground.rotation.x=-Math.PI/2;ground.position.y=-5;this.scene.add(ground);

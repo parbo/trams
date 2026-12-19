@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {air,skyLight} from './weather';
 
 function texture(width:number,height:number,paint:(ctx:CanvasRenderingContext2D)=>void){
   const canvas=document.createElement('canvas');
@@ -82,14 +83,14 @@ export class Streetscape {
     }
   })});
   readonly water=new T.ShaderMaterial({
-    uniforms:{seconds:{value:0}},side:T.DoubleSide,
+    uniforms:{...air,seconds:{value:0}},side:T.DoubleSide,
     vertexShader:`
       varying vec3 world;
       void main(){
         world=(modelMatrix*vec4(position,1.)).xyz;
         gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
       }`,
-    fragmentShader:`
+    fragmentShader:skyLight+`
       uniform float seconds;
       varying vec3 world;
       void main(){
@@ -109,10 +110,11 @@ export class Streetscape {
         wave*=1.-smoothstep(65.,400.,d);
         vec3 n=normalize(vec3(.09*wave,1.,.04*chop+.03*swell));
         float fresnel=pow(1.-clamp(dot(n,viewDir),0.,1.),3.);
-        vec3 water=mix(vec3(.029,.125,.16),vec3(.35,.52,.62),.56*fresnel+.13*wave+.15);
-        float glint=pow(max(0.,dot(reflect(-viewDir,n),normalize(vec3(-.6,.24,.62)))),90.);
-        water+=vec3(.52,.61,.66)*glint*fade;
-        gl_FragColor=vec4(mix(water,vec3(.467,.644,.745),smoothstep(550.,1750.,d)),1.);
+        vec3 reflected=reflect(-viewDir,n);
+        vec3 water=mix(vec3(.026,.092,.115),overcast(reflected),.59*fresnel+.12*wave+.14);
+        float glint=pow(max(0.,dot(reflected,lightDir)),68.);
+        water+=vec3(.26,.26,.23)*glint*fade;
+        gl_FragColor=vec4(mix(water,horizon,smoothstep(320.,1250.,d)),1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`
