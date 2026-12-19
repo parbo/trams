@@ -298,8 +298,24 @@ for i in range(8):
         return (west+(.5+i)*span/8+(-1)**i*.39*sin((z-6)*.91),10.02,z)
     for j in range(36):
         mall.rod('silver',rib(j),rib(j+1),.093,5)
-box('dark',centre,9.72,17.87,span*.85,.35,2.42)
-label('nordstan',centre,9.51,15.92,2.27,'red')
+# UVs follow the photographed arch. Keep the entrance, pavement and people
+# below the canopy entirely in 3D. Pixel coordinates refer to the 960px image.
+portal=Part('NordstanGlass')
+uv=[]
+for i,top in enumerate([324,315,307,302,300,301,305,312,321,334,348,366,383]):
+    t=i/12
+    x=west+t*span
+    for z,py in [(6.04,922),(23.92+1.7*sin(tau*t/2),top)]:
+        portal.vertices.append((x,9.84,z))
+        uv.append(((246+452*t)/960,1-py/1327))
+    if i:
+        k=2*i
+        portal.faces.append([k-2,k,k+1,k-1])
+        portal.colors.append('glass')
+bake(portal,False)
+layer=portal.mesh.uv_layers.new()
+for loop in portal.mesh.loops:
+    layer.data[loop.index].uv=uv[loop.vertex_index]
 for x in [west+.4,east-.4]:
     box('stone',x,10.2,13,.44,1.97,22.58)
     box('iron',x,9.19,13,.075,.22,22.58)

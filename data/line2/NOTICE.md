@@ -26,6 +26,10 @@ Both full selections follow the 27 scheduled stops in order. Door side was check
 
 The raw review files preserve 13 missing outbound and 11 missing inbound height samples. Interpolation also omits a crossing-line spike at outbound 7760 m and inbound 5770 m, and the ambiguous inbound sample at 4510 m. Adjacent samples span at most 50 m after omission. The profile is an approximation. Scenery coverage is partial outside the centre. Incomplete polygons are omitted and logged in inspection output.
 
+## Nordstan glass entrance
+
+[Entrance to Nordstan from Brunnsparken in Gothenburg](https://commons.wikimedia.org/wiki/File:Entrance_to_Nordstan_from_Brunnsparken_in_Gothenburg.jpg), Ann-Sophie Qvarnström (W.carter), 27 February 2023, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The 960 px Wikimedia Commons thumbnail is used with a cropped and perspective-adjusted UV mapping above the doors. The adapted façade texture is also licensed under CC BY-SA 4.0.
+
 ## Swedish stop announcements
 
 The stop-name recordings are synthetic speech made locally with [Piper 2023.11.14-2](https://github.com/rhasspy/piper/releases/tag/2023.11.14-2) and [sv_SE-nst-medium](https://huggingface.co/rhasspy/piper-voices/tree/main/sv/sv_SE/nst/medium), trained by KBLab at the National Library of Sweden on CC0 NST speech. No official transit recordings are used. To reproduce, extract the Windows archive under `build/voice/`, put the ONNX file and its JSON beside it in `build/`, and run `python tools/announcements.py` with FFmpeg on PATH after building the routes.

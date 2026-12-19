@@ -6,6 +6,12 @@ import {Box3,Raycaster,Vector3} from 'three';
 const bytes=readFileSync(new URL('../public/models/brunnsparken.glb',import.meta.url));
 const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
 const platforms=scene.getObjectByName('Brunnsparken');
+const uv=scene.getObjectByName('NordstanGlass').geometry.getAttribute('uv');
+assert(uv.count>=26);
+for(let i=0;i<uv.count;i++){
+  assert(uv.getX(i)>.25&&uv.getX(i)<.73);
+  assert(uv.getY(i)>.22&&uv.getY(i)<.70);
+}
 const {originEasting,originNorthing}=platforms.userData;
 const fountain=new Box3().setFromObject(scene.getObjectByName('Johanna'));
 assert(fountain.max.y-fountain.min.y>7);

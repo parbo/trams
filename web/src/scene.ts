@@ -53,7 +53,15 @@ export class World {
       const {originEasting,originNorthing}=group.getObjectByName(name)!.userData;
       const projection=this.pack.projection;
       group.position.set(originEasting-projection.origin_easting,0,projection.origin_northing-originNorthing);
-      if(!entry.model)this.scene.add(group);
+      if(!entry.model){
+        const glass=group.getObjectByName('NordstanGlass');
+        if(glass instanceof T.Mesh)new T.TextureLoader().load('/nordstan.jpg',map=>{
+          map.colorSpace=T.SRGBColorSpace;
+          map.anisotropy=Math.min(8,this.renderer.capabilities.getMaxAnisotropy());
+          glass.material=new T.MeshBasicMaterial({map});
+        });
+        this.scene.add(group);
+      }
       entry.model=group;
       this.dispose(fallback);
     }).catch(error=>{
