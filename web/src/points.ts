@@ -20,8 +20,8 @@ export class Points {
     world.route.add(root);
     const branch=sw.site.branch.map(([x,z])=>new T.Vector3(x,world.at(d+z).y-root.position.y,-z));
     world.ribbon(branch.map(p=>p.clone().addScaledVector(up,-.13)),3,'#8e9491',root);
+    world.rails(branch.map(p=>p.clone().addScaledVector(up,.025)),root);
     for(const side of [-1,1]){
-      world.ribbon(branch.map(p=>p.clone().addScaledVector(up,.025)),.065,'#dce4e5',root,side*.7175);
       world.box(this.blades,.075,.07,3,side*.61,.065,-1.5,'#48555b');
     }
     root.add(this.blades,this.socket);

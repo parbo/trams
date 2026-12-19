@@ -1,5 +1,6 @@
 import {Streetscape} from './streetscape';
 import {lightCity} from './weather';
+import {runningRails,steel} from './rails';
 import {cathedral} from './cathedral';
 import {dragLook} from './look';
 import {Walkers} from './walkers';
@@ -158,7 +159,7 @@ export class World {
   }
   resize(){this.camera.aspect=innerWidth/innerHeight;this.camera.updateProjectionMatrix();this.renderer.setSize(innerWidth,innerHeight)}
   box(group:T.Group,w:number,h:number,l:number,x:number,y:number,z:number,color:string){const m=new T.Mesh(new T.BoxGeometry(w,h,l),new T.MeshStandardMaterial({color,roughness:.85}));m.position.set(x,y,z);group.add(m);return m}
-  dispose(object:T.Object3D){object.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.Line){o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach((m:T.Material)=>{if(this.surfaces.owns(m))return;if(m instanceof T.MeshBasicMaterial)m.map?.dispose();m.dispose()})}});object.removeFromParent()}
+  dispose(object:T.Object3D){object.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.Line){o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach((m:T.Material)=>{if(m===steel||this.surfaces.owns(m))return;if(m instanceof T.MeshBasicMaterial)m.map?.dispose();m.dispose()})}});object.removeFromParent()}
   at(distance:number):T.Vector3 {
     const a=this.pack.path;const d=Math.max(0,Math.min(this.pack.length_m,distance));let lo=0,hi=a.length-1;
     while(lo+1<hi){const mid=(lo+hi)>>1;if(a[mid].distance_m<=d)lo=mid;else hi=mid}
@@ -166,10 +167,13 @@ export class World {
     return new T.Vector3(p.x+(q.x-p.x)*t,p.z+(q.z-p.z)*t,-p.y-(q.y-p.y)*t);
   }
   tangent(d:number){return this.at(d+1).sub(this.at(d-1)).normalize()}
-  ribbon(points:T.Vector3[],width:number,color:string,group:T.Group,offset=0){
+  rails(points:T.Vector3[],group:T.Group){
+    group.add(new T.Mesh(runningRails(points),steel));
+  }
+  ribbon(points:T.Vector3[],width:number,color:string,group:T.Group){
     const positions:number[]=[],indices:number[]=[];
     points.forEach((p,i)=>{const dir=points[Math.min(i+1,points.length-1)].clone().sub(points[Math.max(0,i-1)]).normalize();const side=dir.cross(up).normalize();
-      for(const sign of [-1,1]){const v=p.clone().addScaledVector(side,offset+sign*width/2);positions.push(v.x,v.y,v.z)}
+      for(const sign of [-1,1]){const v=p.clone().addScaledVector(side,sign*width/2);positions.push(v.x,v.y,v.z)}
       if(i){const n=i*2;indices.push(n-2,n-1,n,n-1,n+1,n)}
     });
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.setIndex(indices);g.computeVertexNormals();
@@ -194,8 +198,7 @@ export class World {
     }
     const points=pack.path.map(p=>new T.Vector3(p.x,p.z-.12,-p.y));
     this.ribbon(points,6.5,'#8e9491',this.route);
-    this.ribbon(points.map(p=>p.clone().add(new T.Vector3(0,.14,0))),.065,'#dce4e5',this.route,.7175);
-    this.ribbon(points.map(p=>p.clone().add(new T.Vector3(0,.14,0))),.065,'#dce4e5',this.route,-.7175);
+    this.rails(points.map(p=>p.clone().addScaledVector(up,.14)),this.route);
     for(const stop of pack.stops){
       const p=this.at(stop.distance_m),dir=this.tangent(stop.distance_m),right=dir.clone().cross(up).normalize();
       const platform=new T.Group();platform.position.copy(p);trackOrientation(platform.quaternion,dir,new T.Vector3());
@@ -242,10 +245,10 @@ export class World {
     this.timetable=timetable;
     const branch=timetable.branch.path.map(([,x,y,z])=>new T.Vector3(x,y,z));
     this.ribbon(branch.map(p=>p.clone().addScaledVector(up,-.13)),3.2,'#8e9491',this.route);
-    for(const offset of [-.7175,.7175])this.ribbon(branch.map(p=>p.clone().addScaledVector(up,.025)),.065,'#dce4e5',this.route,offset);
+    this.rails(branch.map(p=>p.clone().addScaledVector(up,.025)),this.route);
     const reverse=timetable.path.map(([,x,y,z])=>new T.Vector3(x,y,z));
     this.ribbon(reverse.map(p=>p.clone().add(new T.Vector3(0,-.14,0))),3.1,'#8e9491',this.route);
-    for(const offset of [-.7175,.7175])this.ribbon(reverse,.065,'#dce4e5',this.route,offset);
+    this.rails(reverse,this.route);
     const response=await fetch(`/routes/${direction}/scenery/index.json`);if(!response.ok)throw Error('Scenery index could not load');
     const index=await response.json();if(gen===this.generation)this.chunks=index.chunks;
   }
