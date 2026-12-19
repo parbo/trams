@@ -221,7 +221,7 @@ def central_terrain(data, out, dest):
 
 
 def prepare():
-    model_asset('tram','line2.glb')
+    model_asset('tram','line2.glb',[ROOT/'tools/model_cab.py'])
     data = ROOT / 'data/line2'
     for direction in ('outbound', 'inbound', 'outbound-full', 'inbound-full'):
         full = direction.endswith('-full')

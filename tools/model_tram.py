@@ -95,6 +95,8 @@ joint.box('rubber',0,0,1.87,2.28,1,2.58,.08)
 for i in range(9):
     joint.box('metal',0,(i-4)*.11,1.87,2.39,.041,2.68,.016)
 joint.finish()
+from model_cab import cab
+cab()
 output=Path(__file__).resolve().parents[1]/'web/public/models/line2.glb'
 output.parent.mkdir(parents=True,exist_ok=True)
 bpy.ops.export_scene.gltf(filepath=str(output),export_format='GLB',export_extras=True,export_yup=True)
