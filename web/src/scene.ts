@@ -1,4 +1,5 @@
 import {Streetscape} from './streetscape';
+import {cathedral} from './cathedral';
 import {Walkers} from './walkers';
 import {Street} from './street';
 import {Points} from './points';
@@ -337,6 +338,10 @@ export class World {
           group.add(this.shelter(outer,shape));
         }else if(f.kind==='building'){
           group.userData.building=true;
+          if(f.id==='way/24059735'){
+            group.add(cathedral(outer,z,new T.TextureLoader().load('/domkyrkan.jpg')));
+            continue;
+          }
           const height=f.height_m??(Number(f.tags['building:levels'])*3.2||10+hash%5*3);
           const mesh=this.surfaces.building(shape,Math.max(3,Math.min(100,height)),hash);
           mesh.position.y=z;

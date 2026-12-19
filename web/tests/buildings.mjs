@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {Box3,Raycaster,Texture,Vector3} from 'three';
+import {cathedral} from '../src/cathedral.ts';
 
 for(const name of ['outbound','inbound','outbound-full','inbound-full']){
   const load=file=>JSON.parse(readFileSync(new URL('../public/routes/'+name+'/'+file,import.meta.url)));
@@ -10,6 +12,19 @@ for(const name of ['outbound','inbound','outbound-full','inbound-full']){
       if(f.kind!=='building'||hidden.has(f.id)||seen.has(f.id))continue;
       seen.add(f.id);
       const ring=f.coordinates[0];
+      if(f.id==='way/24059735'){
+        const model=cathedral(ring,0,new Texture());
+        const bounds=new Box3().setFromObject(model);
+        assert(bounds.max.y>40&&bounds.max.y<45);
+        const ray=new Raycaster(model.localToWorld(new Vector3(3,34,10)),
+          new Vector3(0,0,-1).applyQuaternion(model.quaternion));
+        assert(ray.intersectObject(model).length,'Missing wall beside clock');
+        assert(model.children.length<=6);
+        const stop=load('route.json').stops.find(s=>s.name==='Domkyrkan');
+        const platform=new Vector3(stop.track_x,0,-stop.track_y);
+        assert(model.worldToLocal(platform).z>60,'West face must face the tracks');
+        assert(model.children.some(m=>m.material.map&&m.geometry.attributes.uv.count>40));
+      }
       let area=0;
       for(let i=1;i<ring.length;i++)area+=ring[i-1][0]*ring[i][1]-ring[i-1][1]*ring[i][0];
       if(area<0)ring.reverse();
@@ -21,7 +36,7 @@ for(const name of ['outbound','inbound','outbound-full','inbound-full']){
       }
     }
   }
-  assert(seen.has('way/26251811')&&seen.has('way/13704178'));
+  assert(seen.has('way/26251811')&&seen.has('way/13704178')&&seen.has('way/24059735'));
   assert(seen.size>750);
   console.log(name,seen.size,'buildings,',hidden.size,'overlays removed');
 }
