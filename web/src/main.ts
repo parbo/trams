@@ -2,8 +2,18 @@ import './style.css';
 import {FrameWindow} from './profile';
 import {Switch} from './switch';
 import {TramAudio} from './audio';
+import {Traction} from './traction';
+const drive=new Traction();
 const sound=new TramAudio();
 function cameraPreferences(world:World){
+  const spring=el<HTMLInputElement>('spring');
+  try{spring.checked=localStorage.getItem('trams-spring')==='true'}catch{}
+  drive.spring=spring.checked;
+  spring.onchange=()=>{
+    if(drive.notch>0)drive.set(0);
+    drive.spring=spring.checked;
+    try{localStorage.setItem('trams-spring',String(drive.spring))}catch{}
+  };
   for(const key of ['setback','fov'] as const){
     const input=el<HTMLInputElement>(key);
     const sync=()=>{
@@ -35,7 +45,7 @@ const start=el<HTMLDialogElement>('start'),help=el<HTMLDialogElement>('help-dial
 const pausedDialog=el<HTMLDialogElement>('paused-dialog');
 const profiler=new FrameWindow(),stats=el('stats');
 start.showModal();
-let world:World,simulation:TramSimulation,pack:Pack,paused=true,handle=-4,emergency=false,command=0,reported=false,ready=false;
+let world:World,simulation:TramSimulation,pack:Pack,paused=true,emergency=false,command=0,reported=false,ready=false;
 type State={clock_s:number;distance_m:number;speed_mps:number;doors:string;door_remaining_s:number;dwell_remaining_s:number;active_stop:number|null;signal_wait:number|null;last_rejection:string|null;door_command_tick:number;finished:boolean};
 let snapshot:{state:State;signals:SignalState[];services:{served:boolean}[];report:null|{served:number;missed:number;points:number;total_stopping_error_m:number;punctuality_error_s:number;braking_comfort_cost:number;signal_interventions:number}};
 let rejectedUntil=0,rejected='',lastFeedbackTick=0;
@@ -120,7 +130,7 @@ function updateStreet(dt:number){
   const s=snapshot.state;
   const limit=world.streetState.update(s,dt,walk,sound.ringing);
   simulation.set_obstruction(Number.isFinite(limit)?limit:undefined);
-  if(limit-s.distance_m<.1)handle=-4;
+  if(limit-s.distance_m<.1)drive.set(-4);
 }
 function equipment(){
   const sw=world.switch;
@@ -139,16 +149,21 @@ function reset(){
   world.setSwitch(new Switch(pack,first,practice()||mode.value==='street',seed));
   world.yaw=world.exterior?-.82:0;world.pitch=world.exterior?.27:world.cabPitch;
   equipment();
-  ring(false);sound.reset();simulation.restart();handle=-4;emergency=false;command=0;reported=false;rejectedUntil=0;lastFeedbackTick=0;snapshot=JSON.parse(simulation.snapshot());result.close();update()}
+  ring(false);sound.reset();simulation.restart();drive.set(-4);emergency=false;command=0;reported=false;rejectedUntil=0;lastFeedbackTick=0;snapshot=JSON.parse(simulation.snapshot());result.close();update()}
 function toggleCamera(){
   world.toggle();
   if(world.switch)equipment();
   try{localStorage.setItem('trams-exterior',String(world.exterior))}catch{}
 }
-function pause(value=!paused,explanation?:string){paused=value;if(paused){walk=0;ring(false);sound.silence()}emergency=false;last=performance.now();el('pause').textContent=paused?'Resume':'Pause';if(!paused)pausedDialog.close();else if(explanation&&!pausedDialog.open){el('pause-reason').textContent=explanation;pausedDialog.showModal()}}
+function pause(value=!paused,explanation?:string){paused=value;if(paused){drive.release();walk=0;ring(false);sound.silence()}emergency=false;last=performance.now();el('pause').textContent=paused?'Resume':'Pause';if(!paused)pausedDialog.close();else if(explanation&&!pausedDialog.open){el('pause-reason').textContent=explanation;pausedDialog.showModal()}}
 function togglePause(){pause(!paused,'The service clock and signal countdown are paused.')}
-function setHandle(delta:number){handle=Math.max(-4,Math.min(4,handle+delta))}
+function power(source:number|'key'){
+  if(paused||emergency||world.switch.secured)return;
+  if(drive.spring&&(snapshot.state.doors!=='closed'||command===1))return;
+  drive.power(source);
+}
 function update(){
+  const handle=drive.notch;
   const s=snapshot.state,index=s.active_stop,stop=index===null?null:pack.stops[first+index],distance=stop?stop.distance_m-s.distance_m:0;
   if(!world.exterior&&!world.switch.outside)world.cab.update({
     speed:Math.round(s.speed_mps*3.6),clock:time(s.clock_s),name:stop?.name??'Slutstation',
@@ -207,6 +222,8 @@ function update(){
     else hint=hint.replace('K secures the tram','Secure or use Quick fix').replace('Hold B ','Hold Bell ')
       .replace('E opens','Open unlocks').replace('C closes the doors','Tap Close').replace('tap W','tap Power').replace('W to follow','Power to follow');
   }
+  if(drive.spring)hint=hint.replace('tap W','hold W').replace('W power','Hold W for power')
+    .replace('Drag to look around · Hold Emergency for a full stop','Hold Power to accelerate · release to coast');
   el('hint').textContent=hint;
   if(s.finished&&!reported){reported=true;pause(true);el('report').textContent=snapshot.report?`${snapshot.report.served} of ${pack.stops.length-first} stops served. ${snapshot.report.missed} missed. Score: ${snapshot.report.points}. Total stopping error: ${snapshot.report.total_stopping_error_m.toFixed(1)} m. Timing-point error: ${Math.round(snapshot.report.punctuality_error_s)} s. Braking comfort penalty: ${(2*snapshot.report.braking_comfort_cost).toFixed(1)} points. Signal interventions: ${snapshot.report.signal_interventions}.`:'Free drive complete. Thank you for taking Line 2 across Göteborg.';result.showModal()}
   drawMap();
@@ -244,7 +261,17 @@ function chooseRun(){
 }
 el('change-run').onclick=chooseRun;
 el('new-run').onclick=chooseRun;
-el('more').onclick=()=>setHandle(1);el('less').onclick=()=>setHandle(-1);el('open').onclick=()=>command=1;el('close').onclick=()=>command=3;
+const more=el('more');
+more.onclick=()=>{if(!drive.spring)power('key')};
+more.oncontextmenu=e=>e.preventDefault();
+more.onpointerdown=e=>{
+  if(!drive.spring||e.button!==0)return;
+  more.setPointerCapture(e.pointerId);
+  power(e.pointerId);
+};
+more.onpointerup=more.onpointercancel=more.onlostpointercapture=e=>drive.release(e.pointerId);
+el('less').onclick=()=>drive.brake();
+el('open').onclick=()=>command=1;el('close').onclick=()=>command=3;
 el('camera').onclick=()=>toggleCamera();el('map-toggle').onclick=()=>el('map').hidden=!el('map').hidden;
 el('pause').onclick=()=>togglePause();el('help').onclick=()=>{pause(true);help.showModal()};el('resume').onclick=()=>{help.close();if(!start.open)pause(false)};
 el('resume-run').onclick=()=>pause(false);
@@ -253,10 +280,10 @@ el('again').onclick=()=>{reset();pause(false)};
 function switchAction(key:string){
   if(paused)return;
   const sw=world.switch,wasOutside=sw.outside;
-  world.streetState.action(key,snapshot.state,handle<0);
+  world.streetState.action(key,snapshot.state,drive.notch<0);
   if(!wasOutside&&sw.outside)world.centreWalk();
   if(sw.secured||key==='q'&&sw.aligned){
-    ring(false);walk=0;handle=-4;command=0;emergency=false;
+    ring(false);walk=0;drive.set(-4);command=0;emergency=false;
   }
   equipment();update();
 }
@@ -266,18 +293,18 @@ el('zoom-out').onclick=()=>world.zoomBy(1.25);
 el('secure').onclick=()=>switchAction('k');
 el('lever').onclick=()=>switchAction('l');
 el('enter').onclick=()=>switchAction('f');
-el('coast').onclick=()=>{if(!paused&&!world.switch.secured)handle=0};
+el('coast').onclick=()=>{if(!paused&&!world.switch.secured)drive.set(0)};
 for(const id of ['back','forward','emergency']){
   const button=el(id);
   button.oncontextmenu=e=>e.preventDefault();
   button.onpointerdown=e=>{
     if(e.button!==0||paused)return;
     button.setPointerCapture(e.pointerId);
-    if(id==='emergency'){emergency=true;handle=-4}
+    if(id==='emergency'){emergency=true;drive.set(-4)}
     else walk=id==='forward'?1:-1;
   };
   button.onpointerup=button.onpointercancel=button.onlostpointercapture=()=>{
-    if(id==='emergency'){emergency=false;handle=-4}
+    if(id==='emergency'){emergency=false;drive.set(-4)}
     else walk=0;
   };
 }
@@ -304,14 +331,14 @@ addEventListener('keydown',e=>{
     if(sw.outside&&(k==='w'||k==='s'))walk=k==='w'?1:-1;
     return;
   }
-  if(k===' '){emergency=true;return}if(e.repeat)return;
+  if(k===' '){drive.set(-4);emergency=true;return}if(e.repeat)return;
   if(k==='b')ring(true);
-  if(k==='w')setHandle(1);if(k==='s')setHandle(-1);if(k==='a')handle=0;
+  if(k==='w')power('key');if(k==='s')drive.brake();if(k==='a')drive.set(0);
   if(k==='e')command=1;if(k==='o')command=2;if(k==='c')command=3;
   if(k==='v')toggleCamera();if(k==='m')el('map').hidden=!el('map').hidden;
   if(k==='h'){pause(true);help.showModal()}if(k==='r'){reset();pause(false)}if(k==='escape')togglePause();
 });
-addEventListener('keyup',e=>{if(['w','s'].includes(e.key.toLowerCase()))walk=0;if(e.key.toLowerCase()==='b')ring(false);if(e.key===' '){emergency=false;handle=-4}});
+addEventListener('keyup',e=>{if(e.key.toLowerCase()==='w')drive.release('key');if(['w','s'].includes(e.key.toLowerCase()))walk=0;if(e.key.toLowerCase()==='b')ring(false);if(e.key===' '){emergency=false;drive.set(-4)}});
 function inactive(){if(ready&&!paused)pause(true,'The window became inactive. The service clock and signal countdown are paused until you resume.')}
 addEventListener('blur',inactive);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)inactive()});
@@ -322,12 +349,15 @@ function frame(now:number){
   last=now;
   if(simulation&&ready){
     if(!paused){
+      if(command===1||snapshot.state.doors!=='closed')drive.release();
+      drive.advance(dt);
       updateStreet(dt);
+      const handle=drive.notch;
       simulation.advance(dt,Math.max(0,handle)/4,Math.max(0,-handle)/4,emergency,command);
       command=0;
       snapshot=JSON.parse(simulation.snapshot());
       // Check the old boundary before the leader advances again.
-      if(world.shared.limit-snapshot.state.distance_m<.01)handle=-4;
+      if(world.shared.limit-snapshot.state.distance_m<.01)drive.set(-4);
     }
     const s=snapshot.state;
     const index=s.active_stop===null?-1:first+s.active_stop;

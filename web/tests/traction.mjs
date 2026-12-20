@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import {Traction} from '../src/traction.ts';
+const drive=new Traction();
+for(let i=-3;i<=4;i++){
+  drive.power('key');
+  drive.release('key');
+  assert.equal(drive.notch,i);
+}
+drive.brake();
+assert.equal(drive.notch,3);
+drive.set(-4);
+drive.spring=true;
+drive.power(1);
+assert.equal(drive.notch,1);
+drive.advance(.33);
+assert.equal(drive.notch,2);
+drive.release(2);
+drive.advance(1);
+assert.equal(drive.notch,4);
+drive.release(1);
+assert.equal(drive.notch,0);
+drive.power('key');
+drive.brake();
+drive.release('key');
+drive.advance(2);
+assert.equal(drive.notch,-1);
+drive.power(2);
+drive.set(-4);
+drive.advance(1);
+drive.release(2);
+assert.equal(drive.notch,-4);
