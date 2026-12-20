@@ -1,10 +1,37 @@
 """Approach carriageways in the bridge's transverse/longitudinal metre grid."""
+from bisect import bisect_right
 from math import hypot, ceil
-from tools.model_parts import Part
+import math
+from route_tools.osm import read
+from route_tools.projection import Projection
 
 
-def build_roads(rail, finish):
-    road=Part('Road approaches')
+def bridge_frame(route,snapshot):
+    origin = route['projection']
+    projection = Projection(origin['origin_lat'],origin['origin_lon'])
+    osm = read(snapshot)
+    def node(key):
+        p = osm.find(f"node[@id='{key}']")
+        return projection.xy(p.get('lat'),p.get('lon'))
+
+    # Midpoint of the two outer mapped paths, axis parallel to the running rails.
+    x0,y0 = [sum(v)/4 for v in zip(*(node(i) for i in range(10695964521,10695964525)))]
+    a,b = node(6139041481),node(6139041472)
+    u,v = [(j-i)/math.dist(a,b) for i,j in zip(a,b)]
+    profile = [((p['x']-x0)*u+(p['y']-y0)*v,p['z']) for p in route['path']
+               if 1620<p['distance_m']<2370]
+    stations = [y for y,z in profile]
+    assert all(a<b for a,b in zip(stations,stations[1:]))
+
+    def rail(y):
+        i = bisect_right(stations,y)
+        a,z = profile[i-1]
+        b,w = profile[i]
+        return z+(w-z)*(y-a)/(b-a)
+    return osm,node,x0,y0,u,v,rail
+
+
+def approaches(rail):
     # Station, lane centre, paved half-width, roadway RH2000. Stations follow
     # the OSM road centre lines. Heights interpolate the city's kerb profiles.
     for side in (-1,1):
@@ -31,6 +58,53 @@ def build_roads(rail, finish):
             (441.2,9.9,3.3,3.11),(459.1,13,3.3,3.04),(479.2,17.8,3.3,2.9),
             (501.1,24.5,3.3,2.69),(525.4,32.3,3.3,2.22),(542,37.4,3.3,1.98)
         ]
+        # Slip lanes at Norra Sjöfarten, OSM ways 707347005 and 655070758.
+        slip=[(-9.9,-271.6,6.67),(-15,-284.6,6.05),(-19.1,-291.7,5.81),
+              (-23.3,-296.5,5.62),(-32.3,-304.2,5.34),(-39.6,-309.2,5.04)] if side<0 else [
+              (10.7,-279.4,6.29),(16.4,-288,6.02),(23.1,-295.8,5.76),
+              (27.5,-299.1,5.61),(34.3,-303.1,5.42),(49.3,-309.2,5.1)]
+        yield side,south,north,slip
+
+
+def grade_approaches(grid,route,snapshot):
+    """Keep the rendered ground and street ribbons below the baked asphalt."""
+    _,_,x0,y0,u,v,rail = bridge_frame(route,snapshot)
+    x0 += route['projection']['origin_easting']-grid['easting']
+    y0 += route['projection']['origin_northing']-grid['northing']
+    step = grid['spacing_m']
+    rows = grid['centimetres']
+    # Allow for both corners of a sampled cell and half a street ribbon.
+    margin = math.sqrt(2)*step+3
+    for _,south,north,slip in approaches(rail):
+        for line in (south,north,[(y,x,2,z+.04) for x,y,z in slip]):
+            nearest = {}
+            for (a,x,w,z),(b,r,s,h) in zip(line,line[1:]):
+                length = hypot(b-a,r-x)
+                radius = margin+max(w,s)
+                cx,cy = x0+v*x+u*a,y0-u*x+v*a
+                span = ceil((length+radius)/step)
+                for j in range(round(cy/step)-span,round(cy/step)+span+1):
+                    if not 0<=j<len(rows):continue
+                    for i in range(round(cx/step)-span,round(cx/step)+span+1):
+                        if not 0<=i<len(rows[j]) or rows[j][i] is None:continue
+                        dx,dy = i*step-cx,j*step-cy
+                        across,along = v*dx-u*dy,u*dx+v*dy
+                        projection = (along*(b-a)+across*(r-x))/length**2
+                        t = max(0,min(1,projection))
+                        distance = hypot(across-t*(r-x),along-t*(b-a))
+                        if distance>radius or ((i,j) in nearest and nearest[i,j][0]<=distance):continue
+                        # The main lanes have level transverse sections. Slip
+                        # lanes slope along their own diverging centre lines.
+                        fraction = projection if line is not south and line is not north else along/(b-a)
+                        nearest[i,j] = distance,z+(h-z)*fraction
+            for (i,j),(_,grade) in nearest.items():
+                rows[j][i] = min(rows[j][i],math.floor((grade-.05)*100))
+
+
+def build_roads(rail, finish):
+    from tools.model_parts import Part
+    road=Part('Road approaches')
+    for side,south,north,slip in approaches(rail):
         for profile in (south,north):
             samples=[]
             for a,b in zip(profile,profile[1:]):
@@ -73,11 +147,6 @@ def build_roads(rail, finish):
                     if i%9==3:
                         road.box('concrete',x+side*2.7,y,(z-3)/2,3.1,2.9,z,.42)
                         road.box('edge',x+side*3.1,y,z-1.6,11.8,2.9,.8,.25)
-        # Slip lanes at Norra Sjöfarten, OSM ways 707347005 and 655070758.
-        slip=[(-9.9,-271.6,6.67),(-15,-284.6,6.05),(-19.1,-291.7,5.81),
-              (-23.3,-296.5,5.62),(-32.3,-304.2,5.34),(-39.6,-309.2,5.04)] if side<0 else [
-              (10.7,-279.4,6.29),(16.4,-288,6.02),(23.1,-295.8,5.76),
-              (27.5,-299.1,5.61),(34.3,-303.1,5.42),(49.3,-309.2,5.1)]
         for i,(a,b) in enumerate(zip(slip,slip[1:])):
             dx,dy=b[0]-a[0],b[1]-a[1]
             length=hypot(dx,dy)

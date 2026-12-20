@@ -186,6 +186,8 @@ def central_terrain(data, out, dest):
     """Keep the original CC0 observations separate from the OSM shoreline cut."""
     grid = json.loads((data/'central-ground.json').read_bytes())
     route = json.loads((dest/'route.json').read_bytes())
+    from tools.model_roads import grade_approaches
+    grade_approaches(grid,route,data/'snapshots/line2-20261217.osm.gz')
     index = json.loads((out/'scenery/index.json').read_bytes())
     water = {f['id']: f['coordinates'] for chunk in index['chunks']
              for f in json.loads((out/chunk['url']).read_bytes())['features']

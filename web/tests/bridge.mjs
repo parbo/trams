@@ -2,6 +2,7 @@ import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {Box3,Raycaster,Vector3} from 'three';
+import {Terrain} from '../src/terrain.ts';
 
 const bytes=readFileSync(new URL('../public/models/hisingsbron.glb',import.meta.url));
 const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
@@ -16,6 +17,33 @@ const ramps=scene.getObjectByName('Road_approaches');
 assert(ramps);
 // Probe the actual baked asphalt, including both joins to the main deck.
 scene.updateMatrixWorld(true);
+// A continuous mesh can still disappear under the generic streets. Check
+// the exported asphalt tops against street centres up to one half-width
+// away, including the slip lanes and the last cross street at each end.
+const routeData=file=>JSON.parse(readFileSync(new URL('../public/routes/'+file+'.json',import.meta.url)));
+const terrain=new Terrain(routeData('terrain'),routeData('outbound/route'),routeData('outbound/traffic'));
+let probes=0,worst=-Infinity;
+ramps.traverse(mesh=>{
+  if(mesh.material?.name!=='asphalt')return;
+  const {index,attributes}=mesh.geometry;
+  const vertex=i=>new Vector3().fromBufferAttribute(attributes.position,index.getX(i)).applyMatrix4(mesh.matrixWorld);
+  for(let i=0;i<index.count;i+=3){
+    const a=vertex(i),b=vertex(i+1),c=vertex(i+2);
+    if(b.clone().sub(a).cross(c.clone().sub(a)).normalize().y<.95)continue;
+    const n=Math.ceil(Math.max(a.distanceTo(b),a.distanceTo(c),b.distanceTo(c))/1.5);
+    for(let j=0;j<=n;j++)for(let k=0;k<=n-j;k++){
+      const p=a.clone().multiplyScalar(1-(j+k)/n).addScaledVector(b,j/n).addScaledVector(c,k/n);
+      for(let d=0;d<8;d++){
+        const x=p.x+3*Math.cos(d*Math.PI/4),y=-p.z+3*Math.sin(d*Math.PI/4);
+        const street=terrain.ground(x,y)-.15;
+        worst=Math.max(worst,street-p.y);
+        probes++;
+      }
+    }
+  }
+});
+console.log(probes,'street checks, minimum clearance',-worst);
+assert(probes>10000&&worst<-.01,'A street can cover a road ramp');
 function roadHeight(x,y,object){
   const origin=new Vector3(240.86964+.852535*x-.52267*y,35,-1365.93948-.52267*x-.852535*y);
   const hits=new Raycaster(origin,new Vector3(0,-1,0)).intersectObject(object);

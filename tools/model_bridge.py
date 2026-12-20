@@ -1,5 +1,4 @@
 """Original closed Hisingsbron model in the outbound route's local SWEREF grid."""
-from bisect import bisect_right
 import json
 import math
 from pathlib import Path
@@ -9,8 +8,6 @@ import bpy
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root))
 from tools.model_parts import Part, create_materials
-from route_tools.osm import read
-from route_tools.projection import Projection
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 create_materials(dict(white='f3f5f4', panel='d2dade', edge='abbac2', concrete='89989b',
@@ -19,26 +16,8 @@ create_materials(dict(white='f3f5f4', panel='d2dade', edge='abbac2', concrete='8
 public = root/'web/public'
 route = json.loads((public/'routes/outbound/route.json').read_bytes())
 origin = route['projection']
-projection = Projection(origin['origin_lat'],origin['origin_lon'])
-osm = read(root/'data/line2/snapshots/line2-20261217.osm.gz')
-def node(key):
-    p = osm.find(f"node[@id='{key}']")
-    return projection.xy(p.get('lat'),p.get('lon'))
-
-# Midpoint of the two outer mapped paths, axis parallel to the running rails.
-x0,y0 = [sum(v)/4 for v in zip(*(node(i) for i in range(10695964521,10695964525)))]
-a,b = node(6139041481),node(6139041472)
-u,v = [(j-i)/math.dist(a,b) for i,j in zip(a,b)]
-profile = [((p['x']-x0)*u+(p['y']-y0)*v,p['z']) for p in route['path']
-           if 1620<p['distance_m']<2370]
-stations = [y for y,z in profile]
-assert all(a<b for a,b in zip(stations,stations[1:]))
-
-def rail(y):
-    i = bisect_right(stations,y)
-    a,z = profile[i-1]
-    b,w = profile[i]
-    return z+(w-z)*(y-a)/(b-a)
+from tools.model_roads import bridge_frame,build_roads
+osm,node,x0,y0,u,v,rail = bridge_frame(route,root/'data/line2/snapshots/line2-20261217.osm.gz')
 
 def finish(part, follow=False):
     part.vertices = [(x0+v*x+u*y, y0-u*x+v*y, z+(rail(y) if follow else 0))
@@ -206,7 +185,6 @@ for i,p in enumerate(path[:-1]):
     for x in [0,-4]:
         approach.rod('dark',point(i,x,5.42),point(i+1,x,5.42),.019,5)
 approach.finish()
-from tools.model_roads import build_roads
 build_roads(rail,finish)
 from tools.model_lipstick import build_lipstick
 build_lipstick(osm,node)
