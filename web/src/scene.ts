@@ -7,6 +7,7 @@ import {lightCity} from './weather';
 import {Terrain,pavingHeight} from './terrain';
 import {vessel} from './harbour';
 import {runningRails,steel} from './rails';
+import {glasiaren} from './glasiaren';
 import {cathedral} from './cathedral';
 import {dragLook,ViewGesture,zoomDistance} from './look';
 import {Walkers} from './walkers';
@@ -375,6 +376,10 @@ export class World {
           group.add(this.shelter(outer,shape));
         }else if(f.kind==='building'){
           group.userData.building=true;
+          if(f.id==='way/215300276'){
+            group.add(glasiaren(shape,z));
+            continue;
+          }
           if(f.id==='way/24059735'){
             group.add(cathedral(outer,z,new T.TextureLoader().load('/domkyrkan.jpg')));
             continue;

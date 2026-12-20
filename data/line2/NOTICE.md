@@ -30,6 +30,8 @@ The raw review files preserve 13 missing outbound and 11 missing inbound height 
 
 ## Station district
 
+Glasiären uses OSM way 215300276 and five storeys of procedural glass. The [AF Gruppen project photograph](https://www.afgruppen.se/prosjekter/bygg/glasiaren/) informs the horizontal window bands and silver grid. Floor height, reflections and interior lights are approximate. No photo pixels or advertising are included.
+
 Sveahuset uses outer way 73849934 of OSM relation 9552812. The six bays and paired windows follow the [Västra Hamngatan photograph](https://commons.wikimedia.org/wiki/File:Sveahuset_i_G%C3%B6teborg_01.jpg) and [corner view](https://commons.wikimedia.org/wiki/File:Sveahuset_i_G%C3%B6teborg_02.jpg). The sculpture, side wings and heights are approximate. No photograph is embedded.
 
 The original Blender station exteriors use simplified measurements from OSM way 13704175 and relations 13739531 and 23096726. Centralhuset remains separate. Reference photographs are listed for comparison. No photo pixels are used. The models follow the photographed hipped roofs and awnings, two-line terminal sign and sloping glazing, and the low illuminated arch with CENTRALSTATION lettering. Window counts, sign locations, tower and arch proportions, roof slopes and colours are estimates. The Grand Central footprint is approximate in the snapshot.
