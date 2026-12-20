@@ -42,6 +42,8 @@ button{touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
   #bell{grid-area:auto}
   #instruments{position:absolute;inset:auto 6px 20px;display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:none;z-index:3}
   #instruments :is(#hud,#hint,#recovery){position:static;transform:none;width:min(100%,700px);max-width:100%;margin:0}
+  /* Keep the cab's instrument text from showing through the touch controls. */
+  #instruments #hint,#instruments #hud{background:#102831}
   #instruments #hint{padding:5px 8px;font-size:13px;line-height:1.3}
   #instruments #hud{padding:7px;gap:7px;flex-wrap:wrap;border-radius:9px}
   .speed{min-width:0;display:grid;gap:0;justify-items:center}
@@ -73,7 +75,9 @@ button{touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
     .systems{max-width:21%}
   }
   @media(max-height:540px) and (min-width:540px){
-    #instruments{bottom:18px;gap:3px}
+    #instruments{bottom:18px;gap:0}
+    body:not(.walking,.secured) #instruments #hint{border-radius:8px 8px 0 0}
+    body:not(.walking,.secured) #instruments #hud{border-radius:0 0 8px 8px}
     #instruments #hud{padding:4px}
     #instruments #hint{font-size:12px;padding:3px}
     .buttons{display:contents}
