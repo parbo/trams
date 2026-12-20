@@ -65,6 +65,9 @@ for(const name of ['inbound','outbound','inbound-full','outbound-full']){
     assert.equal(snap.services.filter(s=>s.served).length,route.stops.length);
     assert(sw.aligned&&returned&&sw.lever==='holder'&&!sw.secured);
     assert(usedBell&&street.crossing.clear);
+    const passed=street.paths.filter(path=>path.distance>route.stops[0].distance_m);
+    assert(passed.some(path=>path.offset===path.right),name+' no routine pedestrian crossed');
+    assert(passed.every(path=>!path.walking&&path.limit===undefined));
     if(follow)assert(sawFive);
     else assert.equal(snap.report.signal_interventions,0);
     console.log(name,route.stops.length,'stops, bell, manual switch and'+(sawFive?' Line 5':' traffic'));

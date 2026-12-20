@@ -1,5 +1,6 @@
 import {Vector3} from 'three';
 import {Crossing} from './crossing.ts';
+import {mappedPaths,busyPath} from './footpaths.ts';
 import {SharedTrack} from './shared.ts';
 import {Reservation,type Timetable} from './traffic.ts';
 import type {Switch} from './switch';
@@ -10,6 +11,8 @@ type State={clock_s:number;distance_m:number;speed_mps:number};
 // Keep track occupancy independent of the renderer and optional vehicle model.
 export class Street {
   readonly crossing:Crossing;
+  readonly paths:ReturnType<typeof mappedPaths>;
+  pedestrianLimit=Infinity;
   readonly shared:SharedTrack;
   readonly reservation:Reservation;
   readonly points:Switch;
@@ -18,6 +21,7 @@ export class Street {
     this.points=points;
     this.timetable=data;
     this.crossing=new Crossing(pack);
+    this.paths=mappedPaths(pack,data);
     this.shared=new SharedTrack(data);
     const p=pack.path.find(p=>p.id===points.site.id)!;
     this.reservation=new Reservation(data.path,new Vector3(p.x,p.z,-p.y));
@@ -41,7 +45,12 @@ export class Street {
     const clear=!this.shared.actors.some(({pose})=>pose.distance>front&&
       pose.distance<=this.crossing.distance+32);
     if(clear)this.crossing.update(clock,front,speed,bell);
-    return Math.min(this.crossing.limit??Infinity,this.points.limit??Infinity,
+    this.pedestrianLimit=this.crossing.limit??Infinity;
+    for(const path of this.paths){
+      path.update(clock,front,speed,bell,()=>busyPath(path,clock,front,this.timetable,this.reservation,this.shared));
+      this.pedestrianLimit=Math.min(this.pedestrianLimit,path.limit??Infinity);
+    }
+    return Math.min(this.pedestrianLimit,this.points.limit??Infinity,
       this.shared.limit,this.points.secured?front:Infinity);
   }
 }

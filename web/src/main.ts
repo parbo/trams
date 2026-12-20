@@ -199,6 +199,10 @@ function update(){
   let hint=paused?'Paused · press Resume to continue':signalNearby&&!signal.red&&s.speed_mps<.05&&Math.abs(redDistance)<10?'Signal green · tap W to release the brake and apply power':s.signal_wait!==null?`Red signal · ${countdown} · hold the brake`:signal.red&&redDistance>0&&redDistance<150?`Red signal in ${Math.round(redDistance)} m · ${countdown} · brake to a stop`:s.doors==='opening'?'Opening right doors':s.doors==='open'?s.dwell_remaining_s>0?'Passengers boarding…':'Boarding complete · C closes the doors':s.doors==='closing'?'Doors closing · traction interlocked':stop&&Math.abs(distance)<7.5&&s.speed_mps<.05?'E opens the right doors · hold the brake while boarding':stop&&distance<120?`Brake gently for ${stop.name} · aim for the yellow marker`:'W power · S brake · A coast · V camera · drag to look around';
   if(s.door_command_tick!==lastFeedbackTick){lastFeedbackTick=s.door_command_tick;rejectedUntil=0;if(s.last_rejection){rejected={moving:'Stop before opening doors',no_platform:'Stop within 7.5 m of the platform marker',wrong_side:'The platform is on the right · use E',dwell_incomplete:'Passengers are still boarding'}[s.last_rejection]??s.last_rejection;rejectedUntil=performance.now()+2400}}
   const crossing=world.streetState.crossing;
+  if(!paused&&Number.isFinite(world.streetState.pedestrianLimit)&&s.doors==='closed'){
+    const gap=Math.max(0,Math.round(world.streetState.pedestrianLimit-s.distance_m));
+    hint=gap<5?'Wait for the pedestrian to clear the rails':'Pedestrian crossing · be ready to stop in '+gap+' m';
+  }
   if(!paused&&crossing.limit!==undefined&&s.doors==='closed'){
     const warning=crossing.warned?'Wait for the pedestrian to clear the rails':'Hold B to warn the pedestrian in orange';
     hint=stop&&stop.name==='Brunnsparken'&&Math.abs(distance)<7.5&&s.speed_mps<.05?
@@ -223,7 +227,7 @@ function update(){
   if(world.switch.secured)el('handle-label').textContent='Parking brake';
   const ahead=world.shared.leader,room=world.shared.limit-s.distance_m;
   if(!paused&&ahead&&!world.switch.secured&&s.doors==='closed'&&room<Math.max(75,s.speed_mps**2*.65+20)
-    &&room<(crossing.limit??Infinity)-s.distance_m&&room<(world.switch.limit??Infinity)-s.distance_m)
+    &&room<world.streetState.pedestrianLimit-s.distance_m&&room<(world.switch.limit??Infinity)-s.distance_m)
     hint='Line '+ahead.run.line+' ahead · '+(room<2?'hold the brake until clear':
       s.speed_mps<.05?'W to follow at a distance':'brake within '+Math.floor(room)+' m');
   if(performance.now()<rejectedUntil)hint=rejected;

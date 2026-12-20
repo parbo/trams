@@ -60,11 +60,31 @@ export function transfer(i:number,boarding:boolean,elapsed:number){
 export class Walkers {
   private people=coats.map((_,i)=>new Walker(i));
   private riders=Array.from({length:10},(_,i)=>new Walker(i+2));
+  private pedestrians:Walker[]=[];
+  private scene:T.Scene;
   private served?:number;
   reset(){this.served=undefined}
   private cars=Array.from({length:3},()=>new T.Object3D());
-  constructor(scene:T.Scene){scene.add(...[...this.people,...this.riders].map(p=>p.root))}
+  constructor(scene:T.Scene){
+    this.scene=scene;
+    scene.add(...[...this.people,...this.riders].map(p=>p.root));
+  }
   render(world:World,front:number,clock:number,crossing:Crossing,phase:string,elapsed:number){
+    const paths=world.streetState?.paths??[];
+    while(this.pedestrians.length<paths.length){
+      const walker=new Walker(this.pedestrians.length+1);
+      this.scene.add(walker.root);
+      this.pedestrians.push(walker);
+    }
+    this.pedestrians.forEach((walker,i)=>{
+      const path=paths[i];
+      walker.root.visible=!!path&&Math.abs(front-path.distance)<220;
+      if(!walker.root.visible)return;
+      const angle=path.walking?(path.returning?Math.PI/2:-Math.PI/2)+Math.atan(path.slope):
+        path.offset<0?-Math.PI*.78:Math.PI*.78;
+      walker.pose(world,path.along,path.offset,angle,clock*(path.warned?8.2:6.2),path.walking,false);
+      walker.head.rotation.x=path.warned?0:.18;
+    });
     const person=this.people[0];
     person.root.visible=Math.abs(front-crossing.distance)<140;
     if(person.root.visible){
