@@ -2,6 +2,23 @@ import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {Box3,Raycaster,Vector3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {PerspectiveCamera} from 'three';
+import {frameCab} from '../src/cab.ts';
+
+const camera=new PerspectiveCamera();
+camera.position.z=.2;
+camera.rotation.x=-.1;
+camera.updateMatrixWorld();
+for(const [width,height] of [[360,669],[390,844],[320,568],[412,915]]){
+  frameCab(camera,width,height,72);
+  for(const point of [[1.56,.35,-1.63],[1.56,-.19,-1.63],[-.53,-.6,-.62],[.53,-.6,-.62]]){
+    const p=new Vector3(...point).project(camera);
+    assert(Math.abs(p.x)<1,'Cab edges cropped');
+    assert((1-p.y)*height/2<height-235,'Desk behind controls');
+  }
+  frameCab(camera,width,height,null);
+  assert(!camera.view.enabled&&camera.fov===65&&camera.aspect===width/height);
+}
 
 const bytes=readFileSync(new URL('../public/models/line2.glb',import.meta.url));
 const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');

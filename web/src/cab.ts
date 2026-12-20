@@ -1,5 +1,23 @@
 import * as T from 'three';
 
+export function frameCab(camera:T.PerspectiveCamera,width:number,height:number,cabFov:number|null){
+  if(cabFov!==null&&width<height&&width<=950){
+    // Fit a square view of the cab between the toolbar and the driving
+    // controls. Extend it vertically without cropping the right mirror.
+    const fov=cabFov+12;
+    if(camera.view?.enabled&&camera.view.width===width&&camera.view.height===height&&camera.fov===fov)return;
+    camera.fov=fov;
+    const centre=(height-235+60)/2;
+    camera.setViewOffset(width,width,0,width/2-centre,width,height);
+  }else{
+    const fov=cabFov??65;
+    if(!camera.view?.enabled&&camera.fov===fov&&camera.aspect===width/height)return;
+    camera.aspect=width/height;
+    camera.fov=fov;
+    camera.clearViewOffset();
+  }
+}
+
 type Reading={
   speed:number;clock:string;name:string;distance:number;handle:number;
   doors:string;emergency:boolean;secured:boolean;bell:boolean;

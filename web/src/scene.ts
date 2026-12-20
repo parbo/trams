@@ -1,5 +1,5 @@
 import {Streetscape} from './streetscape';
-import {Cab} from './cab';
+import {Cab,frameCab} from './cab';
 import {DoorMonitors} from './monitors';
 import {lightCity} from './weather';
 import {Terrain,pavingHeight} from './terrain';
@@ -179,7 +179,14 @@ export class World {
     const view=this.switch?.outside?this.footView:this;
     view.zoom=zoomDistance(view.zoom,factor,!!this.switch?.outside);
   }
-  resize(){this.camera.aspect=innerWidth/innerHeight;this.camera.updateProjectionMatrix();this.renderer.setSize(innerWidth,innerHeight)}
+  resize(){
+    this.renderer.setSize(innerWidth,innerHeight);
+    this.frameCamera();
+  }
+  private frameCamera(){
+    const cab=!this.exterior&&!this.switch?.outside;
+    frameCab(this.camera,innerWidth,innerHeight,cab?this.cab.fov:null);
+  }
   box(group:T.Group,w:number,h:number,l:number,x:number,y:number,z:number,color:string){const m=new T.Mesh(new T.BoxGeometry(w,h,l),new T.MeshStandardMaterial({color,roughness:.85}));m.position.set(x,y,z);group.add(m);return m}
   dispose(object:T.Object3D){object.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.Line){o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach((m:T.Material)=>{if(m===steel||this.surfaces.owns(m))return;if(m instanceof T.MeshBasicMaterial)m.map?.dispose();m.dispose()})}});object.removeFromParent()}
   at(distance:number):T.Vector3 {
@@ -417,11 +424,7 @@ export class World {
     document.body.classList.toggle('exterior',this.exterior);
   }
   render(distance:number,dt:number,signals:SignalState[],doors:string,remaining:number,clock:number,elapsed:number){
-    const fov=!this.exterior&&!this.switch.outside?this.cab.fov:65;
-    if(this.camera.fov!==fov){
-      this.camera.fov=fov;
-      this.camera.updateProjectionMatrix();
-    }
+    this.frameCamera();
     for(const entry of this.landmarks.values()){
       if(entry.model)entry.model.visible=Math.abs(distance-entry.centre)<entry.range;
     }
