@@ -1,3 +1,4 @@
+import {deckWays,roadMesh} from './roads';
 import {Streetscape} from './streetscape';
 import {Cab,frameCab} from './cab';
 import {DoorMonitors} from './monitors';
@@ -22,13 +23,6 @@ export type Stop = {stop_id:string;name:string;platform_code?:string;distance_m:
 export type Pack = {projection:{origin_easting:number;origin_northing:number};title:string;trip:{trip_headsign:string};length_m:number;path:Point[];stops:Stop[];ground_reference:{samples:{x:number;y:number;ground_z_m:number}[]}};
 type Feature = {id:string;kind:string;geometry:string;coordinates:number[][]|number[][][];height_m:number|null;tags:Record<string,string>};
 const up=new T.Vector3(0,1,0);
-// The modeled Arpeggio deck already includes these streets and paths.
-const deckWays=new Set(['480082394','480082395','480082401','480082404',
-  '480082422','732070273','480082411','1389860026','480082424','707347005','655070758',
-  '1158436804','1215786776','480082418',
-  '1363879304','1363879305','1363879306','1363879307','1363879308','1363879309',
-  '1443773288','941019067','941019073','941019074','969808750'].map(id=>'way/'+id));
-
 export class World {
   renderer:T.WebGLRenderer; scene=new T.Scene(); camera=new T.PerspectiveCamera(65,1,.15,2200);
   route=new T.Group(); scenery=new T.Group(); tram=new T.Group(); sections:T.Group[]=[];
@@ -340,26 +334,15 @@ export class World {
     for(const x of [-width/4,width/4])this.box(frame,.095,.46,.31,x,.23,-.31,'#254852');
     return group;
   }
-  private street(coords:number[][]){
-    // Sample long road edges too, so a lane crossing the rails cannot bridge over them.
-    const points:T.Vector3[]=[];
-    for(let i=0;i<coords.length;i++){
-      const [x,y]=coords[i],[a,b]=coords[Math.max(0,i-1)];
-      const n=Math.max(1,Math.ceil(Math.hypot(x-a,y-b)/6));
-      for(let j=1;j<=n;j++){
-        const u=a+(x-a)*j/n,v=b+(y-b)*j/n;
-        const rails=this.nearbyRails.get([Math.floor(u/16),Math.floor(v/16)].join(','));
-        let height=this.ground(u,v)-.15,best=12**2;
-        let rail:Point|undefined;
-        if(rails)for(const p of rails){
-          const d=(p.x-u)**2+(p.y-v)**2;
-          if(d<best){best=d;rail=p}
-        }
-        if(rail)height=Math.min(height,rail.z-.17);
-        points.push(new T.Vector3(u,height,-v));
-      }
+  private streetHeight(x:number,y:number){
+    const rails=this.nearbyRails.get([Math.floor(x/16),Math.floor(y/16)].join(','));
+    let height=this.ground(x,y)-.15,best=12**2;
+    let rail:Point|undefined;
+    if(rails)for(const p of rails){
+      const d=(p.x-x)**2+(p.y-y)**2;
+      if(d<best){best=d;rail=p}
     }
-    return points;
+    return rail?Math.min(height,rail.z-.17):height;
   }
   private feature(f:Feature):T.Object3D|null{
     if(this.hiddenBuildings.has(f.id))return null;
@@ -367,7 +350,7 @@ export class World {
     if(f.geometry==='LineString'){
       if(f.kind!=='street'||deckWays.has(f.id))return null;
       const coords=f.coordinates as number[][];
-      this.ribbon(this.street(coords),f.tags.highway==='footway'?2.5:6,'#a4aaa5',group);
+      return roadMesh(coords,f.tags,(x,y)=>this.streetHeight(x,y))??null;
     }else{
       const rings=f.coordinates as number[][][];if(!rings.length)return null;
       const outers=rings.filter((_,i)=>!rings.some((r,j)=>i!==j&&this.contains(r,rings[i][0])));
