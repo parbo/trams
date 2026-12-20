@@ -77,7 +77,9 @@ export class World {
       }
       entry.model=group;
       for(const [part,id] of [['Lappstiftet','way/175648796'],['Platinan','relation/10090801'],
-                              ['Hotel_Eggers','relation/1229863']]){
+                              ['Hotel_Eggers','relation/1229863'],['Centralstationen','way/13704175'],
+                              ['Nils_Ericson_Terminalen','relation/13739531'],
+                              ['Nils_Ericson_Terminalen','way/1096834918'],['Grand_Central','relation/23096726']]){
         if(!group.getObjectByName(part))continue;
         this.hiddenBuildings.add(id);
         const placeholder=this.features.get(id);
@@ -234,7 +236,7 @@ export class World {
       const p=this.at(stop.distance_m),dir=this.tangent(stop.distance_m),right=dir.clone().cross(up).normalize();
       const platform=new T.Group();platform.position.copy(p);trackOrientation(platform.quaternion,dir,new T.Vector3());
       this.box(platform,2.8,.28,34,3,.04,13,'#c7c7b9');this.route.add(platform);
-      if(stop.name==='Brunnsparken')this.landmark('Brunnsparken',stop.distance_m,720,platform);
+      if(stop.name==='Brunnsparken')this.landmark('Brunnsparken',stop.distance_m,1250,platform);
       const pole=new T.Group();
       pole.position.copy(this.at(stop.distance_m-(stop.name==='Brunnsparken'?8:0))).addScaledVector(right,4);
       this.box(pole,.12,2.52,.12,0,1.26,0,'#354f5a');

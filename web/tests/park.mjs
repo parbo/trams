@@ -13,6 +13,19 @@ for(let i=0;i<uv.count;i++){
   assert(uv.getY(i)>.22&&uv.getY(i)<.70);
 }
 const {originEasting,originNorthing}=platforms.userData;
+const stations=['Centralstationen','Nils_Ericson_Terminalen','Grand_Central'].map(name=>scene.getObjectByName(name));
+for(const [i,station] of stations.entries()){
+  assert(station);
+  const box=new Box3().setFromObject(station);
+  assert(Math.abs(box.max.y-[24.7,13.8,24.125][i])<.25);
+  assert(station.children.some(o=>o.material.name==='railglass'));
+}
+for(const [i,x,y,h] of [[0,33,-11.9,5],[2,4,261,8]]){
+  const u=4/Math.sqrt(17),v=u/4;
+  const start=new Vector3(319596.964132-originEasting+x*u-y*v,h,originNorthing-6400285.980401-x*v-y*u);
+  const hits=new Raycaster(start,new Vector3(u,0,-v)).intersectObject(stations[i]);
+  assert(hits.find(hit=>hit.object.material.name==='railglass'&&hit.distance<4),'Missing exterior arch glazing');
+}
 const fountain=new Box3().setFromObject(scene.getObjectByName('Johanna'));
 assert(fountain.max.y-fountain.min.y>7);
 const hotel=scene.getObjectByName('Hotel_Eggers');
@@ -25,6 +38,11 @@ for(const name of ['inbound','outbound','inbound-full','outbound-full']){
   const p=JSON.parse(readFileSync(new URL('../public/routes/'+name+'/route.json',import.meta.url)));
   scene.position.set(originEasting-p.projection.origin_easting,0,p.projection.origin_northing-originNorthing);
   scene.updateMatrixWorld(true);
+  for(const station of stations){
+    const box=new Box3().setFromObject(station);
+    const gap=Math.min(...p.path.map(q=>box.distanceToPoint(new Vector3(q.x,q.z,-q.y))));
+    assert(gap>3&&gap<180,name+' station alignment '+station.name+' '+gap);
+  }
   const stop=p.stops.find(s=>s.name==='Brunnsparken');
   assert.equal(stop.platform_code,name.startsWith('out')?'B2':'C1');
   const ray=new Raycaster(),up=new Vector3(0,1,0),down=new Vector3(0,-1,0);

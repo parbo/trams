@@ -262,7 +262,7 @@ def prepare():
                data/'outbound.route-review.json',ROOT/'route_tools/projection.py']
     model_asset('bridge','hisingsbron.glb',sources+[ROOT/'tools/model_lipstick.py',ROOT/'tools/model_roads.py',
                                                   ROOT/'tools/model_platinan.py'])
-    model_asset('park','brunnsparken.glb',sources+[ROOT/'tools/model_eggers.py'])
+    model_asset('park','brunnsparken.glb',sources+[ROOT/'tools/model_eggers.py',ROOT/'tools/model_stations.py'])
     traffic(data)
     for name in ('NOTICE.md',):
         source = data / name
