@@ -28,6 +28,10 @@ Both full selections follow the 27 scheduled stops in order. Door side was check
 
 The raw review files preserve 13 missing outbound and 11 missing inbound height samples. Interpolation also omits a crossing-line spike at outbound 7760 m and inbound 5770 m, and the ambiguous inbound sample at 4510 m. Adjacent samples span at most 50 m after omission. The profile is an approximation. Scenery coverage is partial outside the centre. Incomplete polygons are omitted and logged in inspection output.
 
+## Hisingsbron road approaches
+
+The Hisingsbron carriageways in `tools/model_roads.py` approximate OSM ways 480082422, 732070273, 480082411, 1389860026, 480082424, 707347005, 655070758, 1158436804, 1215786776 and 480082418. Heights were estimated from transverse sections of the CC0 Baskarta SHP v2 kommunikation street edges and railings listed above, using the same projected deck axis as the Blender model. The ramps meet the shared deck at −125 m and +380 m. Lane widths, structural supports, slip lanes and path boundaries are simplified.
+
 ## Domkyrkan
 
 [Göteborgs domkyrka september 2011](https://commons.wikimedia.org/wiki/File:G%C3%B6teborgs_domkyrka_september_2011.jpg), ArildV, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The 960 px Wikimedia Commons thumbnail supplies the entrance, brickwork and clock faces. Cropped, repeated and scaled texture regions are shared under the same licence. Side windows reuse front bays. Architectural geometry is approximate, based on OSM ways 24059735 and 232120021–28.

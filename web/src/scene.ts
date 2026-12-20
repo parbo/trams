@@ -23,6 +23,8 @@ type Feature = {id:string;kind:string;geometry:string;coordinates:number[][]|num
 const up=new T.Vector3(0,1,0);
 // The modeled Arpeggio deck already includes these streets and paths.
 const deckWays=new Set(['480082394','480082395','480082401','480082404',
+  '480082422','732070273','480082411','1389860026','480082424','707347005','655070758',
+  '1158436804','1215786776','480082418',
   '1363879304','1363879305','1363879306','1363879307','1363879308','1363879309',
   '1443773288','941019067','941019073','941019074','969808750'].map(id=>'way/'+id));
 

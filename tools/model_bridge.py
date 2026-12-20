@@ -77,8 +77,9 @@ for side in [-1,1]:
             towers.box('panel',side*22,end*(25.25+offset*.57),34,.075,.08,18)
 for y in [-270,-230,-190,-127,-69,-29,29,69,127,190,230,270,310]:
     z = rail(y)
-    towers.box('concrete',0,y,z-3.1,33,4.5,1.6,.45)
-    for x in [-12,12]:
+    split=y< -125
+    towers.box('concrete',0,y,z-3.1,9.5 if split else 33,4.5,1.6,.45)
+    for x in ([0] if split else [-12,12]):
         towers.box('concrete',x,y,(z-5)/2,3.6,4.2,z-2,.72)
         towers.box('iron',x,y,z-2.28,3.9,4.3,.45,.28)
 finish(towers)
@@ -90,6 +91,15 @@ box = deck.box
 south,north = -285,380
 for i in range(south,north,5):
     y = i+2.5
+    if i< -125:
+        # The tram remains elevated as the two roadways descend.
+        box('edge',.8,y,-1.34,10.6,5,2.1)
+        box('asphalt',.8,y,-.25,10.6,5,.16)
+        for x in (-4.35,5.94):
+            box('panel',x,y,.065,.22,5,.43)
+            for h in [.42,.96]:box('white',x,y,h,.09,5,.085)
+            box('edge',x,y,.55,.09,.09,.86)
+        continue
     box('edge',0,y,-1.34,34,5,2.1)
     box('asphalt',0,y,-.25,24,5,.16)
     for side in (-1,1):
@@ -119,7 +129,7 @@ finish(deck,True)
 
 equipment = Part('Contact and lighting')
 box,rod = equipment.box,equipment.rod
-for y in range(-270,north,30):
+for y in range(-120,north,30):
     for side in (-1,1):
         x=side*11.94
         rod('iron',(x,y,.17),(x,y,9.3),.096)
@@ -196,6 +206,8 @@ for i,p in enumerate(path[:-1]):
     for x in [0,-4]:
         approach.rod('dark',point(i,x,5.42),point(i+1,x,5.42),.019,5)
 approach.finish()
+from tools.model_roads import build_roads
+build_roads(rail,finish)
 from tools.model_lipstick import build_lipstick
 build_lipstick(osm,node)
 output = public/'models/hisingsbron.glb'
