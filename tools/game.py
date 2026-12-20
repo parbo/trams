@@ -182,12 +182,13 @@ def model_asset(name, filename, dependencies=()):
             print(f'Blender unavailable. Using the existing model or a simplified {name}.')
 
 
-def central_terrain(data, out, dest):
+def central_terrain(data, out, dest, bridge_snapshot=None):
     """Keep the original CC0 observations separate from the OSM shoreline cut."""
     grid = json.loads((data/'central-ground.json').read_bytes())
     route = json.loads((dest/'route.json').read_bytes())
-    from tools.model_roads import grade_approaches
-    grade_approaches(grid,route,data/'snapshots/line2-20261217.osm.gz')
+    if bridge_snapshot is not None:
+        from tools.model_roads import grade_approaches
+        grade_approaches(grid,route,bridge_snapshot)
     index = json.loads((out/'scenery/index.json').read_bytes())
     water = {f['id']: f['coordinates'] for chunk in index['chunks']
              for f in json.loads((out/chunk['url']).read_bytes())['features']
@@ -252,7 +253,7 @@ def prepare():
         runtime['hidden_buildings']=hidden_buildings(out)
         (dest/'route.json').write_text(json.dumps(runtime, ensure_ascii=False, separators=(',',':')),encoding='utf-8',newline='\n')
         if direction=='outbound':
-            central_terrain(data,out,dest)
+            central_terrain(data,out,dest,data/'snapshots/line2-20261217.osm.gz')
         if full:
             pack_scenery(out,dest)
         else:
