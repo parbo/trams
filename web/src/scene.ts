@@ -107,6 +107,8 @@ export class World {
   }
   private chunks:{id:string;url:string;bounds:number[]}[]=[];
   private loaded=new Map<string,string[]>(); private pending=new Set<string>();
+  private assembling=new Map<string,{features:Feature[],next:number,priority:number}>();
+  private wanted=new Set<string>();
   private features=new Map<string,{object:T.Object3D;refs:number}>();
   private sightline=new T.Raycaster();
   aimExterior(target:T.Vector3){
@@ -124,7 +126,7 @@ export class World {
     const {width,height}=this.renderer.domElement;
     const {calls,triangles}=this.renderer.info.render;
     return width+'×'+height+' · '+calls+' draws · '+triangles+' triangles · '+
-      this.loaded.size+' tiles · '+this.pending.size+' pending';
+      (this.loaded.size-this.assembling.size)+' tiles · '+(this.pending.size+this.assembling.size)+' pending';
   }
   constructor(canvas:HTMLCanvasElement){
     this.renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
@@ -219,6 +221,7 @@ export class World {
     this.timetable=undefined;
     for(const slot of this.fleet)slot.tram.root.visible=false;
     this.generation++;this.loaded.clear();this.pending.clear();this.features.clear();this.chunks=[];
+    this.assembling.clear();this.wanted.clear();
     [...this.route.children,...this.scenery.children].forEach(o=>this.dispose(o));
     this.vehicle.destination(pack.trip.trip_headsign);
     this.pack=pack;this.direction=direction;this.timer=2;this.yaw=0;this.pitch=.1;
@@ -406,13 +409,49 @@ export class World {
   private stream(){
     const p=this.at(this.distance),radius=480,gen=this.generation;
     const wanted=new Set(this.chunks.filter(c=>c.bounds[0]<p.x+radius&&c.bounds[2]>p.x-radius&&c.bounds[1]<-p.z+radius&&c.bounds[3]>-p.z-radius).map(c=>c.id));
-    for(const [id,ids] of this.loaded)if(!wanted.has(id)){for(const fid of ids){const f=this.features.get(fid)!;if(--f.refs===0){this.dispose(f.object);this.features.delete(fid)}}this.loaded.delete(id)}
+    this.wanted=wanted;
+    for(const [id,ids] of this.loaded)if(!wanted.has(id)){
+      this.assembling.delete(id);
+      for(const fid of ids){
+        const f=this.features.get(fid)!;
+        if(--f.refs===0){this.dispose(f.object);this.features.delete(fid)}
+      }
+      this.loaded.delete(id);
+    }
     for(const chunk of this.chunks)if(wanted.has(chunk.id)&&!this.loaded.has(chunk.id)&&!this.pending.has(chunk.id)){
       this.pending.add(chunk.id);
       fetch(`/routes/${this.direction}/${chunk.url}`).then(r=>{if(!r.ok)throw Error('Scenery chunk unavailable');return r.json()}).then(data=>{
-        if(gen!==this.generation)return;
-        const ids:string[]=[];for(const f of data.features as Feature[]){const existing=this.features.get(f.id);if(existing){existing.refs++;ids.push(f.id)}else{const object=this.feature(f);if(object){this.features.set(f.id,{object,refs:1});this.scenery.add(object);ids.push(f.id)}}}this.loaded.set(chunk.id,ids);
+        if(gen!==this.generation||!this.wanted.has(chunk.id))return;
+        const [x,y,a,b]=chunk.bounds;
+        const priority=Math.hypot((x+a)/2-p.x,(y+b)/2+p.z);
+        this.loaded.set(chunk.id,[]);
+        this.assembling.set(chunk.id,{features:data.features,next:0,priority});
       }).catch(e=>console.warn(e)).finally(()=>{if(gen===this.generation)this.pending.delete(chunk.id)});
+    }
+  }
+  private assembleTiles(){
+    if(!this.assembling.size)return;
+    // Share a single time budget across all downloads that finished together.
+    const deadline=performance.now()+3;
+    for(const [id,tile] of [...this.assembling].sort((a,b)=>a[1].priority-b[1].priority)){
+      const ids=this.loaded.get(id)!;
+      while(tile.next<tile.features.length){
+        const f=tile.features[tile.next++];
+        const existing=this.features.get(f.id);
+        if(existing){
+          existing.refs++;
+          ids.push(f.id);
+        }else{
+          const object=this.feature(f);
+          if(object){
+            this.features.set(f.id,{object,refs:1});
+            this.scenery.add(object);
+            ids.push(f.id);
+          }
+        }
+        if(performance.now()>=deadline)return;
+      }
+      this.assembling.delete(id);
     }
   }
   toggle(){
@@ -430,6 +469,7 @@ export class World {
     this.points?.render(this,this.switch,dt);
     this.surfaces.water.uniforms.seconds.value=clock;
     if(!this.pack)return;this.distance=distance;this.timer+=dt;if(this.timer>1){this.timer=0;this.stream()}
+    this.assembleTiles();
     if(this.lamp)(this.lamp.material as T.MeshBasicMaterial).color.set(signals[0]?.red?'#ee4935':'#49df8a');
     if(!this.detailed)this.sections.forEach((section,i)=>{const d=distance-4.3-i*9;section.position.copy(this.at(d));trackOrientation(section.quaternion,this.at(d+4),this.at(d-4))});
     this.tram.visible=(this.exterior||this.switch.outside)&&!this.detailed;
