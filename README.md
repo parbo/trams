@@ -22,6 +22,8 @@ Open the printed local URL. For a production build, run `python tools/game.py bu
 
 V switches between cab and exterior. Drag to look around and double-click to centre the view. Outside, scroll or pinch to zoom, or use the mobile ± buttons. M toggles the map, H opens help, R restarts and Escape pauses. Hold B for the repeating bell at Brunnsparken.
 
+**Gamepad** — Press a button and release it with the game in focus. A standard browser mapping is required. Look with the left stick and click to centre. Push the right stick forward for power and pull back to brake, or use RT / R2 for power and LT / L2 for braking. Hold the right stick button for emergency braking. A / Cross opens, B / Circle closes, X / Square rings the bell and Y / Triangle changes view. The bumpers zoom outside. View / Share toggles the map and Start / Options pauses. At switches use D-pad up to secure or release, left for the lever, right to exit or enter and down for quick recovery. Walk with the right stick.
+
 Choose **Switch failure** to practise manual recovery. Stop 8–30 m short, apply the brake, press K to secure the tram, L to take the lever and F to exit. Walk with W and S. At the switch press L separately to insert, throw and retrieve the lever. Walk back, press F to enter, L to stow and K to release. Press V on foot to toggle first and third person. **Follow Line 5** starts at Frihamnen with a scheduled tram ahead.
 
 ## Checks and route inspection

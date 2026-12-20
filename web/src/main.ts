@@ -3,6 +3,15 @@ import {FrameWindow} from './profile';
 import {Switch} from './switch';
 import {TramAudio} from './audio';
 import {Traction} from './traction';
+import {Controller} from './gamepad';
+const controller=new Controller();
+let padWalk=0,padEmergency=false,padDriving=false;
+function resetController(){
+  controller.reset();
+  if(padDriving)drive.set(Math.min(0,Math.floor(drive.notch)));
+  padDriving=padEmergency=false;
+  padWalk=0;
+}
 const drive=new Traction();
 const sound=new TramAudio();
 function cameraPreferences(world:World){
@@ -131,7 +140,7 @@ bell.onlostpointercapture=bell.onpointercancel=bell.onpointerup=()=>ring(false);
 bell.oncontextmenu=e=>e.preventDefault();
 function updateStreet(dt:number){
   const s=snapshot.state;
-  const limit=world.streetState.update(s,dt,walk,sound.ringing);
+  const limit=world.streetState.update(s,dt,padWalk||walk,sound.ringing);
   simulation.set_obstruction(Number.isFinite(limit)?limit:undefined);
   if(limit-s.distance_m<.1)drive.set(-4);
 }
@@ -147,6 +156,7 @@ function equipment(){
   for(const id of ['less','more','open','close','bell'])el<HTMLButtonElement>(id).disabled=sw.secured;
 }
 function reset(){
+  resetController();
   profiler.reset();
   walk=0;
   world.setSwitch(new Switch(pack,first,practice()||mode.value==='street',seed));
@@ -158,7 +168,7 @@ function toggleCamera(){
   if(world.switch)equipment();
   try{localStorage.setItem('trams-exterior',String(world.exterior))}catch{}
 }
-function pause(value=!paused,explanation?:string){paused=value;if(paused){drive.release();walk=0;ring(false);sound.silence()}emergency=false;last=performance.now();el('pause').textContent=paused?'Resume':'Pause';if(!paused)pausedDialog.close();else if(explanation&&!pausedDialog.open){el('pause-reason').textContent=explanation;pausedDialog.showModal()}}
+function pause(value=!paused,explanation?:string){resetController();paused=value;if(paused){drive.release();walk=0;ring(false);sound.silence()}emergency=false;last=performance.now();el('pause').textContent=paused?'Resume':'Pause';if(!paused)pausedDialog.close();else if(explanation&&!pausedDialog.open){el('pause-reason').textContent=explanation;pausedDialog.showModal()}}
 function togglePause(){pause(!paused,'The service clock and signal countdown are paused.')}
 function power(source:number|'key'){
   if(paused||emergency||world.switch.secured)return;
@@ -166,11 +176,11 @@ function power(source:number|'key'){
   drive.power(source);
 }
 function update(){
-  const handle=drive.notch;
+  const handle=Number(drive.notch.toFixed(1));
   const s=snapshot.state,index=s.active_stop,stop=index===null?null:pack.stops[first+index],distance=stop?stop.distance_m-s.distance_m:0;
   if(!world.exterior&&!world.switch.outside)world.cab.update({
     speed:Math.round(s.speed_mps*3.6),clock:time(s.clock_s),name:stop?.name??'Slutstation',
-    distance:Math.round(distance),handle,doors:s.doors,emergency,secured:world.switch.secured,bell:sound.ringing,
+    distance:Math.round(distance),handle,doors:s.doors,emergency:emergency||padEmergency,secured:world.switch.secured,bell:sound.ringing,
   });
   if(!paused&&sound.enabled){
     const bend=world.tangent(s.distance_m-5).angleTo(world.tangent(s.distance_m+5));
@@ -180,7 +190,7 @@ function update(){
   el('stop-label').textContent=stop&&Math.abs(distance)<7.5?'PLATFORM · RIGHT DOORS':'NEXT STOP';
   el('stop').textContent=stop?.name??'End of the line';el('distance').textContent=stop?`${Math.round(distance)} m · ${follow()&&index===0?'practice 06:43:30':'scheduled '+time(stop.arrival_s).slice(0,5)}`:pack.title;
   el('doors').textContent=`Doors ${s.doors}${s.dwell_remaining_s>0?' · boarding '+Math.ceil(s.dwell_remaining_s)+'s':''}`;
-  el('handle-label').textContent=emergency?'Emergency brake':handle<0?`Brake ${-handle}`:handle>0?`Power ${handle}`:'Coasting';
+  el('handle-label').textContent=emergency||padEmergency?'Emergency brake':handle<0?`Brake ${-handle}`:handle>0?`Power ${handle}`:'Coasting';
   const signal=snapshot.signals[0],redDistance=signal.distance_m-s.distance_m;
   const countdown=signal.remaining_s===null?'approach to within 80 m':`${Math.ceil(signal.remaining_s)}s to green`;
   const signalNearby=redDistance>-20&&redDistance<180;
@@ -349,16 +359,74 @@ addEventListener('blur',inactive);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)inactive()});
 help.addEventListener('cancel',()=>pause(false));
 let last=performance.now(),hudTimer=0;
+function pollController(dt:number){
+  if(!navigator.getGamepads)return;
+  let pads;
+  try{pads=navigator.getGamepads()}catch{pads=[] as Gamepad[]}
+  const pad=controller.poll(pads);
+  const status=el('controller-status');
+  if(status.textContent!==controller.status)status.textContent=controller.status;
+  if(!pad)return;
+  if(pad.disconnected){
+    resetController();
+    if(!paused){drive.set(-4);pause(true,'Controller disconnected. Brakes applied.')}
+    return;
+  }
+  if(document.hidden||!document.hasFocus())return;
+  if(paused){
+    if(pad.pressed('pause')||pad.pressed('open')){
+      if(start.open)el('play').click();
+      else if(help.open)el('resume').click();
+      else if(result.open)el('again').click();
+      else if(pausedDialog.open)el('resume-run').click();
+    }else if(pad.pressed('close')&&(result.open||pausedDialog.open))chooseRun();
+    return;
+  }
+  if(pad.pressed('pause')){togglePause();return}
+  const step=Math.min(.1,dt);
+  if(pad.x||pad.y)world.look(520*pad.x*step,425*pad.y*step);
+  if(pad.pressed('centre'))world.centreView();
+  if(pad.pressed('camera'))toggleCamera();
+  if(pad.pressed('map'))el('map-toggle').click();
+  const zoom=Number(pad.held('out'))-Number(pad.held('in'));
+  if(zoom)world.zoomBy(Math.exp(zoom*step*1.35));
+  if(pad.released('bell'))ring(false);
+  if(pad.pressed('secure'))switchAction('k');
+  if(pad.pressed('quick')&&!el('quick').hidden&&!el('recovery').hidden)switchAction('q');
+  if(pad.pressed('lever'))switchAction('l');
+  if(pad.pressed('enter'))switchAction('f');
+  padWalk=world.switch.outside?pad.walk:0;
+  if(world.switch.secured){controller.interlock();padDriving=false;padEmergency=false;return}
+  if(pad.pressed('bell'))ring(true);
+  if(pad.pressed('open'))command=1;
+  if(pad.pressed('close'))command=3;
+  padEmergency=pad.held('emergency');
+  if(padEmergency||emergency){
+    controller.interlock();
+    drive.set(-4);
+    padDriving=false;
+  }else if(pad.drive!==undefined){
+    if(command===1||snapshot.state.doors!=='closed'){
+      controller.interlock();
+      if(padDriving)drive.set(-4);
+      padDriving=false;
+    }else if(pad.drive||padDriving){
+      drive.set(pad.drive*4);
+      padDriving=!!pad.drive;
+    }
+  }
+}
 function frame(now:number){
   const dt=Math.max(0,Math.min(1,(now-last)/1000));
   last=now;
   if(simulation&&ready){
+    pollController(dt);
     if(!paused){
       if(command===1||snapshot.state.doors!=='closed')drive.release();
       drive.advance(dt);
       updateStreet(dt);
       const handle=drive.notch;
-      simulation.advance(dt,Math.max(0,handle)/4,Math.max(0,-handle)/4,emergency,command);
+      simulation.advance(dt,Math.max(0,handle)/4,Math.max(0,-handle)/4,emergency||padEmergency,command);
       command=0;
       snapshot=JSON.parse(simulation.snapshot());
       // Check the old boundary before the leader advances again.

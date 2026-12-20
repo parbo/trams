@@ -158,21 +158,25 @@ export class World {
       const move=gesture.move(e.pointerId,e.clientX,e.clientY);
       if(!move)return;
       if(move.scale!==1)this.zoomBy(move.scale);
-      const view=this.switch?.outside?this.footView:this;
-      dragLook(view,move.dx,move.dy,this.exterior,!!this.switch?.outside,this.invertX,this.invertY);
+      this.look(move.dx,move.dy);
     });
     for(const type of ['pointerup','pointercancel','lostpointercapture'] as const)
       canvas.addEventListener(type,e=>gesture.up(e.pointerId));
-    canvas.addEventListener('dblclick',()=>{
-      if(this.switch?.outside)return this.centreWalk();
-      this.yaw=0;this.pitch=this.exterior?.3:this.cabPitch;
-    });
+    canvas.addEventListener('dblclick',()=>this.centreView());
     canvas.addEventListener('wheel',e=>{
       if(!this.exterior)return;
       e.preventDefault();
       this.zoomBy(Math.exp(e.deltaY*.0012));
     },{passive:false});
     addEventListener('resize',()=>this.resize());this.resize();
+  }
+  look(dx:number,dy:number){
+    const view=this.switch?.outside?this.footView:this;
+    dragLook(view,dx,dy,this.exterior,!!this.switch?.outside,this.invertX,this.invertY);
+  }
+  centreView(){
+    if(this.switch?.outside)return this.centreWalk();
+    this.yaw=0;this.pitch=this.exterior?.3:this.cabPitch;
   }
   zoomBy(factor:number){
     if(!this.exterior)return;
