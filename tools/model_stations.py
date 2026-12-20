@@ -5,8 +5,8 @@ from tools.model_parts import Part, create_materials, materials
 
 
 def build_stations(origin):
-    create_materials(dict(ochre='d2a35d',brick='ab6347',lintel='df9a72',
-                          copperroof='477669',steelblue='365561',oak='ad7745',
+    create_materials(dict(ochre='b89b72',brick='876954',lintel='bb9061',
+                          zinc='79848b',postyellow='ffbf24',steelblue='365561',oak='ad7745',
                           skyglass='7399a7',railglass='2a4150',clockface='fff8cb'))
     # Offset to the full route grid where the station was measured.
     x0=316796.964132+2800-origin['origin_easting']
@@ -20,7 +20,7 @@ def build_stations(origin):
         part.finish()
     def sign(name,x,y,z,size,west=False):
         font=bpy.data.curves.new(name,'FONT')
-        font.body=name
+        font.body=name.replace('|',chr(10))
         font.align_x=font.align_y='CENTER'
         font.size=size
         font.extrude=.035
@@ -54,30 +54,45 @@ def build_stations(origin):
 
     old=Part('Centralstationen')
     old.box('ochre',80,3,5,92,38,16)
-    old.box('ochre',80,-19.5,4.7,60,7,15.4)
     old.box('slate',80,3,13.2,93,39,.45)
-    old.box('copperroof',80,-19.5,12.65,61,8,.55)
-    for i in range(13):
-        x=53+i*4.5
-        arch(old,x,-23,1.35,5,'stone')
-        old.box('railglass',x,-23.1,9.3,1.75,.22,2.4)
-        old.box('cream',x,-23.26,9.3,.085,.12,2.4)
-    for z in [7.2,11.7,12.25]:
-        old.box('stone',80,-23.2,z,60,.58,.24)
     for i in range(6):
         arch(old,34,-12.7+i*5.7,2,7.2,'stone',True)
-    for x in [51,109]:
-        old.box('ochre',x,-21.5,8,4,5,16)
-        old.box('stone',x,-21.5,15.8,4.5,5.5,.5)
-        old.solid(*[[(x+dx*w,-21.5+dy*w,h) for dx,dy in [(-1,-1),(1,-1),(1,1),(-1,1)]]
-                    for w,h in [(2.6,16),(.13,22)]],'copperroof')
-    old.box('ochre',80,-21,13.5,12,5,4)
-    old.rod('iron',(80,-23.45,13.6),(80,-23.8,13.6),1.69,32)
-    old.rod('clockface',(80,-23.8,13.6),(80,-23.85,13.6),1.48,32)
-    for dx,dz in [(.84,.6),(-1.1,.69)]:
-        old.rod('iron',(80,-23.91,13.6),(80+dx,-23.91,13.6+dz),.07,6)
-    old.box('steelblue',80,-23.6,7.5,21,.5,1.42)
-    sign('GÖTEBORG CENTRAL',80,-23.93,7.5,1.28)
+
+    # Seven entrance bays, recessed links and paired end windows.
+    def pavilion(x,y,width,eaves,ridge,count,shades):
+        depth=-12-y
+        old.box('ochre',x,y+depth/2,(eaves-3)/2,width,depth,eaves+3)
+        old.box('stone',x,y-.16,eaves-.35,width,.42,.32)
+        old.solid(*[[(x+dx*w,y+depth/2+dy*d,z)
+                     for dx,dy in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+                    for w,d,z in [(width/2+.5,depth/2+.5,eaves),
+                                  (max(.15,(width-depth)/2),.15,ridge)]],'zinc')
+        for i in range(count):
+            cx=x+(i-(count-1)/2)*width/count
+            arch(old,cx,y,1.15,3.55,'stone')
+            top=eaves-3.8
+            old.box('railglass',cx,y-.09,top,2.25,.2,3.4)
+            old.box('iron',cx,y-.22,top,.09,.12,3.4)
+            old.box('iron',cx,y-.22,top+.4,2.3,.12,.1)
+            for z in ([4,top+1] if shades else []):
+                if z==4 and abs(cx-80)<5:continue
+                profile=[(-1.28,0),(1.28,0)]+[(1.28*cos(j*pi/10),1.18*sin(j*pi/10)) for j in range(1,10)]
+                old.solid(*[[(cx+dx,y-d,z+h) for dx,h in profile] for d in [.12,1.38]],'cream')
+        if not shades:
+            old.box('steelblue',x,y-1,4.6,width,2,.22)
+            old.box('steelblue',x,y-2,4,width,.16,1.25)
+    pavilion(80,-23,24,14,18,7,True)
+    for side in (-1,1):
+        pavilion(80+side*21,-18,18,11,14,6,False)
+        pavilion(80+side*34,-21,8,14,19,2,True)
+    old.box('ochre',80,-23,14,3.4,1,3)
+    old.box('zinc',80,-23,15.6,4,1.6,.32)
+    old.rod('iron',(80,-23.45,13.6),(80,-23.8,13.6),.95,32)
+    old.rod('clockface',(80,-23.8,13.6),(80,-23.85,13.6),.83,32)
+    for dx,dz in [(.48,.35),(-.57,.39)]:
+        old.rod('iron',(80,-23.91,13.6),(80+dx,-23.91,13.6+dz),.055,6)
+    old.box('steelblue',80,-24.4,5.25,12,3,.32)
+    sign('CENTRALSTATION',80,-25.8,5.99,1.1)
     finish(old)
 
     hall=Part('Nils Ericson Terminalen')
@@ -105,10 +120,18 @@ def build_stations(origin):
             hall.rod('silver',(x,y,z),(r,y,h),.116,6)
     hall.box('railglass',48,121,2.15,34,4,6.7)
     hall.box('silver',48,121,5.65,35,6,.35)
-    hall.box('steelblue',48,118.7,4.8,34,.65,1.6)
-    sign('NILS ERICSON TERMINALEN',48,118.3,4.8,1.47)
     for x in range(32,64,3):
-        hall.box('silver',x,118.88,2,.14,.4,4)
+        hall.rod('steelblue',(x,117,0),(x,119,5.6),.105,6)
+        hall.solid(*[[(x,117+d,0),(x+3,117+d,0),(x+3,119+d,5.6),(x,119+d,5.6)]
+                     for d in [.12,0]],'skyglass')
+    hall.box('iron',48,117.35,2.7,6,.22,2.1)
+    sign('NILS ERICSON|TERMINALEN',48,117.19,2.7,.8)
+    for x in [45.4,50.6]:
+        hall.box('silver',x,117.35,.86,.12,.12,1.72)
+    for x in [52,52.85]:
+        hall.box('silver',x,116.9,.55,.3,.3,1.1)
+        hall.box('postyellow',x,116.9,1.55,.68,.65,1)
+        hall.box('iron',x,116.55,1.8,.46,.05,.09)
     finish(hall)
 
     grand=Part('Grand Central')
@@ -118,23 +141,30 @@ def build_stations(origin):
         grand.box('brick',x,(247+north)/2,9,20,north-247,24)
         grand.box('slate',x,(247+north)/2,21.2,20,north-247,.45)
         for y,side in [(247,-1),(north,1)]:
-            for j in range(5):
-                for z in [10.55,14.55,18.55]:
-                    grand.box('railglass',x-8+j*4,y+side*.09,z,2.57,.22,3.02)
-                    grand.box('bronze',x-8+j*4,y+side*.23,z,.11,.13,3.08)
-            grand.box('lintel',x,y+side*.16,8.48,20,.38,.28)
-        for dx in [-5,5]:
-            arch(grand,x+dx,246.93,4.12,3.94,'lintel')
-    for i in range(6):
-        for z in [10.55,14.55,18.55]:
-            if z<17 and 0<i<5:continue
-            grand.box('railglass',6.9,249.5+i*4,z,.24,2.8,3.04)
-            grand.box('bronze',6.73,249.5+i*4,z,.14,.12,3.08)
-    arch(grand,6.93,259.5,9.95,5,'lintel',True)
+            for j in range(10):
+                for z in [2.55,7.55,12.55,17.55]:
+                    grand.box('railglass',x-9+j*2,y+side*.06,z,1.35,.16,4.6)
+            grand.box('lintel',x,y+side*.16,20.56,20,.38,.42)
+    # Closely spaced brick fins frame a low semicircular glass entrance.
+    for i in range(16):
+        y=247+(i+.5)*25/16
+        for z in [2.55,7.55,12.55,17.55]:
+            for mat,cx,cy,w,d,h in [('railglass',6.93,y,.16,1.05,4.6),
+                                    ('brick',6.75,y+.75,.54,.48,5)]:
+                # Trim each pane and its pier independently to follow the arch.
+                near=max(0,abs(cy-259.5)-d/2)
+                sill=max(z-h/2,.35+max(0,8.35**2-near**2)**.5)
+                head=z+h/2
+                if head>sill:
+                    grand.box(mat,cx,cy,(sill+head)/2,w,d,head-sill)
+    grand.box('lintel',6.78,259.5,20.56,.52,25,.42)
+    arch(grand,6.93,259.5,7.6,.35,'lintel',True)
     for j in range(24):
         def glow(k):
-            return (5.66,259.5+8.8*cos(k*pi/24),5+8.8*sin(k*pi/24))
+            return (6.02,259.5+7.7*cos(k*pi/24),.35+7.7*sin(k*pi/24))
         grand.rod('light',glow(j),glow(j+1),.072,6)
-    grand.box('steelblue',6.1,259.5,4.9,.56,18,1.42)
-    sign('GRAND CENTRAL',5.75,259.5,4.9,1.4,True)
+    grand.box('iron',6.5,259.5,2.85,.56,13,.13)
+    for y in range(254,266,2):
+        grand.box('iron',6.5,y,1.42,.4,.09,2.84)
+    sign('CENTRALSTATION',6.15,259.5,3.35,.64,True)
     finish(grand)

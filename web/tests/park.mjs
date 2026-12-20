@@ -17,10 +17,11 @@ const stations=['Centralstationen','Nils_Ericson_Terminalen','Grand_Central'].ma
 for(const [i,station] of stations.entries()){
   assert(station);
   const box=new Box3().setFromObject(station);
-  assert(Math.abs(box.max.y-[24.7,13.8,24.125][i])<.25);
+  assert(Math.abs(box.max.y-[21.7,13.8,24.125][i])<.25);
   assert(station.children.some(o=>o.material.name==='railglass'));
 }
-for(const [i,x,y,h] of [[0,33,-11.9,5],[2,4,261,8]]){
+assert.equal(scene.children.filter(o=>o.name.startsWith('CENTRALSTATION')).length,2);
+for(const [i,x,y,h] of [[0,33,-11.9,5],[2,4,261,8],[2,4,254,11.8]]){
   const u=4/Math.sqrt(17),v=u/4;
   const start=new Vector3(319596.964132-originEasting+x*u-y*v,h,originNorthing-6400285.980401-x*v-y*u);
   const hits=new Raycaster(start,new Vector3(u,0,-v)).intersectObject(stations[i]);

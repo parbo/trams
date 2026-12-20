@@ -30,7 +30,7 @@ The raw review files preserve 13 missing outbound and 11 missing inbound height 
 
 ## Station district
 
-The original Blender station exteriors use simplified measurements from OSM way 13704175 and relations 13739531 and 23096726. Centralhuset remains separate. Reference photographs are listed for comparison. No photo pixels are used. The first pass uses indexed photo descriptions and architectural accounts. Window counts, sign locations, tower and arch proportions, roof slopes and colours are estimates. The Grand Central footprint is approximate in the snapshot.
+The original Blender station exteriors use simplified measurements from OSM way 13704175 and relations 13739531 and 23096726. Centralhuset remains separate. Reference photographs are listed for comparison. No photo pixels are used. The models follow the photographed hipped roofs and awnings, two-line terminal sign and sloping glazing, and the low illuminated arch with CENTRALSTATION lettering. Window counts, sign locations, tower and arch proportions, roof slopes and colours are estimates. The Grand Central footprint is approximate in the snapshot.
 
 - [Centralstationen from Drottningtorget](https://commons.wikimedia.org/wiki/File%3AG%C3%B6teborgs_Centralstation_seen_from_Drottningtorget.jpg) and [station exterior photo series](https://blog.livedoor.jp/elle_riki_travel/archives/3957234.html).
 - [Nils Ericson Terminalen entrance](https://commons.wikimedia.org/wiki/File%3AG%C3%B6teborg_-_Bussterminalen_-_Nils_Ericson_Terminalen_%2811161964343%29.jpg) and [Sveriges Arkitekter, Kasper Salin Prize](https://www.arkitekt.se/arkitekturpris/kasper-salin-priset/nils-ericson-terminalen-vann-kasper-salin-priset/).
