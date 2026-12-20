@@ -4,7 +4,7 @@ import {Streetscape} from './streetscape';
 import {Cab,frameCab} from './cab';
 import {DoorMonitors} from './monitors';
 import {lightCity} from './weather';
-import {Terrain,pavingHeight} from './terrain';
+import {DistrictGround,Terrain,pavingHeight} from './terrain';
 import {vessel} from './harbour';
 import {runningRails,steel} from './rails';
 import {glasiaren} from './glasiaren';
@@ -31,6 +31,7 @@ export class World {
   pack!:Pack; direction='outbound'; exterior=false; yaw=0; pitch=.12; zoom=34;
   private surfaces=new Streetscape();
   private terrain?:Terrain;
+  private district?:DistrictGround;
   private nearbyRails=new Map<string,Point[]>();
   private walkers=new Walkers(this.scene);
   streetState!:Street;
@@ -285,6 +286,8 @@ export class World {
     this.timetable=timetable;
     this.terrain=grid?new Terrain(grid,pack,timetable):undefined;
     if(this.terrain)this.route.add(this.terrain.build());
+    this.district=this.terrain&&direction.endsWith('-full')?new DistrictGround(pack,timetable,this.terrain):undefined;
+    if(this.district)this.route.add(this.district.build(this.terrain));
     const branch=timetable.branch.path.map(([,x,y,z])=>new T.Vector3(x,y,z));
     this.ribbon(branch.map(p=>p.clone().addScaledVector(up,-.13)),3.2,'#8e9491',this.route);
     this.rails(branch.map(p=>p.clone().addScaledVector(up,.025)),this.route);
@@ -295,7 +298,7 @@ export class World {
     const index=await response.json();if(gen===this.generation)this.chunks=index.chunks;
   }
   private ground(x:number,y:number){
-    const measured=this.terrain?.ground(x,y);
+    const measured=this.terrain?.ground(x,y)??this.district?.ground(x,y);
     if(measured!==undefined)return measured;
     const samples=this.pack.ground_reference?.samples??[];let best=Infinity,z=1.5;
     for(const p of samples){const d=(p.x-x)**2+(p.y-y)**2;if(d<best&&p.ground_z_m!==null){best=d;z=p.ground_z_m}}

@@ -127,3 +127,63 @@ export class Terrain {
     return root;
   }
 }
+
+// Continue the track grade across outer districts where city samples end.
+// Shared grid vertices avoid the folds of a wide ribbon on tight curves.
+export class DistrictGround {
+  private nodes=new Map<number,number>();
+  private step=16;
+  private key(i:number,j:number){return i*65536+j}
+  constructor(pack:Pack,traffic:Timetable,terrain?:Terrain){
+    const nearest=new Map<number,number>();
+    const add=(x:number,y:number,z:number)=>{
+      const u=x/this.step,v=y/this.step;
+      for(let j=Math.floor(v)-17;j<=v+18;j++)for(let i=Math.floor(u)-17;i<=u+18;i++){
+        const d=(u-i)**2+(v-j)**2,key=this.key(i,j);
+        if(d>18**2)continue;
+        if(d<3){
+          this.nodes.set(key,Math.min(z-.54,this.nodes.get(key)??Infinity));
+          nearest.set(key,0);
+        }else if(d<(nearest.get(key)??Infinity)){
+          nearest.set(key,d);
+          this.nodes.set(key,z-.54);
+        }
+      }
+    };
+    for(const p of pack.path)add(p.x,p.y,p.z);
+    for(const [,x,z,s] of traffic.path)add(x,-s,z);
+    if(terrain)for(const key of this.nodes.keys()){
+      const i=Math.round(key/65536),j=key-i*65536;
+      const h=terrain.ground(i*this.step,j*this.step);
+      if(h!==undefined)this.nodes.set(key,Math.min(h-.65,this.nodes.get(key)!));
+    }
+  }
+  ground(x:number,y:number){
+    const u=x/this.step,v=y/this.step,i=Math.floor(u),j=Math.floor(v);
+    const k=this.key(i,j),a=this.nodes.get(k),b=this.nodes.get(k+65536);
+    const c=this.nodes.get(k+1),d=this.nodes.get(k+65537);
+    if(a===undefined||b===undefined||c===undefined||d===undefined)return;
+    const dx=u-i,dy=v-j;
+    return .4+(dx+dy<=1?a+(b-a)*dx+(c-a)*dy:d+(c-d)*(1-dx)+(b-d)*(1-dy));
+  }
+  build(terrain?:Terrain){
+    const positions:number[]=[],indices:number[]=[],vertices=new Map<number,number>();
+    for(const [key,h] of this.nodes){
+      const i=Math.round(key/65536),j=key-i*65536;
+      vertices.set(key,positions.length/3);
+      positions.push(i*this.step,h,-j*this.step);
+    }
+    for(const [k,a] of vertices){
+      const b=vertices.get(k+65536),c=vertices.get(k+1),d=vertices.get(k+65537);
+      if(b===undefined||c===undefined||d===undefined)continue;
+      const x=positions[a*3],y=-positions[a*3+2];
+      if(terrain?.ground(x+8,y+8)!==undefined)continue;
+      indices.push(a,b,c,b,d,c);
+    }
+    const geometry=new T.BufferGeometry();
+    geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+    geometry.setIndex(indices);
+    geometry.computeVertexNormals();
+    return new T.Mesh(geometry,new T.MeshStandardMaterial({color:'#849b77'}));
+  }
+}

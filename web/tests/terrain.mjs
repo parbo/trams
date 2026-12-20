@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Raycaster,Vector3} from 'three';
-import {Terrain,pavingHeight} from '../src/terrain.ts';
+import {DistrictGround,Terrain,pavingHeight} from '../src/terrain.ts';
 import {shoreline} from '../src/quay.ts';
 
 const box=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]];
@@ -16,6 +16,21 @@ const grid=load('terrain');
 for(const name of ['outbound','inbound','outbound-full','inbound-full']){
   const pack=load(name+'/route'),traffic=load(name+'/traffic');
   const terrain=new Terrain(grid,pack,traffic);
+  if(name.endsWith('-full')){
+    const district=new DistrictGround(pack,traffic,terrain);
+    const land=district.build(terrain);
+    for(const p of pack.path){
+      if(terrain.ground(p.x,p.y)!==undefined)continue;
+      assert(district.ground(p.x,p.y)<p.z,name+' outer track clearance');
+    }
+    for(const stop of pack.stops.filter(s=>['Gropegårdsgatan','Linnéplatsen'].includes(s.name))){
+      for(const offset of [-120,120]){
+        const x=stop.track_x+offset,y=stop.track_y;
+        const [hit]=new Raycaster(new Vector3(x,100,-y),new Vector3(0,-1,0)).intersectObject(land);
+        assert(hit&&Math.abs(hit.point.y+.4-district.ground(x,y))<.001);
+      }
+    }
+  }
   const crossing=pack.path.find(p=>p.tags?.railway==='crossing'&&
     Math.abs(p.distance_m-pack.stops.find(s=>s.name==='Brunnsparken').distance_m)<50);
   assert(crossing);
