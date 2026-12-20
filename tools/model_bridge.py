@@ -188,6 +188,8 @@ approach.finish()
 build_roads(rail,finish)
 from tools.model_lipstick import build_lipstick
 build_lipstick(osm,node)
+from tools.model_platinan import build_platinan
+build_platinan(osm,node,x0,y0,u,v,finish)
 output = public/'models/hisingsbron.glb'
 output.parent.mkdir(parents=True,exist_ok=True)
 bpy.ops.export_scene.gltf(filepath=str(output),export_format='GLB',export_extras=True,export_yup=True)

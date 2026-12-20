@@ -9,6 +9,8 @@ const bytes=readFileSync(new URL('../public/models/hisingsbron.glb',import.meta.
 const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
 const tower=scene.getObjectByName('Hisingsbron'),deck=scene.getObjectByName('Arpeggio');
 const lipstick=scene.getObjectByName('Lappstiftet');
+const platinan=scene.getObjectByName('Platinan');
+assert(platinan);
 const bounds=new Box3().setFromObject(lipstick);
 assert(Math.abs(bounds.max.y-88)<.01);
 assert(Math.abs(bounds.min.x-183.7)<1&&Math.abs(bounds.max.x-225.3)<1);
@@ -69,9 +71,17 @@ ramps.traverse(mesh=>{
 console.log(probes,'street overlaps, minimum clearance',-worst,coveredBy);
 assert(probes>100&&worst<-.01,'A street can cover a road ramp');
 function roadRay(x,y){
-  const origin=new Vector3(240.86964+.852535*x-.52267*y,35,-1365.93948-.52267*x-.852535*y);
+  const origin=new Vector3(240.86964+.852535*x-.52267*y,100,-1365.93948-.52267*x-.852535*y);
   return new Raycaster(origin,new Vector3(0,-1,0));
 }
+// Probe one point in each mapped roof section, clear of roof planting.
+for(const [x,y,z] of [[85,-231,52.5],[38,-240,67],[45,-279,25],
+  [52,-224,25.5],[43,-244,72],[29,-227,61],[68,-251,61]]){
+  const roof=roadRay(x,y).intersectObject(platinan).find(h=>h.object.material.name==='terrace');
+  assert(roof&&Math.abs(roof.point.y-z)<.02,'Platinan roof at '+[x,y]);
+}
+const glazing=platinan.children.find(o=>o.material?.name==='platinum');
+assert(glazing&&glazing.geometry.index.count>150);
 function roadHeight(x,y,object){
   const hits=roadRay(x,y).intersectObject(object);
   const face=hits.find(h=>h.object.material.name==='asphalt');
@@ -113,6 +123,7 @@ for(const side of [-1,1]){
 assert(Math.abs(new Box3().setFromObject(tower).max.y-53)<.5);
 for(const name of ['inbound','outbound','inbound-full','outbound-full']){
   const p=JSON.parse(readFileSync(new URL('../public/routes/'+name+'/route.json',import.meta.url)));
+  for(let id=1589920142;id<1589920149;id++)assert(p.hidden_buildings.includes('way/'+id));
   scene.position.set(originEasting-p.projection.origin_easting,0,p.projection.origin_northing-originNorthing);
   scene.updateMatrixWorld(true);
   const stops=p.stops.filter(s=>['Frihamnen','Nils Ericsonsplatsen'].includes(s.name));

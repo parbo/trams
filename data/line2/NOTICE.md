@@ -28,6 +28,10 @@ Both full selections follow the 27 scheduled stops in order. Door side was check
 
 The raw review files preserve 13 missing outbound and 11 missing inbound height samples. Interpolation also omits a crossing-line spike at outbound 7760 m and inbound 5770 m, and the ambiguous inbound sample at 4510 m. Adjacent samples span at most 50 m after omission. The profile is an approximation. Scenery coverage is partial outside the centre. Incomplete polygons are omitted and logged in inspection output.
 
+## Platinan
+
+The original Blender model uses OSM relation 10090801 and the outlines and heights of parts 1589920142–1589920148. [Vasakronan](https://vasakronan.se/projekt/platinan/) and the [Platinan building guide](https://lillabommen.se/app/uploads/2024/06/welcome_to_platinan.pdf#page=2) informed the blue-grey glass, offset bays and terraces. The +4 m base, glazing pattern, terrace planting and service enclosure are approximations. The shader uses the simulated sky. No reference photo pixels are included.
+
 ## Hisingsbron road approaches
 
 The open section of Mårten Krakowgatan uses OSM ways 539515642, 539515645, 754283078 and 1355329860. The side ramps and Södra Sjöfarten overpass approximate ways 28599540, 125074853, 183291581 and 28938148. The model uses the central city height samples for reference. Tunnel mouths, barriers and lane paint are illustrative. Elsewhere the renderer estimates street widths from OSM widths, lane counts and road classifications.

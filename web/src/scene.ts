@@ -1,4 +1,5 @@
 import {deckWays,roadMesh} from './roads';
+import {glazePlatinan} from './platinan';
 import {Streetscape} from './streetscape';
 import {Cab,frameCab} from './cab';
 import {DoorMonitors} from './monitors';
@@ -62,6 +63,8 @@ export class World {
       const projection=this.pack.projection;
       group.position.set(originEasting-projection.origin_easting,0,projection.origin_northing-originNorthing);
       if(!entry.model){
+        const platinan=group.getObjectByName('Platinan');
+        if(platinan)glazePlatinan(platinan);
         const glass=group.getObjectByName('NordstanGlass');
         if(glass instanceof T.Mesh)new T.TextureLoader().load('/nordstan.jpg',map=>{
           // Blender's glTF export already flipped the vertical texture coordinate.
@@ -73,8 +76,8 @@ export class World {
         this.scene.add(group);
       }
       entry.model=group;
-      if(name==='Hisingsbron'&&group.getObjectByName('Lappstiftet')){
-        const id='way/175648796';
+      for(const [part,id] of [['Lappstiftet','way/175648796'],['Platinan','relation/10090801']]){
+        if(!group.getObjectByName(part))continue;
         this.hiddenBuildings.add(id);
         const placeholder=this.features.get(id);
         if(placeholder)placeholder.object.visible=false;
