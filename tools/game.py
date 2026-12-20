@@ -194,6 +194,8 @@ def central_terrain(data, out, dest):
     step = grid['spacing_m']
     west = grid['easting'] - route['projection']['origin_easting']
     south = grid['northing'] - route['projection']['origin_northing']
+    grid['water'] = [[[[round(x-west,3),round(y-south,3)] for x,y in ring]
+                       for ring in rings] for rings in water.values()]
     wet = set()
     for rings in water.values():
         # Even-odd scanlines retain islands inside multipolygons. Cut all

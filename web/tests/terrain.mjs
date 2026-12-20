@@ -2,6 +2,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Raycaster,Vector3} from 'three';
 import {Terrain,pavingHeight} from '../src/terrain.ts';
+import {shoreline} from '../src/quay.ts';
+
+const box=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]];
+const shore=shoreline([[box(0,0,10,10),box(3,3,4,4)],[box(10,0,10,10)]],20,10);
+assert.equal(shore.edges.size,10,'No wall between adjacent waterways');
+assert(!shore.wet(5,5),'Island stays dry');
+assert(shore.wet(10,5)&&shore.wet(1,1));
+assert(!shore.wet(-1,4)&&!shore.wet(21,4));
 
 const load=path=>JSON.parse(readFileSync(new URL('../public/routes/'+path+'.json',import.meta.url)));
 const grid=load('terrain');
@@ -18,7 +26,17 @@ for(const name of ['outbound','inbound','outbound-full','inbound-full']){
   const root=terrain.build();
   root.updateMatrixWorld();
   const ray=new Raycaster(),down=new Vector3(0,-1,0);
-  const tiles=root.children;
+  const tiles=root.children.filter(o=>o.name!=='Quays');
+  const quay=root.getObjectByName('Quays');
+  assert(quay.geometry.index.count>5000);
+  const faces=quay.geometry.attributes.position;
+  for(let i=0;i<faces.count;i+=12){
+    for(const [top,bottom] of [[i,i+3],[i+1,i+2]]){
+      assert.equal(faces.getX(top),faces.getX(bottom));
+      assert.equal(faces.getZ(top),faces.getZ(bottom));
+      assert(faces.getY(top)>.5&&faces.getY(bottom)<0);
+    }
+  }
   assert(tiles.length>40);
   let samples=0;
   const paths=[pack.path.map(p=>[p.x,p.z,-p.y]),

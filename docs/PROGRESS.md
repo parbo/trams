@@ -94,7 +94,7 @@ The game uses a single simplified emergency command and stepped keyboard control
 
 ## Harbour and speech update
 
-The central ground mesh uses 8 m city samples, a conservative cut around OSM water and a height limit below both rails. This is a coarse approximation near quay edges. It leaves the tram's surveyed vertical alignment unchanged. The full route uses the central mesh where available and estimated embankments farther out. After the terrain and overcast pass, a 1920 × 1080 cab sample on the approach from Nils Ericsonsplatsen showed 60.0 FPS with 16.8 ms at the 95th percentile, a 16.9 ms peak and 223,022 triangles on the same desktop.
+The central ground mesh uses 8 m city samples, a shoreline mask derived from OSM water polygons and a height limit below both rails. Vertical stone quays follow the mapped banks, with coping blocks and a darker waterline. Heights are estimated from nearby dry samples. The treatment assumes built-up banks throughout the central area. It leaves the tram's surveyed vertical alignment unchanged. The full route uses the central mesh where available and estimated embankments farther out. After the terrain and overcast pass, a 1920 × 1080 cab sample on the approach from Nils Ericsonsplatsen showed 60.0 FPS with 16.8 ms at the 95th percentile, a 16.9 ms peak and 223,022 triangles on the same desktop.
 
 Läppstiftet is included in the Hisingsbron model and was checked from both directions. The geometric ship models follow mapped waterlines. [Higab's description of Barken Viking](https://temp.higab.se/vara-hus/barken-viking/) informed the four-mast silhouette. Vessel colours, rigging and deck arrangements are approximate. Other ships use generic deckhouses.
 
