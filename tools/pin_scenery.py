@@ -10,10 +10,10 @@ FIELDS={'building','building:part','building:levels','height','highway','area',
         'lanes','width','bridge','tunnel','indoor','type','layer','covered'}
 
 
-def pin():
+def pin(region,districts):
     sources=[]
     nodes,ways,relations={},{},{}
-    for district in ('axel','botaniska','linne'):
+    for district in districts:
         path=ROOT/f'data/private/{district}-20261220.osm'
         meta=json.loads(path.with_suffix('.osm.source.json').read_bytes())
         raw=path.read_bytes()
@@ -40,11 +40,13 @@ def pin():
         ET.SubElement(output,'node',{k:nodes[key].attrib[k] for k in ('id','lat','lon')})
     for src in edges+selected:
         dest=ET.SubElement(output,src.tag,id=src.get('id'))
+        shelter=src.find("tag[@k='shelter_type'][@v='public_transport']") is not None
         for e in src:
             if e.tag=='nd' or (e.tag=='member' and e.get('type')=='way') or (
-                    e.tag=='tag' and e.get('k') in FIELDS):
+                    e.tag=='tag' and (e.get('k') in FIELDS or
+                                      shelter and e.get('k') in ('amenity','shelter_type'))):
                 dest.append(e)
-    target=ROOT/'data/line2/snapshots/south-20261220.osm.gz'
+    target=ROOT/f'data/line2/snapshots/{region}-20261220.osm.gz'
     data=gzip.compress(ET.tostring(output,encoding='utf-8'),mtime=0)
     target.write_bytes(data)
     record=dict(attribution='© OpenStreetMap contributors',license='ODbL-1.0',
@@ -54,4 +56,5 @@ def pin():
 
 
 if __name__=='__main__':
-    pin()
+    pin('south',('axel','botaniska','linne'))
+    pin('hisingen',('biskopsgarden','ramberg','hjalmar'))

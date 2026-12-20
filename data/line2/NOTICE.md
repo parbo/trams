@@ -68,17 +68,20 @@ The local pronunciation dictionary in `tools/swedish-phonemes.json` supplies Pip
 
 The stop-name recordings are synthetic speech made locally with [Piper 2023.11.14-2](https://github.com/rhasspy/piper/releases/tag/2023.11.14-2) and [sv_SE-nst-medium](https://huggingface.co/rhasspy/piper-voices/tree/main/sv/sv_SE/nst/medium), trained by KBLab at the National Library of Sweden on CC0 NST speech. No official transit recordings are used. To reproduce, extract the Windows archive under `build/voice/`, put the ONNX file and its JSON beside it in `build/`, and run `python tools/announcements.py` with FFmpeg on PATH after building the routes.
 
-## Southern street scenery
+## Southern and Hisingen street scenery
 
 The full game routes supplement the surveyed track with buildings and streets from
-`snapshots/south-20261220.osm.gz` (© OpenStreetMap contributors, ODbL 1.0).
-Its sidecar identifies the three original map requests, timestamps and hashes.
-To reproduce the geometry subset, place those XML files and their matching
+`snapshots/south-20261220.osm.gz` and `snapshots/hisingen-20261220.osm.gz`
+(© OpenStreetMap contributors, ODbL 1.0). Each sidecar identifies three original
+map requests, timestamps and hashes. To reproduce the subsets, place the XML files and matching
 `.osm.source.json` sidecars in `data/private` as axel-20261220.osm,
-botaniska-20261220.osm and linne-20261220.osm and run `python tools/pin_south.py`.
+botaniska-20261220.osm, linne-20261220.osm, biskopsgarden-20261220.osm,
+ramberg-20261220.osm and hjalmar-20261220.osm and run `python tools/pin_scenery.py`.
 The offline game build selects features near the route and prefers existing
 feature IDs in overlapping areas. Street grades, building heights without tags
-and façade finishes are approximations. The supplement does not change routing.
+and façade finishes are approximations. The renderer offsets the shelter at
+Gropegårdsgatan A (way 1255591331) about 3.5 m toward the platform to avoid
+the inbound rail. The supplement does not change routing.
 
 ## Scheduled traffic
 

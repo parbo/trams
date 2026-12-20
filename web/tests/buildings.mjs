@@ -8,16 +8,19 @@ for(const name of ['outbound','inbound','outbound-full','inbound-full']){
   const load=file=>JSON.parse(readFileSync(new URL('../public/routes/'+name+'/'+file,import.meta.url)));
   const hidden=new Set(load('route.json').hidden_buildings);
   const seen=new Set(),walls=new Map();
-  const southern=load('route.json').stops.filter(s=>[
+  const districts=load('route.json').stops.filter(s=>[
     'Axel Dahlströms Torg','Marklandsgatan','Botaniska Trädgården','Linnéplatsen',
-    'Olivedalsgatan','Seminariegatan','Brunnsgatan','Handelshögskolan'
+    'Olivedalsgatan','Seminariegatan','Brunnsgatan','Handelshögskolan',
+    'Hjalmar Brantingsplatsen','Wieselgrensplatsen','Rambergsvallen','Gropegårdsgatan',
+    'Eketrägatan','Sälöfjordsgatan','Vårväderstorget','Mildvädersgatan'
   ].includes(s.name));
-  const nearby=new Map(southern.map(s=>[s.name,0]));
+  const nearby=new Map(districts.map(s=>[s.name,0]));
   for(const tile of load('scenery/index.json').chunks){
     for(const f of load(tile.url).features){
       if(f.kind!=='building'||hidden.has(f.id)||seen.has(f.id))continue;
       seen.add(f.id);
-      for(const stop of southern){
+      if(f.id==='way/1255591331')assert.equal(f.tags.shelter_type,'public_transport');
+      for(const stop of districts){
         const [x,y,a,b]=f.bounds;
         if(Math.hypot((x+a)/2-stop.track_x,(y+b)/2-stop.track_y)<250)
           nearby.set(stop.name,nearby.get(stop.name)+1);
@@ -58,7 +61,8 @@ for(const name of ['outbound','inbound','outbound-full','inbound-full']){
   assert(seen.has('way/26251811')&&seen.has('way/13704178')&&seen.has('way/24059735'));
   assert(seen.size>750);
   if(name.endsWith('-full')){
-    assert.equal(nearby.size,8);
+    assert.equal(nearby.size,16);
+    assert(seen.has('way/1255591331'));
     for(const [stop,count] of nearby)assert(count>=30,name+' '+stop+' has only '+count+' buildings');
   }
   console.log(name,seen.size,'buildings,',hidden.size,'overlays removed');

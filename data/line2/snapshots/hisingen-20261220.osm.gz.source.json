@@ -1,0 +1,26 @@
+{
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "license_url": "https://www.openstreetmap.org/copyright",
+  "sources": [
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=11.887,57.71,11.906,57.722",
+      "retrieved": "2026-12-20T21:03:42.633477+00:00",
+      "sha256": "8057580f2706923a7acf6423fc3da68965b2e836199b7f8496a8a239c4b9e835"
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=11.9055,57.711,11.9375,57.7235",
+      "retrieved": "2026-12-20T21:03:49.497121+00:00",
+      "sha256": "13134eb9e34e84c796aff0dd833ac06cd97eb06992236c323d2f733cfd0afde6"
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=11.937,57.717,11.961,57.724",
+      "retrieved": "2026-12-20T21:03:56.043366+00:00",
+      "sha256": "d029b9edad59195adbd413fe52a9435acde1305ae9b5e485a76702a7fc1cbfb8"
+    }
+  ],
+  "sha256": "39e2e4faf23eba7868bc0a23b4e4b9f49652220fa0692ea62520fed77dbf8198",
+  "nodes": 36310,
+  "ways": 7413,
+  "relations": 28
+}

@@ -376,7 +376,12 @@ export class World {
         if(f.tags.building==='ship'||f.tags.building==='houseboat'){
           group.add(vessel(outer,f.id,f.tags.building==='houseboat'));
         }else if(f.tags.amenity==='shelter'&&f.tags.shelter_type==='public_transport'){
-          group.add(this.shelter(outer,shape));
+          // Gropegårdsgatan A overlaps the reviewed inbound rail in the map.
+          // Move only its visual canopy onto the right platform in both packs.
+          if(f.id==='way/1255591331'){
+            const shifted=outer.map(([x,y])=>[x+.68,y-3.4]);
+            group.add(this.shelter(shifted,new T.Shape(shifted.map(([x,y])=>new T.Vector2(x,y)))));
+          }else group.add(this.shelter(outer,shape));
         }else if(f.kind==='building'){
           group.userData.building=true;
           if(f.id==='way/215300276'){

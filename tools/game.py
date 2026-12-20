@@ -15,36 +15,41 @@ from route_tools.osm import read
 def run(command, cwd=ROOT):
     subprocess.run([str(x) for x in command], cwd=cwd, check=True)
 
-def southern_scenery(data, out, pack):
+def district_scenery(data, out, pack):
     """Combine scenery only, leaving the reviewed track graph unchanged."""
     from route_tools.build import sha256
     from route_tools.projection import Projection
     from route_tools.scenery import extract, export
-    source=data/'snapshots/south-20261220.osm.gz'
-    digest=sha256(source)
-    if digest!=json.loads(source.with_suffix('.gz.source.json').read_bytes())['sha256']:
-        raise ValueError('Southern scenery snapshot has changed')
     p=pack['projection']
     grid=Projection(p['origin_lat'],p['origin_lon'])
     index=pack['scenery']
     features={f['id']:f for tile in index['chunks']
               for f in json.loads((out/tile['url']).read_bytes())['features']}
-    context=extract(source,grid,index['bounds'])
+    context=dict(bounds=index['bounds'],issues=list(index['issues']))
+    digests=[index['source_sha256']]
     # Sample the path at roughly 25 m intervals to avoid loading whole districts.
     samples=[]
     for q in pack['path']:
         if not samples or q['distance_m']-samples[-1]['distance_m']>=25:
             samples.append(q)
-    for f in context['features']:
-        x,y,a,b=f['bounds']
-        if f['kind'] not in ('building','street') or max(a-x,b-y)>600:
-            continue
-        if any(x-210<=q['x']<=a+210 and y-210<=q['y']<=b+210 for q in samples):
-            features.setdefault(f['id'],f)
+    for region in ('south','hisingen'):
+        source=data/f'snapshots/{region}-20261220.osm.gz'
+        digest=sha256(source)
+        if digest!=json.loads(source.with_suffix('.gz.source.json').read_bytes())['sha256']:
+            raise ValueError(f'{region} scenery snapshot has changed')
+        digests.append(digest)
+        district=extract(source,grid,index['bounds'])
+        context['issues'].extend(district['issues'])
+        for f in district['features']:
+            x,y,a,b=f['bounds']
+            if f['kind'] not in ('building','street') or max(a-x,b-y)>600:
+                continue
+            if any(x-210<=q['x']<=a+210 and y-210<=q['y']<=b+210 for q in samples):
+                features.setdefault(f['id'],f)
     context['features']=list(features.values())
     combined=out/'combined'
     from hashlib import sha256 as hash_bytes
-    key=hash_bytes((index['source_sha256']+digest).encode()).hexdigest()
+    key=hash_bytes(''.join(digests).encode()).hexdigest()
     export(context,combined/'scenery',grid,key)
     return combined
 
@@ -274,7 +279,7 @@ def prepare():
         runtime = {k:pack[k] for k in ('id','title','trip','service_date','length_m','stops','path','approximations')}
         nodes = {p['id']:p for p in pack['source_path']}
         if full:
-            out=southern_scenery(data,out,pack)
+            out=district_scenery(data,out,pack)
             short = json.loads((dest.parent/direction.removesuffix('-full')/'route.json').read_text(encoding='utf-8'))
             source = short['projection']
             dx = source['origin_easting']-pack['projection']['origin_easting']
