@@ -21,6 +21,12 @@ export class Traction {
     this.held=undefined;
     this.notch=0;
   }
+  manualStopControl(action:'brake'|'coast',fromPad:boolean){
+    if(action==='coast'){this.set(0);return}
+    // Drop analog power immediately and step to the next stronger whole brake notch.
+    if(fromPad)this.set(Math.min(0,Math.ceil(this.notch)));
+    this.brake();
+  }
   brake(){
     this.release();
     this.notch=Math.max(-4,this.notch-1);

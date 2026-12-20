@@ -289,7 +289,13 @@ more.onpointerdown=e=>{
   power(e.pointerId);
 };
 more.onpointerup=more.onpointercancel=more.onlostpointercapture=e=>drive.release(e.pointerId);
-el('less').onclick=()=>drive.brake();
+function manualStopControl(action:'brake'|'coast'){
+  if(paused||world.switch.secured||emergency||padEmergency)return;
+  controller.interlock();
+  drive.manualStopControl(action,padDriving);
+  padDriving=false;
+}
+el('less').onclick=()=>manualStopControl('brake');
 el('open').onclick=()=>command=1;el('close').onclick=()=>command=3;
 el('camera').onclick=()=>toggleCamera();el('map-toggle').onclick=()=>el('map').hidden=!el('map').hidden;
 el('pause').onclick=()=>togglePause();el('help').onclick=()=>{pause(true);help.showModal()};el('resume').onclick=()=>{help.close();if(!start.open)pause(false)};
@@ -312,7 +318,7 @@ el('zoom-out').onclick=()=>world.zoomBy(1.25);
 el('secure').onclick=()=>switchAction('k');
 el('lever').onclick=()=>switchAction('l');
 el('enter').onclick=()=>switchAction('f');
-el('coast').onclick=()=>{if(!paused&&!world.switch.secured)drive.set(0)};
+el('coast').onclick=()=>manualStopControl('coast');
 for(const id of ['back','forward','emergency']){
   const button=el(id);
   button.oncontextmenu=e=>e.preventDefault();
@@ -352,7 +358,7 @@ addEventListener('keydown',e=>{
   }
   if(k===' '){drive.set(-4);emergency=true;return}if(e.repeat)return;
   if(k==='b')ring(true);
-  if(k==='w')power('key');if(k==='s')drive.brake();if(k==='a')drive.set(0);
+  if(k==='w')power('key');if(k==='s')manualStopControl('brake');if(k==='a')manualStopControl('coast');
   if(k==='e')command=1;if(k==='o')command=2;if(k==='c')command=3;
   if(k==='v')toggleCamera();if(k==='m')el('map').hidden=!el('map').hidden;
   if(k==='h'){pause(true);help.showModal()}if(k==='r'){reset();pause(false)}if(k==='escape')togglePause();

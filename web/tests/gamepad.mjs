@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {Controller,axes} from '../src/gamepad.ts';
+import {Traction} from '../src/traction.ts';
 const controller=new Controller();
 const pad={mapping:'standard',connected:true,index:1,axes:[.05,-.05,0,0],
   buttons:Array.from({length:16},()=>({pressed:false,value:0}))};
@@ -16,6 +17,21 @@ pad.buttons[7].value=1;
 assert(poll().drive<0);
 pad.buttons[6].value=0;
 assert.equal(poll().drive,1);
+const drive=new Traction();
+for(const action of ['brake','coast']){
+  drive.set(poll().drive*4);
+  controller.interlock();
+  drive.manualStopControl(action,true);
+  assert.equal(drive.notch,action==='brake'?-1:0);
+  assert.equal(poll().drive,undefined);
+  pad.axes[3]=pad.buttons[7].value=0;
+  assert.equal(poll().drive,undefined);
+  pad.buttons[7].value=1;
+  assert.equal(poll().drive,1);
+}
+drive.set(-2.6);
+drive.manualStopControl('brake',true);
+assert.equal(drive.notch,-3);
 controller.interlock();
 assert.equal(poll().drive,undefined);
 pad.axes[3]=pad.buttons[7].value=0;
