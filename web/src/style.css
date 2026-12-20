@@ -18,6 +18,7 @@
 #paused-dialog input{width:22px;height:22px;accent-color:#ffdf75}
 #recovery{display:flex;gap:6px;flex-wrap:wrap}
 #coast,#emergency,.secured .buttons{display:none}
+#zoom{display:none}
 body:not(.exterior) #map{left:2vw;right:auto}
 body:not(.exterior) #stats{left:auto;right:2vw}
 @media(min-width:951px) and (min-height:541px) and (pointer:fine){
@@ -30,6 +31,8 @@ body:not(.exterior) #stats{left:auto;right:2vw}
 button{touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
 #back,#forward,#emergency{touch-action:none}
 @media(pointer:coarse),(max-width:950px),(max-height:540px){
+  .exterior #zoom{position:absolute;display:grid;gap:5px;left:7px;top:64px;z-index:3}
+  #zoom button{width:48px;height:48px;padding:0;font:500 27px/1 system-ui}
   header{inset:6px 5px auto;justify-content:center}
   .brand,.next small{display:none}
   .tools{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;width:100%;max-width:640px}

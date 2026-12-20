@@ -248,6 +248,8 @@ function switchAction(key:string){
   equipment();update();
 }
 el('quick').onclick=()=>switchAction('q');
+el('zoom-in').onclick=()=>world.zoomBy(.8);
+el('zoom-out').onclick=()=>world.zoomBy(1.25);
 el('secure').onclick=()=>switchAction('k');
 el('lever').onclick=()=>switchAction('l');
 el('enter').onclick=()=>switchAction('f');

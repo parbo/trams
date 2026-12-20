@@ -5,7 +5,7 @@ import {Terrain,pavingHeight} from './terrain';
 import {vessel} from './harbour';
 import {runningRails,steel} from './rails';
 import {cathedral} from './cathedral';
-import {dragLook} from './look';
+import {dragLook,ViewGesture,zoomDistance} from './look';
 import {Walkers} from './walkers';
 import {Street} from './street';
 import {Points} from './points';
@@ -145,18 +145,19 @@ export class World {
       this.scene.add(this.vehicle.root,this.cab.root);
       this.detailed=true;
     }).catch(error=>console.warn('Using simplified tram',error));
-    let drag:number|undefined,lastX=0,lastY=0;
+    const gesture=new ViewGesture();
     canvas.addEventListener('pointerdown',e=>{
-      if(drag!==undefined||e.button!==0)return;
-      drag=e.pointerId;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);
+      if(e.button===0&&gesture.down(e.pointerId,e.clientX,e.clientY))canvas.setPointerCapture(e.pointerId);
     });
     canvas.addEventListener('pointermove',e=>{
-      if(drag!==e.pointerId)return;
+      const move=gesture.move(e.pointerId,e.clientX,e.clientY);
+      if(!move)return;
+      if(move.scale!==1)this.zoomBy(move.scale);
       const view=this.switch?.outside?this.footView:this;
-      dragLook(view,e.clientX-lastX,e.clientY-lastY,this.exterior,!!this.switch?.outside,this.invertX,this.invertY);
-      lastX=e.clientX;lastY=e.clientY;
+      dragLook(view,move.dx,move.dy,this.exterior,!!this.switch?.outside,this.invertX,this.invertY);
     });
-    canvas.addEventListener('lostpointercapture',e=>{if(e.pointerId===drag)drag=undefined});
+    for(const type of ['pointerup','pointercancel','lostpointercapture'] as const)
+      canvas.addEventListener(type,e=>gesture.up(e.pointerId));
     canvas.addEventListener('dblclick',()=>{
       if(this.switch?.outside)return this.centreWalk();
       this.yaw=0;this.pitch=this.exterior?.3:this.cabPitch;
@@ -164,10 +165,14 @@ export class World {
     canvas.addEventListener('wheel',e=>{
       if(!this.exterior)return;
       e.preventDefault();
-      if(this.switch?.outside)this.footView.zoom=T.MathUtils.clamp(this.footView.zoom+e.deltaY*.005,2.8,9);
-      else this.zoom=T.MathUtils.clamp(this.zoom+e.deltaY*.04,9,100);
+      this.zoomBy(Math.exp(e.deltaY*.0012));
     },{passive:false});
     addEventListener('resize',()=>this.resize());this.resize();
+  }
+  zoomBy(factor:number){
+    if(!this.exterior)return;
+    const view=this.switch?.outside?this.footView:this;
+    view.zoom=zoomDistance(view.zoom,factor,!!this.switch?.outside);
   }
   resize(){this.camera.aspect=innerWidth/innerHeight;this.camera.updateProjectionMatrix();this.renderer.setSize(innerWidth,innerHeight)}
   box(group:T.Group,w:number,h:number,l:number,x:number,y:number,z:number,color:string){const m=new T.Mesh(new T.BoxGeometry(w,h,l),new T.MeshStandardMaterial({color,roughness:.85}));m.position.set(x,y,z);group.add(m);return m}
