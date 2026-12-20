@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {Box3,Raycaster,Vector3} from 'three';
 import {Terrain} from '../src/terrain.ts';
+import {roadMesh,deckWays} from '../src/roads.ts';
 
 const bytes=readFileSync(new URL('../public/models/hisingsbron.glb',import.meta.url));
 const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
@@ -15,14 +16,34 @@ assert(Math.abs(bounds.min.z+1212)<1&&Math.abs(bounds.max.z+1166)<1);
 const {originEasting,originNorthing}=tower.userData;
 const ramps=scene.getObjectByName('Road_approaches');
 assert(ramps);
+const cutting=scene.getObjectByName('Krakowgatan');
+assert(cutting);
 // Probe the actual baked asphalt, including both joins to the main deck.
 scene.updateMatrixWorld(true);
-// A continuous mesh can still disappear under the generic streets. Check
-// the exported asphalt tops against street centres up to one half-width
-// away, including the slip lanes and the last cross street at each end.
+// Check the actual city street meshes against the exported asphalt tops.
 const routeData=file=>JSON.parse(readFileSync(new URL('../public/routes/'+file+'.json',import.meta.url)));
 const terrain=new Terrain(routeData('terrain'),routeData('outbound/route'),routeData('outbound/traffic'));
-let probes=0,worst=-Infinity;
+const roads=new Map();
+for(const chunk of routeData('outbound/scenery/index').chunks){
+  const [x,y,a,b]=chunk.bounds;
+  if(x>600||a< -120||y>1950||b<930)continue;
+  const {features}=routeData('outbound/'+chunk.url.slice(0,-5));
+  for(const f of features){
+    if(f.kind!=='street'||f.geometry!=='LineString'||deckWays.has(f.id)||roads.has(f.id))continue;
+    const mesh=roadMesh(f.coordinates,f.tags,(x,y)=>(terrain.ground(x,y)??1.5)-.15);
+    if(!mesh)continue;
+    mesh.geometry.computeBoundingBox();
+    mesh.name=f.id;
+    roads.set(f.id,mesh);
+  }
+}
+for(const id of ['480082421','894198610','1017590373','655070759','218651373','1022919177']){
+  const mesh=roads.get('way/'+id);
+  assert(mesh?.geometry.attributes.lane,'Missing lane paint on approach '+id);
+  assert.equal(mesh.material.color.getHexString(),'505960');
+}
+const rayDown=new Raycaster(new Vector3(),new Vector3(0,-1,0));
+let probes=0,worst=-Infinity,coveredBy='';
 ramps.traverse(mesh=>{
   if(mesh.material?.name!=='asphalt')return;
   const {index,attributes}=mesh.geometry;
@@ -30,26 +51,50 @@ ramps.traverse(mesh=>{
   for(let i=0;i<index.count;i+=3){
     const a=vertex(i),b=vertex(i+1),c=vertex(i+2);
     if(b.clone().sub(a).cross(c.clone().sub(a)).normalize().y<.95)continue;
+    const box=new Box3().setFromPoints([a,b,c]);
+    box.min.y=-Infinity;box.max.y=Infinity;
+    const nearby=[...roads.values()].filter(r=>r.geometry.boundingBox.intersectsBox(box));
     const n=Math.ceil(Math.max(a.distanceTo(b),a.distanceTo(c),b.distanceTo(c))/1.5);
     for(let j=0;j<=n;j++)for(let k=0;k<=n-j;k++){
       const p=a.clone().multiplyScalar(1-(j+k)/n).addScaledVector(b,j/n).addScaledVector(c,k/n);
-      for(let d=0;d<8;d++){
-        const x=p.x+3*Math.cos(d*Math.PI/4),y=-p.z+3*Math.sin(d*Math.PI/4);
-        const street=terrain.ground(x,y)-.15;
-        worst=Math.max(worst,street-p.y);
+      rayDown.ray.origin.set(p.x,40,p.z);
+      const [hit]=rayDown.intersectObjects(nearby);
+      if(hit){
+        if(hit.point.y-p.y>worst){worst=hit.point.y-p.y;coveredBy=hit.object.name}
         probes++;
       }
     }
   }
 });
-console.log(probes,'street checks, minimum clearance',-worst);
-assert(probes>10000&&worst<-.01,'A street can cover a road ramp');
-function roadHeight(x,y,object){
+console.log(probes,'street overlaps, minimum clearance',-worst,coveredBy);
+assert(probes>100&&worst<-.01,'A street can cover a road ramp');
+function roadRay(x,y){
   const origin=new Vector3(240.86964+.852535*x-.52267*y,35,-1365.93948-.52267*x-.852535*y);
-  const hits=new Raycaster(origin,new Vector3(0,-1,0)).intersectObject(object);
+  return new Raycaster(origin,new Vector3(0,-1,0));
+}
+function roadHeight(x,y,object){
+  const hits=roadRay(x,y).intersectObject(object);
   const face=hits.find(h=>h.object.material.name==='asphalt');
   assert(face,'Missing carriageway at '+x+', '+y);
   return face.point.y;
+}
+for(const centre of [-344.5,-328.5])for(const offset of [-3.6,0,3.6]){
+  let crossed=false;
+  for(let x=-264.5;x<-23;x+=1){
+    const ray=roadRay(x,centre+offset);
+    const surfaces=ray.intersectObject(cutting);
+    const low=surfaces.find(h=>h.object.material.name==='asphalt'&&h.point.y<0);
+    assert(low&&low.point.y>=-4.2&&low.point.y< -3,'Missing depressed lane '+[x,centre+offset]);
+    const uv=terrain.shore.mask.image;
+    const i=Math.floor((low.point.x-terrain.west)*1.5),j=Math.floor((-low.point.z-terrain.south)*1.5);
+    assert.equal(uv.data[j*uv.width+i],64,'Terrain covers lower road');
+    const upper=surfaces.find(h=>h.object.material.name==='asphalt'&&h.point.y>0);
+    if(upper){
+      crossed=true;
+      assert(upper.point.y-low.point.y>5.4,'Low crossing deck');
+    }
+  }
+  assert(crossed);
 }
 for(const side of [-1,1]){
   for(const [y,inside] of [[-125,1],[380,-1]]){

@@ -3,7 +3,7 @@ import {quayWall,shoreline,type Waters} from './quay.ts';
 import type {Pack} from './scene';
 import type {Timetable} from './traffic';
 
-type Grid={spacing_m:number;easting:number;northing:number;centimetres:(number|null)[][];water:Waters};
+type Grid={spacing_m:number;easting:number;northing:number;centimetres:(number|null)[][];water:Waters;cutting?:[number,number][]};
 const base=-5;
 
 // Mapped squares can span the whole street. A corner on a higher pavement
@@ -34,7 +34,7 @@ export class Terrain {
     this.south=grid.northing-pack.projection.origin_northing;
     this.step=grid.spacing_m;
     this.samples=grid.centimetres;
-    this.shore=shoreline(grid.water,(this.samples[0].length-1)*this.step,(this.samples.length-1)*this.step);
+    this.shore=shoreline(grid.water,(this.samples[0].length-1)*this.step,(this.samples.length-1)*this.step,grid.cutting);
     this.heights=this.samples.map((row,j)=>row.map((h,i)=>{
       if(h===null)return base;
       if(h!==-35)return Math.max(base,h/100-.49);

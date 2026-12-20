@@ -96,6 +96,10 @@ On portrait phones the default cab view uses a 92° horizontal field of view and
 
 ## Harbour and speech update
 
+The Hisingsbron road approaches now connect to streets with widths inferred from mapped widths and lane counts. The renderer draws dashed markings directly on the asphalt. Södra Sjöfarten crosses above the six lanes of Mårten Krakowgatan, with separate walls, ramps and simplified tunnel mouths. The open cutting follows the bridge grid. Its cross section and grades are approximate. See the [map notices](../data/line2/NOTICE.md).
+
+The local 1280 × 720 exterior crossing sample reported 60.0 FPS and a 16.8 ms 95th percentile frame interval. The northern approach showed 396 draws and 253,982 triangles. The road test checks the six lower lane centrelines at one-metre intervals and probes overlapping street surfaces against the exported ramps. These checks cover geometry, not vehicle traffic.
+
 The central ground mesh uses 8 m city samples, a shoreline mask derived from OSM water polygons and a height limit below both rails. Vertical stone quays follow the mapped banks, with coping blocks and a darker waterline. Heights are estimated from nearby dry samples. The treatment assumes built-up banks throughout the central area. It leaves the tram's surveyed vertical alignment unchanged. The full route uses the central mesh where available and estimated embankments farther out. After the terrain and overcast pass, a 1920 × 1080 cab sample on the approach from Nils Ericsonsplatsen showed 60.0 FPS with 16.8 ms at the 95th percentile, a 16.9 ms peak and 223,022 triangles on the same desktop.
 
 Läppstiftet is included in the Hisingsbron model and was checked from both directions. The geometric ship models follow mapped waterlines. [Higab's description of Barken Viking](https://temp.higab.se/vara-hus/barken-viking/) informed the four-mast silhouette. Vessel colours, rigging and deck arrangements are approximate. Other ships use generic deckhouses.

@@ -66,6 +66,11 @@ def approaches(rail):
         yield side,south,north,slip
 
 
+# Open section of Mårten Krakowgatan between the two tunnel mouths.
+WEST,EAST = -266,-22
+SOUTH,NORTH = -357,-316
+
+
 def grade_approaches(grid,route,snapshot):
     """Keep the rendered ground and street ribbons below the baked asphalt."""
     _,_,x0,y0,u,v,rail = bridge_frame(route,snapshot)
@@ -73,6 +78,16 @@ def grade_approaches(grid,route,snapshot):
     y0 += route['projection']['origin_northing']-grid['northing']
     step = grid['spacing_m']
     rows = grid['centimetres']
+    grid['cutting'] = [[round(x0+v*x+u*y,3),round(y0-u*x+v*y,3)]
+                       for x,y in [(WEST,SOUTH),(EAST,SOUTH),(EAST,NORTH),(WEST,NORTH),(WEST,SOUTH)]]
+    # Continue the shoulders up to the lip of the vertical retaining wall.
+    # The below-grade asphalt is a separate mesh in the bridge model.
+    for j,row in enumerate(rows):
+        for i,z in enumerate(row):
+            dx,dy = i*step-x0,j*step-y0
+            x,y = v*dx-u*dy,u*dx+v*dy
+            if WEST-step<x<EAST+step and SOUTH-step<y<NORTH+step and z is not None:
+                row[i] = max(z,round(100*shoulder(x,y)))
     # Allow for both corners of a sampled cell and half a street ribbon.
     margin = math.sqrt(2)*step+3
     for _,south,north,slip in approaches(rail):
@@ -154,3 +169,88 @@ def build_roads(rail, finish):
             road.solid(*[[(p[0]+dy*w/length,p[1]-dx*w/length,p[2]+h)
                           for p,w in corners] for h in (-.58,.04)],'asphalt')
     finish(road)
+    build_cutting(finish)
+
+
+def shoulder(x,y):
+    east = min(1,max(0,(x+100)/78))
+    return 1.65+east*(1.15 if y<-336 else 3.15)
+
+
+def build_cutting(finish):
+    from tools.model_parts import Part
+    part = Part('Krakowgatan')
+    def floor(x):
+        return -3.09+min(0,x+218)*.022
+
+    def strip(a,b,left,right,h,depth,color):
+        corners = [(a,left),(b,left),(b,right),(a,right)]
+        part.solid(*[[(x,y,floor(x)+z) for x,y in corners] for z in (h-depth,h)],color)
+
+    for a in range(WEST,EAST,4):
+        b = min(a+4,EAST)
+        strip(a,b,SOUTH-1,NORTH+1,0,.4,'asphalt')
+        strip(a,b,-337.3,-335.7,.32,.34,'concrete')
+        strip(a,b,-336.62,-336.38,.83,.62,'edge')
+        for centre in (-344.5,-328.5):
+            for side in (-1,1):
+                edge = centre+side*5.45
+                strip(a,b,edge-.065,edge+.065,.018,.02,'paint')
+                if (a-WEST)%12==0:
+                    mid = centre+side*1.78
+                    strip(a,b,mid-.065,mid+.065,.018,.02,'paint')
+        for y in (SOUTH,NORTH):
+            corners = [(a,y-.65),(b,y-.65),(b,y+.65),(a,y+.65)]
+            opening = -166<a<-138 or -62<a<-42
+            part.solid([(x,r,floor(x)-.1) for x,r in corners],
+                       [(x,r,shoulder(x,y)-(.9 if opening else -.12)) for x,r in corners],'concrete')
+            if not opening:
+                part.rod('iron',(a,y,shoulder(a,y)+.83),(b,y,shoulder(b,y)+.83),.065)
+                part.rod('iron',(a,y,shoulder(a,y)),(a,y,shoulder(a,y)+.83),.053)
+    for x in (WEST,EAST):
+        # Recessed portal faces sit behind the parapet and the median.
+        z = floor(x)
+        part.box('dark',x,-336.5,z+2.35,.9,41,4.7)
+        part.box('concrete',x,-336.5,z+2.35,1.3,1.6,4.8)
+        cap=shoulder(x,NORTH)+.16
+        part.box('edge',x,-336.5,(z+4.7+cap)/2,1.5,42,cap-z-4.7)
+        for y in (-348,-341,-332,-325):
+            part.box('lamp',x,y,z+4.4,1.1,1.8,.12)
+
+    # Outer lanes rise to join Norra and Södra Sjöfarten. The retaining
+    # faces under their inner edges separate them from through traffic.
+    for sign,exit_y in [(-1,-367.5),(1,-310.4)]:
+        for a in range(WEST,-138,4):
+            def ramp(x,offset):
+                t=max(0,(x+254)/116)
+                bend=max(0,(x+166)/28)**2
+                y=-336.5+sign*16
+                return (x,y+(exit_y-y)*bend+offset*sign,floor(x)+.03+t*(1.68-floor(x)))
+            def lane(inner,outer,top,depth,material):
+                corners=[ramp(a,inner),ramp(a+4,inner),ramp(a+4,outer),ramp(a,outer)]
+                if sign<0:corners.reverse()
+                part.solid(*[[(x,y,z+h) for x,y,z in corners] for h in (top-depth,top)],material)
+            lane(-2.2,2.2,0,.26,'asphalt')
+            if a>=-242:
+                if a<-150:
+                    lane(-2.44,-2.2,.43,6,'edge')
+                    lane(2.2,2.44,.43,6,'edge')
+                    lane(-1.98,-1.86,.02,.03,'paint')
+                    lane(1.86,1.98,.02,.03,'paint')
+
+    # Södra Sjöfarten crosses the cutting on its own curved deck.
+    bridge=[(-56.7,-361.2,2.4),(-49.8,-352.8,2.64),(-47.1,-341.7,2.94),
+            (-47.6,-331.9,3.27),(-51.2,-322.9,3.64),(-53.7,-318.7,3.86),(-56.1,-315.4,4)]
+    for p,q in zip(bridge,bridge[1:]):
+        def band(left,right,h,depth,color):
+            corners=[(p,left),(p,right),(q,right),(q,left)]
+            part.solid(*[[(x+offset,y,z+dz) for (x,y,z),offset in corners]
+                         for dz in (h-depth,h)],color)
+        band(-4.6,4.6,-.08,.64,'edge')
+        band(-4.4,4.4,0,.1,'asphalt')
+        for side in (-1,1):
+            x=side*4.22
+            band(x-.19,x+.19,.42,.46,'concrete')
+            band(x-.06,x+.06,.84,.46,'iron')
+            band(x*.9-.065,x*.9+.065,.015,.02,'paint')
+    finish(part)

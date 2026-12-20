@@ -5,17 +5,17 @@ export type Waters=Point[][][];
 
 // Land and water use the same local metre coordinates. The coarse terrain
 // lattice is clipped at the actual bank instead of descending into the river.
-export function shoreline(waters:Waters,width:number,height:number){
+export function shoreline(waters:Waters,width:number,height:number,cutting?:Point[]){
   const scale=1.5,w=Math.ceil(width*scale),h=Math.ceil(height*scale);
   const pixels=new Uint8Array(w*h).fill(255);
   const edges=new Map<string,[Point,Point]>();
-  for(const rings of waters){
+  function raster(rings:Point[][],fill:number){
     const scan:number[][]=Array.from({length:h},()=>[]);
     for(const ring of rings){
       for(let i=1;i<ring.length;i++){
         const a=ring[i-1],b=ring[i];
         const [x,y]=a,[u,v]=b;
-        if(Math.max(x,u)>=0&&Math.min(x,u)<=width&&Math.max(y,v)>=0&&Math.min(y,v)<=height){
+        if(fill===0&&Math.max(x,u)>=0&&Math.min(x,u)<=width&&Math.max(y,v)>=0&&Math.min(y,v)<=height){
           const key=x<u||x===u&&y<v?a+';'+b:b+';'+a;
           // Two adjoining water polygons share an open channel, not a wall.
           if(!edges.delete(key))edges.set(key,[a,b]);
@@ -30,10 +30,14 @@ export function shoreline(waters:Waters,width:number,height:number){
       xs.sort((a,b)=>a-b);
       for(let i=1;i<xs.length;i+=2){
         const left=Math.max(0,Math.ceil(xs[i-1]-.5)),right=Math.min(w,Math.ceil(xs[i]-.5));
-        if(right>left)pixels.fill(0,j*w+left,j*w+right);
+        if(right>left)pixels.fill(fill,j*w+left,j*w+right);
       }
     });
   }
+  for(const rings of waters)raster(rings,0);
+  // Both voids discard the terrain fragment. Only water gets quay walls
+  // and a below-water ground sample for adjacent scenery.
+  if(cutting)raster([cutting],64);
   const mask=new T.DataTexture(pixels,w,h,T.RedFormat);
   mask.needsUpdate=true;
   const wet=(x:number,y:number)=>x>=0&&x<width&&y>=0&&y<height&&

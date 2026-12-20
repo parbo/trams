@@ -30,6 +30,8 @@ The raw review files preserve 13 missing outbound and 11 missing inbound height 
 
 ## Hisingsbron road approaches
 
+The open section of Mårten Krakowgatan uses OSM ways 539515642, 539515645, 754283078 and 1355329860. The side ramps and Södra Sjöfarten overpass approximate ways 28599540, 125074853, 183291581 and 28938148. The model uses the central city height samples for reference. Tunnel mouths, barriers and lane paint are illustrative. Elsewhere the renderer estimates street widths from OSM widths, lane counts and road classifications.
+
 The Hisingsbron carriageways in `tools/model_roads.py` approximate OSM ways 480082422, 732070273, 480082411, 1389860026, 480082424, 707347005, 655070758, 1158436804, 1215786776 and 480082418. Heights were estimated from transverse sections of the CC0 Baskarta SHP v2 kommunikation street edges and railings listed above, using the same projected deck axis as the Blender model. The ramps meet the shared deck at −125 m and +380 m. Lane widths, structural supports, slip lanes and path boundaries are simplified.
 
 ## Domkyrkan
