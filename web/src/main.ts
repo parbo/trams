@@ -17,7 +17,7 @@ function cameraPreferences(world:World){
       try{localStorage.setItem('trams-'+key,input.value)}catch{}
     };
   }
-  for(const key of ['invertX','invertY'] as const){
+  for(const key of ['invertX','invertY','doorViews'] as const){
     const option=el<HTMLInputElement>(key);
     try{option.checked=localStorage.getItem('trams-'+key)==='true'}catch{}
     world[key]=option.checked;

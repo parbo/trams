@@ -1,5 +1,6 @@
 import {Streetscape} from './streetscape';
 import {Cab} from './cab';
+import {DoorMonitors} from './monitors';
 import {lightCity} from './weather';
 import {Terrain,pavingHeight} from './terrain';
 import {vessel} from './harbour';
@@ -97,6 +98,8 @@ export class World {
   get distanceAlongTrack(){return this.distance}
   footView={yaw:0,pitch:.1,zoom:4.7};
   invertX=false;
+  doorViews=false;
+  private monitors=new DoorMonitors(document.getElementById('monitors')!);
   invertY=false;
   centreWalk(){
     this.footView={yaw:this.exterior?-.63:0,pitch:this.exterior?.33:.1,zoom:4.7};
@@ -435,7 +438,10 @@ export class World {
     if(this.timetable&&this.detailed)this.renderTraffic(this.timetable,clock,front);
     if(this.exterior){const angle=heading+this.yaw;const target=this.at(distance-15.33).add(new T.Vector3(0,1.8,0));this.camera.position.copy(target).add(new T.Vector3(-Math.sin(angle)*this.zoom*Math.cos(this.pitch),Math.max(1.2,Math.sin(this.pitch)*this.zoom+2),Math.cos(angle)*this.zoom*Math.cos(this.pitch)));this.aimExterior(target)}
     else{this.camera.position.copy(front).addScaledVector(dir,-1).add(new T.Vector3(0,2.3,0));const angle=heading+this.yaw;this.camera.lookAt(this.camera.position.clone().add(new T.Vector3(Math.sin(angle)*Math.cos(this.pitch),Math.sin(-this.pitch),-Math.cos(angle)*Math.cos(this.pitch))))}
-    this.cab.root.visible=this.detailed&&!this.exterior&&!this.switch.outside;
+    const inCab=this.detailed&&!this.exterior&&!this.switch.outside;
+    this.cab.root.visible=false;
+    this.monitors.capture(this.renderer,this.scene,this.vehicle.cars,clock,inCab&&this.doorViews&&doors!=='closed');
+    this.cab.root.visible=inCab;
     if(this.cab.root.visible){
       this.cab.place(this.vehicle.cars[0],this.camera,this.yaw,this.pitch);
       this.cab.reflect(this.renderer,this.scene,clock);
@@ -443,6 +449,7 @@ export class World {
     }
     if(this.switch.outside)this.points?.walk(this,this.switch);
     this.renderer.render(this.scene,this.camera);
+    this.monitors.draw(this.renderer);
   }
 
   private renderTraffic(data:Timetable,clock:number,player:T.Vector3){
