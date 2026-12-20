@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import {Traction} from '../src/traction.ts';
 const drive=new Traction();
+assert.equal(drive.spring,true);
+drive.spring=false;
 for(let i=-3;i<=4;i++){
   drive.power('key');
   drive.release('key');

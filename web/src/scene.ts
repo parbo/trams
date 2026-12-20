@@ -98,7 +98,7 @@ export class World {
   get distanceAlongTrack(){return this.distance}
   footView={yaw:0,pitch:.1,zoom:4.7};
   invertX=false;
-  doorViews=false;
+  doorViews=true;
   private monitors=new DoorMonitors(document.getElementById('monitors')!);
   invertY=false;
   centreWalk(){

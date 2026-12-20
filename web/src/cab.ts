@@ -32,7 +32,7 @@ function box(parent:T.Group,w:number,h:number,d:number,color:string){
 export class Cab {
   root=new T.Group();
   setback=20;
-  fov=72;
+  fov=80;
   private handle?:T.Object3D;
   private face=document.createElement('canvas');
   private texture=new T.CanvasTexture(this.face);

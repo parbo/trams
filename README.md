@@ -18,7 +18,9 @@ python tools/game.py dev
 
 Open the printed local URL. For a production build, run `python tools/game.py build`; output is `web/dist/`.
 
-**Controls:** W/S step the power/brake handle; A coasts; hold Space for emergency braking. E opens right doors, O left doors, C closes them after boarding. V switches cab/exterior; drag to look around; scroll zooms outside; double-click centres the view. M toggles the map, H opens help, R restarts and Escape pauses. Hold B for the repeating bell at Brunnsparken.
+**Controls** — Hold W or Power to accelerate and release to coast. S steps up braking, A coasts and holding Space applies emergency braking. E opens the right doors, O requests the left doors and C closes them after boarding. The cab shows three live platform views during door operation. In Pause you can turn off the views, adjust the 80° cab setting or disable spring return to step the handle with W and S.
+
+V switches between cab and exterior. Drag to look around and double-click to centre the view. Outside, scroll or pinch to zoom, or use the mobile ± buttons. M toggles the map, H opens help, R restarts and Escape pauses. Hold B for the repeating bell at Brunnsparken.
 
 Choose **Switch failure** to practise manual recovery. Stop 8–30 m short, apply the brake, press K to secure the tram, L to take the lever and F to exit. Walk with W and S. At the switch press L separately to insert, throw and retrieve the lever. Walk back, press F to enter, L to stow and K to release. Press V on foot to toggle first and third person. **Follow Line 5** starts at Frihamnen with a scheduled tram ahead.
 

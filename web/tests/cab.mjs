@@ -10,7 +10,7 @@ camera.position.z=.2;
 camera.rotation.x=-.1;
 camera.updateMatrixWorld();
 for(const [width,height] of [[360,669],[390,844],[320,568],[412,915]]){
-  frameCab(camera,width,height,72);
+  frameCab(camera,width,height,80);
   for(const point of [[1.56,.35,-1.63],[1.56,-.19,-1.63],[-.53,-.6,-.62],[.53,-.6,-.62]]){
     const p=new Vector3(...point).project(camera);
     assert(Math.abs(p.x)<1,'Cab edges cropped');

@@ -1,6 +1,6 @@
 // Optional spring return acts only on traction. A brake setting stays put.
 export class Traction {
-  spring=false;
+  spring=true;
   notch=-4;
   private held?:number|'key';
   private elapsed=0;

@@ -7,7 +7,7 @@ const drive=new Traction();
 const sound=new TramAudio();
 function cameraPreferences(world:World){
   const spring=el<HTMLInputElement>('spring');
-  try{spring.checked=localStorage.getItem('trams-spring')==='true'}catch{}
+  try{spring.checked=localStorage.getItem('trams-spring')!=='false'}catch{}
   drive.spring=spring.checked;
   spring.onchange=()=>{
     if(drive.notch>0)drive.set(0);
@@ -29,7 +29,10 @@ function cameraPreferences(world:World){
   }
   for(const key of ['invertX','invertY','doorViews'] as const){
     const option=el<HTMLInputElement>(key);
-    try{option.checked=localStorage.getItem('trams-'+key)==='true'}catch{}
+    try{
+      const saved=localStorage.getItem('trams-'+key);
+      if(saved!==null)option.checked=saved==='true';
+    }catch{}
     world[key]=option.checked;
     option.onchange=()=>{
       world[key]=option.checked;
@@ -222,7 +225,9 @@ function update(){
     else hint=hint.replace('K secures the tram','Secure or use Quick fix').replace('Hold B ','Hold Bell ')
       .replace('E opens','Open unlocks').replace('C closes the doors','Tap Close').replace('tap W','tap Power').replace('W to follow','Power to follow');
   }
-  if(drive.spring)hint=hint.replace('tap W','hold W').replace('W power','Hold W for power')
+  if(drive.spring)hint=hint.replace('tap W','hold W').replace('tap Power','hold Power')
+    .replace('W to follow','Hold W to follow').replace('Power to follow','Hold Power to follow')
+    .replace('W power','Hold W for power')
     .replace('Drag to look around · Hold Emergency for a full stop','Hold Power to accelerate · release to coast');
   el('hint').textContent=hint;
   if(s.finished&&!reported){reported=true;pause(true);el('report').textContent=snapshot.report?`${snapshot.report.served} of ${pack.stops.length-first} stops served. ${snapshot.report.missed} missed. Score: ${snapshot.report.points}. Total stopping error: ${snapshot.report.total_stopping_error_m.toFixed(1)} m. Timing-point error: ${Math.round(snapshot.report.punctuality_error_s)} s. Braking comfort penalty: ${(2*snapshot.report.braking_comfort_cost).toFixed(1)} points. Signal interventions: ${snapshot.report.signal_interventions}.`:'Free drive complete. Thank you for taking Line 2 across Göteborg.';result.showModal()}
