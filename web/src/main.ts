@@ -4,6 +4,19 @@ import {Switch} from './switch';
 import {TramAudio} from './audio';
 const sound=new TramAudio();
 function cameraPreferences(world:World){
+  for(const key of ['setback','fov'] as const){
+    const input=el<HTMLInputElement>(key);
+    const sync=()=>{
+      world.cab[key]=input.valueAsNumber;
+      el(key+'-value').textContent=input.value+(key==='fov'?'°':' cm');
+    };
+    try{input.value=localStorage.getItem('trams-'+key)??input.value}catch{}
+    sync();
+    input.oninput=()=>{
+      sync();
+      try{localStorage.setItem('trams-'+key,input.value)}catch{}
+    };
+  }
   for(const key of ['invertX','invertY'] as const){
     const option=el<HTMLInputElement>(key);
     try{option.checked=localStorage.getItem('trams-'+key)==='true'}catch{}

@@ -13,6 +13,8 @@ function box(parent:T.Group,w:number,h:number,d:number,color:string){
 
 export class Cab {
   root=new T.Group();
+  setback=20;
+  fov=72;
   private handle?:T.Object3D;
   private face=document.createElement('canvas');
   private texture=new T.CanvasTexture(this.face);
@@ -53,6 +55,7 @@ export class Cab {
     this.root.quaternion.copy(front.quaternion);
     camera.position.copy(this.root.position);
     camera.quaternion.copy(front.quaternion);
+    camera.translateZ(this.setback/100);
     camera.rotateY(-yaw);
     camera.rotateX(-pitch);
   }

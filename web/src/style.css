@@ -16,6 +16,8 @@
 #quick{background:#ffdf75;color:#102831;font-weight:bold}
 #paused-dialog label{display:flex;align-items:center;gap:12px;min-height:48px;margin:0;cursor:pointer}
 #paused-dialog input{width:22px;height:22px;accent-color:#ffdf75}
+#paused-dialog input[type=range]{width:90px;flex:1}
+#paused-dialog output{min-width:3.3em;text-align:right;font-variant-numeric:tabular-nums}
 #recovery{display:flex;gap:6px;flex-wrap:wrap}
 #coast,#emergency,.secured .buttons{display:none}
 #zoom{display:none}

@@ -412,6 +412,11 @@ export class World {
     document.body.classList.toggle('exterior',this.exterior);
   }
   render(distance:number,dt:number,signals:SignalState[],doors:string,remaining:number,clock:number,elapsed:number){
+    const fov=!this.exterior&&!this.switch.outside?this.cab.fov:65;
+    if(this.camera.fov!==fov){
+      this.camera.fov=fov;
+      this.camera.updateProjectionMatrix();
+    }
     for(const entry of this.landmarks.values()){
       if(entry.model)entry.model.visible=Math.abs(distance-entry.centre)<entry.range;
     }
