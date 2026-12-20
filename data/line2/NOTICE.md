@@ -28,6 +28,10 @@ Both full selections follow the 27 scheduled stops in order. Door side was check
 
 The raw review files preserve 13 missing outbound and 11 missing inbound height samples. Interpolation also omits a crossing-line spike at outbound 7760 m and inbound 5770 m, and the ambiguous inbound sample at 4510 m. Adjacent samples span at most 50 m after omission. The profile is an approximation. Scenery coverage is partial outside the centre. Incomplete polygons are omitted and logged in inspection output.
 
+## Hôtel Eggers
+
+The original Blender exterior follows the simplified perimeter of OSM way 73850869 in relation 1229863. [The hotel's history](https://hoteleggers.se/om-oss/var-historia) and [Ann-Sophie Qvarnström's 2023 façade photograph](https://commons.wikimedia.org/wiki/File%3AFa%C3%A7ade_of_Hotel_Eggers_in_Gothenburg_1.jpg) informed the pale plaster, balconies, red awnings, green roof and restaurant glazing. The window counts, heights, signs, street entrance and less visible elevations are approximations. The interior courtyard is omitted. No photo pixels are embedded.
+
 ## Platinan
 
 The original Blender model uses OSM relation 10090801 and the outlines and heights of parts 1589920142–1589920148. [Vasakronan](https://vasakronan.se/projekt/platinan/) and the [Platinan building guide](https://lillabommen.se/app/uploads/2024/06/welcome_to_platinan.pdf#page=2) informed the blue-grey glass, offset bays and terraces. The +4 m base, glazing pattern, terrace planting and service enclosure are approximations. The shader uses the simulated sky. No reference photo pixels are included.

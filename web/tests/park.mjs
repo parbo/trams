@@ -15,6 +15,11 @@ for(let i=0;i<uv.count;i++){
 const {originEasting,originNorthing}=platforms.userData;
 const fountain=new Box3().setFromObject(scene.getObjectByName('Johanna'));
 assert(fountain.max.y-fountain.min.y>7);
+const hotel=scene.getObjectByName('Hotel_Eggers');
+const bounds=new Box3().setFromObject(hotel);
+assert(bounds.min.x>434&&bounds.max.x<489&&bounds.max.y>21);
+assert.equal(scene.children.filter(o=>o.name.startsWith('Eggers_lettering')).length,2);
+assert(hotel.children.some(o=>o.material.name==='awning'));
 
 for(const name of ['inbound','outbound','inbound-full','outbound-full']){
   const p=JSON.parse(readFileSync(new URL('../public/routes/'+name+'/route.json',import.meta.url)));
@@ -23,6 +28,23 @@ for(const name of ['inbound','outbound','inbound-full','outbound-full']){
   const stop=p.stops.find(s=>s.name==='Brunnsparken');
   assert.equal(stop.platform_code,name.startsWith('out')?'B2':'C1');
   const ray=new Raycaster(),up=new Vector3(0,1,0),down=new Vector3(0,-1,0);
+  let hotelSections=0;
+  const centre=new Box3().setFromObject(hotel).getCenter(new Vector3());
+  for(const [i,pnt] of p.path.entries()){
+    const origin=new Vector3(pnt.x,pnt.z,-pnt.y);
+    if(origin.distanceTo(centre)>48)continue;
+    const next=p.path[i+1];
+    const right=new Vector3(next.y-pnt.y,0,next.x-pnt.x).normalize();
+    for(const h of [1,2.7,3.6]){
+      ray.set(origin.clone().addScaledVector(up,h),right.clone().multiplyScalar(name.startsWith('out')?1:-1));
+      const [hit]=ray.intersectObject(hotel);
+      if(hit){
+        assert(hit.distance>1.55,'Hotel encroaches on '+name);
+        hotelSections++;
+      }
+    }
+  }
+  assert(hotelSections>=9,'Missing hotel frontage on '+name);
   let board=0;
   for(let offset=-85;offset<=80;offset++){
     const d=stop.distance_m+offset;

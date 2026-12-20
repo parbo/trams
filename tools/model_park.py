@@ -351,6 +351,8 @@ for i in range(11):
 box('bronze',mid,-18.85,15.59,width+.47,2,.81)
 box('dark',mid,-18.68,15.22,width+.53,2.16,.19)
 bake(canal,False)
+from tools.model_eggers import build_eggers
+build_eggers(osm,coords)
 
 output=public/'models/brunnsparken.glb'
 output.parent.mkdir(parents=True,exist_ok=True)

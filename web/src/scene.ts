@@ -76,7 +76,8 @@ export class World {
         this.scene.add(group);
       }
       entry.model=group;
-      for(const [part,id] of [['Lappstiftet','way/175648796'],['Platinan','relation/10090801']]){
+      for(const [part,id] of [['Lappstiftet','way/175648796'],['Platinan','relation/10090801'],
+                              ['Hotel_Eggers','relation/1229863']]){
         if(!group.getObjectByName(part))continue;
         this.hiddenBuildings.add(id);
         const placeholder=this.features.get(id);
