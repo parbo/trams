@@ -1,4 +1,6 @@
 import './style.css';
+import {Holds} from './holds';
+const bellHolds=new Holds(),emergencyHolds=new Holds();
 import {FrameWindow} from './profile';
 import {Switch} from './switch';
 import {TramAudio} from './audio';
@@ -125,7 +127,9 @@ function layout(){
 }
 layout();
 mobile.onchange=layout;
-function ring(held:boolean){
+function ring(held:boolean,source?:number|'key'|'pad'){
+  if(source===undefined)bellHolds.clear();
+  else if(!bellHolds.change(source,held))return;
   sound.bell(held);
   if(held)updateStreet(0);
   bell.setAttribute('aria-pressed',String(held));
@@ -134,9 +138,9 @@ function ring(held:boolean){
 bell.onpointerdown=e=>{
   if(e.button!==0||paused)return;
   bell.setPointerCapture(e.pointerId);
-  ring(true);
+  ring(true,e.pointerId);
 };
-bell.onlostpointercapture=bell.onpointercancel=bell.onpointerup=()=>ring(false);
+bell.onlostpointercapture=bell.onpointercancel=bell.onpointerup=e=>ring(false,e.pointerId);
 bell.oncontextmenu=e=>e.preventDefault();
 function updateStreet(dt:number){
   const s=snapshot.state;
@@ -162,13 +166,13 @@ function reset(){
   world.setSwitch(new Switch(pack,first,practice()||mode.value==='street',seed));
   world.yaw=world.exterior?-.82:0;world.pitch=world.exterior?.27:world.cabPitch;
   equipment();
-  ring(false);sound.reset();simulation.restart();drive.set(-4);emergency=false;command=0;reported=false;rejectedUntil=0;lastFeedbackTick=0;snapshot=JSON.parse(simulation.snapshot());result.close();update()}
+  ring(false);sound.reset();simulation.restart();emergencyHolds.clear();drive.set(-4);emergency=false;command=0;reported=false;rejectedUntil=0;lastFeedbackTick=0;snapshot=JSON.parse(simulation.snapshot());result.close();update()}
 function toggleCamera(){
   world.toggle();
   if(world.switch)equipment();
   try{localStorage.setItem('trams-exterior',String(world.exterior))}catch{}
 }
-function pause(value=!paused,explanation?:string){resetController();paused=value;if(paused){drive.release();walk=0;ring(false);sound.silence()}emergency=false;last=performance.now();el('pause').textContent=paused?'Resume':'Pause';if(!paused)pausedDialog.close();else if(explanation&&!pausedDialog.open){el('pause-reason').textContent=explanation;pausedDialog.showModal()}}
+function pause(value=!paused,explanation?:string){resetController();paused=value;if(paused){drive.release();walk=0;ring(false);sound.silence()}emergencyHolds.clear();emergency=false;last=performance.now();el('pause').textContent=paused?'Resume':'Pause';if(!paused)pausedDialog.close();else if(explanation&&!pausedDialog.open){el('pause-reason').textContent=explanation;pausedDialog.showModal()}}
 function togglePause(){pause(!paused,'The service clock and signal countdown are paused.')}
 function power(source:number|'key'){
   if(paused||emergency||world.switch.secured)return;
@@ -308,7 +312,7 @@ function switchAction(key:string){
   world.streetState.action(key,snapshot.state,drive.notch<0);
   if(!wasOutside&&sw.outside)world.centreWalk();
   if(sw.secured||key==='q'&&sw.aligned){
-    ring(false);walk=0;drive.set(-4);command=0;emergency=false;
+    ring(false);walk=0;drive.set(-4);command=0;emergencyHolds.clear();emergency=false;
   }
   equipment();update();
 }
@@ -319,17 +323,24 @@ el('secure').onclick=()=>switchAction('k');
 el('lever').onclick=()=>switchAction('l');
 el('enter').onclick=()=>switchAction('f');
 el('coast').onclick=()=>manualStopControl('coast');
+function holdEmergency(source:number|'key',down:boolean){
+  if(!emergencyHolds.change(source,down))return;
+  emergency=emergencyHolds.active;
+  controller.interlock();
+  padDriving=false;
+  drive.set(-4);
+}
 for(const id of ['back','forward','emergency']){
   const button=el(id);
   button.oncontextmenu=e=>e.preventDefault();
   button.onpointerdown=e=>{
     if(e.button!==0||paused)return;
     button.setPointerCapture(e.pointerId);
-    if(id==='emergency'){emergency=true;drive.set(-4)}
+    if(id==='emergency')holdEmergency(e.pointerId,true);
     else walk=id==='forward'?1:-1;
   };
-  button.onpointerup=button.onpointercancel=button.onlostpointercapture=()=>{
-    if(id==='emergency'){emergency=false;drive.set(-4)}
+  button.onpointerup=button.onpointercancel=button.onlostpointercapture=e=>{
+    if(id==='emergency')holdEmergency(e.pointerId,false);
     else walk=0;
   };
 }
@@ -356,14 +367,14 @@ addEventListener('keydown',e=>{
     if(sw.outside&&(k==='w'||k==='s'))walk=k==='w'?1:-1;
     return;
   }
-  if(k===' '){drive.set(-4);emergency=true;return}if(e.repeat)return;
-  if(k==='b')ring(true);
+  if(k===' '){if(!e.repeat)holdEmergency('key',true);return}if(e.repeat)return;
+  if(k==='b')ring(true,'key');
   if(k==='w')power('key');if(k==='s')manualStopControl('brake');if(k==='a')manualStopControl('coast');
   if(k==='e')command=1;if(k==='o')command=2;if(k==='c')command=3;
   if(k==='v')toggleCamera();if(k==='m')el('map').hidden=!el('map').hidden;
   if(k==='h'){pause(true);help.showModal()}if(k==='r'){reset();pause(false)}if(k==='escape')togglePause();
 });
-addEventListener('keyup',e=>{if(e.key.toLowerCase()==='w')drive.release('key');if(['w','s'].includes(e.key.toLowerCase()))walk=0;if(e.key.toLowerCase()==='b')ring(false);if(e.key===' '){emergency=false;drive.set(-4)}});
+addEventListener('keyup',e=>{if(e.key.toLowerCase()==='w')drive.release('key');if(['w','s'].includes(e.key.toLowerCase()))walk=0;if(e.key.toLowerCase()==='b')ring(false,'key');if(e.key===' ')holdEmergency('key',false);});
 function inactive(){if(ready&&!paused)pause(true,'The window became inactive. The service clock and signal countdown are paused until you resume.')}
 addEventListener('blur',inactive);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)inactive()});
@@ -400,14 +411,14 @@ function pollController(dt:number){
   if(pad.pressed('map'))el('map-toggle').click();
   const zoom=Number(pad.held('out'))-Number(pad.held('in'));
   if(zoom)world.zoomBy(Math.exp(zoom*step*1.35));
-  if(pad.released('bell'))ring(false);
+  if(pad.released('bell'))ring(false,'pad');
   if(pad.pressed('secure'))switchAction('k');
   if(pad.pressed('quick')&&!el('quick').hidden&&!el('recovery').hidden)switchAction('q');
   if(pad.pressed('lever'))switchAction('l');
   if(pad.pressed('enter'))switchAction('f');
   padWalk=world.switch.outside?pad.walk:0;
   if(world.switch.secured){controller.interlock();padDriving=false;padEmergency=false;return}
-  if(pad.pressed('bell'))ring(true);
+  if(pad.pressed('bell'))ring(true,'pad');
   if(pad.pressed('open'))command=1;
   if(pad.pressed('close'))command=3;
   padEmergency=pad.held('emergency');
