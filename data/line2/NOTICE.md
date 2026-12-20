@@ -68,6 +68,18 @@ The local pronunciation dictionary in `tools/swedish-phonemes.json` supplies Pip
 
 The stop-name recordings are synthetic speech made locally with [Piper 2023.11.14-2](https://github.com/rhasspy/piper/releases/tag/2023.11.14-2) and [sv_SE-nst-medium](https://huggingface.co/rhasspy/piper-voices/tree/main/sv/sv_SE/nst/medium), trained by KBLab at the National Library of Sweden on CC0 NST speech. No official transit recordings are used. To reproduce, extract the Windows archive under `build/voice/`, put the ONNX file and its JSON beside it in `build/`, and run `python tools/announcements.py` with FFmpeg on PATH after building the routes.
 
+## Southern street scenery
+
+The full game routes supplement the surveyed track with buildings and streets from
+`snapshots/south-20261220.osm.gz` (© OpenStreetMap contributors, ODbL 1.0).
+Its sidecar identifies the three original map requests, timestamps and hashes.
+To reproduce the geometry subset, place those XML files and their matching
+`.osm.source.json` sidecars in `data/private` as axel-20261220.osm,
+botaniska-20261220.osm and linne-20261220.osm and run `python tools/pin_south.py`.
+The offline game build selects features near the route and prefers existing
+feature IDs in overlapping areas. Street grades, building heights without tags
+and façade finishes are approximations. The supplement does not change routing.
+
 ## Scheduled traffic
 
 The traffic snapshot uses Samtrafiken / Västtrafik GTFS Regional (CC0), service day 2026-12-16. The associated OSM route IDs, colours, ordered shared ways and stop associations are covered by the ODbL notice above. Run `python tools/traffic.py` with the original regional ZIP and both full route builds present to recreate the schedule. The overlay selects consecutive GTFS platforms on shared OSM ways. Times between platforms, boarding duration and vehicle assignments are approximations. Line 5 uses the connecting track between Lilla Bommen and Hisingsbron in both directions for same-direction traffic. Branch heights interpolate to an approximate street elevation. Other segments end at their last matching stop. Original procedural building textures and water effects are independent artwork.
