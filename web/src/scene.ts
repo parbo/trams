@@ -77,7 +77,7 @@ export class World {
       }
       entry.model=group;
       for(const [part,id] of [['Lappstiftet','way/175648796'],['Platinan','relation/10090801'],
-                              ['Hotel_Eggers','relation/1229863'],['Centralstationen','way/13704175'],
+                              ['Sveahuset','relation/9552812'],['Hotel_Eggers','relation/1229863'],['Centralstationen','way/13704175'],
                               ['Nils_Ericson_Terminalen','relation/13739531'],
                               ['Nils_Ericson_Terminalen','way/1096834918'],['Grand_Central','relation/23096726']]){
         if(!group.getObjectByName(part))continue;

@@ -27,6 +27,21 @@ for(const [i,x,y,h] of [[0,33,-11.9,5],[2,4,261,8],[2,4,254,11.8]]){
   const hits=new Raycaster(start,new Vector3(u,0,-v)).intersectObject(stations[i]);
   assert(hits.find(hit=>hit.object.material.name==='railglass'&&hit.distance<4),'Missing exterior arch glazing');
 }
+const svea=scene.getObjectByName('Sveahuset');
+assert(svea.children.some(o=>o.material.name==='carving'));
+const block=new Box3().setFromObject(svea);
+assert(block.max.y>23&&block.max.y<25);
+// Sample both windows in each of the six paired bays from Västra Hamngatan.
+const wallStart=new Vector3(2250.64856+316796.964132-originEasting,11.9,originNorthing-6396385.980401-3542.86566);
+const along=new Vector3(-12.65052,0,-50.45672);
+const pitch=along.length()*.44/6;
+along.normalize();
+const inward=new Vector3(along.z,0,-along.x);
+for(let i=0;i<6;i++)for(const offset of [-.5,0,.5]){
+  const eye=wallStart.clone().addScaledVector(along,(i+.5)*pitch+offset).addScaledVector(inward,-10);
+  const [hit]=new Raycaster(eye,inward).intersectObject(svea);
+  assert.equal(hit?.object.material.name,offset===0?'plinth':'shadowglass');
+}
 const fountain=new Box3().setFromObject(scene.getObjectByName('Johanna'));
 assert(fountain.max.y-fountain.min.y>7);
 const hotel=scene.getObjectByName('Hotel_Eggers');

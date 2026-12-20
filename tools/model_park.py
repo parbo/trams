@@ -353,6 +353,8 @@ box('dark',mid,-18.68,15.22,width+.53,2.16,.19)
 bake(canal,False)
 from tools.model_eggers import build_eggers
 build_eggers(osm,coords)
+from tools.model_svea import build_svea
+build_svea(osm,coords)
 from tools.model_stations import build_stations
 build_stations(origin)
 
