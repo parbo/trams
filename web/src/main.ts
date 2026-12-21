@@ -460,9 +460,11 @@ function frame(now:number){
     if(!stats.hidden){
       if(paused)profiler.reset();
       else{
-        const sample=profiler.sample(now);
+        const sample=profiler.sample(now,world.renderer.info.render);
         if(sample)stats.textContent=sample.fps.toFixed(1)+' FPS · 95th percentile '+sample.p95.toFixed(1)+
-          ' ms · peak '+sample.worst.toFixed(1)+' ms\n'+world.renderStats();
+          ' ms · peak '+sample.worst.toFixed(1)+' ms\n'+world.renderStats()+
+          '\nAll views per frame · mean / peak\n'+sample.meanDraws+' / '+sample.peakDraws+
+          ' draws · '+sample.meanTriangles+' / '+sample.peakTriangles+' triangles';
       }
     }
     hudTimer+=dt;

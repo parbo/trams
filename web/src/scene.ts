@@ -131,12 +131,13 @@ export class World {
   private lamp:T.Mesh|null=null;
   renderStats(){
     const {width,height}=this.renderer.domElement;
-    const {calls,triangles}=this.renderer.info.render;
-    return width+'×'+height+' · '+calls+' draws · '+triangles+' triangles · '+
+    return width+'×'+height+' · '+
       (this.loaded.size-this.assembling.size)+' tiles · '+(this.pending.size+this.assembling.size)+' pending';
   }
   constructor(canvas:HTMLCanvasElement){
     this.renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+    // Count all three door feeds, mirror, main view and overlay together.
+    this.renderer.info.autoReset=false;
     this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
     this.renderer.outputColorSpace=T.SRGBColorSpace;
     lightCity(this.scene);
@@ -518,6 +519,7 @@ export class World {
     document.body.classList.toggle('exterior',this.exterior);
   }
   render(distance:number,dt:number,signals:SignalState[],doors:string,remaining:number,clock:number,elapsed:number){
+    this.renderer.info.reset();
     this.frameCamera();
     for(const entry of this.landmarks.values()){
       if(entry.model)entry.model.visible=Math.abs(distance-entry.centre)<entry.range;
