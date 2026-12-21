@@ -59,16 +59,34 @@ export function cathedral(ring:number[][],base:number,photo:T.Texture){
   box(brick,0,7,-29.2,40.9,15,14.3);
   add(brick,new T.CylinderGeometry(11,11,15.5,24),0,7.25,-47.4);
   add(copper,new T.CylinderGeometry(.15,11.45,2,24),0,16,-47.4);
+  // Surveyed entrance locations, approximate joinery and sandstone surrounds.
+  function portal(x:number,z:number,angle:number){
+    function piece(m:T.Material,u:number,h:number,r:number,w:number,height:number,d:number){
+      add(m,new T.BoxGeometry(w,height,d),x+u*Math.cos(angle)+r*Math.sin(angle),
+        h,z-u*Math.sin(angle)+r*Math.cos(angle),angle);
+    }
+    piece(stone,0,2.38,.13,3.55,4.76,.36);
+    piece(dark,0,2.15,.33,2.76,3.92,.1);
+    piece(brick,0,2.15,.4,.06,3.92,.05);
+    piece(stone,0,4.79,.25,3.94,.28,.7);
+    piece(stone,0,.1,.4,3.8,.2,1.3);
+    for(const sign of [-1,1])piece(gold,sign*.15,1.85,.44,.07,.45,.08);
+  }
+  box(stone,0,14.78,-30.7,25.24,.42,36.4);
+  box(stone,0,14.29,-29.2,41.55,.4,14.98);
+  add(stone,new T.CylinderGeometry(11.42,11.2,.42,24),0,14.78,-47.4);
+  add(stone,new T.CylinderGeometry(11.24,11.24,.38,24),0,.62,-47.4);
   for(const side of [-1,1]){
     add(copper,new T.BoxGeometry(12.95,.32,36.8).rotateZ(-side*.16),side*6.35,16,-30.7);
     add(copper,new T.BoxGeometry(41.55,.29,7.85).rotateX(side*.26),0,15.46,-29.2+side*3.8);
     for(const z of [-3.24,-9.6,-15.1,-19.7,-39.4,-45.5]){
       panel(side*(z> -13?width/2+.06:12.31),7.51,z,4.41,13.84,156,1003,288,1508,side*Math.PI/2);
     }
-    for(const z of [-33.7,-29.2,-24.7])
+    portal(side*20.45,-29.2,side*Math.PI/2);
+    portal(side*16.36,-22.05,0);
+    for(const z of [-33.7,-24.7])
       panel(side*20.52,7.35,z,4.45,13.93,156,1003,288,1508,side*Math.PI/2);
-    for(const z of [-22.05,-36.35])
-      panel(side*16.36,7.33,z+(z===-22.05?.06:-.06),8.06,13.82,139,990,302,1508,z===-22.05?0:Math.PI);
+    panel(side*16.36,7.33,-36.41,8.06,13.82,139,990,302,1508,Math.PI);
   }
 
   box(brick,0,24.38,-6.4,11.8,11.24,12.8);
