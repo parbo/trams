@@ -10,6 +10,7 @@ import {runningRails,steel} from './rails';
 import {glasiaren} from './glasiaren';
 import {annedal} from './annedal';
 import {grove} from './grove';
+import {RoadTraffic} from './cars';
 import {gardenHouse} from './gardenHouse';
 import {cathedral} from './cathedral';
 import {dragLook,ViewGesture,zoomDistance} from './look';
@@ -37,12 +38,14 @@ export class World {
   private district?:DistrictGround;
   private nearbyRails=new Map<string,Point[]>();
   private walkers=new Walkers(this.scene);
+  private cars=new RoadTraffic();
   streetState!:Street;
   private points?:Points;
   get shared(){return this.streetState.shared}
   get switch(){return this.streetState?.points}
   setSwitch(sw:Switch){
     this.walkers.reset();
+    this.cars.restart();
     this.streetState=new Street(this.pack,this.timetable!,sw);
     this.points??=new Points(this,sw);
   }
@@ -137,7 +140,7 @@ export class World {
     this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
     this.renderer.outputColorSpace=T.SRGBColorSpace;
     lightCity(this.scene);
-    this.scene.add(this.route,this.scenery,this.tram);
+    this.scene.add(this.route,this.scenery,this.tram,...this.cars.meshes);
     const ground=new T.Mesh(new T.PlaneGeometry(18000,18000),new T.MeshStandardMaterial({color:'#899b85',roughness:1}));
     ground.rotation.x=-Math.PI/2;ground.position.y=-5;this.scene.add(ground);
     for(let i=0;i<3;i++){
@@ -281,6 +284,7 @@ export class World {
     ]);
     if(gen!==this.generation)return;
     this.timetable=timetable;
+    this.cars.reset(pack,timetable);
     this.terrain=grid?new Terrain(grid,pack,timetable):undefined;
     if(this.terrain)this.route.add(this.terrain.build());
     this.district=direction.endsWith('-full')?new DistrictGround(pack,timetable,this.terrain,south):undefined;
@@ -391,8 +395,10 @@ export class World {
     if(f.geometry==='LineString'){
       if(f.kind!=='street'||deckWays.has(f.id)||['way/28482584','way/28482587'].includes(f.id))return null;
       const coords=f.coordinates as number[][];
-      return gardenBridge(f.id,coords,f.tags,this.pack.projection.origin_easting)??
-        roadMesh(coords,f.tags,(x,y)=>this.streetHeight(x,y))??null;
+      const road=gardenBridge(f.id,coords,f.tags,this.pack.projection.origin_easting)??
+        roadMesh(coords,f.tags,(x,y)=>this.streetHeight(x,y));
+      if(road)this.cars.add(f.id,road,f.tags);
+      return road??null;
     }else{
       const rings=f.coordinates as number[][][];if(!rings.length)return null;
       const outers=rings.filter((_,i)=>!rings.some((r,j)=>i!==j&&this.contains(r,rings[i][0])));
@@ -465,7 +471,7 @@ export class World {
       this.assembling.delete(id);
       for(const fid of ids){
         const f=this.features.get(fid)!;
-        if(--f.refs===0){this.dispose(f.object);this.features.delete(fid)}
+        if(--f.refs===0){this.cars.remove(fid);this.dispose(f.object);this.features.delete(fid)}
       }
       this.loaded.delete(id);
     }
@@ -527,6 +533,7 @@ export class World {
     this.vehicle.root.visible=this.detailed;
     if(this.vehicle.root.visible)this.vehicle.pose(distance,d=>this.at(d),doors,remaining);
     const front=this.at(distance),dir=this.at(distance-4).sub(this.at(distance-11)).normalize(),heading=Math.atan2(dir.x,-dir.z);
+    this.cars.render(clock,front);
     if(this.timetable&&this.detailed)this.renderTraffic(this.timetable,clock,front);
     if(this.exterior){const angle=heading+this.yaw;const target=this.at(distance-15.33).add(new T.Vector3(0,1.8,0));this.camera.position.copy(target).add(new T.Vector3(-Math.sin(angle)*this.zoom*Math.cos(this.pitch),Math.max(1.2,Math.sin(this.pitch)*this.zoom+2),Math.cos(angle)*this.zoom*Math.cos(this.pitch)));this.aimExterior(target)}
     else{this.camera.position.copy(front).addScaledVector(dir,-1).add(new T.Vector3(0,2.3,0));const angle=heading+this.yaw;this.camera.lookAt(this.camera.position.clone().add(new T.Vector3(Math.sin(angle)*Math.cos(this.pitch),Math.sin(-this.pitch),-Math.cos(angle)*Math.cos(this.pitch))))}

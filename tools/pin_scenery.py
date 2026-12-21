@@ -8,6 +8,8 @@ import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 FIELDS={'building','building:part','building:levels','height','highway','area',
         'lanes','width','bridge','tunnel','indoor','type','layer','covered',
+        'oneway','access','motor_vehicle','motorcar','vehicle','maxspeed',
+        'junction','embedded_rails','bus:lanes','vehicle:lanes','psv:lanes',
         'house','building:material','building:colour','roof:shape'}
 
 
