@@ -1,6 +1,7 @@
 import {RoadTraffic} from '../src/cars.ts';
 import {roadMesh,deckWays} from '../src/roads.ts';
 import {Vector3} from 'three';
+import {position} from '../src/traffic.ts';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 
@@ -11,7 +12,6 @@ traffic.add('way/1',road(0,100,tags),tags);
 traffic.add('way/2',road(100,200,tags),tags);
 const [a,b]=traffic.roads.get('way/1');
 assert(a.path[0][1]>0&&b.path[0][1]<0);
-assert.equal(traffic.continuation(a),traffic.roads.get('way/2')[0]);
 traffic.add('way/3',road(240,320,tags),{...tags,oneway:'yes'});
 assert.equal(traffic.roads.get('way/3').length,1);
 traffic.add('way/4',road(350,450,tags),{...tags,motor_vehicle:'no'});
@@ -34,6 +34,25 @@ traffic.remove('way/2');
 assert(!traffic.cars.includes(followed));
 traffic.restart();
 assert(traffic.meshes.every(m=>m.count===0));
+// A through street split into OSM ways must not generate extra arrivals
+// at each join. The car arriving from upstream must keep its identity.
+{
+  const through=new RoadTraffic();
+  for(let i=0;i<4;i++)through.add('way/'+(i+1),road(i*50,i*50+50,tags),{...tags,oneway:'yes'});
+  const entry=through.roads.get('way/1')[0];
+  const seen=new Set();
+  let reached=false;
+  for(let i=0;i<=600;i++){
+    through.render(i/10,player);
+    for(const car of through.cars){
+      if(i&&!seen.has(car))assert.equal(car.lane===entry,true,'Spawned at a street seam');
+      if(car.lane===entry)seen.add(car);
+      if(car.lane===through.roads.get('way/4')[0]&&seen.has(car))reached=true;
+    }
+    if(!i)for(const car of through.cars)seen.add(car);
+  }
+  assert(reached);
+}
 traffic.reset({path:[{x:-25,y:50,z:2.5},{x:25,y:50,z:2.5}]},{path:[],branch:{path:[]}});
 traffic.add('way/5',road(0,100,tags),{...tags,oneway:'-1'});
 const parts=traffic.roads.get('way/5');
@@ -44,6 +63,24 @@ for(const lane of parts){
 }
 traffic.add('way/6',road(150,250,tags),{...tags,access:'private'});
 assert(!traffic.roads.has('way/6'));
+
+for(const dt of [.05,1])for(const height of [0,5]){
+  const junction=new RoadTraffic();
+  const street={...tags,oneway:'yes',width:'3.2'};
+  const paths=[[[0,-45],[0,45]],[[-45,0],[45,0]]];
+  for(const [i,path] of paths.entries()){
+    junction.add('way/'+(i+1),roadMesh(path,street,()=>i*height),street);
+    const lane=junction.roads.get('way/'+(i+1))[0];
+    junction.cars.push({lane,distance:25,point:position(lane.path,25),speed:10,paint:0});
+  }
+  const [north,east]=junction.cars;
+  for(let t=0;t<=12;t+=dt){
+    junction.render(t,player);
+    if(height)assert.equal(east.speed,10,'Overpass traffic yielded to road below');
+    else assert(Math.abs(north.point.z)>3.15||Math.abs(east.point.x)>3.15,'Cars collided at intersection');
+  }
+  assert(north.point.z< -5&&east.point.x>5,'Cross traffic deadlocked');
+}
 
 for(const name of ['outbound','inbound','outbound-full','inbound-full']){
   const read=f=>JSON.parse(readFileSync(new URL('../public/routes/'+name+'/'+f,import.meta.url)));

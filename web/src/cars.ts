@@ -5,6 +5,32 @@ import type {Pack} from './scene';
 
 type Lane={path:Timetable['path'];length:number;speed:number;seed:number};
 type Car={lane:Lane;distance:number;speed:number;point:T.Vector3;paint:number};
+function heading(lane:Lane,d:number){
+  return position(lane.path,d+1.6).sub(position(lane.path,d-1.6)).normalize();
+}
+
+// Intersect the two local directions in the road plane. The nearer car
+// clears first. A stable lane order breaks ties at simultaneous arrivals.
+function crossingLimit(car:Car,others:Car[]){
+  let limit=Infinity;
+  const a=heading(car.lane,car.distance);
+  for(const other of others){
+    if(other===car||other.point.distanceToSquared(car.point)>28**2)continue;
+    const b=heading(other.lane,other.distance);
+    const det=a.x*b.z-a.z*b.x;
+    if(Math.abs(det)<.55)continue;
+    const x=other.point.x-car.point.x,z=other.point.z-car.point.z;
+    const u=(x*b.z-z*b.x)/det,v=(x*a.z-z*a.x)/det;
+    const clearance=4/Math.abs(det);
+    if(u<0||u>20||v< -clearance||v>20)continue;
+    if(car.distance+u>car.lane.length+2||other.distance+v>other.lane.length+2)continue;
+    if(Math.abs(car.point.y+a.y*u-other.point.y-b.y*v)>2.5)continue;
+    if(v<u||v===u&&(other.lane.seed<car.lane.seed||
+        other.lane.seed===car.lane.seed&&others.indexOf(other)<others.indexOf(car)))
+      limit=Math.min(limit,Math.sqrt(7*Math.max(0,u-clearance)));
+  }
+  return limit;
+}
 const capacity=80;
 const palette=[0xd9dfe2,0x405778,0xb63b35,0x383c41,0xb6b8b2,0x2d655c,0x7d848a];
 const key=(x:number,z:number)=>Math.floor(x/16)+','+Math.floor(z/16);
@@ -45,6 +71,9 @@ function models(){
 export class RoadTraffic{
   readonly meshes=models();
   readonly roads=new Map<string,Lane[]>();
+  private links=new Map<Lane,Lane>();
+  private incoming=new Set<Lane>();
+  private changed=false;
   cars:Car[]=[];
   private rails=new Map<string,T.Vector3[]>();
   private last?:number;
@@ -57,6 +86,8 @@ export class RoadTraffic{
   reset(pack:Pack,data:Timetable){
     this.restart();
     this.roads.clear();
+    this.links.clear();
+    this.incoming.clear();
     this.rails.clear();
     const add=(x:number,y:number,z:number)=>{
       for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
@@ -111,33 +142,54 @@ export class RoadTraffic{
       }
       finish();
     }
-    if(lanes.length)this.roads.set(id,lanes);
+    if(lanes.length){
+      this.roads.set(id,lanes);
+      this.changed=true;
+    }
   }
   remove(id:string){
     const lanes=this.roads.get(id);
     if(lanes)this.cars=this.cars.filter(c=>!lanes.includes(c.lane));
-    this.roads.delete(id);
+    if(this.roads.delete(id))this.changed=true;
   }
-  private continuation(lane:Lane){
-    const end=position(lane.path,lane.length);
-    const dir=end.clone().sub(position(lane.path,lane.length-3)).normalize();
-    let best=.8,next:Lane|undefined;
-    for(const lanes of this.roads.values())for(const other of lanes){
-      const [,x,y,z]=other.path[0];
-      if(other===lane||Math.hypot(end.x-x,end.z-z,end.y-y)>1.4)continue;
-      const score=position(other.path,3).sub(end).normalize().dot(dir);
-      if(score>best){best=score;next=other}
+  private connect(){
+    this.changed=false;
+    this.links.clear();
+    this.incoming.clear();
+    const starts=new Map<string,Lane[]>();
+    for(const lanes of this.roads.values())for(const lane of lanes){
+      const [,x,,z]=lane.path[0],k=key(x,z);
+      if(!starts.has(k))starts.set(k,[]);
+      starts.get(k)!.push(lane);
     }
-    return next;
+    for(const lanes of this.roads.values())for(const lane of lanes){
+      const end=position(lane.path,lane.length);
+      const dir=end.clone().sub(position(lane.path,lane.length-3)).normalize();
+      let best=.8,next:Lane|undefined;
+      const keys=new Set<string>();
+      for(const dx of [-1.4,1.4])for(const dz of [-1.4,1.4])keys.add(key(end.x+dx,end.z+dz));
+      for(const k of keys)for(const other of starts.get(k)??[]){
+        const [,x,y,z]=other.path[0];
+        if(other===lane||Math.hypot(end.x-x,end.z-z,end.y-y)>1.4)continue;
+        const score=position(other.path,3).sub(end).normalize().dot(dir);
+        if(score>best){best=score;next=other}
+      }
+      if(next){
+        this.links.set(lane,next);
+        this.incoming.add(next);
+      }
+    }
   }
   render(clock:number,player:T.Vector3){
     const last=this.last;
     if(last===clock)return;
+    if(this.changed)this.connect();
     const dt=last===undefined?0:Math.min(1,Math.max(0,clock-last));
     this.last=clock;
     const free=(p:T.Vector3,self?:Car)=>!this.cars.some(c=>{
-      if(c===self||c.point.distanceToSquared(p)>=5.2**2)return false;
-      const dir=position(c.lane.path,c.distance+1).sub(position(c.lane.path,c.distance-1)).normalize();
+      if(c===self||Math.abs(c.point.y-p.y)>2.5||c.point.distanceToSquared(p)>=5.2**2)return false;
+      if(!self)return true;
+      const dir=heading(c.lane,c.distance);
       return Math.abs((p.x-c.point.x)*dir.z-(p.z-c.point.z)*dir.x)<2.35;
     });
     for(const lanes of this.roads.values())for(const lane of lanes){
@@ -146,6 +198,7 @@ export class RoadTraffic{
       const distance=2.3+phase*lane.speed;
       if(distance>lane.length-2.3||last!==undefined&&phase>=dt)continue;
       const point=position(lane.path,distance);
+      if(last!==undefined&&this.incoming.has(lane)&&point.distanceToSquared(player)<270**2)continue;
       if(point.distanceToSquared(player)>310**2||!free(point))continue;
       this.cars.push({lane,point,distance,speed:lane.speed,paint:palette[lane.seed%palette.length]});
     }
@@ -153,11 +206,11 @@ export class RoadTraffic{
     for(let i=0;i<steps;i++)this.cars=this.cars.filter(car=>{
       let lane=car.lane;
       if(car.point.distanceToSquared(player)>355**2)return false;
-      car.speed=Math.min(lane.speed,car.speed+step*2);
+      car.speed=Math.min(lane.speed,car.speed+step*2,crossingLimit(car,this.cars));
       let d=car.distance+step*car.speed;
       if(d>lane.length){
         d-=lane.length;
-        const next=this.continuation(lane);
+        const next=this.links.get(lane);
         if(!next)return false;
         lane=next;
       }
