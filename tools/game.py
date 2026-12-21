@@ -28,6 +28,9 @@ def district_scenery(data, out, pack):
     context=dict(bounds=index['bounds'],issues=list(index['issues']))
     digests=[index['source_sha256']]
     trees=[]
+    for node_id,lat,lon in json.loads((data/'vasa-trees.json').read_bytes())['trees']:
+        x,y=grid.xy(lat,lon)
+        trees.append([round(x,2),round(y,2),node_id%997])
     # Sample the path at roughly 25 m intervals to avoid loading whole districts.
     samples=[]
     for q in pack['path']:
