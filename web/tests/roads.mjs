@@ -1,5 +1,29 @@
 import assert from 'node:assert/strict';
-import {roadMesh,roadStyle} from '../src/roads.ts';
+import {gardenBridge,roadMesh,roadStyle} from '../src/roads.ts';
+import {readFileSync} from 'node:fs';
+import {Raycaster,Vector3} from 'three';
+
+for(const direction of ['outbound-full','inbound-full']){
+  const load=f=>JSON.parse(readFileSync(new URL('../public/routes/'+direction+'/'+f,import.meta.url)));
+  const pack=load('route.json');
+  const spans=load('scenery/index.json').chunks.flatMap(c=>load(c.url).features)
+    .filter(f=>f.id==='way/4303184'||f.id==='way/1015934906')
+    .map(f=>gardenBridge(f.id,f.coordinates,f.tags,pack.projection.origin_easting));
+  assert.equal(spans.length,2);
+  for(const span of spans){
+    let probes=0;
+    for(let i=1;i<pack.path.length;i++){
+      const p=pack.path[i-1],q=pack.path[i];
+      const a=new Vector3(p.x,p.z,-p.y),b=new Vector3(q.x,q.z,-q.y);
+      for(let j=0;j<a.distanceTo(b);j+=.5){
+        const ray=new Raycaster(a.clone().lerp(b,j/a.distanceTo(b)),new Vector3(0,1,0));
+        const [hit]=ray.intersectObject(span,false);
+        if(hit){assert(hit.distance>4.7);probes++}
+      }
+    }
+    assert(probes>0,direction+' missing overpass');
+  }
+}
 
 const major={highway:'secondary',lanes:'3'};
 assert(roadStyle(major).width>roadStyle({highway:'secondary',lanes:'2'}).width);

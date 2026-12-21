@@ -10,6 +10,30 @@ export const deckWays=new Set(['480082394','480082395','480082401','480082404',
   '1443773288','941019067','941019073','941019074','969808750'].map(id=>'way/'+id));
 
 type Tags=Record<string,string>;
+const gardenSpans=new Set(['4303184','28661705','151743826','151743829','174966909',
+  '210830091','1015934906','1015934910','1100905970','28661701','32463838',
+  '1015934909','1015934907'].map(id=>'way/'+id));
+
+// City ground samples under the spans describe the highway and rails.
+// Interpolate between the west and east landings in the outbound grid.
+export function gardenBridge(id:string,coords:number[][],tags:Tags,easting:number){
+  if(!gardenSpans.has(id))return;
+  const mesh=roadMesh(coords,tags,x=>20.65-.023*(x+easting-316796.964132-1030));
+  if(!mesh)return;
+  const pos=mesh.geometry.getAttribute('position');
+  const fascia:number[]=[];
+  for(let i=3;i<pos.count;i+=3)for(const edge of [0,2]){
+    const a=i+edge-3,b=i+edge;
+    for(const [j,depth] of [[a,0],[b,0],[b,.49],[a,0],[b,.49],[a,.49]]){
+      fascia.push(pos.getX(j),pos.getY(j)-depth,pos.getZ(j));
+    }
+  }
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.Float32BufferAttribute(fascia,3));
+  geo.computeVertexNormals();
+  mesh.add(new T.Mesh(geo,new T.MeshStandardMaterial({color:0x858681,side:T.DoubleSide})));
+  return mesh;
+}
 export function roadStyle(tags:Tags){
   const kind=tags.highway;
   if(tags.tunnel==='yes'||tags.indoor==='yes'||kind==='corridor'||kind==='elevator')return;

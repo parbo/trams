@@ -1,4 +1,4 @@
-import {deckWays,roadMesh} from './roads';
+import {deckWays,gardenBridge,roadMesh} from './roads';
 import {glazePlatinan} from './platinan';
 import {Streetscape} from './streetscape';
 import {Cab,frameCab} from './cab';
@@ -392,7 +392,8 @@ export class World {
     if(f.geometry==='LineString'){
       if(f.kind!=='street'||deckWays.has(f.id)||['way/28482584','way/28482587'].includes(f.id))return null;
       const coords=f.coordinates as number[][];
-      return roadMesh(coords,f.tags,(x,y)=>this.streetHeight(x,y))??null;
+      return gardenBridge(f.id,coords,f.tags,this.pack.projection.origin_easting)??
+        roadMesh(coords,f.tags,(x,y)=>this.streetHeight(x,y))??null;
     }else{
       const rings=f.coordinates as number[][][];if(!rings.length)return null;
       const outers=rings.filter((_,i)=>!rings.some((r,j)=>i!==j&&this.contains(r,rings[i][0])));
