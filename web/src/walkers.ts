@@ -48,13 +48,32 @@ class Walker {
 
 // Car index, door centre in local Z, distance behind the nose.
 const doors=[[0,-3.73,1.77],[0,3.14,8.64],[1,0,15.33],[2,-3.65,21.51],[2,3.65,28.81]];
+// Last alighter clears at 4.14 s. Even a second rider at door four
+// finishes at 11.95 s, before the minimum 12 s dwell expires.
+const boardAt=(i:number)=>4.25+i*.75;
+const onPlatform=(behind:number)=>behind>=-2&&behind<=29.1;
 export function transfer(i:number,boarding:boolean,elapsed:number){
-  const t=elapsed-(boarding?3.5+i*1.14:i*.36);
+  const t=elapsed-(boarding?boardAt(i):i*.36);
   if(boarding?t>=2.7:t<0)return;
   const progress=T.MathUtils.clamp(boarding?2.7-t:t,0,2.7);
   const x=1.13+Math.min(progress,1.9)*1.13;
   const z=Math.max(0,progress-1.6)*(boarding?1:-1);
   return {x,z,y:.18+.39*T.MathUtils.clamp((1.99-x)/.74,0,1),moving:t>=0&&t<2.7};
+}
+
+// Keep the queue in platform order. At either stopping tolerance a pair
+// may share the end door, with the second rider waiting one transfer cycle.
+function boardingPlan(error:number){
+  const usable=doors.filter(([, ,offset])=>onPlatform(offset-error));
+  let previous:number[]|undefined,last=0;
+  return doors.map(([, ,offset],i)=>{
+    const door=usable.reduce((a,b)=>Math.abs(a[2]-error-offset)<=Math.abs(b[2]-error-offset)?a:b);
+    const queued=door===previous;
+    const start=queued?last+2.75:boardAt(i);
+    previous=door;
+    last=start;
+    return {door,start,queued};
+  });
 }
 
 export class Walkers {
@@ -65,6 +84,7 @@ export class Walkers {
   private served?:number;
   reset(){this.served=undefined}
   private cars=Array.from({length:3},()=>new T.Object3D());
+  private platformCars=Array.from({length:3},()=>new T.Object3D());
   constructor(scene:T.Scene){
     this.scene=scene;
     scene.add(...[...this.people,...this.riders].map(p=>p.root));
@@ -98,18 +118,39 @@ export class Walkers {
     const waiting=stop&&phase==='closed'&&this.served!==stop.distance_m;
     const anchor=waiting?stop.distance_m:front;
     if(waiting||phase!=='closed')placeCars(this.cars,anchor,d=>world.at(d));
+    const plan=stop&&phase!=='closed'?boardingPlan(front-stop.distance_m):undefined;
+    if(plan&&stop)placeCars(this.platformCars,stop.distance_m,d=>world.at(d));
     this.riders.forEach((rider,n)=>{
-      const i=n%5,boarding=n>=5,[car,door,offset]=doors[i];
+      const i=n%5,boarding=n>=5,assignment=boarding?plan?.[i]:undefined;
+      const [car,door,offset]=assignment?.door??doors[i];
       if(stop&&!waiting&&phase==='closed')return;
       rider.root.visible=false;
       if(!stop||boarding&&stop===world.pack.stops.at(-1))return;
       const behind=stop.distance_m-anchor+offset;
-      if(behind< -2||behind>29)return;
-      const step=transfer(i,boarding,phase==='closing'?12:waiting||phase==='opening'?-1:elapsed);
+      if(!onPlatform(behind))return;
+      const time=phase==='closing'?12:waiting||phase==='opening'?-1:elapsed;
+      const start=assignment?.start??boardAt(i);
+      const step=transfer(i,boarding,time-(start-boardAt(i)));
       if(!step)return;
       const body=this.cars[car];
+      const queue=assignment?.queued?T.MathUtils.clamp(start+1-time,0,1):0;
+      const lateral=step.x+.72*queue;
       rider.root.visible=true;
-      rider.root.position.set(step.x,step.y,door+step.z).applyQuaternion(body.quaternion).add(body.position);
+      rider.root.position.set(lateral,step.y,door+Math.min(step.z,29.95-behind)).applyQuaternion(body.quaternion).add(body.position);
+      if(assignment&&time<start){
+        const [from,z]=doors[i],origin=this.platformCars[from];
+        const wait=transfer(i,true,-1)!;
+        const source=new T.Vector3(wait.x,wait.y,z+wait.z).applyQuaternion(origin.quaternion).add(origin.position);
+        const delta=rider.root.position.clone().sub(source);
+        const length=delta.length();
+        const progress=Math.min(1,Math.max(0,time)*1.8/Math.max(.01,length));
+        if(progress<1&&length>.01){
+          rider.root.position.lerpVectors(source,rider.root.position,progress);
+          rider.root.rotation.y=Math.atan2(delta.x,delta.z);
+          rider.stride(clock*6,time>=0);
+          return;
+        }
+      }
       const forward=new T.Vector3(0,0,-1).applyQuaternion(body.quaternion);
       rider.root.rotation.y=Math.atan2(forward.x,forward.z)+(step.x>=3.2?0:boarding?Math.PI/2:-Math.PI/2);
       rider.stride(clock*6,step.moving);
