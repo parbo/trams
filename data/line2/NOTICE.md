@@ -101,6 +101,10 @@ The cathedral's side windows and rounded choir use original geometry inspired by
 
 The full corridor and Slottsskogen use Göteborgs Stad Höjdmodell 2022 (CC0). Run `python tools/southern_ground.py` after route preparation with the source TIFFs named in `southern-ground.json`. The corridor grid contains 128 m blocks of 9 × 9 RH2000 centimetre values at 16 m intervals. The three detailed southern patches retain 4 m spacing. The renderer interpolates between samples and lowers ground near rails for clearance.
 
+## Park trees
+
+`park-trees.json` contains OpenStreetMap tree nodes inside Kungsparken (relation 2108732) and Slottsskogen (15023830), © OpenStreetMap contributors, ODbL 1.0. Rebuild with `python tools/park_trees.py` using the pinned central extract and the two local Slottsskogen extracts listed by URL and hash. Heights and canopy sizes are illustrative.
+
 ## Vasagatan and Annedalskyrkan
 
 The ODbL tree subset in `vasa-trees.json` contains OpenStreetMap node IDs, latitudes and longitudes. Crown sizes are illustrative. Annedalskyrkan uses the mapped footprint, city elevation samples and an original model with estimated proportions. References include the [heritage register](https://app.raa.se/open/bebyggelse/bebyggelseobjekt/17f1cbbd-8d79-4e3f-b9cb-5cdf7f3d6843) and [Göteborg & Co exterior photograph](https://www.goteborg.com/platser/annedalskyrkan/).

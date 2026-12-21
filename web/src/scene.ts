@@ -25,7 +25,7 @@ import {scriptedSignal, type SignalState} from './operations';
 
 export type Point = {id:string;x:number;y:number;z:number;distance_m:number;grade:number;tags?:Record<string,string>};
 export type Stop = {stop_id:string;name:string;platform_code?:string;distance_m:number;side:string;arrival_s:number;departure_s:number;timepoint:string};
-export type Pack = {trees?:number[][];projection:{origin_easting:number;origin_northing:number};title:string;trip:{trip_headsign:string};length_m:number;path:Point[];stops:Stop[];ground_reference:{samples:{x:number;y:number;ground_z_m:number}[]}};
+export type Pack = {trees?:number[][];parks?:number[][];projection:{origin_easting:number;origin_northing:number};title:string;trip:{trip_headsign:string};length_m:number;path:Point[];stops:Stop[];ground_reference:{samples:{x:number;y:number;ground_z_m:number}[]}};
 type Feature = {id:string;kind:string;geometry:string;coordinates:number[][]|number[][][];height_m:number|null;tags:Record<string,string>};
 const up=new T.Vector3(0,1,0);
 export class World {
@@ -285,10 +285,8 @@ export class World {
     if(this.terrain)this.route.add(this.terrain.build());
     this.district=direction.endsWith('-full')?new DistrictGround(pack,timetable,this.terrain,south):undefined;
     if(this.district)this.route.add(this.district.build(this.terrain));
-    if(south){
-      this.axelBridges();
-      this.route.add(grove(pack,timetable,(x,y)=>this.ground(x,y)));
-    }
+    if(south)this.axelBridges();
+    this.route.add(grove(pack,timetable,(x,y)=>this.ground(x,y)));
     const branch=timetable.branch.path.map(([,x,y,z])=>new T.Vector3(x,y,z));
     this.ribbon(branch.map(p=>p.clone().addScaledVector(up,-.13)),3.2,'#8e9491',this.route);
     this.rails(branch.map(p=>p.clone().addScaledVector(up,.025)),this.route);

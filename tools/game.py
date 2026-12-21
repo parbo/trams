@@ -278,8 +278,10 @@ def central_terrain(data, out, dest, bridge_snapshot=None):
 
 
 def prepare():
+    from route_tools.projection import Projection
     model_asset('tram','line2.glb',[ROOT/'tools/model_cab.py'])
     data = ROOT / 'data/line2'
+    parks=json.loads((data/'park-trees.json').read_bytes())
     for direction in ('outbound', 'inbound', 'outbound-full', 'inbound-full'):
         full = direction.endswith('-full')
         osm = 'line2-20261217.osm.gz' if full else 'corridor-20261216-v2.osm.gz'
@@ -316,6 +318,14 @@ def prepare():
             {**sample,'x':nodes[sample['node_id']]['x'],'y':nodes[sample['node_id']]['y']}
             for sample in pack['ground_reference']['samples']]}
         runtime['projection']=pack['projection']
+        grid=Projection(pack['projection']['origin_lat'],pack['projection']['origin_lon'])
+        planted={(x,y) for x,y,_ in runtime.get('trees',[])}
+        runtime['parks']=[]
+        for park in (('kungs','slott') if full else ('kungs',)):
+            for ref,lat,lon in parks[park]['trees']:
+                x,y=(round(v,2) for v in grid.xy(lat,lon))
+                if (x,y) not in planted:
+                    runtime['parks'].append([x,y,ref%997])
         runtime['hidden_buildings']=hidden_buildings(out)
         (dest/'route.json').write_text(json.dumps(runtime, ensure_ascii=False, separators=(',',':')),encoding='utf-8',newline='\n')
         if direction=='outbound':
