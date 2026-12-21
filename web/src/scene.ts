@@ -3,7 +3,7 @@ import {glazePlatinan} from './platinan';
 import {Streetscape} from './streetscape';
 import {Cab,frameCab} from './cab';
 import {DoorMonitors} from './monitors';
-import {lightCity} from './weather';
+import {lightCity,visibilityRange} from './weather';
 import {DistrictGround,Terrain,pavingHeight} from './terrain';
 import {vessel} from './harbour';
 import {runningRails,steel} from './rails';
@@ -30,7 +30,7 @@ export type Pack = {trees?:number[][];parks?:number[][];projection:{origin_easti
 type Feature = {id:string;kind:string;geometry:string;coordinates:number[][]|number[][][];height_m:number|null;tags:Record<string,string>};
 const up=new T.Vector3(0,1,0);
 export class World {
-  renderer:T.WebGLRenderer; scene=new T.Scene(); camera=new T.PerspectiveCamera(65,1,.15,2200);
+  renderer:T.WebGLRenderer; scene=new T.Scene(); camera=new T.PerspectiveCamera(65,1,.15,visibilityRange);
   route=new T.Group(); scenery=new T.Group(); tram=new T.Group(); sections:T.Group[]=[];
   pack!:Pack; direction='outbound'; exterior=false; yaw=0; pitch=.12; zoom=34;
   private surfaces=new Streetscape();

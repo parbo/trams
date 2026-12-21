@@ -39,9 +39,10 @@ export const skyLight=`
   }
 `;
 
+export const visibilityRange=1250;
 export function lightCity(scene:T.Scene){
   scene.background=air.horizon.value;
-  scene.fog=new T.Fog(air.horizon.value,320,1250);
+  scene.fog=new T.Fog(air.horizon.value,320,visibilityRange);
   const diffuse=new T.HemisphereLight('#f0f5ff','#96938a',3.05);
   const light=new T.DirectionalLight('#fff0d6',1.14);
   light.position.copy(air.lightDir.value).multiplyScalar(700);

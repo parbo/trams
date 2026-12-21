@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {Raycaster,Vector3} from 'three';
+import {Frustum,Matrix4,Object3D,PerspectiveCamera,Raycaster,Vector3} from 'three';
+import {platformCamera} from '../src/monitors.ts';
+import {placeCars} from '../src/vehicle.ts';
+import {position} from '../src/traffic.ts';
 import {DistrictGround,Terrain,pavingHeight} from '../src/terrain.ts';
 import {shoreline} from '../src/quay.ts';
 
@@ -20,6 +23,34 @@ for(const name of ['outbound','inbound','outbound-full','inbound-full']){
     const survey=load('sources/southern-ground');
     const district=new DistrictGround(pack,traffic,terrain,survey);
     const land=district.build(terrain);
+    const vertex=new Vector3();
+    let total=0;
+    for(const {geometry:g} of land.children){
+      total+=g.index.count/3;
+      assert.equal(g.attributes.normal,land.children[0].geometry.attributes.normal);
+      for(const index of g.index.array){
+        vertex.fromBufferAttribute(g.attributes.position,index);
+        assert(g.boundingBox.containsPoint(vertex),'Incorrect tile bounds can hide ground');
+      }
+    }
+    const track=pack.path.map(p=>[p.distance_m,p.x,p.z,-p.y]);
+    const cars=[new Object3D(),new Object3D(),new Object3D()];
+    const camera=new PerspectiveCamera(65,1.6,2.1,14);
+    let worst=0;
+    for(const stop of pack.stops){
+      placeCars(cars,stop.distance_m,d=>position(track,d));
+      for(const [i,car] of cars.entries()){
+        platformCamera(camera,car,i);
+        camera.updateMatrixWorld();
+        const view=new Frustum().setFromProjectionMatrix(
+          new Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+        const visible=land.children.filter(m=>view.intersectsObject(m));
+        const triangles=visible.reduce((sum,m)=>sum+m.geometry.index.count/3,0);
+        worst=Math.max(worst,triangles);
+      }
+    }
+    assert(worst>0&&worst<total*.15);
+    console.log(name,'outer terrain triangles per door view, peak',worst,'of',total);
     const dx=316796.964132-pack.projection.origin_easting,dy=6396385.980401-pack.projection.origin_northing;
     for(const p of pack.path.filter((_,i)=>i%20===0)){
       for(const offset of [-400,400]){

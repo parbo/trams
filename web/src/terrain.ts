@@ -228,10 +228,40 @@ export class DistrictGround {
         if(i<128&&j<128)indices.push(a,a+1,a+129,a+1,a+130,a+129);
       }
     }
-    const geometry=new T.BufferGeometry();
-    geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));
-    geometry.setIndex(indices);
-    geometry.computeVertexNormals();
-    return new T.Mesh(geometry,new T.MeshStandardMaterial({color:'#849b77'}));
+    // Compute normals on the continuous grid first. Tiles share the same
+    // vertex buffers, so light and elevation agree across every cut.
+    const surface=new T.BufferGeometry();
+    surface.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+    surface.setIndex(indices);
+    surface.computeVertexNormals();
+    const tiles=new Map<string,{faces:number[];bounds:T.Box3}>();
+    const point=new T.Vector3();
+    for(let i=0;i<indices.length;i+=6){
+      point.fromBufferAttribute(surface.attributes.position,indices[i]);
+      // Subdivide the 4 m hillside patches more finely than the 16 m grid.
+      const size=indices[i]>=vertices.size?96:256;
+      const key=size+':'+this.key(Math.floor(point.x/size),Math.floor(-point.z/size));
+      let tile=tiles.get(key);
+      if(!tile){
+        tile={faces:[],bounds:new T.Box3()};
+        tiles.set(key,tile);
+      }
+      for(let j=i;j<i+6;j++){
+        tile.faces.push(indices[j]);
+        tile.bounds.expandByPoint(point.fromBufferAttribute(surface.attributes.position,indices[j]));
+      }
+    }
+    const root=new T.Group();
+    const material=new T.MeshStandardMaterial({color:'#849b77'});
+    for(const {faces,bounds} of tiles.values()){
+      const g=new T.BufferGeometry();
+      g.setAttribute('position',surface.attributes.position);
+      g.setAttribute('normal',surface.attributes.normal);
+      g.setIndex(faces);
+      g.boundingBox=bounds;
+      g.boundingSphere=bounds.getBoundingSphere(new T.Sphere());
+      root.add(new T.Mesh(g,material));
+    }
+    return root;
   }
 }
