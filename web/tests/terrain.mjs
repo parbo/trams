@@ -17,8 +17,18 @@ for(const name of ['outbound','inbound','outbound-full','inbound-full']){
   const pack=load(name+'/route'),traffic=load(name+'/traffic');
   const terrain=new Terrain(grid,pack,traffic);
   if(name.endsWith('-full')){
-    const district=new DistrictGround(pack,traffic,terrain);
+    const district=new DistrictGround(pack,traffic,terrain,load('sources/southern-ground'));
     const land=district.build(terrain);
+    const dx=316796.964132-pack.projection.origin_easting,dy=6396385.980401-pack.projection.origin_northing;
+    const road=district.ground(dx-46.5,dy-35.5);
+    assert(road>30.8&&road<32,'Guldmyntsgatan must run below the station');
+    const terminal=pack.stops.find(s=>s.name==='Axel Dahlströms Torg');
+    for(const p of pack.path.filter(p=>Math.abs(p.distance_m-terminal.distance_m)<30))
+      assert.equal(p.z,35.96);
+    for(const [x,y] of [[-140,0],[0,150],[130,0],[0,-160],[1101,949]]){
+      const [hit]=new Raycaster(new Vector3(dx+x,100,-dy-y),new Vector3(0,-1,0)).intersectObject(land);
+      assert(hit&&Math.abs(hit.point.y+.4-district.ground(dx+x,dy+y))<.005);
+    }
     for(const p of pack.path){
       if(terrain.ground(p.x,p.y)!==undefined)continue;
       assert(district.ground(p.x,p.y)<p.z,name+' outer track clearance');

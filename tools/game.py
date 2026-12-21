@@ -280,6 +280,18 @@ def prepare():
         nodes = {p['id']:p for p in pack['source_path']}
         if full:
             out=district_scenery(data,out,pack)
+            # Keep the terminal loop and both boarding faces on the same datum.
+            origin=pack['projection']
+            previous=None
+            for point in runtime['path']:
+                radius=math.hypot(point['x']+origin['origin_easting']-316796.964132,
+                                  point['y']+origin['origin_northing']-6396385.980401)
+                if radius<82:
+                    blend=max(0,(radius-51)/31)
+                    point['z']=35.96+(point['z']-35.96)*blend
+                if radius<96 and previous and point['distance_m']>previous['distance_m']:
+                    point['grade']=(point['z']-previous['z'])/(point['distance_m']-previous['distance_m'])
+                previous=point
             short = json.loads((dest.parent/direction.removesuffix('-full')/'route.json').read_text(encoding='utf-8'))
             source = short['projection']
             dx = source['origin_easting']-pack['projection']['origin_easting']

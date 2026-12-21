@@ -130,11 +130,14 @@ export class Terrain {
 
 // Continue the track grade across outer districts where city samples end.
 // Shared grid vertices avoid the folds of a wide ribbon on tight curves.
+type Patch={east:number;north:number;cm:number[][]};
+export type SouthernGrid={step:number;areas:Patch[]};
 export class DistrictGround {
+  private patches:{x:number;y:number;heights:number[]}[]=[];
   private nodes=new Map<number,number>();
   private step=16;
   private key(i:number,j:number){return i*65536+j}
-  constructor(pack:Pack,traffic:Timetable,terrain?:Terrain){
+  constructor(pack:Pack,traffic:Timetable,terrain?:Terrain,survey?:SouthernGrid){
     const nearest=new Map<number,number>();
     const add=(x:number,y:number,z:number)=>{
       const u=x/this.step,v=y/this.step;
@@ -152,6 +155,30 @@ export class DistrictGround {
     };
     for(const p of pack.path)add(p.x,p.y,p.z);
     for(const [,x,z,s] of traffic.path)add(x,-s,z);
+    for(const area of survey?.areas??[]){
+      const x0=area.east-pack.projection.origin_easting,y0=area.north-pack.projection.origin_northing;
+      const x=Math.round(x0/16)*16-256,y=Math.round(y0/16)*16-256;
+      const heights:number[]=[];
+      for(let j=0;j<=128;j++)for(let i=0;i<=128;i++){
+        const px=x+i*4,py=y+j*4;
+        const u=(px-x0)/4+72,v=(py-y0)/4+72,a=Math.floor(u),b=Math.floor(v);
+        const row=(k:number)=>T.MathUtils.lerp(area.cm[k][a],area.cm[k][a+1],u-a);
+        const measured=T.MathUtils.lerp(row(b),row(b+1),v-b)/100-.4;
+        const mix=Math.min(1,i/8,j/8,(128-i)/8,(128-j)/8);
+        heights.push(T.MathUtils.lerp((this.ground(px,py)??measured+.4)-.4,measured,mix));
+      }
+      const clear=(px:number,py:number,h:number)=>{
+        const i=Math.round((px-x)/4),j=Math.round((py-y)/4);
+        for(let a=i-2;a<=i+2;a++)for(let b=j-2;b<=j+2;b++){
+          if(a<0||b<0||a>128||b>128)continue;
+          const k=b*129+a;
+          heights[k]=Math.min(heights[k],h-.42);
+        }
+      };
+      for(const p of pack.path)clear(p.x,p.y,p.z);
+      for(const [,px,h,s] of traffic.path)clear(px,-s,h);
+      this.patches.push({x,y,heights});
+    }
     if(terrain)for(const key of this.nodes.keys()){
       const i=Math.round(key/65536),j=key-i*65536;
       const h=terrain.ground(i*this.step,j*this.step);
@@ -159,6 +186,13 @@ export class DistrictGround {
     }
   }
   ground(x:number,y:number){
+    for(const patch of this.patches){
+      const u=(x-patch.x)/4,v=(y-patch.y)/4;
+      if(u<0||v<0||u>=128||v>=128)continue;
+      const i=Math.floor(u),j=Math.floor(v),k=129*j+i,dx=u-i,dy=v-j;
+      const h=patch.heights,a=h[k],b=h[k+1],c=h[k+129],d=h[k+130];
+      return .4+(dx+dy<=1?a+(b-a)*dx+(c-a)*dy:d+(c-d)*(1-dx)+(b-d)*(1-dy));
+    }
     const u=x/this.step,v=y/this.step,i=Math.floor(u),j=Math.floor(v);
     const k=this.key(i,j),a=this.nodes.get(k),b=this.nodes.get(k+65536);
     const c=this.nodes.get(k+1),d=this.nodes.get(k+65537);
@@ -177,8 +211,16 @@ export class DistrictGround {
       const b=vertices.get(k+65536),c=vertices.get(k+1),d=vertices.get(k+65537);
       if(b===undefined||c===undefined||d===undefined)continue;
       const x=positions[a*3],y=-positions[a*3+2];
+      if(this.patches.some(p=>x>=p.x&&x<p.x+512&&y>=p.y&&y<p.y+512))continue;
       if(terrain?.ground(x+8,y+8)!==undefined)continue;
       indices.push(a,b,c,b,d,c);
+    }
+    for(const p of this.patches){
+      for(let j=0;j<=128;j++)for(let i=0;i<=128;i++){
+        const a=positions.length/3;
+        positions.push(p.x+4*i,p.heights[j*129+i],-p.y-4*j);
+        if(i<128&&j<128)indices.push(a,a+1,a+129,a+1,a+130,a+129);
+      }
     }
     const geometry=new T.BufferGeometry();
     geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));

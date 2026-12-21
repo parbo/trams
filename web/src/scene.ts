@@ -265,29 +265,24 @@ export class World {
     const banks=pack.stops.filter(s=>['Frihamnen','Nils Ericsonsplatsen'].includes(s.name));
     const crossing=pack.path.filter(p=>p.distance_m>=banks[0].distance_m&&p.distance_m<=banks[1].distance_m);
     const centre=crossing.reduce((a,b)=>a.z>b.z?a:b).distance_m;
-    if(direction.endsWith('-full')){
-      // Approximate embankments outside the crossing, leaving the river channel open.
-      for(const outer of [points.filter((_,i)=>pack.path[i].distance_m<banks[0].distance_m),
-                          points.filter((_,i)=>pack.path[i].distance_m>banks[1].distance_m)]){
-        this.ribbon(outer.map(p=>p.clone().add(new T.Vector3(0,-.55,0))),60,'#849b77',this.route);
-      }
-    }
     const gen=this.generation;
     const fallback=new T.Group();
     this.route.add(fallback);
     this.ribbon(crossing.filter(p=>Math.abs(p.distance_m-centre)<220)
       .map(p=>new T.Vector3(p.x,p.z-.45,-p.y)),40,'#a5b1b1',fallback);
     this.landmark('Hisingsbron',centre,1700,fallback);
-    const [timetable,grid]=await Promise.all([
+    const [timetable,grid,south]=await Promise.all([
       fetch(`/routes/${direction}/traffic.json`).then(r=>r.json() as Promise<Timetable>),
-      fetch('/routes/terrain.json').then(r=>r.json()).catch(()=>null)
+      fetch('/routes/terrain.json').then(r=>r.json()).catch(()=>null),
+      direction.endsWith('-full')?fetch('/routes/sources/southern-ground.json').then(r=>r.json()):undefined
     ]);
     if(gen!==this.generation)return;
     this.timetable=timetable;
     this.terrain=grid?new Terrain(grid,pack,timetable):undefined;
     if(this.terrain)this.route.add(this.terrain.build());
-    this.district=this.terrain&&direction.endsWith('-full')?new DistrictGround(pack,timetable,this.terrain):undefined;
+    this.district=direction.endsWith('-full')?new DistrictGround(pack,timetable,this.terrain,south):undefined;
     if(this.district)this.route.add(this.district.build(this.terrain));
+    if(south)this.axelBridges();
     const branch=timetable.branch.path.map(([,x,y,z])=>new T.Vector3(x,y,z));
     this.ribbon(branch.map(p=>p.clone().addScaledVector(up,-.13)),3.2,'#8e9491',this.route);
     this.rails(branch.map(p=>p.clone().addScaledVector(up,.025)),this.route);
@@ -296,6 +291,35 @@ export class World {
     this.rails(reverse,this.route);
     const response=await fetch(`/routes/${direction}/scenery/index.json`);if(!response.ok)throw Error('Scenery index could not load');
     const index=await response.json();if(gen===this.generation)this.chunks=index.chunks;
+  }
+  private axelBridges(){
+    const dx=316796.964132-this.pack.projection.origin_easting;
+    const dy=6396385.980401-this.pack.projection.origin_northing;
+    const point=(x:number,y:number,z:number)=>new T.Vector3(x+dx,z,-y-dy);
+    // The southwest through tracks cross Guldmyntsgatan beside the Line 2 loop.
+    const deck=(a:T.Vector3,b:T.Vector3,width:number)=>{
+      const span=a.distanceTo(b);
+      const frame=new T.Group();
+      frame.position.copy(a).lerp(b,.5);
+      frame.lookAt(b);
+      this.route.add(frame);
+      this.box(frame,width,.53,span,0,-.4,0,'#848783');
+      for(const side of [-1,1]){
+        const x=side*(width/2-.08);
+        this.box(frame,.18,.27,span,x,-.01,0,'#bbbcb4');
+        this.box(frame,.07,.07,span,x,1,0,'#455859');
+        for(let z=-span/2;z<=span/2;z+=2)this.box(frame,.06,1,.06,x,.5,z,'#455859');
+      }
+    };
+    const a=point(-37,-24,35.96),b=point(-80,-79,34.65);
+    deck(a,b,10.8);
+    const lateral=b.clone().sub(a).cross(up).normalize();
+    for(const side of [-1,1]){
+      const rail=[a,b].map(p=>p.clone().addScaledVector(lateral,side*1.7));
+      this.rails(rail,this.route);
+      this.ribbon(rail.map(p=>p.clone().addScaledVector(up,-.11)),3.3,'#939895',this.route);
+    }
+    deck(point(58.8,58.6,34.53),point(78.7,74.2,33.52),8.6);
   }
   private ground(x:number,y:number){
     const measured=this.terrain?.ground(x,y)??this.district?.ground(x,y);
@@ -361,7 +385,7 @@ export class World {
     if(this.hiddenBuildings.has(f.id))return null;
     const group=new T.Group();
     if(f.geometry==='LineString'){
-      if(f.kind!=='street'||deckWays.has(f.id))return null;
+      if(f.kind!=='street'||deckWays.has(f.id)||['way/28482584','way/28482587'].includes(f.id))return null;
       const coords=f.coordinates as number[][];
       return roadMesh(coords,f.tags,(x,y)=>this.streetHeight(x,y))??null;
     }else{
