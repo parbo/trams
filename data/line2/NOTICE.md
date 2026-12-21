@@ -78,7 +78,7 @@ Mapped trees around the two stops come from the southern OSM snapshot. Tree heig
 
 Margretebergsgatan and adjacent paths over the tracks and highway use estimated deck grades between the city height samples at their ends.
 
-The two 4 m grids in `southern-ground.json` contain RH2000 centimetres from Göteborgs Stad Höjdmodell 2022 (CC0). Place the listed TIFF entries in data/private/elevation and run `python tools/southern_ground.py`. Each patch blends into the estimated terrain near its rim. The game levels the Axel Dahlströms Torg terminal loop to an estimated 35.96 m and approximates the decks of OSM ways 72072780, 163663896, 163663881 and 163663884. The southwest span includes the adjacent footways. These are visual approximations.
+The three 4 m grids in `southern-ground.json` contain RH2000 centimetres from Göteborgs Stad Höjdmodell 2022 (CC0). Place the listed TIFF entries in data/private/elevation and run `python tools/southern_ground.py`. Each patch blends into the 16 m city grid near its rim. The game levels the Axel Dahlströms Torg terminal loop to an estimated 35.96 m and approximates the decks of OSM ways 72072780, 163663896, 163663881 and 163663884. The southwest span includes the adjacent footways. These are visual approximations.
 
 ## Southern and Hisingen street scenery
 

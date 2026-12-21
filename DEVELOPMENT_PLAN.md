@@ -37,6 +37,10 @@ Model one blue-and-white tram and a legible cab. The M31 is the first candidate,
 
 ## Street life and driver interactions
 
+**Road traffic.** Run ambient cars on mapped streets in both directions. Respect access, one-way tags and rail clearance. Check bends, hills, adjoining road segments, pause and restart. For future crossing traffic, add junction priorities and traffic lights before allowing cars onto the tramway.
+
+**Terrain and parks.** Use city elevation samples along the entire route and across Slottsskogen. Keep rail decks separate from the ground beneath them. Check for gaps from exterior view and place mapped trees in Kungsparken and Slottsskogen.
+
 **Pedestrians and bell.** People walk along pavements, approach platforms and cross the rails at marked crossings and other mapped pedestrian paths. Start at Brunnsparken. Use the track geometry and tram speed to identify a crossing conflict early enough for the driver to react. At some crossings a distracted pedestrian requires a bell warning. Hold **B** or the cab bell control to operate an electromechanical repeating bell. The first strike is immediate. Further strikes continue while held, with a mechanical clack and overlapping metallic decay. Releasing the control stops new strikes and lets the last strike fade. Use a distinct sound from the door buzzer. Stop the repeat on pause, loss of focus or restart.
 
 Make the reaction visible from the cab. Someone about to step onto the rails looks up and waits. Someone already crossing continues to the nearest safe edge. Other pedestrians keep walking. The driver must brake and yield while the path is occupied. Teach the warning in a repeatable scenario, including a visual indication when sound is muted. Test timely, late and missed warnings, a person already on the tracks, and an empty crossing.
