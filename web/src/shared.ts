@@ -34,7 +34,7 @@ export class SharedTrack {
     const b=this.data.branch;
     if(run.branch&&(b.exit?d>b.junction:d<b.junction))return position(b.path,d);
   }
-  update(clock:number,player:number){
+  update(clock:number,player:number,entryBlocked?:(front:number)=>boolean){
     if(this.previous===clock)return;
     const initial=this.previous===undefined;
     const dt=clock-(this.previous??clock);
@@ -74,6 +74,7 @@ export class SharedTrack {
       const pose=movement(run,time);
       if(!pose)return false;
       const d=pose.distance;
+      if(d>player&&entryBlocked?.(d))return true;
       if(Math.abs(player-d)<spacing&&this.conflicts(run,Math.max(d,player)))return dt!==0;
       if(next.some(a=>Math.abs(a.pose.distance-d)<spacing&&
         this.conflicts(run,Math.max(d,a.pose.distance),a.run)))return dt!==0;

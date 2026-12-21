@@ -39,11 +39,15 @@ export class Street {
     const gap=this.points.distance-front;
     this.points.update(clock,front,walk,dt);
     this.reservation.update(this.timetable,clock,this.points.failed&&gap<125&&gap>-65);
-    this.shared.update(clock,front);
+    // A delayed service can reach its first shared platform after the
+    // pedestrian has checked the timetable and stepped off the kerb.
+    this.shared.update(clock,front,d=>
+      (this.crossing.limit!==undefined&&d<=this.crossing.distance+33)||
+      this.paths.some(path=>path.walking&&d<=path.distance+33));
     // Let the rear of a leading vehicle leave the crossing before a pedestrian
     // can step into our path.
     const clear=!this.shared.actors.some(({pose})=>pose.distance>front&&
-      pose.distance<=this.crossing.distance+32);
+      pose.distance<=this.crossing.distance+33);
     if(clear)this.crossing.update(clock,front,speed,bell);
     this.pedestrianLimit=this.crossing.limit??Infinity;
     for(const path of this.paths){

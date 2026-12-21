@@ -4,12 +4,55 @@ import {initSync,TramSimulation} from '../src/generated/trams_sim.js';
 import {simulationRoute} from '../src/operations.ts';
 import {Switch} from '../src/switch.ts';
 import {Street} from '../src/street.ts';
+import {mappedPaths} from '../src/footpaths.ts';
 
 initSync({module:readFileSync(new URL('../src/generated/trams_sim_bg.wasm',import.meta.url))});
 const load=(name,file)=>JSON.parse(readFileSync(new URL('../public/routes/'+name+'/'+file+'.json',import.meta.url)));
 
 for(const name of ['inbound','outbound','inbound-full','outbound-full']){
   const pack=load(name,'route'),data=load(name,'traffic');
+  // A new service can enter after the pedestrian leaves the kerb. Keep its
+  // starting platform free until the walker clears, including a late bell.
+  {
+    const points=new Switch(pack,0,false,1);
+    const timetable={...data,runs:[],shared:[]};
+    const crossing=pack.stops.find(s=>s.name==='Brunnsparken');
+    const d=crossing.distance_m;
+    const run={stops:[[2,12,d],[90,90,d+300]]};
+    timetable.shared.push(run);
+    const street=new Street(pack,timetable,points);
+    const state={distance_m:d-45,speed_mps:14,clock_s:0};
+    const tick=(t,bell=false)=>{
+      state.clock_s=t;
+      return street.update(state,1,0,bell);
+    };
+    tick(0);
+    state.speed_mps=0;
+    for(let i=1;i<=6;i++){
+      tick(i,i===4);
+      if(i<=5)assert.equal(street.shared.actors.length,0,name+' entered occupied footway');
+    }
+    assert(street.crossing.clear);
+    tick(7);
+    assert.equal(street.shared.actors[0].pose.distance,d);
+    assert.equal(street.shared.actors[0].time,run.stops[0][0]);
+  }
+  for(const site of mappedPaths(pack,data)){
+    // The leading tram clears at t=4. Its follower missed the t=1 departure,
+    // so the timetable alone cannot predict its entry during the walk.
+    const d=site.distance;
+    const leader={stops:[[-6,-6,d+36]]};
+    const follower={stops:[[1,11,d],[90,90,d+300]]};
+    const street=new Street(pack,{...data,runs:[],shared:[leader,follower]},new Switch(pack,0,false,1));
+    const path=street.paths.find(p=>p.way===site.way);
+    for(let t=0;t<=14;t++){
+      street.update({clock_s:t,distance_m:d-52,speed_mps:0},1,0,false);
+      if(t===4)assert(path.walking);
+      if(path.walking)assert(!street.shared.actors.some(a=>a.run===follower));
+    }
+    assert.equal(path.offset,path.right);
+    assert.equal(street.shared.actors[0].run,follower);
+  }
   for(const follow of name.startsWith('inbound')?[true,false]:[false]){
     const first=follow?pack.stops.findIndex(s=>s.name==='Frihamnen'):0;
     const route=simulationRoute(pack,first,follow);
