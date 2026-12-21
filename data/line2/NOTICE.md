@@ -68,6 +68,10 @@ The local pronunciation dictionary in `tools/swedish-phonemes.json` supplies Pip
 
 The stop-name recordings are synthetic speech made locally with [Piper 2023.11.14-2](https://github.com/rhasspy/piper/releases/tag/2023.11.14-2) and [sv_SE-nst-medium](https://huggingface.co/rhasspy/piper-voices/tree/main/sv/sv_SE/nst/medium), trained by KBLab at the National Library of Sweden on CC0 NST speech. No official transit recordings are used. To reproduce, extract the Windows archive under `build/voice/`, put the ONNX file and its JSON beside it in `build/`, and run `python tools/announcements.py` with FFmpeg on PATH after building the routes.
 
+## Änggården homes
+
+The low timber homes use mapped plots, estimated ridge heights and original geometry. The palette, red roofs, trim and chimneys reference photographs of [Carl Skottsbergs gata 12–16](https://commons.wikimedia.org/wiki/File:Carl_Skottsbergs_gata_12-16.jpg) and [Fyrdalersgatan](https://commons.wikimedia.org/wiki/File:Fyrdalersgatan,_Änggården.jpg). Individual homes are approximate. No photo pixels are used.
+
 ## Southern height samples
 
 The two 4 m grids in `southern-ground.json` contain RH2000 centimetres from Göteborgs Stad Höjdmodell 2022 (CC0). Place the listed TIFF entries in data/private/elevation and run `python tools/southern_ground.py`. Each patch blends into the estimated terrain near its rim. The game levels the Axel Dahlströms Torg terminal loop to an estimated 35.96 m and approximates the decks of OSM ways 72072780, 163663896, 163663881 and 163663884. The southwest span includes the adjacent footways. These are visual approximations.

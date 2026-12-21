@@ -8,6 +8,7 @@ import {DistrictGround,Terrain,pavingHeight} from './terrain';
 import {vessel} from './harbour';
 import {runningRails,steel} from './rails';
 import {glasiaren} from './glasiaren';
+import {gardenHouse} from './gardenHouse';
 import {cathedral} from './cathedral';
 import {dragLook,ViewGesture,zoomDistance} from './look';
 import {Walkers} from './walkers';
@@ -419,7 +420,17 @@ export class World {
             group.add(cathedral(outer,z,new T.TextureLoader().load('/domkyrkan.jpg')));
             continue;
           }
-          const height=f.height_m??(Number(f.tags['building:levels'])*3.2||10+hash%5*3);
+          const garden=Math.hypot(x+this.pack.projection.origin_easting-317898,
+            y+this.pack.projection.origin_northing-6397335)<450;
+          const kind=f.tags.building;
+          if(garden&&(['house','terrace','detached','semidetached_house'].includes(kind)||
+            (kind==='yes'&&f.tags['building:material']==='wood'))){
+            group.add(gardenHouse(outer,f.tags,z,hash));
+            continue;
+          }
+          const small=['garage','garages','service','shed','roof'].includes(kind);
+          const height=f.height_m??(Number(f.tags['building:levels'])*3.2||
+            (small?3.2:garden?6.4:10+hash%5*3));
           const mesh=this.surfaces.building(shape,Math.max(3,Math.min(100,height)),hash,Math.max(.5,z+5.1));
           mesh.position.y=z;
           mesh.updateMatrixWorld();

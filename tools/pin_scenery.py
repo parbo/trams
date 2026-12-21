@@ -7,7 +7,8 @@ import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
 FIELDS={'building','building:part','building:levels','height','highway','area',
-        'lanes','width','bridge','tunnel','indoor','type','layer','covered'}
+        'lanes','width','bridge','tunnel','indoor','type','layer','covered',
+        'house','building:material','building:colour','roof:shape'}
 
 
 def pin(region,districts):
