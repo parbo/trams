@@ -97,6 +97,8 @@ the inbound rail. The supplement does not change routing.
 
 The transept doors and cornices at Domkyrkan follow the [Gustavi domkyrka inventory](https://www.kyrkoguidergoteborgsstift.se/resources/RAPPORT-Go%CC%88teborgs-domkyrka.pdf#page=40), pages 39–41. Their dimensions and details are estimates.
 
+The cathedral's side windows and rounded choir use original geometry inspired by [Axel Lindahl's southwest photograph](https://commons.wikimedia.org/wiki/File:G%C3%B6teborgs_domkyrka_-_KMB_-_16000200156897.jpg) and the [east elevation](https://commons.wikimedia.org/wiki/File:Cathedral_of_Gothenburg_(east_side).JPG). Bay spacing and glazing are approximate. Neither reference image is embedded.
+
 ## Vasagatan and Annedalskyrkan
 
 The ODbL tree subset in `vasa-trees.json` contains OpenStreetMap node IDs, latitudes and longitudes. Crown sizes are illustrative. Annedalskyrkan uses the mapped footprint, city elevation samples and an original model with estimated proportions. References include the [heritage register](https://app.raa.se/open/bebyggelse/bebyggelseobjekt/17f1cbbd-8d79-4e3f-b9cb-5cdf7f3d6843) and [Göteborg & Co exterior photograph](https://www.goteborg.com/platser/annedalskyrkan/).

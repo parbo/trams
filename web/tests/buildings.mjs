@@ -41,6 +41,16 @@ for(const name of ['outbound','inbound','outbound-full','inbound-full']){
         const ray=new Raycaster(model.localToWorld(new Vector3(3,34,10)),
           new Vector3(0,0,-1).applyQuaternion(model.quaternion));
         assert(ray.intersectObject(model).length,'Missing wall beside clock');
+        for(let i=-3;i<=3;i++){
+          const angle=Math.PI+i*Math.PI/8,s=Math.sin(angle),c=Math.cos(angle);
+          for(const [h,u] of [[6,0],[12.52,.46]]){
+            const origin=new Vector3(15*s+u*c,h,-47.4+15*c-u*s);
+            const probe=new Raycaster(model.localToWorld(origin),
+              new Vector3(-s,0,-c).applyQuaternion(model.quaternion),0,4);
+            assert.equal(probe.intersectObject(model)[0]?.object.material.color.getHex(),
+              0x25383d,'Missing choir glazing at '+i+' / '+h);
+          }
+        }
         for(const sign of [-1,1]){
           for(const [x,z,dx,dz] of [[sign*25,-29.2,-sign,0],[sign*16.36,-17,0,-1]]){
             const door=new Raycaster(model.localToWorld(new Vector3(x+.6,2,z+.6)),

@@ -76,17 +76,55 @@ export function cathedral(ring:number[][],base:number,photo:T.Texture){
   box(stone,0,14.29,-29.2,41.55,.4,14.98);
   add(stone,new T.CylinderGeometry(11.42,11.2,.42,24),0,14.78,-47.4);
   add(stone,new T.CylinderGeometry(11.24,11.24,.38,24),0,.62,-47.4);
+  // Apse bays sit tangent to the curved wall.
+  function bay(x:number,z:number,angle:number,choir:boolean,aboveDoor=false){
+    const s=Math.sin(angle),c=Math.cos(angle);
+    function detail(m:T.Material,g:T.BufferGeometry,u:number,y:number,r:number){
+      add(m,g,x+u*c+r*s,y,z-u*s+r*c,angle);
+    }
+    function strip(m:T.Material,u:number,y:number,r:number,w:number,h:number){
+      detail(m,new T.BoxGeometry(w,h,.09),u,y,r);
+    }
+    detail(stone,new T.RingGeometry(.8,1,24),0,12.25,.13);
+    detail(dark,new T.CircleGeometry(.81,24),0,12.25,.11);
+    for(let i=0;i<4;i++)
+      detail(brick,new T.BoxGeometry(.055,1.6,.05).rotateZ(i*Math.PI/4),0,12.25,.16+i*.01);
+    if(choir){
+      detail(stone,new T.RingGeometry(1.48,1.65,20,1,0,Math.PI),0,9,.11);
+      for(const u of [-1.565,1.565])strip(stone,u,5,.11,.17,8);
+    }else{
+      detail(dark,new T.CircleGeometry(1,16,0,Math.PI),0,9,.12);
+      if(!aboveDoor){
+        strip(dark,0,2.4,.11,2,1.65);
+        strip(stone,0,1.52,.17,2.25,.15);
+      }
+    }
+    const bottom=choir?2.45:aboveDoor?5.4:4.7,top=choir?8.55:9;
+    strip(dark,0,(bottom+top)/2,.1,2,top-bottom);
+    for(const u of [-.6,-.2,.2,.6])strip(brick,u,(bottom+top)/2,.17,.045,top-bottom);
+    for(let y=bottom+.75;y<=top;y+=.75)strip(brick,0,y,.19,2,.05);
+    strip(stone,0,bottom-.09,.21,2.35,.18);
+  }
+  for(let i=-3;i<=3;i++){
+    const angle=Math.PI+i*Math.PI/8;
+    bay(11*Math.sin(angle),-47.4+11*Math.cos(angle),angle,true);
+  }
   for(const side of [-1,1]){
     add(copper,new T.BoxGeometry(12.95,.32,36.8).rotateZ(-side*.16),side*6.35,16,-30.7);
     add(copper,new T.BoxGeometry(41.55,.29,7.85).rotateX(side*.26),0,15.46,-29.2+side*3.8);
-    for(const z of [-3.24,-9.6,-15.1,-19.7,-39.4,-45.5]){
-      panel(side*(z> -13?width/2+.06:12.31),7.51,z,4.41,13.84,156,1003,288,1508,side*Math.PI/2);
+    for(const z of [-3.24,-9.6]){
+      for(const h of [4,10]){
+        box(stone,side*(width/2+.08),h,z,.25,4.1,2.8);
+        box(dark,side*(width/2+.22),h,z,.14,3.55,2.25);
+        box(stone,side*(width/2+.33),h,z,.1,3.55,.09);
+      }
     }
+    for(const z of [-15.1,-19.7,-39.4,-45.5])bay(side*12.25,z,side*Math.PI/2,z< -36);
     portal(side*20.45,-29.2,side*Math.PI/2);
     portal(side*16.36,-22.05,0);
-    for(const z of [-33.7,-24.7])
-      panel(side*20.52,7.35,z,4.45,13.93,156,1003,288,1508,side*Math.PI/2);
-    panel(side*16.36,7.33,-36.41,8.06,13.82,139,990,302,1508,Math.PI);
+    for(const u of [14.4,18.3])bay(side*u,-22.05,0,false,true);
+    for(const z of [-33.7,-24.7])bay(side*20.45,z,side*Math.PI/2,false);
+    for(const u of [14.4,18.3])bay(side*u,-36.35,Math.PI,false);
   }
 
   box(brick,0,24.38,-6.4,11.8,11.24,12.8);
