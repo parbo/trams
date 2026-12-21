@@ -57,20 +57,36 @@ export class Reservation {
     this.previous=clock;
     this.occupied=false;
     if(!reserved&&!this.delays.size)return;
+    const entering:Run[]=[];
     const active=data.runs.flatMap(run=>{
       const time=this.time(run,clock);
       const before=movement(run,time-dt),next=movement(run,time);
+      if(!before&&next)entering.push(run);
       if(!before||!next)return [];
       return [{run,before:before.distance,next:next.distance}];
     }).sort((a,b)=>b.before-a.before);
     let limit=Infinity;
+    const fronts:number[]=[];
     for(const {run,before,next} of active){
       if(reserved&&before<=this.boundary)limit=Math.min(limit,this.boundary);
       const held=next>limit;
       if(held)this.delays.set(run,(this.delays.get(run)??0)+dt);
       const front=held?before:next;
+      fronts.push(front);
       if(front>this.boundary&&front<this.boundary+110)this.occupied=true;
       limit=front-40;
+    }
+    // A delayed queue can back up past a service's first shared platform.
+    // Keep that service off the section until its whole slot is available.
+    for(const run of entering){
+      const front=movement(run,this.time(run,clock))!.distance;
+      const inJunction=front>this.boundary&&front<this.boundary+110;
+      if((reserved&&inJunction)||fronts.some(d=>Math.abs(d-front)<40)){
+        this.delays.set(run,(this.delays.get(run)??0)+dt);
+      }else{
+        fronts.push(front);
+        if(inJunction)this.occupied=true;
+      }
     }
   }
 }

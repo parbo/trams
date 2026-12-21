@@ -2,6 +2,7 @@ import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {Vector3} from 'three';
 import {movement,nearby,position,Reservation} from '../src/traffic.ts';
+import {Switch} from '../src/switch.ts';
 
 {
   const path=[[0,0,0,0],[242,242,0,0],[500,500,0,0]];
@@ -25,6 +26,29 @@ import {movement,nearby,position,Reservation} from '../src/traffic.ts';
 for(const name of ['outbound','inbound','outbound-full','inbound-full']){
   const load=file=>JSON.parse(readFileSync(new URL('../public/routes/'+name+'/'+file+'.json',import.meta.url)));
   const data=load('traffic'),route=load('route');
+  // Hold the Domkyrkan points long enough for the queue to reach another
+  // service's first stop. Check simulation positions before any render culling.
+  const points=new Switch(route,0,true,0);
+  const p=route.path.find(q=>q.id===points.site.id);
+  const lock=new Reservation(data.path,new Vector3(p.x,p.z,-p.y));
+  const completed=new Set();
+  const start=Math.min(...data.runs.map(run=>run.stops[0][0]));
+  const end=Math.max(...data.runs.map(run=>run.stops.at(-1)[0]))+3600;
+  for(let t=start;t<=end;t++){
+    lock.update(data,t,t>=22000&&t<23800);
+    const fronts=[];
+    for(const run of data.runs){
+      const pose=movement(run,lock.time(run,t));
+      if(!pose)continue;
+      if(pose.distance===run.stops.at(-1)[2])completed.add(run);
+      fronts.push(pose.distance);
+    }
+    fronts.sort((a,b)=>a-b);
+    for(let i=1;i<fronts.length;i++)
+      assert(fronts[i]-fronts[i-1]>=40,name+' opposing overlap at '+t);
+    if(t===end)assert.equal(fronts.length,0,name+' queue did not drain');
+  }
+  assert.equal(completed.size,data.runs.length);
   const services=new Set(data.runs.map(run=>run.line));
   for(const line of ['1','2','5','6','7'])assert(services.has(line));
   for(const run of data.runs){
