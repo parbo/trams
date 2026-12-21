@@ -128,29 +128,35 @@ export class Terrain {
   }
 }
 
-// Continue the track grade across outer districts where city samples end.
-// Shared grid vertices avoid the folds of a wide ribbon on tight curves.
+// Shared grid vertices avoid folds on tight curves. Each city block has
+// nine samples per side, with the last row shared by the next block.
 type Patch={east:number;north:number;cm:number[][]};
-export type SouthernGrid={step:number;areas:Patch[]};
+export type SouthernGrid={step:number;areas:Patch[];east:number;north:number;
+  corridor:[number,number,number[]][]};
 export class DistrictGround {
   private patches:{x:number;y:number;heights:number[]}[]=[];
   private nodes=new Map<number,number>();
   private step=16;
   private key(i:number,j:number){return i*65536+j}
   constructor(pack:Pack,traffic:Timetable,terrain?:Terrain,survey?:SouthernGrid){
-    const nearest=new Map<number,number>();
+    if(survey){
+      const ox=(survey.east-pack.projection.origin_easting)/this.step;
+      const oy=(survey.north-pack.projection.origin_northing)/this.step;
+      const dx=Math.ceil(ox)-ox,dy=Math.ceil(oy)-oy;
+      for(const [x,y,h] of survey.corridor){
+        for(let j=0;j<8;j++)for(let i=0;i<8;i++){
+          const k=9*j+i;
+          const cm=T.MathUtils.lerp(T.MathUtils.lerp(h[k],h[k+1],dx),
+            T.MathUtils.lerp(h[k+9],h[k+10],dx),dy);
+          this.nodes.set(this.key(Math.ceil(ox)+8*x+i,Math.ceil(oy)+8*y+j),cm/100-.4);
+        }
+      }
+    }
     const add=(x:number,y:number,z:number)=>{
       const u=x/this.step,v=y/this.step;
-      for(let j=Math.floor(v)-17;j<=v+18;j++)for(let i=Math.floor(u)-17;i<=u+18;i++){
+      for(let j=Math.floor(v)-1;j<=v+2;j++)for(let i=Math.floor(u)-1;i<=u+2;i++){
         const d=(u-i)**2+(v-j)**2,key=this.key(i,j);
-        if(d>18**2)continue;
-        if(d<3){
-          this.nodes.set(key,Math.min(z-.54,this.nodes.get(key)??Infinity));
-          nearest.set(key,0);
-        }else if(d<(nearest.get(key)??Infinity)){
-          nearest.set(key,d);
-          this.nodes.set(key,z-.54);
-        }
+        if(d<3)this.nodes.set(key,Math.min(z-.54,this.nodes.get(key)??Infinity));
       }
     };
     for(const p of pack.path)add(p.x,p.y,p.z);

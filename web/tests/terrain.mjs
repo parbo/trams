@@ -17,9 +17,21 @@ for(const name of ['outbound','inbound','outbound-full','inbound-full']){
   const pack=load(name+'/route'),traffic=load(name+'/traffic');
   const terrain=new Terrain(grid,pack,traffic);
   if(name.endsWith('-full')){
-    const district=new DistrictGround(pack,traffic,terrain,load('sources/southern-ground'));
+    const survey=load('sources/southern-ground');
+    const district=new DistrictGround(pack,traffic,terrain,survey);
     const land=district.build(terrain);
     const dx=316796.964132-pack.projection.origin_easting,dy=6396385.980401-pack.projection.origin_northing;
+    for(const p of pack.path.filter((_,i)=>i%20===0)){
+      for(const offset of [-400,400]){
+        assert(Number.isFinite(district.ground(p.x+offset,p.y)),name+' missing east/west terrain');
+        assert(Number.isFinite(district.ground(p.x,p.y+offset)),name+' missing north/south terrain');
+      }
+    }
+    for(const [x,y] of [[384,1536],[640,1920],[896,1408],[1024,2176]]){
+      const [hit]=new Raycaster(new Vector3(dx+x,150,-dy-y),new Vector3(0,-1,0)).intersectObject(land);
+      const cm=survey.corridor.find(([i,j])=>i===x/128&&j===y/128)[2][0];
+      assert(hit&&Math.abs(hit.point.y+.4-cm/100)<3,'Slottsskogen survey mismatch');
+    }
     const road=district.ground(dx-46.5,dy-35.5);
     assert(road>30.8&&road<32,'Guldmyntsgatan must run below the station');
     const terminal=pack.stops.find(s=>s.name==='Axel Dahlströms Torg');
