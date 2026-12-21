@@ -95,6 +95,10 @@ and façade finishes are approximations. The renderer offsets the shelter at
 Gropegårdsgatan A (way 1255591331) about 3.5 m toward the platform to avoid
 the inbound rail. The supplement does not change routing.
 
+## Vasagatan and Annedalskyrkan
+
+The ODbL tree subset in `vasa-trees.json` contains OpenStreetMap node IDs, latitudes and longitudes. Crown sizes are illustrative. Annedalskyrkan uses the mapped footprint, city elevation samples and an original model with estimated proportions. References include the [heritage register](https://app.raa.se/open/bebyggelse/bebyggelseobjekt/17f1cbbd-8d79-4e3f-b9cb-5cdf7f3d6843) and [Göteborg & Co exterior photograph](https://www.goteborg.com/platser/annedalskyrkan/).
+
 ## Scheduled traffic
 
 The traffic snapshot uses Samtrafiken / Västtrafik GTFS Regional (CC0), service day 2026-12-16. The associated OSM route IDs, colours, ordered shared ways and stop associations are covered by the ODbL notice above. Run `python tools/traffic.py` with the original regional ZIP and both full route builds present to recreate the schedule. The overlay selects consecutive GTFS platforms on shared OSM ways. Times between platforms, boarding duration and vehicle assignments are approximations. Line 5 uses the connecting track between Lilla Bommen and Hisingsbron in both directions for same-direction traffic. Branch heights interpolate to an approximate street elevation. Other segments end at their last matching stop. Original procedural building textures and water effects are independent artwork.

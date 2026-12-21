@@ -15,7 +15,7 @@ def extract():
     sources={}
     tiles={}
     areas=[]
-    for x0,y0 in [(0,0),(1100,950)]:
+    for x0,y0 in [(0,0),(1100,950),(1627,1576)]:
         rows=[]
         for y in range(y0-288,y0+289,4):
             row=[]

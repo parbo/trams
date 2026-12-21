@@ -8,6 +8,7 @@ import {DistrictGround,Terrain,pavingHeight} from './terrain';
 import {vessel} from './harbour';
 import {runningRails,steel} from './rails';
 import {glasiaren} from './glasiaren';
+import {annedal} from './annedal';
 import {grove} from './grove';
 import {gardenHouse} from './gardenHouse';
 import {cathedral} from './cathedral';
@@ -417,6 +418,10 @@ export class World {
           }else group.add(this.shelter(outer,shape));
         }else if(f.kind==='building'){
           group.userData.building=true;
+          if(f.id==='way/34590578'){
+            group.add(annedal(outer,(u,v)=>this.ground(u,v)));
+            continue;
+          }
           if(f.id==='way/215300276'){
             group.add(glasiaren(shape,z));
             continue;
