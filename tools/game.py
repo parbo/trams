@@ -27,6 +27,7 @@ def district_scenery(data, out, pack):
               for f in json.loads((out/tile['url']).read_bytes())['features']}
     context=dict(bounds=index['bounds'],issues=list(index['issues']))
     digests=[index['source_sha256']]
+    trees=[]
     # Sample the path at roughly 25 m intervals to avoid loading whole districts.
     samples=[]
     for q in pack['path']:
@@ -38,6 +39,15 @@ def district_scenery(data, out, pack):
         if digest!=json.loads(source.with_suffix('.gz.source.json').read_bytes())['sha256']:
             raise ValueError(f'{region} scenery snapshot has changed')
         digests.append(digest)
+        if region=='south':
+            for node in read(source).findall("node[tag]"):
+                if node.find("tag[@k='natural'][@v='tree']") is None:
+                    continue
+                x,y=grid.xy(node.get('lat'),node.get('lon'))
+                u=x+p['origin_easting']-316796.964132
+                v=y+p['origin_northing']-6396385.980401
+                if min(math.hypot(u,v),math.hypot(u-1100,v-950))<245:
+                    trees.append([round(x,2),round(y,2),int(node.get('id'))%997])
         district=extract(source,grid,index['bounds'])
         context['issues'].extend(district['issues'])
         for f in district['features']:
@@ -51,7 +61,7 @@ def district_scenery(data, out, pack):
     from hashlib import sha256 as hash_bytes
     key=hash_bytes(''.join(digests).encode()).hexdigest()
     export(context,combined/'scenery',grid,key)
-    return combined
+    return combined,trees
 
 
 def hidden_buildings(out):
@@ -279,7 +289,8 @@ def prepare():
         runtime = {k:pack[k] for k in ('id','title','trip','service_date','length_m','stops','path','approximations')}
         nodes = {p['id']:p for p in pack['source_path']}
         if full:
-            out=district_scenery(data,out,pack)
+            out,runtime['trees']=district_scenery(data,out,pack)
+
             # Keep the terminal loop and both boarding faces on the same datum.
             origin=pack['projection']
             previous=None

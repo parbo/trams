@@ -37,8 +37,12 @@ def pin(region,districts):
     edges=[w for key,w in ways.items() if key in members or relevant(w)]
     used={n.get('ref') for w in edges for n in w.findall('nd')}
     output=ET.Element('osm',version='0.6')
+    trees={key for key,node in nodes.items() if node.find("tag[@k='natural'][@v='tree']") is not None} if region=='south' else set()
+    used.update(trees)
     for key in sorted(used,key=int):
-        ET.SubElement(output,'node',{k:nodes[key].attrib[k] for k in ('id','lat','lon')})
+        node=ET.SubElement(output,'node',{k:nodes[key].attrib[k] for k in ('id','lat','lon')})
+        if key in trees:
+            ET.SubElement(node,'tag',k='natural',v='tree')
     for src in edges+selected:
         dest=ET.SubElement(output,src.tag,id=src.get('id'))
         shelter=src.find("tag[@k='shelter_type'][@v='public_transport']") is not None

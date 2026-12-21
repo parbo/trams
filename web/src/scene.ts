@@ -8,6 +8,7 @@ import {DistrictGround,Terrain,pavingHeight} from './terrain';
 import {vessel} from './harbour';
 import {runningRails,steel} from './rails';
 import {glasiaren} from './glasiaren';
+import {grove} from './grove';
 import {gardenHouse} from './gardenHouse';
 import {cathedral} from './cathedral';
 import {dragLook,ViewGesture,zoomDistance} from './look';
@@ -23,7 +24,7 @@ import {scriptedSignal, type SignalState} from './operations';
 
 export type Point = {id:string;x:number;y:number;z:number;distance_m:number;grade:number;tags?:Record<string,string>};
 export type Stop = {stop_id:string;name:string;platform_code?:string;distance_m:number;side:string;arrival_s:number;departure_s:number;timepoint:string};
-export type Pack = {projection:{origin_easting:number;origin_northing:number};title:string;trip:{trip_headsign:string};length_m:number;path:Point[];stops:Stop[];ground_reference:{samples:{x:number;y:number;ground_z_m:number}[]}};
+export type Pack = {trees?:number[][];projection:{origin_easting:number;origin_northing:number};title:string;trip:{trip_headsign:string};length_m:number;path:Point[];stops:Stop[];ground_reference:{samples:{x:number;y:number;ground_z_m:number}[]}};
 type Feature = {id:string;kind:string;geometry:string;coordinates:number[][]|number[][][];height_m:number|null;tags:Record<string,string>};
 const up=new T.Vector3(0,1,0);
 export class World {
@@ -197,7 +198,7 @@ export class World {
     frameCab(this.camera,innerWidth,innerHeight,cab?this.cab.fov:null);
   }
   box(group:T.Group,w:number,h:number,l:number,x:number,y:number,z:number,color:string){const m=new T.Mesh(new T.BoxGeometry(w,h,l),new T.MeshStandardMaterial({color,roughness:.85}));m.position.set(x,y,z);group.add(m);return m}
-  dispose(object:T.Object3D){object.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.Line){o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach((m:T.Material)=>{if(m===steel||this.surfaces.owns(m))return;if(m instanceof T.MeshBasicMaterial)m.map?.dispose();m.dispose()})}});object.removeFromParent()}
+  dispose(object:T.Object3D){object.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.Line){if(o instanceof T.InstancedMesh)o.dispose();o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach((m:T.Material)=>{if(m===steel||this.surfaces.owns(m))return;if(m instanceof T.MeshBasicMaterial)m.map?.dispose();m.dispose()})}});object.removeFromParent()}
   at(distance:number):T.Vector3 {
     const a=this.pack.path;const d=Math.max(0,Math.min(this.pack.length_m,distance));let lo=0,hi=a.length-1;
     while(lo+1<hi){const mid=(lo+hi)>>1;if(a[mid].distance_m<=d)lo=mid;else hi=mid}
@@ -283,7 +284,10 @@ export class World {
     if(this.terrain)this.route.add(this.terrain.build());
     this.district=direction.endsWith('-full')?new DistrictGround(pack,timetable,this.terrain,south):undefined;
     if(this.district)this.route.add(this.district.build(this.terrain));
-    if(south)this.axelBridges();
+    if(south){
+      this.axelBridges();
+      this.route.add(grove(pack,timetable,(x,y)=>this.ground(x,y)));
+    }
     const branch=timetable.branch.path.map(([,x,y,z])=>new T.Vector3(x,y,z));
     this.ribbon(branch.map(p=>p.clone().addScaledVector(up,-.13)),3.2,'#8e9491',this.route);
     this.rails(branch.map(p=>p.clone().addScaledVector(up,.025)),this.route);
