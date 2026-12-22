@@ -1,3 +1,4 @@
+import {prepareMap,routeMap} from './routeMap';
 import './style.css';
 import {Holds,WalkHolds} from './holds';
 const bellHolds=new Holds(),emergencyHolds=new Holds();
@@ -68,6 +69,7 @@ const time=(s:number)=>`${String(Math.floor(s/3600)%24).padStart(2,'0')}:${Strin
 const chapter=el<HTMLSelectElement>('chapter');
 const directionSelect=el<HTMLSelectElement>('direction'),mode=el<HTMLSelectElement>('mode');
 const follow=()=>mode.value==='follow'||mode.value==='street';
+let drawMap:ReturnType<typeof prepareMap>;
 let first=0,request=0,seed=0;
 const walk=new WalkHolds();
 const practice=()=>mode.value==='practice';
@@ -91,6 +93,7 @@ function selectRun(){
     chapter.value=String(pack.stops.findIndex(s=>s.distance_m>=junction.distance-40)-1);
   }
   first=Number(chapter.value);
+  drawMap=prepareMap(el<HTMLCanvasElement>('map-canvas'),routeMap(pack,first,d=>world.at(d)));
   const route=simulationRoute(pack,first,follow());
   const next=new TramSimulation(JSON.stringify(route),mode.value!=='scheduled');
   simulation?.free();
@@ -257,15 +260,7 @@ function update(){
     if(!stats.hidden&&driveProfile.summary())el('report').textContent+=' '+driveProfile.summary();
     result.showModal()
   }
-  drawMap();
-}
-function drawMap(){
-  const canvas=el<HTMLCanvasElement>('map-canvas'),ctx=canvas.getContext('2d')!,points=pack.path;
-  const xs=points.map(p=>p.x),ys=points.map(p=>p.y),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
-  const scale=Math.min(220/(maxX-minX),270/(maxY-minY)),x=(v:number)=>130+(v-(minX+maxX)/2)*scale,y=(v:number)=>160-(v-(minY+maxY)/2)*scale;
-  ctx.clearRect(0,0,260,320);ctx.lineWidth=4;ctx.strokeStyle='#678791';ctx.beginPath();points.forEach((p,i)=>{if(i)ctx.lineTo(x(p.x),y(p.y));else ctx.moveTo(x(p.x),y(p.y))});ctx.stroke();
-  pack.stops.slice(first).forEach(s=>{const p=world.at(s.distance_m);ctx.fillStyle='#efd34f';ctx.beginPath();ctx.arc(x(p.x),y(-p.z),4,0,Math.PI*2);ctx.fill()});
-  const p=world.at(snapshot.state.distance_m);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x(p.x),y(-p.z),6,0,Math.PI*2);ctx.fill();
+  if(!el('map').hidden)drawMap(world.at(s.distance_m),index);
 }
 el('sound').onclick=()=>{
   const button=el<HTMLButtonElement>('sound');

@@ -64,7 +64,7 @@ button{touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
   .buttons button{font-size:14px}
   button:active{filter:brightness(1.6)}
   #map{top:60px;right:6px;width:144px}
-  #map canvas{height:min(170px,30dvh)}
+  #map canvas{height:min(170px,30dvh);object-fit:contain}
   #rack{bottom:38%;padding-bottom:18vh}
   dialog{padding:18px;max-height:94dvh}
   dialog h1{font-size:2rem;margin:10px 0}
