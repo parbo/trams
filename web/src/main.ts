@@ -394,7 +394,13 @@ function pollController(dt:number){
   if(!navigator.getGamepads)return;
   let pads;
   try{pads=navigator.getGamepads()}catch{pads=[] as Gamepad[]}
-  const pad=controller.poll(pads);
+  const pad=controller.poll(pads,pausedDialog.open);
+  if(pausedDialog.open){
+    const preview=el('drive-preview');
+    const value=controller.preview??'';
+    if(preview.textContent!==value)preview.textContent=value;
+    preview.hidden=!value;
+  }
   const status=el('controller-status');
   if(status.textContent!==controller.status)status.textContent=controller.status;
   if(!pad)return;
