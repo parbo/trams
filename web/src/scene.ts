@@ -22,6 +22,7 @@ import {nearby,position,type Timetable} from './traffic';
 import * as T from 'three';
 import {surfaceDepth} from './surfaceDepth.ts';
 import {stadium,stadiumWays} from './stadium';
+import {campus,pedagogen} from './pedagogen';
 import {Vehicle,trackOrientation} from './vehicle';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {scriptedSignal, type SignalState} from './operations';
@@ -433,6 +434,11 @@ export class World {
           }else group.add(this.shelter(outer,shape));
         }else if(f.kind==='building'){
           group.userData.building=true;
+          const house=campus.get(f.id);
+          if(house){
+            group.add(pedagogen(house,outer,z));
+            continue;
+          }
           if(f.id==='way/34590578'){
             group.add(annedal(outer,(u,v)=>this.ground(u,v)));
             continue;
