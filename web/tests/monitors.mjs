@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict';
 import {Group,Scene,Vector3} from 'three';
-import {DoorMonitors} from '../src/monitors.ts';
+import {DoorMonitors,furnitureLayer,platformFurniture} from '../src/monitors.ts';
 
 const panel={hidden:true},feeds=new DoorMonitors(panel);
 const scene=new Scene(),cars=[new Group(),new Group(),new Group()];
+const shelter=new Group(),roof=new Group();
+shelter.add(roof);
+platformFurniture(shelter);
+assert(roof.layers.isEnabled(furnitureLayer));
 cars.forEach((car,i)=>{
   car.position.set(200+i,15,350+i*10);
   car.rotation.set(.04,.4+i*.22,0);
@@ -15,6 +19,8 @@ const renderer={
   setRenderTarget:t=>target=t,
   render(_,camera){
     const i=count++%3;
+    assert(!camera.layers.test(roof.layers));
+    assert(camera.layers.test(cars[i].layers));
     assert.deepEqual(target.scissor.toArray(),[320*i,0,320,200]);
     camera.updateMatrixWorld();
     for(const z of [[-3.73,3.14],[0],[-3.65,3.65]][i]){

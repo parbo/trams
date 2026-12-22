@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {furnitureLayer} from './monitors.ts';
 
 export function frameCab(camera:T.PerspectiveCamera,width:number,height:number,cabFov:number|null){
   if(cabFov!==null&&width<height&&width<=950){
@@ -41,6 +42,7 @@ export class Cab {
   private rear=new T.PerspectiveCamera(54,.6,.07,115);
   private refreshed=-Infinity;
   constructor(){
+    this.rear.layers.enable(furnitureLayer);
     this.face.width=1024;
     this.face.height=256;
     this.texture.colorSpace=T.SRGBColorSpace;

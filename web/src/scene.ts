@@ -2,7 +2,7 @@ import {deckWays,gardenBridge,roadMesh} from './roads';
 import {glazePlatinan} from './platinan';
 import {Streetscape} from './streetscape';
 import {Cab,frameCab} from './cab';
-import {DoorMonitors} from './monitors';
+import {DoorMonitors,furnitureLayer,platformFurniture} from './monitors';
 import {lightCity,visibilityRange} from './weather';
 import {DistrictGround,Terrain,pavingHeight} from './terrain';
 import {vessel} from './harbour';
@@ -135,6 +135,7 @@ export class World {
       (this.loaded.size-this.assembling.size)+' tiles · '+(this.pending.size+this.assembling.size)+' pending';
   }
   constructor(canvas:HTMLCanvasElement){
+    this.camera.layers.enable(furnitureLayer);
     this.renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
     // Count all three door feeds, mirror, main view and overlay together.
     this.renderer.info.autoReset=false;
@@ -262,6 +263,7 @@ export class World {
       const reverseSign=sign.clone();
       reverseSign.rotateY(Math.PI);
       pole.add(sign,reverseSign);this.route.add(pole);
+      platformFurniture(pole);
       const marker=new T.Mesh(new T.TorusGeometry(1.8,.08,6,30),new T.MeshBasicMaterial({color:'#f9dc48'}));marker.rotation.x=Math.PI/2;marker.position.copy(p).y+=.07;this.route.add(marker);
     }
     const signalDistance=scriptedSignal(pack).distance_m;
@@ -378,6 +380,7 @@ export class World {
     this.box(frame,width,.055,.04,0,1.37,0,'#e1e9e7');
     this.box(frame,width*.67,.10,.41,0,.47,-.31,'#af784d');
     for(const x of [-width/4,width/4])this.box(frame,.095,.46,.31,x,.23,-.31,'#254852');
+    platformFurniture(group);
     return group;
   }
   private streetHeight(x:number,y:number){

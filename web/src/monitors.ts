@@ -1,5 +1,12 @@
 import * as T from 'three';
 
+// Virtual door cameras sit outside the car, sometimes behind a shelter.
+// The driver's eyes and the physical mirror still see all platform furniture.
+export const furnitureLayer=1;
+export function platformFurniture(root:T.Object3D){
+  root.traverse(child=>child.layers.set(furnitureLayer));
+}
+
 // Virtual platform views. Anchor each lens to its own articulated section.
 export function platformCamera(camera:T.PerspectiveCamera,car:T.Object3D,index:number){
   camera.position.set(index===1?4.7:6.3,index===1?3.7:4.7,index===0?-.3:0)
