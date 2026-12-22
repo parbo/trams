@@ -76,6 +76,32 @@ export function cathedral(ring:number[][],base:number,photo:T.Texture){
   box(stone,0,14.29,-29.2,41.55,.4,14.98);
   add(stone,new T.CylinderGeometry(11.42,11.2,.42,24),0,14.78,-47.4);
   add(stone,new T.CylinderGeometry(11.24,11.24,.38,24),0,.62,-47.4);
+  // The choir roof sits behind a brick parapet above the pale cornice.
+  add(brick,new T.CylinderGeometry(11,11,1.14,24),0,15.54,-47.4);
+  add(copper,new T.CylinderGeometry(11.13,11.13,.13,24),0,16.16,-47.4);
+  add(copper,new T.CylinderGeometry(11.46,11.46,.11,24),0,15.04,-47.4);
+  for(const sign of [-1,1]){
+    const angle=Math.PI+sign*3*Math.PI/16;
+    const sx=Math.sin(angle),cz=Math.cos(angle);
+    add(copper,new T.CylinderGeometry(.087,.087,14.7,8),11.17*sx,7.44,-47.4+11.17*cz);
+    add(copper,new T.CylinderGeometry(.22,.09,.46,8),11.41*sx,14.87,-47.4+11.41*cz);
+  }
+  // Northeast sacristy, footprint from the re-entrant corner of way 24059735.
+  const sx=-14.53,sz=-38.2;
+  box(brick,sx,2.1,sz,4.76,4.7,4.08);
+  box(stone,sx,4.42,sz,5.02,.29,4.32);
+  box(copper,sx,4.64,sz,5.16,.19,4.45);
+  add(dark,new T.CylinderGeometry(2.07,2.07,.42,24),sx,4.91,sz);
+  add(copper,new T.SphereGeometry(2.15,24,10,0,Math.PI*2,0,Math.PI/2)
+    .scale(1,.79,1),sx,5.1,sz);
+  add(copper,new T.CylinderGeometry(.08,.15,.55,8),sx,7,sz);
+  add(copper,new T.SphereGeometry(.16,10,6),sx,7.33,sz);
+  box(dark,sx,2.12,-40.3,1.48,2.34,.14);
+  for(const dx of [-.36,0,.36])box(stone,sx+dx,2.12,-40.39,.05,2.34,.05);
+  box(stone,sx,2.48,-40.39,1.5,.06,.05);
+  box(stone,sx,.87,-40.42,1.77,.16,.32);
+  box(dark,-16.96,1.68,sz,.15,3.3,1.6);
+  box(stone,-17.04,3.45,sz,.36,.19,1.96);
   // Apse bays sit tangent to the curved wall.
   function bay(x:number,z:number,angle:number,choir:boolean,aboveDoor=false){
     const s=Math.sin(angle),c=Math.cos(angle);

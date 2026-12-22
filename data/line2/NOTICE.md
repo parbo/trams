@@ -56,7 +56,9 @@ The Hisingsbron carriageways in `tools/model_roads.py` approximate OSM ways 4800
 
 ## Domkyrkan
 
-[Göteborgs domkyrka september 2011](https://commons.wikimedia.org/wiki/File:G%C3%B6teborgs_domkyrka_september_2011.jpg), ArildV, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The 960 px Wikimedia Commons thumbnail supplies the entrance, brickwork and clock faces. Cropped, repeated and scaled texture regions are shared under the same licence. Side windows reuse front bays. Architectural geometry is approximate, based on OSM ways 24059735 and 232120021–28.
+[Göteborgs domkyrka september 2011](https://commons.wikimedia.org/wiki/File:G%C3%B6teborgs_domkyrka_september_2011.jpg), ArildV, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The 960 px Wikimedia Commons thumbnail supplies the entrance, brickwork and clock faces. Cropped, repeated and scaled texture regions are shared under the same licence. The side and choir windows are modelled separately. Architectural geometry is approximate, based on OSM ways 24059735 and 232120021–28.
+
+[Cathedral of Gothenburg, east side](https://commons.wikimedia.org/wiki/File:Cathedral_of_Gothenburg_%28east_side%29.JPG), D.O.G.A., 7 February 2008, public domain. Visual reference for the raised apse parapet, drainage and copper-domed sacristy. The northeast footprint follows the mapped outline. Heights, glazing and trim are estimates. The photograph is not bundled.
 
 ## Nordstan glass entrance
 

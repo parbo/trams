@@ -41,6 +41,13 @@ for(const name of ['outbound','inbound','outbound-full','inbound-full']){
         const ray=new Raycaster(model.localToWorld(new Vector3(3,34,10)),
           new Vector3(0,0,-1).applyQuaternion(model.quaternion));
         assert(ray.intersectObject(model).length,'Missing wall beside clock');
+        const roofAt=(x,z)=>new Raycaster(model.localToWorld(new Vector3(x,25,z)),
+          new Vector3(0,-1,0)).intersectObject(model)[0];
+        const dome=roofAt(-14.53,-38.7),apse=roofAt(0,-55);
+        assert.equal(dome.object.material.color.getHex(),0x52847f);
+        assert(dome.point.y>6.5&&dome.point.y<6.9);
+        assert.equal(apse.object.material.color.getHex(),0x52847f);
+        assert(apse.point.y>16&&apse.point.y<16.3);
         for(let i=-3;i<=3;i++){
           const angle=Math.PI+i*Math.PI/8,s=Math.sin(angle),c=Math.cos(angle);
           for(const [h,u] of [[6,0],[12.52,.46]]){
