@@ -381,6 +381,15 @@ addEventListener('blur',inactive);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)inactive()});
 help.addEventListener('cancel',()=>pause(false));
 let last=performance.now(),hudTimer=0;
+function controllerLost(){
+  resetController();
+  drive.set(-4);
+  if(!paused)pause(true,'Controller disconnected. Brakes applied.');
+}
+// A pad may reconnect in the same slot between animation frames.
+window.addEventListener('gamepaddisconnected',event=>{
+  if(controller.disconnect(event.gamepad.index))controllerLost();
+});
 function pollController(dt:number){
   if(!navigator.getGamepads)return;
   let pads;
@@ -389,11 +398,7 @@ function pollController(dt:number){
   const status=el('controller-status');
   if(status.textContent!==controller.status)status.textContent=controller.status;
   if(!pad)return;
-  if(pad.disconnected){
-    resetController();
-    if(!paused){drive.set(-4);pause(true,'Controller disconnected. Brakes applied.')}
-    return;
-  }
+  if(pad.disconnected){controllerLost();return}
   if(document.hidden||!document.hasFocus())return;
   if(paused){
     if(pad.pressed('pause')||pad.pressed('open')){

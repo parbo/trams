@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {Controller,axes} from '../src/gamepad.ts';
 import {Traction} from '../src/traction.ts';
 const controller=new Controller();
-const pad={mapping:'standard',connected:true,index:1,axes:[.05,-.05,0,0],
+const pad={id:'primary',mapping:'standard',connected:true,index:1,axes:[.05,-.05,0,0],
   buttons:Array.from({length:16},()=>({pressed:false,value:0}))};
 const poll=()=>controller.poll([null,pad]);
 assert.equal(poll(),undefined);
@@ -54,5 +54,27 @@ pad.buttons[7].value=1;
 controller.reset();
 assert(!poll()&&!poll());
 assert(controller.poll([]).disconnected);
+// Same model reconnects in the same slot without an empty animation frame.
+pad.buttons[7].value=0;
+poll();
+pad.buttons[7].value=1;
+assert.equal(poll().drive,1);
+assert.equal(controller.disconnect(0),false);
+assert.equal(poll().drive,1);
+assert.equal(controller.disconnect(1),true);
+assert.equal(controller.disconnect(1),false);
+assert.equal(poll(),undefined);
+assert.equal(poll(),undefined);
+pad.buttons[7].value=0;
+assert.equal(poll(),undefined);
+pad.buttons[7].value=.5225;
+assert(Math.abs(poll().drive-.5)<1e-6);
+// Polling alone can also catch a different device replacing the old pad.
+pad.id='replacement';
+assert(poll().disconnected);
+assert.equal(poll(),undefined);
+pad.buttons[7].value=0;
+poll();
+assert.equal(controller.disconnect(1),false,'An idle pad must not interrupt keyboard driving');
 pad.mapping='';
 assert(!poll());

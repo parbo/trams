@@ -16,6 +16,7 @@ export function axes(pad:Gamepad){
 
 export class Controller {
   private index=-1;
+  private id='';
   private previous=0;
   private ready=false;
   private driving=false;
@@ -30,17 +31,24 @@ export class Controller {
     this.ready=false;
     this.driving=false;
   }
+  disconnect(index:number){
+    if(index<0||index!==this.index)return false;
+    const active=this.used;
+    this.reset();
+    this.index=-1;
+    this.id='';
+    this.used=false;
+    this.blocked=false;
+    this.previous=0;
+    this.status='Controller disconnected';
+    return active;
+  }
   poll(pads:readonly (Gamepad|null)[]){
     const supported=(p:Gamepad|null):p is Gamepad=>!!p?.connected&&p.mapping==='standard'&&
       p.buttons.length>=16&&p.axes.length>=4;
     const old=pads[this.index];
-    if(this.index!==-1&&!supported(old)){
-      const disconnected=this.used;
-      this.reset();
-      this.index=-1;
-      this.used=false;
-      this.status='Controller disconnected';
-      if(disconnected)return {disconnected:true} as const;
+    if(this.index!==-1&&(!supported(old)||old.id!==this.id)){
+      if(this.disconnect(this.index))return {disconnected:true} as const;
     }
     const pad=supported(old)?old:pads.find(supported);
     if(!pad){
@@ -51,6 +59,7 @@ export class Controller {
     const mask=actions.reduce((m,_,i)=>pad.buttons[i].pressed?m|(1<<i):m,0);
     if(this.index===-1){
       this.index=pad.index;
+      this.id=pad.id;
       this.previous=mask;
     }
     const down=mask&~this.previous,up=this.previous&~mask;
