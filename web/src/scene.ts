@@ -39,6 +39,7 @@ export class World {
   private nearbyRails=new Map<string,Point[]>();
   private walkers=new Walkers(this.scene);
   private cars=new RoadTraffic();
+  roadNoise(){return this.cars.roadNoise(this.camera)}
   streetState!:Street;
   private points?:Points;
   get shared(){return this.streetState.shared}

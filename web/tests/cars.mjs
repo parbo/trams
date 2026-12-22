@@ -1,11 +1,29 @@
 import {RoadTraffic} from '../src/cars.ts';
 import {roadMesh,deckWays} from '../src/roads.ts';
-import {Vector3} from 'three';
+import {PerspectiveCamera,Vector3} from 'three';
 import {position} from '../src/traffic.ts';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 
 const traffic=new RoadTraffic();
+{
+  const listener=new PerspectiveCamera();
+  listener.position.y=.3;
+  const car={point:new Vector3(8,0,0),speed:12};
+  traffic.cars.push(car);
+  const [left,right]=traffic.roadNoise(listener);
+  assert(left===0&&right>0);
+  listener.rotateY(Math.PI);
+  assert.deepEqual(traffic.roadNoise(listener),[right,0]);
+  car.point.x=25;
+  assert(traffic.roadNoise(listener)[0]<right);
+  car.speed=0;
+  assert.deepEqual(traffic.roadNoise(listener),[0,0]);
+  car.speed=12;
+  car.point.x=66;
+  assert.deepEqual(traffic.roadNoise(listener),[0,0]);
+  traffic.restart();
+}
 const tags={highway:'secondary',lanes:'2',maxspeed:'36'};
 const road=(a,b,tags)=>roadMesh([[0,a],[0,b]],tags,(_,y)=>y*.05);
 traffic.add('way/1',road(0,100,tags),tags);

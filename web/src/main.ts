@@ -188,7 +188,8 @@ function update(){
   });
   if(!paused&&sound.enabled){
     const bend=world.tangent(s.distance_m-5).angleTo(world.tangent(s.distance_m+5));
-    sound.update(s.speed_mps,handle/4,bend,s.doors,index??-1,stop?.name??'',world.exterior);
+    sound.update(s.speed_mps,handle/4,bend,s.doors,index??-1,stop?.name??'',
+      world.exterior||world.switch.outside,world.roadNoise());
   }
   el('speed').textContent=String(Math.round(s.speed_mps*3.6));el('clock').textContent=time(s.clock_s);
   el('stop-label').textContent=stop&&Math.abs(distance)<7.5?'PLATFORM · RIGHT DOORS':'NEXT STOP';

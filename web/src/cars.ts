@@ -78,6 +78,24 @@ export class RoadTraffic{
   private rails=new Map<string,T.Vector3[]>();
   private last?:number;
   private pose=new T.Object3D();
+  // Mix tyre noise by listener side. Sum energy so a queue of moving
+  // vehicles doesn't overwhelm the bell or announcements.
+  roadNoise(camera:T.Camera){
+    const right=new T.Vector3(1,0,0).applyQuaternion(camera.quaternion);
+    const delta=new T.Vector3();
+    let leftPower=0,rightPower=0;
+    for(const car of this.cars){
+      delta.subVectors(car.point,camera.position);
+      delta.y+=.3;
+      const range=delta.length();
+      if(range>=65||car.speed<=0)continue;
+      const pan=T.MathUtils.clamp(delta.dot(right)/Math.max(1,range),-1,1);
+      const amplitude=Math.min(1,car.speed/12)*(1-range/65)/(1+range/9);
+      leftPower+=amplitude**2*(1-pan)/2;
+      rightPower+=amplitude**2*(1+pan)/2;
+    }
+    return [Math.tanh(Math.sqrt(leftPower)),Math.tanh(Math.sqrt(rightPower))] as const;
+  }
   restart(){
     this.cars=[];
     this.last=undefined;
