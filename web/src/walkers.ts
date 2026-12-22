@@ -102,16 +102,30 @@ export class Walkers {
       if(!walker.root.visible)return;
       const angle=path.walking?(path.returning?Math.PI/2:-Math.PI/2)+Math.atan(path.slope):
         path.offset<0?-Math.PI*.78:Math.PI*.78;
-      walker.pose(world,path.along,path.offset,angle,clock*(path.warned?8.2:6.2),path.walking,false);
+      walker.pose(world,path.along,path.offset,angle,(path.offset-path.left)*4,path.walking,false);
       walker.head.rotation.x=path.warned?0:.18;
     });
     const person=this.people[0];
     person.root.visible=Math.abs(front-crossing.distance)<140;
     if(person.root.visible){
-      // Local +Z faces forward. Turn back towards the pavement on hearing the bell.
-      person.pose(world,crossing.distance,crossing.offset,crossing.warned?
-        (crossing.walking?-Math.PI/2:Math.PI-.3):Math.PI/2,clock*6,crossing.walking,false);
-      person.head.rotation.x=crossing.warned?0:.48;
+      const t=crossing.warnedAt===undefined?0:clock-crossing.warnedAt;
+      const ease=T.MathUtils.smoothstep;
+      const look=ease(t,0,.2);
+      const acknowledge=ease(t,.06,.36)*(1-ease(t,1,1.42));
+      // Face the driver first, then turn towards the kerb if already
+      // in the crossing. Look back once both feet reach the pavement.
+      const driver=Math.PI-.3;
+      const retreat=ease(t,.15,.46)*(1-ease(crossing.offset,3,3.6));
+      const angle=T.MathUtils.lerp(Math.PI/2,driver,ease(t,0,.28))+(1.5*Math.PI-driver)*retreat;
+      const moving=crossing.walking&&(!crossing.warned||t>.32);
+      person.pose(world,crossing.distance,crossing.offset,angle,(4.2-crossing.offset)*5,moving,false);
+      person.head.rotation.x=.48*(1-look);
+      person.head.rotation.y=look*T.MathUtils.clamp(driver-angle,-.95,.95);
+      // Swing forward in profile so the raised hand clears the head
+      // from the driver's viewpoint as the pedestrian turns away.
+      const arm=person.limbs[3];
+      arm.rotation.x=T.MathUtils.lerp(arm.rotation.x,-2.36,retreat*acknowledge);
+      arm.rotation.z=2.42*acknowledge*(1-retreat);
     }
     const stop=world.pack.stops.find(s=>Math.abs(s.distance_m-front)<90);
     if(stop&&phase!=='closed')this.served=stop.distance_m;

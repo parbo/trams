@@ -3,7 +3,9 @@ import type {Pack} from './scene';
 export class Crossing {
   distance:number;
   offset=4.2;
-  warned=false;
+  warnedAt?:number;
+  private retreatFrom=0;
+  get warned(){return this.warnedAt!==undefined}
   private started?:number;
   private last?:number;
   constructor(pack:Pack){
@@ -21,8 +23,16 @@ export class Crossing {
     this.started??=clock;
     const elapsed=clock-(this.last??clock);
     this.last=clock;
-    if(this.warned)this.offset=Math.max(this.offset,Math.min(3.6,this.offset+elapsed*1.65));
+    if(this.warnedAt!==undefined){
+      // Plant a foot and turn before stepping back. Use simulation time
+      // so pausing or holding the bell cannot restart the reaction.
+      const retreat=Math.max(0,clock-this.warnedAt-.32)*1.65;
+      this.offset=Math.max(this.retreatFrom,Math.min(3.6,this.retreatFrom+retreat));
+    }
     else this.offset=Math.max(.55,this.offset-elapsed*1.2);
-    if(bell)this.warned=true;
+    if(bell&&!this.warned){
+      this.warnedAt=clock;
+      this.retreatFrom=this.offset;
+    }
   }
 }
