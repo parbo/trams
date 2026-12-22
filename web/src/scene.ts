@@ -4,7 +4,7 @@ import {Streetscape} from './streetscape';
 import {Cab,frameCab} from './cab';
 import {DoorMonitors,furnitureLayer,platformFurniture} from './monitors';
 import {platformGeometry} from './platform';
-import {shelterFrame} from './shelter';
+import {mappedShelter} from './shelter';
 import {lightCity,visibilityRange} from './weather';
 import {DistrictGround,Terrain,pavingHeight} from './terrain';
 import {vessel} from './harbour';
@@ -345,7 +345,7 @@ export class World {
     }
     deck(point(58.8,58.6,34.53),point(78.7,74.2,33.52),8.6);
   }
-  private ground(x:number,y:number){
+  ground(x:number,y:number){
     const measured=this.terrain?.ground(x,y)??this.district?.ground(x,y);
     if(measured!==undefined)return measured;
     const samples=this.pack.ground_reference?.samples??[];let best=Infinity,z=1.5;
@@ -358,33 +358,6 @@ export class World {
       }
     }
     return z;
-  }
-  private shelter(ring:number[][],shape:T.Shape,heightTag?:string){
-    const group=new T.Group();
-    const pts=ring.map(([x,y])=>new T.Vector3(x,0,-y));
-    const centre=new T.Box3().setFromPoints(pts).getCenter(new T.Vector3());
-    const rail=this.pack.path.reduce((best,p)=>
-      Math.hypot(p.x-centre.x,p.y+centre.z)<Math.hypot(best.x-centre.x,best.y+centre.z)?p:best);
-    const close=Math.hypot(rail.x-centre.x,rail.y+centre.z)<10;
-    group.position.y=close?rail.z+.18:this.ground(centre.x,-centre.z);
-    const roof=new T.ExtrudeGeometry(shape,{depth:.13,bevelEnabled:false});
-    roof.rotateX(-Math.PI/2);
-    const canopy=new T.Mesh(roof,new T.MeshStandardMaterial({color:'#285563'}));
-    const height=Number(heightTag);
-    canopy.position.y=height>=2.4&&height<=6?height-.13:2.43;
-    group.add(canopy);
-    const edges=pts.slice(1).map((b,i)=>b.clone().sub(pts[i]));
-    const axis=edges.reduce((a,b)=>a.lengthSq()>b.lengthSq()?a:b).normalize();
-    const back=axis.clone().cross(up);
-    if(back.dot(centre.clone().sub(new T.Vector3(rail.x,0,-rail.y)))<0)back.negate();
-    const length=Math.max(...pts.map(p=>p.clone().sub(centre).dot(axis)))*2;
-    const depth=Math.max(...pts.map(p=>p.clone().sub(centre).dot(back)))*2;
-    const frame=shelterFrame(length,depth,canopy.position.y);
-    frame.position.copy(centre).addScaledVector(back,depth*.39);
-    frame.rotation.y=Math.atan2(back.x,back.z);
-    group.add(frame);
-    platformFurniture(group);
-    return group;
   }
   private streetHeight(x:number,y:number){
     const rails=this.nearbyRails.get([Math.floor(x/16),Math.floor(y/16)].join(','));
@@ -430,8 +403,8 @@ export class World {
           // Move only its visual canopy onto the right platform in both packs.
           if(f.id==='way/1255591331'){
             const shifted=outer.map(([x,y])=>[x+.68,y-3.4]);
-            group.add(this.shelter(shifted,new T.Shape(shifted.map(([x,y])=>new T.Vector2(x,y)))));
-          }else group.add(this.shelter(outer,shape,f.tags.height));
+            group.add(mappedShelter(shifted,new T.Shape(shifted.map(([x,y])=>new T.Vector2(x,y))),this,f.tags.height));
+          }else group.add(mappedShelter(outer,shape,this,f.tags.height));
         }else if(f.kind==='building'){
           group.userData.building=true;
           const house=campus.get(f.id);
