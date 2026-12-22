@@ -2,6 +2,23 @@ import assert from 'node:assert/strict';
 import {gardenBridge,roadMesh,roadStyle} from '../src/roads.ts';
 import {readFileSync} from 'node:fs';
 import {Raycaster,Vector3} from 'three';
+import {steel} from '../src/rails.ts';
+import {surfaceDepth} from '../src/surfaceDepth.ts';
+
+const surfaces=['ground','grass','paving'].map(surfaceDepth);
+for(const highway of ['footway','cycleway','residential']){
+  surfaces.push(roadMesh([[0,0],[10,0]],{highway},()=>0).material);
+}
+surfaces.push(surfaceDepth('bed'),steel);
+for(const slope of [0,1,16,128]){
+  let previous=Infinity;
+  for(const m of surfaces){
+    assert(m.polygonOffset);
+    const depth=m.polygonOffsetUnits+slope*m.polygonOffsetFactor;
+    assert(depth<previous,'Depth conflict at slope '+slope);
+    previous=depth;
+  }
+}
 
 for(const direction of ['outbound-full','inbound-full']){
   const load=f=>JSON.parse(readFileSync(new URL('../public/routes/'+direction+'/'+f,import.meta.url)));

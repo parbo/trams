@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {surfaceDepth} from './surfaceDepth.ts';
 import {quayWall,shoreline,type Waters} from './quay.ts';
 import type {Pack} from './scene';
 import type {Timetable} from './traffic';
@@ -76,7 +77,7 @@ export class Terrain {
   }
   build(){
     const root=new T.Group();
-    const material=new T.MeshStandardMaterial({roughness:1,vertexColors:true});
+    const material=new T.MeshStandardMaterial({roughness:1,vertexColors:true,...surfaceDepth('ground')});
     const rows=this.heights.length,cols=this.heights[0].length;
     const width=(cols-1)*this.step,height=(rows-1)*this.step;
     const mask=this.shore.mask;
@@ -252,7 +253,7 @@ export class DistrictGround {
       }
     }
     const root=new T.Group();
-    const material=new T.MeshStandardMaterial({color:'#849b77'});
+    const material=new T.MeshStandardMaterial({color:'#849b77',...surfaceDepth('ground')});
     for(const {faces,bounds} of tiles.values()){
       const g=new T.BufferGeometry();
       g.setAttribute('position',surface.attributes.position);

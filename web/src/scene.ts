@@ -20,6 +20,7 @@ import {Points} from './points';
 import type {Switch} from './switch';
 import {nearby,position,type Timetable} from './traffic';
 import * as T from 'three';
+import {surfaceDepth} from './surfaceDepth.ts';
 import {Vehicle,trackOrientation} from './vehicle';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {scriptedSignal, type SignalState} from './operations';
@@ -221,7 +222,8 @@ export class World {
       if(i){const n=i*2;indices.push(n-2,n-1,n,n-1,n+1,n)}
     });
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.setIndex(indices);g.computeVertexNormals();
-    const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color,side:T.DoubleSide,roughness:.85}));group.add(mesh);return mesh;
+    const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color,side:T.DoubleSide,roughness:.85,
+      ...surfaceDepth(width>10?'paving':'bed')}));group.add(mesh);return mesh;
   }
   async load(pack:Pack & {hidden_buildings?:string[]},direction:string){
     this.hiddenBuildings=new Set(pack.hidden_buildings);
@@ -458,7 +460,8 @@ export class World {
           const g=new T.ShapeGeometry(shape);
           g.rotateX(-Math.PI/2);
           const mesh=new T.Mesh(g,f.kind==='water'?this.surfaces.water:
-            new T.MeshStandardMaterial({color:f.kind==='green'?'#6e966d':'#b8bbb0',side:T.DoubleSide}));
+            new T.MeshStandardMaterial({color:f.kind==='green'?'#6e966d':'#b8bbb0',side:T.DoubleSide,
+              ...surfaceDepth(f.kind==='green'?'grass':'paving')}));
           mesh.position.y=f.kind==='street'||f.kind==='green'?
             pavingHeight(outer,z,this.pack.path,this.timetable!.path):z;
           group.add(mesh);

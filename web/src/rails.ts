@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {surfaceDepth} from './surfaceDepth.ts';
 import {air,skyLight} from './weather.ts';
 import type {Timetable} from './traffic.ts';
 
@@ -68,6 +69,7 @@ export function runningRails(points:T.Vector3[]){
 }
 
 export const steel=new T.ShaderMaterial({
+  ...surfaceDepth('steel'),
   side:T.DoubleSide,uniforms:air,
   vertexShader:`
     varying vec3 world,up;

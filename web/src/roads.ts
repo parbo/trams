@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {surfaceDepth} from './surfaceDepth.ts';
 
 // The modeled Arpeggio deck already includes these streets and paths.
 export const deckWays=new Set(['480082394','480082395','480082401','480082404',
@@ -100,8 +101,8 @@ export function roadMesh(coords:number[][],tags:Tags,height:(x:number,y:number)=
   const material=new T.MeshStandardMaterial({color,side:T.DoubleSide,roughness:.85});
   // Where a path shares vertices with a street, keep their depth values
   // ordered without lifting the whole street through the tram rails.
-  material.polygonOffset=true;
-  material.polygonOffsetUnits=lanes?-3:tags.highway==='cycleway'?-2:-1;
+  Object.assign(material,surfaceDepth(tags.highway==='cycleway'?'cycleway':
+    ['footway','path','pedestrian','steps','bridleway'].includes(tags.highway)?'footway':'road'));
   if(lanes>1){
     g.setAttribute('lane',new T.Float32BufferAttribute(uv,3));
     markLanes(material);
