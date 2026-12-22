@@ -111,6 +111,14 @@ The full corridor and Slottsskogen use Göteborgs Stad Höjdmodell 2022 (CC0). R
 
 The ODbL tree subset in `vasa-trees.json` contains OpenStreetMap node IDs, latitudes and longitudes. Crown sizes are illustrative. Annedalskyrkan uses the mapped footprint, city elevation samples and an original model with estimated proportions. References include the [heritage register](https://app.raa.se/open/bebyggelse/bebyggelseobjekt/17f1cbbd-8d79-4e3f-b9cb-5cdf7f3d6843) and [Göteborg & Co exterior photograph](https://www.goteborg.com/platser/annedalskyrkan/).
 
+## Campus, square and stadium
+
+The following photographs were used as visual references only. The game uses original geometry and colours. Dimensions and detailing beyond the mapped outlines are estimates.
+
+- [VBK, Pedagogen](https://www.vbk.se/projekt/pedagogen/) and [University of Gothenburg, campus guide, page 5](https://www.gu.se/sites/default/files/2023-11/SVEBI%20-%20program%20%28final%29_0.pdf#page=5) informed the masonry, glazing and window patterns on OSM ways 52143531, 148158006 and 84872311.
+- [Göteborg & Co, Gustaf Adolfs Torg](https://www.goteborg.com/platser/gustaf-adolfs-torg) and [Göteborg Konst, Gustav II Adolfs staty](https://goteborgkonst.se/artwork/gustaf-ii-adolf/) informed the paving, lamps and simplified model of Bengt Erland Fogelberg’s 1854 monument. The square follows OSM relation 12798352 and the statue is placed at node 482738317.
+- [Göteborg & Co, Slottsskogsvallen](https://www.goteborg.com/platser/slottsskogsvallen) supplied the aerial reference for the oval and infield. The stand and pavilion positions use the southern snapshot, including ways 180735448, 180735450 and 624228127–129. The level track surface is estimated from the surrounding terrain.
+
 ## Scheduled traffic
 
 The traffic snapshot uses Samtrafiken / Västtrafik GTFS Regional (CC0), service day 2026-12-16. The associated OSM route IDs, colours, ordered shared ways and stop associations are covered by the ODbL notice above. Run `python tools/traffic.py` with the original regional ZIP and both full route builds present to recreate the schedule. The overlay selects consecutive GTFS platforms on shared OSM ways. Times between platforms, boarding duration and vehicle assignments are approximations. Line 5 uses the connecting track between Lilla Bommen and Hisingsbron in both directions for same-direction traffic. Branch heights interpolate to an approximate street elevation. Other segments end at their last matching stop. Original procedural building textures and water effects are independent artwork.
