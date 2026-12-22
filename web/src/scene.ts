@@ -3,6 +3,7 @@ import {glazePlatinan} from './platinan';
 import {Streetscape} from './streetscape';
 import {Cab,frameCab} from './cab';
 import {DoorMonitors,furnitureLayer,platformFurniture} from './monitors';
+import {platformGeometry} from './platform';
 import {lightCity,visibilityRange} from './weather';
 import {DistrictGround,Terrain,pavingHeight} from './terrain';
 import {vessel} from './harbour';
@@ -252,8 +253,10 @@ export class World {
     this.rails(points.map(p=>p.clone().addScaledVector(up,.14)),this.route);
     for(const stop of pack.stops){
       const p=this.at(stop.distance_m),dir=this.tangent(stop.distance_m),right=dir.clone().cross(up).normalize();
-      const platform=new T.Group();platform.position.copy(p);trackOrientation(platform.quaternion,dir,new T.Vector3());
-      this.box(platform,2.8,.28,34,3,.04,13,'#c7c7b9');this.route.add(platform);
+      const platform=new T.Group();
+      platform.add(new T.Mesh(platformGeometry(stop.distance_m,d=>this.at(d)),
+        new T.MeshStandardMaterial({color:'#c7c7b9'})));
+      this.route.add(platform);
       if(stop.name==='Brunnsparken')this.landmark('Brunnsparken',stop.distance_m,1250,platform);
       const pole=new T.Group();
       pole.position.copy(this.at(stop.distance_m-(stop.name==='Brunnsparken'?8:0))).addScaledVector(right,4);
