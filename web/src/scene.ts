@@ -21,6 +21,7 @@ import type {Switch} from './switch';
 import {nearby,position,type Timetable} from './traffic';
 import * as T from 'three';
 import {surfaceDepth} from './surfaceDepth.ts';
+import {stadium,stadiumWays} from './stadium';
 import {Vehicle,trackOrientation} from './vehicle';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {scriptedSignal, type SignalState} from './operations';
@@ -294,7 +295,10 @@ export class World {
     if(this.terrain)this.route.add(this.terrain.build());
     this.district=direction.endsWith('-full')?new DistrictGround(pack,timetable,this.terrain,south):undefined;
     if(this.district)this.route.add(this.district.build(this.terrain));
-    if(south)this.axelBridges();
+    if(south){
+      this.axelBridges();
+      this.route.add(stadium(pack.projection));
+    }
     this.route.add(grove(pack,timetable,(x,y)=>this.ground(x,y)));
     const branch=timetable.branch.path.map(([,x,y,z])=>new T.Vector3(x,y,z));
     this.ribbon(branch.map(p=>p.clone().addScaledVector(up,-.13)),3.2,'#8e9491',this.route);
@@ -397,7 +401,7 @@ export class World {
     return rail?Math.min(height,rail.z-.17):height;
   }
   private feature(f:Feature):T.Object3D|null{
-    if(this.hiddenBuildings.has(f.id))return null;
+    if(this.hiddenBuildings.has(f.id)||this.district&&stadiumWays.has(f.id))return null;
     const group=new T.Group();
     if(f.geometry==='LineString'){
       if(f.kind!=='street'||deckWays.has(f.id)||['way/28482584','way/28482587'].includes(f.id))return null;
