@@ -58,6 +58,30 @@ export class TramAudio {
   }
 
   private bellTimer?:number;
+  private gong?:AudioBuffer;
+  private bellSample(c:AudioContext){
+    if(this.gong)return this.gong;
+    const buffer=c.createBuffer(1,Math.ceil(c.sampleRate*1.35),c.sampleRate);
+    const samples=buffer.getChannelData(0);
+    // Paired resonances beat against one another as the steel shell rings.
+    // Decay times here are time constants, not hard cutoffs.
+    for(const [hz,level,tau] of [[748,.115,.26],[754,.078,.23],[1537,.14,.18],
+        [1546,.064,.14],[2587,.086,.093],[3860,.053,.065],[5401,.027,.039]]){
+      for(let i=0;i<samples.length;i++){
+        const t=i/c.sampleRate;
+        samples[i]+=level*Math.exp(-t/tau)*Math.sin(2*Math.PI*hz*t);
+      }
+    }
+    for(let i=0;i<samples.length;i++){
+      const t=i/c.sampleRate;
+      // Hammer impact and a softer armature return between strikes.
+      const returnTime=t-.095;
+      const impact=.21*Math.exp(-t/.004)+(returnTime>=0?.07*Math.exp(-returnTime/.007):0);
+      samples[i]+=impact*(Math.random()*2-1)+.14*Math.sin(2*Math.PI*283*t)*Math.exp(-t/.013);
+      samples[i]*=Math.min(1,(samples.length-1-i)/(.035*c.sampleRate));
+    }
+    return this.gong=buffer;
+  }
   ringing=false;
 
   bell(held:boolean){
@@ -68,18 +92,10 @@ export class TramAudio {
     const strike=()=>{
       const c=this.ctx;
       if(!this.enabled||!c)return;
-      const now=c.currentTime;
-      // Short hammer impact followed by independently decaying metal resonances.
-      for(const [hz,level,decay] of [[325,.22,.022],[1073,.19,.86],[1791,.105,.63],[2943,.059,.36],[4325,.032,.17]]){
-        const mode=c.createOscillator(),gain=c.createGain();
-        mode.frequency.value=hz;
-        if(decay<.03)mode.type='square';
-        gain.gain.setValueAtTime(level,now);
-        gain.gain.exponentialRampToValueAtTime(.0001,now+decay);
-        mode.connect(gain).connect(this.master);
-        mode.start(now);
-        mode.stop(now+decay);
-      }
+      const hammer=c.createBufferSource();
+      hammer.buffer=this.bellSample(c);
+      hammer.connect(this.master);
+      hammer.start();
     };
     strike();
     this.bellTimer=window.setInterval(strike,210);
