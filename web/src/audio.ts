@@ -13,7 +13,7 @@ export class TramAudio {
   private stop=-1;
   private voices:AudioBufferSourceNode[]=[];
   private prefix?:AudioBuffer;
-  private sequence=0;
+  private speech?:AbortController;
   enabled=false;
 
   private setup(){
@@ -118,23 +118,25 @@ export class TramAudio {
   }
 
   private cancelSpeech(){
-    this.sequence++;
+    this.speech?.abort();
     for(const voice of this.voices)voice.stop();
     this.voices=[];
   }
 
   private async announce(c:AudioContext,name:string,upcoming:boolean){
     this.cancelSpeech();
-    const sequence=this.sequence;
+    this.speech=new AbortController();
+    const {signal}=this.speech;
     const load=async (clip:string)=>{
-      const response=await fetch('/sv/'+encodeURIComponent(clip)+'.mp3');
+      const response=await fetch('/sv/'+encodeURIComponent(clip)+'.mp3',{signal});
       if(!response.ok)throw Error(response.statusText);
       return c.decodeAudioData(await response.arrayBuffer());
     };
     try{
       const [stop,prefix]=await Promise.all([load(name),upcoming?
         this.prefix??load('next').catch(()=>undefined):undefined]);
-      if(sequence!==this.sequence)return;
+      // Decoding may finish after the fetch has been cancelled.
+      if(signal.aborted)return;
       if(prefix)this.prefix=prefix;
       let when=c.currentTime;
       for(const buffer of prefix?[prefix,stop]:[stop]){
@@ -145,7 +147,9 @@ export class TramAudio {
         voice.start(when);
         when+=buffer.duration;
       }
-    }catch(error){console.warn('Stop announcement unavailable',name,error)}
+    }catch(error){
+      if(!signal.aborted)console.warn('Stop announcement unavailable',name,error);
+    }
   }
 
   reset(){

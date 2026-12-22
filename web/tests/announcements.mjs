@@ -37,3 +37,22 @@ sound.reset();
 await pending;
 assert.equal(scheduled.length,3);
 assert.equal(requests.filter(url=>url==='/sv/next.mp3').length,1);
+
+// Interrupt both downloads before the first upcoming announcement is ready.
+for(const action of ['silence','reset','toggle']){
+  const audio=new TramAudio();
+  audio.ctx=c;
+  audio.enabled=true;
+  audio.master={gain:{setTargetAtTime(){}}};
+  const downloads=[];
+  globalThis.fetch=(url,{signal})=>new Promise((resolve,reject)=>{
+    downloads.push(signal);
+    signal.addEventListener('abort',()=>reject(signal.reason),{once:true});
+  });
+  const loading=audio.announce(c,'Brunnsparken',true);
+  assert.equal(downloads.length,2);
+  audio[action]();
+  assert(downloads.every(signal=>signal.aborted),action);
+  await loading;
+  assert.equal(scheduled.length,3);
+}

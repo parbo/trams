@@ -6,7 +6,7 @@ Drive **Axel Dahlströms Torg ↔ Väderilsgatan** with 27 stops in each directi
 
 Choose **Start at** to begin at any platform before the last stop. The clock starts at the selected arrival time. Press Escape and choose **Choose another run** to change direction or starting point. On the approach to Brunnsparken, move within 80 m of the signal to start its ten-second countdown.
 
-Select **Sound off** to turn on synthetic motor, track, door and city effects. Stop announcements require a local Swedish voice in your browser.
+Select **Sound off** to enable motor, track, door and city effects and Swedish announcements. The game includes [Piper recordings](data/line2/NOTICE.md) for all 27 stops, so no Swedish voice needs to be installed. You’ll hear the departure platform by name and “Nästa hållplats” before each upcoming stop.
 
 ## Play locally
 
