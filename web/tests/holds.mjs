@@ -1,5 +1,21 @@
 import assert from 'node:assert/strict';
-import {Holds} from '../src/holds.ts';
+import {Holds,WalkHolds} from '../src/holds.ts';
+
+const walk=new WalkHolds();
+walk.press(1,true);
+walk.press(2,true);
+walk.release(1);
+walk.release(1);
+assert.equal(walk.direction,1);
+walk.press('s',false);
+assert.equal(walk.direction,0);
+walk.release(2);
+assert.equal(walk.direction,-1);
+walk.clear();
+assert.equal(walk.direction,0);
+walk.press(3,false);
+walk.release('s');
+assert.equal(walk.direction,-1);
 
 const hold=new Holds();
 assert(hold.change(1,true));

@@ -11,3 +11,17 @@ export class Holds {
   get active(){return this.sources.size>0}
   clear(){this.sources.clear()}
 }
+
+export class WalkHolds {
+  private forward=new Holds();
+  private back=new Holds();
+  press(source:number|'w'|'s',forward:boolean){
+    (forward?this.forward:this.back).change(source,true);
+  }
+  release(source:number|'w'|'s'){
+    this.forward.change(source,false);
+    this.back.change(source,false);
+  }
+  get direction(){return Number(this.forward.active)-Number(this.back.active)}
+  clear(){this.forward.clear();this.back.clear()}
+}

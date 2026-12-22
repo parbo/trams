@@ -1,5 +1,5 @@
 import './style.css';
-import {Holds} from './holds';
+import {Holds,WalkHolds} from './holds';
 const bellHolds=new Holds(),emergencyHolds=new Holds();
 import {DriveProfile,FrameWindow} from './profile';
 import {Switch} from './switch';
@@ -68,7 +68,8 @@ const time=(s:number)=>`${String(Math.floor(s/3600)%24).padStart(2,'0')}:${Strin
 const chapter=el<HTMLSelectElement>('chapter');
 const directionSelect=el<HTMLSelectElement>('direction'),mode=el<HTMLSelectElement>('mode');
 const follow=()=>mode.value==='follow'||mode.value==='street';
-let first=0,request=0,seed=0,walk=0;
+let first=0,request=0,seed=0;
+const walk=new WalkHolds();
 const practice=()=>mode.value==='practice';
 function selectRun(){
   if(!ready)return;
@@ -145,7 +146,7 @@ bell.onlostpointercapture=bell.onpointercancel=bell.onpointerup=e=>ring(false,e.
 bell.oncontextmenu=e=>e.preventDefault();
 function updateStreet(dt:number){
   const s=snapshot.state;
-  const limit=world.streetState.update(s,dt,padWalk||walk,sound.ringing);
+  const limit=world.streetState.update(s,dt,padWalk||walk.direction,sound.ringing);
   simulation.set_obstruction(Number.isFinite(limit)?limit:undefined);
   if(limit-s.distance_m<.1)drive.set(-4);
 }
@@ -165,7 +166,7 @@ function reset(){
   profiler.reset();
   driveProfile=new DriveProfile();
   stats.textContent='Measuring frames for 5 seconds…';
-  walk=0;
+  walk.clear();
   world.setSwitch(new Switch(pack,first,practice()||mode.value==='street',seed));
   world.yaw=world.exterior?-.82:0;world.pitch=world.exterior?.27:world.cabPitch;
   equipment();
@@ -175,7 +176,7 @@ function toggleCamera(){
   if(world.switch)equipment();
   try{localStorage.setItem('trams-exterior',String(world.exterior))}catch{}
 }
-function pause(value=!paused,explanation?:string){resetController();paused=value;if(paused){profiler.reset();driveProfile.pause();drive.release();walk=0;ring(false);sound.silence()}emergencyHolds.clear();emergency=false;last=performance.now();el('pause').textContent=paused?'Resume':'Pause';if(!paused)pausedDialog.close();else if(explanation&&!pausedDialog.open){el('pause-reason').textContent=explanation;pausedDialog.showModal()}}
+function pause(value=!paused,explanation?:string){resetController();paused=value;if(paused){profiler.reset();driveProfile.pause();drive.release();walk.clear();ring(false);sound.silence()}emergencyHolds.clear();emergency=false;last=performance.now();el('pause').textContent=paused?'Resume':'Pause';if(!paused)pausedDialog.close();else if(explanation&&!pausedDialog.open){el('pause-reason').textContent=explanation;pausedDialog.showModal()}}
 function togglePause(){pause(!paused,'The service clock and signal countdown are paused.')}
 function power(source:number|'key'){
   if(paused||emergency||world.switch.secured)return;
@@ -319,7 +320,7 @@ function switchAction(key:string){
   world.streetState.action(key,snapshot.state,drive.notch<0);
   if(!wasOutside&&sw.outside)world.centreWalk();
   if(sw.secured||key==='q'&&sw.aligned){
-    ring(false);walk=0;drive.set(-4);command=0;emergencyHolds.clear();emergency=false;
+    ring(false);walk.clear();drive.set(-4);command=0;emergencyHolds.clear();emergency=false;
   }
   equipment();update();
 }
@@ -344,11 +345,11 @@ for(const id of ['back','forward','emergency']){
     if(e.button!==0||paused)return;
     button.setPointerCapture(e.pointerId);
     if(id==='emergency')holdEmergency(e.pointerId,true);
-    else walk=id==='forward'?1:-1;
+    else walk.press(e.pointerId,id==='forward');
   };
   button.onpointerup=button.onpointercancel=button.onlostpointercapture=e=>{
     if(id==='emergency')holdEmergency(e.pointerId,false);
-    else walk=0;
+    else walk.release(e.pointerId);
   };
 }
 addEventListener('keydown',e=>{
@@ -372,7 +373,7 @@ addEventListener('keydown',e=>{
     return;
   }
   if(sw.secured&&!['r','escape','h','m','v'].includes(k)){
-    if(sw.outside&&(k==='w'||k==='s'))walk=k==='w'?1:-1;
+    if(!e.repeat&&sw.outside&&(k==='w'||k==='s'))walk.press(k,k==='w');
     return;
   }
   if(k===' '){if(!e.repeat)holdEmergency('key',true);return}if(e.repeat)return;
@@ -382,7 +383,13 @@ addEventListener('keydown',e=>{
   if(k==='v')toggleCamera();if(k==='m')el('map').hidden=!el('map').hidden;
   if(k==='h'){pause(true);help.showModal()}if(k==='r'){reset();pause(false)}if(k==='escape')togglePause();
 });
-addEventListener('keyup',e=>{if(e.key.toLowerCase()==='w')drive.release('key');if(['w','s'].includes(e.key.toLowerCase()))walk=0;if(e.key.toLowerCase()==='b')ring(false,'key');if(e.key===' ')holdEmergency('key',false);});
+addEventListener('keyup',e=>{
+  const k=e.key.toLowerCase();
+  if(k==='w')drive.release('key');
+  if(k==='w'||k==='s')walk.release(k);
+  if(k==='b')ring(false,'key');
+  if(k===' ')holdEmergency('key',false);
+});
 function inactive(){if(ready&&!paused)pause(true,'The window became inactive. The service clock and signal countdown are paused until you resume.')}
 addEventListener('blur',inactive);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)inactive()});
