@@ -15,11 +15,24 @@ for(const name of ['outbound','inbound','outbound-full','inbound-full']){
   const world={pack,at,tangent:d=>at(d+1).sub(at(d-1)).normalize()};
   for(const stop of pack.stops){
     const mesh=new Mesh(platformGeometry(stop.distance_m,at));
+    function checkFeet(riders,error,time){
+      for(const rider of riders.filter(r=>r.visible)){
+        ray.set(rider.position.clone().add(up),new Vector3(0,-1,0));
+        const [hit]=ray.intersectObject(mesh);
+        assert(hit&&Math.abs(hit.distance-1)<.08,[name,stop.name,error,time,hit?.distance].join(' '));
+      }
+    }
+    walkers.reset();
     walkers.render(world,stop.distance_m,0,{distance:Infinity},'closed',0);
-    for(const rider of scene.children.slice(11,16).filter(r=>r.visible)){
-      ray.set(rider.position.clone().add(up),new Vector3(0,-1,0));
-      const [hit]=ray.intersectObject(mesh);
-      assert(hit&&Math.abs(hit.distance-1)<.08,[name,stop.name,hit?.distance].join(' '));
+    const boarding=scene.children.slice(11,16),leaving=scene.children.slice(6,11);
+    checkFeet(boarding,0,0);
+    // Sample the walk to the queue before entry, then the alighters after exit.
+    for(let k=-75;k<=75;k++){
+      const error=k/10;
+      for(const time of [1,2,3,4,4.2,5]){
+        walkers.render(world,stop.distance_m+error,time,{distance:Infinity},'open',time);
+        checkFeet(time===5?leaving:boarding,error,time);
+      }
     }
     for(let offset=-29.75;offset<4;offset+=.5){
       const d=stop.distance_m+offset;

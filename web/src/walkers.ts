@@ -52,6 +52,8 @@ const doors=[[0,-3.73,1.77],[0,3.14,8.64],[1,0,15.33],[2,-3.65,21.51],[2,3.65,28
 // finishes at 11.95 s, before the minimum 12 s dwell expires.
 const boardAt=(i:number)=>4.25+i*.75;
 const onPlatform=(behind:number)=>behind>=-2&&behind<=29.1;
+// Leave space at the rear edge for the angle between the car and curved platform.
+const platformStep=(z:number,behind:number)=>Math.min(z,29.52-behind);
 export function transfer(i:number,boarding:boolean,elapsed:number){
   const t=elapsed-(boarding?boardAt(i):i*.36);
   if(boarding?t>=2.7:t<0)return;
@@ -148,17 +150,17 @@ export class Walkers {
       if(!step)return;
       const body=this.cars[car];
       const queue=assignment?.queued?T.MathUtils.clamp(start+1-time,0,1):0;
-      const lateral=step.x+.72*queue;
+      const lateral=step.x+.58*queue;
       rider.root.visible=true;
-      rider.root.position.set(lateral,step.y,door+Math.min(step.z,29.95-behind)).applyQuaternion(body.quaternion).add(body.position);
+      rider.root.position.set(lateral,step.y,door+platformStep(step.z,behind)).applyQuaternion(body.quaternion).add(body.position);
       if(assignment&&time<start){
         const [from,z]=doors[i],origin=this.platformCars[from];
         const wait=transfer(i,true,-1)!;
-        const source=new T.Vector3(wait.x,wait.y,z+wait.z).applyQuaternion(origin.quaternion).add(origin.position);
+        const source=new T.Vector3(wait.x,wait.y,z+platformStep(wait.z,doors[i][2])).applyQuaternion(origin.quaternion).add(origin.position);
         const delta=rider.root.position.clone().sub(source);
         const length=delta.length();
         const progress=Math.min(1,Math.max(0,time)*1.8/Math.max(.01,length));
-        if(progress<1&&length>.01){
+        if(progress<1&&length>0){
           rider.root.position.lerpVectors(source,rider.root.position,progress);
           rider.root.rotation.y=Math.atan2(delta.x,delta.z);
           rider.stride(clock*6,time>=0);
