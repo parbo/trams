@@ -31,6 +31,18 @@ def bridge_frame(route,snapshot):
     return osm,node,x0,y0,u,v,rail
 
 
+def bridge_traffic(route, snapshot):
+    """Through traffic on the outer lane of each carriageway, in model coordinates."""
+    _,_,x0,y0,u,v,rail = bridge_frame(route,snapshot)
+    for side,south,north,_ in approaches(rail):
+        profile = [(y,x+side*w*.5,z) for y,x,w,z in south[:-1]]
+        profile.extend((y,side*9.6,rail(y)-.17) for y in range(-125,381,5))
+        profile.extend((y,x+side*w*.5,z) for y,x,w,z in north[1:])
+        if side<0:
+            profile.reverse()
+        yield [(x0+v*x+u*y,z,-y0+u*x-v*y) for y,x,z in profile]
+
+
 def approaches(rail):
     # Station, lane centre, paved half-width, roadway RH2000. Stations follow
     # the OSM road centre lines. Heights interpolate the city's kerb profiles.

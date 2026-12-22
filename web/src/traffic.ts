@@ -4,7 +4,7 @@ export type Run={id:string;line:string;colour:string;destination:string;stops:[n
 type Path=[number,number,number,number][];
 type Opposing={path:Path;runs:Run[]};
 export type Branch={path:Path;junction:number;exit:boolean};
-export type Timetable=Opposing & {shared:Run[];branch:Branch};
+export type Timetable=Opposing & {shared:Run[];branch:Branch;bridgeRoads?:[number,number,number][][]};
 
 export function position(path:Timetable['path'],d:number){
   let low=0,high=path.length-1;

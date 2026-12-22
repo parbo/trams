@@ -540,7 +540,7 @@ export class World {
     this.vehicle.root.visible=this.detailed;
     if(this.vehicle.root.visible)this.vehicle.pose(distance,d=>this.at(d),doors,remaining);
     const front=this.at(distance),dir=this.at(distance-4).sub(this.at(distance-11)).normalize(),heading=Math.atan2(dir.x,-dir.z);
-    this.cars.render(clock,front);
+    this.cars.render(clock,front,this.landmarks.get('Hisingsbron')?.model?.visible);
     if(this.timetable&&this.detailed)this.renderTraffic(this.timetable,clock,front);
     if(this.exterior){const angle=heading+this.yaw;const target=this.at(distance-15.33).add(new T.Vector3(0,1.8,0));this.camera.position.copy(target).add(new T.Vector3(-Math.sin(angle)*this.zoom*Math.cos(this.pitch),Math.max(1.2,Math.sin(this.pitch)*this.zoom+2),Math.cos(angle)*this.zoom*Math.cos(this.pitch)));this.aimExterior(target)}
     else{this.camera.position.copy(front).addScaledVector(dir,-1).add(new T.Vector3(0,2.3,0));const angle=heading+this.yaw;this.camera.lookAt(this.camera.position.clone().add(new T.Vector3(Math.sin(angle)*Math.cos(this.pitch),Math.sin(-this.pitch),-Math.cos(angle)*Math.cos(this.pitch))))}

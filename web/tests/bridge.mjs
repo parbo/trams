@@ -4,6 +4,8 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {Box3,Raycaster,Vector3} from 'three';
 import {Terrain} from '../src/terrain.ts';
 import {roadMesh,deckWays} from '../src/roads.ts';
+import {RoadTraffic} from '../src/cars.ts';
+import {position} from '../src/traffic.ts';
 
 const bytes=readFileSync(new URL('../public/models/hisingsbron.glb',import.meta.url));
 const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
@@ -129,6 +131,33 @@ for(const name of ['inbound','outbound','inbound-full','outbound-full']){
   const stops=p.stops.filter(s=>['Frihamnen','Nils Ericsonsplatsen'].includes(s.name));
   const crossing=p.path.filter(q=>q.distance_m>=stops[0].distance_m&&q.distance_m<=stops[1].distance_m);
   const crest=crossing.reduce((a,b)=>a.z>b.z?a:b);
+  const traffic=new RoadTraffic();
+  traffic.reset(p,routeData(name+'/traffic'));
+  const lanes=traffic.roads.get('Hisingsbron');
+  assert.equal(lanes.length,2);
+  const listener=position(lanes[0].path,440);
+  traffic.render(0,listener,false);
+  assert.equal(traffic.cars.length,0);
+  const asphalt=[];
+  for(const group of [deck,ramps])group.traverse(m=>{if(m.material?.name==='asphalt')asphalt.push(m)});
+  for(const [i,lane] of lanes.entries()){
+    assert(lane.length>850);
+    assert.equal(lane.path.at(-1)[3]<lane.path[0][3],i===1);
+    for(let d=3;d<lane.length-3;d+=2){
+      const point=position(lane.path,d);
+      rayDown.ray.origin.copy(point).y+=.5;
+      const hit=rayDown.intersectObjects(asphalt)[0];
+      // Slip-road asphalt overlays the main surface at the southern merge.
+      assert(hit&&hit.distance>.41&&hit.distance<.525,name+' asphalt gap '+i+' at '+d+' '+hit?.distance);
+      assert(crossing.every(q=>Math.hypot(q.x-point.x,q.z-point.y,q.y+point.z)>3.5),name+' rail conflict '+i+' at '+d);
+    }
+  }
+  for(let t=1;t<=150;t++){
+    traffic.render(t,listener,true);
+    for(const lane of lanes)assert(traffic.cars.some(c=>c.lane===lane&&c.point.distanceTo(listener)<180));
+  }
+  traffic.render(151,listener,false);
+  assert.equal(traffic.cars.length,0);
   const centre=new Box3().setFromObject(lipstick).getCenter(new Vector3());
   const approach=Math.min(...crossing.map(q=>Math.hypot(q.x-centre.x,q.y+centre.z)));
   assert(approach>90&&approach<180,name+' tower offset '+approach);

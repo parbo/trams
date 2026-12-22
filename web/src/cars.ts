@@ -3,7 +3,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {position,type Timetable} from './traffic.ts';
 import type {Pack} from './scene';
 
-type Lane={path:Timetable['path'];length:number;speed:number;seed:number};
+type Lane={path:Timetable['path'];length:number;speed:number;seed:number;bridge?:boolean};
 type Car={lane:Lane;distance:number;speed:number;point:T.Vector3;paint:number};
 function heading(lane:Lane,d:number){
   return position(lane.path,d+1.6).sub(position(lane.path,d-1.6)).normalize();
@@ -77,6 +77,7 @@ export class RoadTraffic{
   cars:Car[]=[];
   private rails=new Map<string,T.Vector3[]>();
   private last?:number;
+  private bridgeActive=false;
   private pose=new T.Object3D();
   // Mix tyre noise by listener side. Sum energy so a queue of moving
   // vehicles doesn't overwhelm the bell or announcements.
@@ -97,6 +98,7 @@ export class RoadTraffic{
     return [Math.tanh(Math.sqrt(leftPower)),Math.tanh(Math.sqrt(rightPower))] as const;
   }
   restart(){
+    this.bridgeActive=false;
     this.cars=[];
     this.last=undefined;
     for(const mesh of this.meshes)mesh.count=0;
@@ -125,6 +127,17 @@ export class RoadTraffic{
     };
     track(pack.path.map(p=>new T.Vector3(p.x,p.z,-p.y)));
     for(const path of [data.path,data.branch.path])track(path.map(([,x,y,z])=>new T.Vector3(x,y,z)));
+    if(data.bridgeRoads){
+      this.roads.set('Hisingsbron',data.bridgeRoads.map((points,i)=>{
+        let length=0;
+        const path:Lane['path']=points.map(([x,y,z],j)=>{
+          if(j)length+=Math.hypot(x-points[j-1][0],z-points[j-1][2]);
+          return [length,x,y,z];
+        });
+        return {path,length,speed:12+i,seed:83+i*54,bridge:true};
+      }));
+      this.changed=true;
+    }
   }
   add(id:string,mesh:T.Mesh,tags:Record<string,string>){
     if(!/^(primary|secondary|tertiary|residential|unclassified|trunk|motorway)(_link)?$/.test(tags.highway)
@@ -217,7 +230,7 @@ export class RoadTraffic{
     }
     return limit;
   }
-  render(clock:number,player:T.Vector3){
+  render(clock:number,player:T.Vector3,bridgeVisible=false){
     const last=this.last;
     if(last===clock)return;
     if(this.changed)this.connect();
@@ -229,14 +242,30 @@ export class RoadTraffic{
       const dir=heading(c.lane,c.distance);
       return Math.abs((p.x-c.point.x)*dir.z-(p.z-c.point.z)*dir.x)<2.35;
     });
+    // Both entrances lie outside the ordinary spawn radius at midspan.
+    // Populate the entire deck once, then feed cars from its ends.
+    const bridge=this.roads.get('Hisingsbron');
+    const active=!!(bridgeVisible&&bridge&&position(bridge[0].path,440).distanceToSquared(player)<850**2);
+    if(active&&!this.bridgeActive&&bridge){
+      for(const lane of bridge){
+        const period=13+lane.seed%12;
+        for(let d=2.3+((clock+lane.seed)%period)*lane.speed;d<lane.length-2.3;d+=period*lane.speed){
+          const point=position(lane.path,d);
+          if(this.cars.length<capacity&&free(point))
+            this.cars.push({lane,point,distance:d,speed:lane.speed,paint:palette[(lane.seed+Math.floor(d/period))%palette.length]});
+        }
+      }
+    }
+    this.bridgeActive=active;
     for(const lanes of this.roads.values())for(const lane of lanes){
       if(this.cars.length>=capacity)break;
+      if(lane.bridge&&!active)continue;
       const period=13+lane.seed%12,phase=(clock+lane.seed)%period;
       const distance=2.3+phase*lane.speed;
       if(distance>lane.length-2.3||last!==undefined&&phase>=dt)continue;
       const point=position(lane.path,distance);
       if(last!==undefined&&this.incoming.has(lane)&&point.distanceToSquared(player)<270**2)continue;
-      if(point.distanceToSquared(player)>310**2||!free(point))continue;
+      if((!lane.bridge&&point.distanceToSquared(player)>310**2)||!free(point))continue;
       const candidate={lane,point,distance,speed:lane.speed,paint:palette[lane.seed%palette.length]};
       if(this.followingLimit(candidate)<candidate.speed)continue;
       this.cars.push(candidate);
@@ -244,7 +273,7 @@ export class RoadTraffic{
     const steps=Math.max(1,Math.ceil(dt*10)),step=dt/steps;
     for(let i=0;i<steps;i++)this.cars=this.cars.filter(car=>{
       let lane=car.lane;
-      if(car.point.distanceToSquared(player)>355**2)return false;
+      if(car.lane.bridge?!active:car.point.distanceToSquared(player)>355**2)return false;
       car.speed=Math.min(lane.speed,car.speed+step*2,crossingLimit(car,this.cars),this.followingLimit(car));
       let d=car.distance+step*car.speed;
       if(d>lane.length){

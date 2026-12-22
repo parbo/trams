@@ -198,7 +198,10 @@ def services(trips, route, offset=0, exclude=None, branch=None):
 
 
 def traffic(data):
+    from tools.model_roads import bridge_traffic
     root = ROOT/'web/public/routes'
+    model = json.loads((root/'outbound/route.json').read_text(encoding='utf-8'))
+    lanes = list(bridge_traffic(model,data/'snapshots/line2-20261217.osm.gz'))
     osm = read(data/'snapshots/line2-20261217.osm.gz')
     graph = json.loads((ROOT/'build/game/inbound-full/route.json').read_text(encoding='utf-8'))['graph']
     schedule = json.loads((data/'traffic-20261216.json').read_text(encoding='utf-8'))
@@ -218,7 +221,10 @@ def traffic(data):
         branch = line_five_branch(osm,graph,current,name=='inbound')
         shared = services(schedule[name],full,offset,current['trip']['trip_id'],branch)
         shared = [r for r in shared if r['stops'][-1][2]>0 and r['stops'][0][2]<current['length_m']]
-        payload = dict(path=path, runs=services(schedule[opposite],reverse), branch=branch,
+        east = model['projection']['origin_easting']-current['projection']['origin_easting']
+        north = model['projection']['origin_northing']-current['projection']['origin_northing']
+        roads = [[[round(x+east,3),round(y,3),round(z-north,3)] for x,y,z in lane] for lane in lanes]
+        payload = dict(path=path, runs=services(schedule[opposite],reverse), branch=branch, bridgeRoads=roads,
                        shared=shared, destination=reverse['trip']['trip_headsign'])
         (root/direction/'traffic.json').write_text(json.dumps(payload,separators=(',',':')),encoding='utf-8')
 
