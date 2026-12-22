@@ -23,6 +23,7 @@ import * as T from 'three';
 import {surfaceDepth} from './surfaceDepth.ts';
 import {stadium,stadiumWays} from './stadium';
 import {campus,pedagogen} from './pedagogen';
+import {gustavSquare} from './gustav';
 import {Vehicle,trackOrientation} from './vehicle';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {scriptedSignal, type SignalState} from './operations';
@@ -402,7 +403,8 @@ export class World {
     return rail?Math.min(height,rail.z-.17):height;
   }
   private feature(f:Feature):T.Object3D|null{
-    if(this.hiddenBuildings.has(f.id)||this.district&&stadiumWays.has(f.id))return null;
+    if(this.hiddenBuildings.has(f.id)||this.district&&stadiumWays.has(f.id)||
+      f.id==='relation/15954781')return null;
     const group=new T.Group();
     if(f.geometry==='LineString'){
       if(f.kind!=='street'||deckWays.has(f.id)||['way/28482584','way/28482587'].includes(f.id))return null;
@@ -415,6 +417,10 @@ export class World {
       const rings=f.coordinates as number[][][];if(!rings.length)return null;
       const outers=rings.filter((_,i)=>!rings.some((r,j)=>i!==j&&this.contains(r,rings[i][0])));
       for(const outer of outers){
+        if(f.id==='relation/12798352'){
+          group.add(gustavSquare(outer,this.pack.projection));
+          continue;
+        }
         const shape=new T.Shape(outer.map(p=>new T.Vector2(p[0],p[1])));
         for(const hole of rings)if(hole!==outer&&this.contains(outer,hole[0])&&!outers.includes(hole))shape.holes.push(new T.Path(hole.map(p=>new T.Vector2(p[0],p[1]))));
         const [x,y]=outer[0],z=f.kind==='water'?0:this.ground(x,y)-.25;

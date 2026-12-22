@@ -3,13 +3,24 @@ import {readFileSync} from 'node:fs';
 import {Box3,Raycaster,Vector3} from 'three';
 import {stadium} from '../src/stadium.ts';
 import {campus,pedagogen} from '../src/pedagogen.ts';
+import {gustavSquare} from '../src/gustav.ts';
 
 const load=(name,file)=>JSON.parse(readFileSync(new URL('../public/routes/'+name+'/'+file,import.meta.url)));
 for(const name of ['outbound','inbound','outbound-full','inbound-full']){
   const pack=load(name,'route.json'),origin=pack.projection;
   const found=new Set();
+  let monument=false;
   for(const chunk of load(name,'scenery/index.json').chunks){
     for(const f of load(name,chunk.url).features){
+      if(f.id==='relation/12798352'){
+        const square=gustavSquare(f.coordinates[0],origin);
+        const bounds=new Box3().setFromObject(square);
+        assert(Math.abs(bounds.max.y-9.665)<.02);
+        const ray=new Raycaster(square.localToWorld(new Vector3(0,12,0)),new Vector3(0,-1,0));
+        assert(ray.intersectObject(square)[0].point.y>9.6);
+        for(const [x,y] of f.coordinates[0])assert(bounds.clone().expandByScalar(.01).containsPoint(new Vector3(x,2.9,-y)));
+        monument=true;
+      }
       if(!campus.has(f.id)||found.has(f.id))continue;
       assert(!pack.hidden_buildings.includes(f.id));
       found.add(f.id);
@@ -21,6 +32,7 @@ for(const name of ['outbound','inbound','outbound-full','inbound-full']){
     }
   }
   assert.equal(found.size,3);
+  assert(monument);
   if(name.endsWith('-full')){
     const arena=stadium(origin),bounds=new Box3().setFromObject(arena);
     assert(bounds.max.y>28&&bounds.max.y<31);
