@@ -180,6 +180,25 @@ export class RoadTraffic{
       }
     }
   }
+  // Measure along the lane so bends and adjacent oncoming cars don't
+  // distort the gap. Look through joins even on short street segments.
+  private followingLimit(car:Car){
+    let lane:Lane|undefined=car.lane,offset=-car.distance,limit=Infinity;
+    while(lane&&offset<40){
+      for(const leader of this.cars){
+        if(leader===car||leader.lane!==lane)continue;
+        const gap=offset+leader.distance;
+        if(gap<=0)continue;
+        // Six metres centre to centre at rest, one second at speed.
+        // Also allow for braking at 3.5 m/s² if the queue stops.
+        const room=Math.max(0,gap-6);
+        limit=Math.min(limit,room,Math.sqrt(leader.speed**2+7*room));
+      }
+      offset+=lane.length;
+      lane=this.links.get(lane);
+    }
+    return limit;
+  }
   render(clock:number,player:T.Vector3){
     const last=this.last;
     if(last===clock)return;
@@ -200,13 +219,15 @@ export class RoadTraffic{
       const point=position(lane.path,distance);
       if(last!==undefined&&this.incoming.has(lane)&&point.distanceToSquared(player)<270**2)continue;
       if(point.distanceToSquared(player)>310**2||!free(point))continue;
-      this.cars.push({lane,point,distance,speed:lane.speed,paint:palette[lane.seed%palette.length]});
+      const candidate={lane,point,distance,speed:lane.speed,paint:palette[lane.seed%palette.length]};
+      if(this.followingLimit(candidate)<candidate.speed)continue;
+      this.cars.push(candidate);
     }
     const steps=Math.max(1,Math.ceil(dt*10)),step=dt/steps;
     for(let i=0;i<steps;i++)this.cars=this.cars.filter(car=>{
       let lane=car.lane;
       if(car.point.distanceToSquared(player)>355**2)return false;
-      car.speed=Math.min(lane.speed,car.speed+step*2,crossingLimit(car,this.cars));
+      car.speed=Math.min(lane.speed,car.speed+step*2,crossingLimit(car,this.cars),this.followingLimit(car));
       let d=car.distance+step*car.speed;
       if(d>lane.length){
         d-=lane.length;

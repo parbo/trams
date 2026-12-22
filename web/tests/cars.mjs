@@ -64,6 +64,28 @@ for(const lane of parts){
 traffic.add('way/6',road(150,250,tags),{...tags,access:'private'});
 assert(!traffic.roads.has('way/6'));
 
+for(const dt of [.05,1]){
+  const queue=new RoadTraffic();
+  queue.add('way/1',road(0,100,tags),tags);
+  queue.add('way/2',road(100,200,tags),tags);
+  const approach=queue.roads.get('way/1')[0],exit=queue.roads.get('way/2')[0];
+  const vehicle=(lane,distance,speed)=>({lane,distance,speed,point:position(lane.path,distance),paint:0});
+  const follower=vehicle(approach,84,10),leader=vehicle(exit,2,0);
+  queue.cars.push(follower,leader);
+  exit.speed=0;
+  for(let i=0;i<=5/dt;i++){
+    queue.render(i*dt,player);
+    if(i===0)assert(!queue.cars.some(c=>c.lane===approach&&c.distance>follower.distance),
+      'Do not spawn a moving vehicle inside the stopping distance of the queue');
+    if(i===1)assert(follower.speed>0&&follower.speed<10,'Brake before reaching the join');
+    assert(leader.point.distanceTo(follower.point)>=5.9,'Leave room behind the queue');
+  }
+  assert(follower.speed<.25&&follower.distance>95,'Settle six metres behind the stopped car');
+  exit.speed=10;
+  for(let i=1;i<=6/dt;i++)queue.render(5+i*dt,player);
+  assert(follower.lane===exit&&follower.speed>5,'Follow the departing queue across the join');
+}
+
 for(const dt of [.05,1])for(const height of [0,5]){
   const junction=new RoadTraffic();
   const street={...tags,oneway:'yes',width:'3.2'};
