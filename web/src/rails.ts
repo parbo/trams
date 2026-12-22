@@ -1,5 +1,42 @@
 import * as T from 'three';
 import {air,skyLight} from './weather.ts';
+import type {Timetable} from './traffic.ts';
+
+// Cubic Hermite interpolation in plan view. Retain the survey height
+// and distance along each chord and average the adjoining tangents.
+export function curvedTrack(path:Timetable['path']){
+  if(path.length<3)return path;
+  const result:Timetable['path']=[];
+  const directions=path.slice(1).map((p,i)=>{
+    const a=path[i];
+    return new T.Vector2(p[1]-a[1],p[3]-a[3]).divideScalar(p[0]-a[0]);
+  });
+  for(let i=0;i<directions.length;i++){
+    const a=path[i],b=path[i+1],length=b[0]-a[0],dir=directions[i];
+    result.push(a);
+    // Imported metre marks sometimes almost coincide with a survey node.
+    // Keep the original neighbours there to avoid folding the inner rail.
+    if(length<1.5||(i&&a[0]-path[i-1][0]<.5)||
+       (path[i+2]&&path[i+2][0]-b[0]<.5))continue;
+    const start=(directions[i-1]??dir).clone().sub(dir).multiplyScalar(length/2);
+    const end=dir.clone().sub(directions[i+1]??dir).multiplyScalar(length/2);
+    const bend=Math.max(start.length(),end.length());
+    if(bend<.002)continue;
+    // The correction weights sum to t(1-t) <= 1/4, limiting lateral
+    // displacement to 14 cm even on sparse approaches to turnouts.
+    const scale=Math.min(1,.56/bend);
+    const steps=Math.max(2,Math.ceil(length/1.5));
+    for(let j=1;j<steps;j++){
+      const t=j/steps,w=t*(1-t)*scale;
+      result.push([a[0]+length*t,
+        a[1]+(b[1]-a[1])*t+w*((1-t)*start.x+t*end.x),
+        a[2]+(b[2]-a[2])*t,
+        a[3]+(b[3]-a[3])*t+w*((1-t)*start.y+t*end.y)]);
+    }
+  }
+  result.push(path[path.length-1]);
+  return result;
+}
 
 // Keep both running surfaces in one draw. UV.x measures metres from the
 // centre of each steel head, positive towards the groove inside the gauge.

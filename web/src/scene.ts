@@ -6,7 +6,7 @@ import {DoorMonitors,furnitureLayer,platformFurniture} from './monitors';
 import {lightCity,visibilityRange} from './weather';
 import {DistrictGround,Terrain,pavingHeight} from './terrain';
 import {vessel} from './harbour';
-import {runningRails,steel} from './rails';
+import {curvedTrack,runningRails,steel} from './rails';
 import {glasiaren} from './glasiaren';
 import {annedal} from './annedal';
 import {grove} from './grove';
@@ -207,12 +207,9 @@ export class World {
   }
   box(group:T.Group,w:number,h:number,l:number,x:number,y:number,z:number,color:string){const m=new T.Mesh(new T.BoxGeometry(w,h,l),new T.MeshStandardMaterial({color,roughness:.85}));m.position.set(x,y,z);group.add(m);return m}
   dispose(object:T.Object3D){object.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.Line){if(o instanceof T.InstancedMesh)o.dispose();o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach((m:T.Material)=>{if(m===steel||this.surfaces.owns(m))return;if(m instanceof T.MeshBasicMaterial)m.map?.dispose();m.dispose()})}});object.removeFromParent()}
-  at(distance:number):T.Vector3 {
-    const a=this.pack.path;const d=Math.max(0,Math.min(this.pack.length_m,distance));let lo=0,hi=a.length-1;
-    while(lo+1<hi){const mid=(lo+hi)>>1;if(a[mid].distance_m<=d)lo=mid;else hi=mid}
-    const p=a[lo],q=a[hi],t=(d-p.distance_m)/(q.distance_m-p.distance_m||1);
-    return new T.Vector3(p.x+(q.x-p.x)*t,p.z+(q.z-p.z)*t,-p.y-(q.y-p.y)*t);
-  }
+  private track:Timetable['path']=[];
+  private opposingTrack:Timetable['path']=[];
+  at(distance:number){return position(this.track,distance)}
   tangent(d:number){return this.at(d+1).sub(this.at(d-1)).normalize()}
   rails(points:T.Vector3[],group:T.Group){
     group.add(new T.Mesh(runningRails(points),steel));
@@ -244,7 +241,8 @@ export class World {
         this.nearbyRails.get(key)!.push(p);
       }
     }
-    const points=pack.path.map(p=>new T.Vector3(p.x,p.z-.12,-p.y));
+    this.track=curvedTrack(pack.path.map(p=>[p.distance_m,p.x,p.z,-p.y]));
+    const points=this.track.map(([,x,y,z])=>new T.Vector3(x,y-.12,z));
     this.ribbon(points,6.5,'#8e9491',this.route);
     this.rails(points.map(p=>p.clone().addScaledVector(up,.14)),this.route);
     for(const stop of pack.stops){
@@ -299,7 +297,8 @@ export class World {
     const branch=timetable.branch.path.map(([,x,y,z])=>new T.Vector3(x,y,z));
     this.ribbon(branch.map(p=>p.clone().addScaledVector(up,-.13)),3.2,'#8e9491',this.route);
     this.rails(branch.map(p=>p.clone().addScaledVector(up,.025)),this.route);
-    const reverse=timetable.path.map(([,x,y,z])=>new T.Vector3(x,y,z));
+    this.opposingTrack=curvedTrack(timetable.path);
+    const reverse=this.opposingTrack.map(([,x,y,z])=>new T.Vector3(x,y,z));
     this.ribbon(reverse.map(p=>p.clone().add(new T.Vector3(0,-.14,0))),3.1,'#8e9491',this.route);
     this.rails(reverse,this.route);
     const response=await fetch(`/routes/${direction}/scenery/index.json`);if(!response.ok)throw Error('Scenery index could not load');
@@ -560,7 +559,7 @@ export class World {
 
   private renderTraffic(data:Timetable,clock:number,player:T.Vector3){
     const visible=nearby(data,clock,player,this.streetState.reservation).map(entry=>({
-      ...entry,sample:(d:number)=>position(data.path,d)
+      ...entry,sample:(d:number)=>position(this.opposingTrack,d)
     }));
     for(const {run,pose} of this.shared.actors){
       const sample=(d:number)=>this.shared.sample(run,d)??this.at(d);

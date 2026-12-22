@@ -2,6 +2,7 @@ import {Object3D,Quaternion,Vector3} from 'three';
 import {placeCars,trackOrientation} from '../src/vehicle.ts';
 import {readFileSync} from 'node:fs';
 import {position} from '../src/traffic.ts';
+import {curvedTrack} from '../src/rails.ts';
 import assert from 'node:assert/strict';
 
 for(let degrees=0;degrees<360;degrees++){
@@ -17,7 +18,7 @@ for(let degrees=0;degrees<360;degrees++){
 
 for(const direction of ['outbound','inbound','outbound-full','inbound-full']){
   const {path,length_m}=JSON.parse(readFileSync(new URL('../public/routes/'+direction+'/route.json',import.meta.url)));
-  const points=path.map(p=>[p.distance_m,p.x,p.z,-p.y]);
+  const points=curvedTrack(path.map(p=>[p.distance_m,p.x,p.z,-p.y]));
   const cars=[new Object3D(),new Object3D(),new Object3D()];
   let previous;
   // Half a metre per frame at 30 fps is 54 km/h.
