@@ -72,6 +72,19 @@ On the hosted five-stop scheduled service, the cab at Grönsakstorget showed 16 
 
 Version 39 only reported outstanding tiles at the end of each sample, so the cause of the 33.4 ms interval is unknown. The updated profiler also records the highest pending count and longest frame interval with loading or assembly pending at either endpoint. This flags overlap with streaming without assigning causality. The rest of the drive, laptop performance and other browser engines still need separate measurements.
 
+### Version 40 bridge drive
+
+On the same desktop at 1920 × 1080, the hosted five-stop route was driven by keyboard from the 06:15 Nils Ericsonsplatsen chapter to Frihamnen. Press P in the cab to see the rolling five-second results. The following readings pair the latest completed window with the distance shown when it was read.
+
+| Metres to Frihamnen | FPS | Peak pending tiles | Longest frame during streaming |
+| ---: | ---: | ---: | ---: |
+| 1,405 | 60.0 | 4 | 16.8 ms |
+| 873 | 60.0 | 4 | 16.7 ms |
+| 736 | 59.9 | 5 | 16.7 ms |
+| 541 | 60.0 | 5 | 16.7 ms |
+
+Each readout showed zero pending tiles at the end of its window and a 16.8 ms p95 interval. The final report recorded 2 of 2 stops served, 5.4 m total stopping error, 36 s timing-point error, no braking comfort penalty and no signal interventions. This chapter does not cover the Brunnsparken approach.
+
 ## Hisingsbron
 
 `tools/model_bridge.py` builds an original closed bridge in Blender using the outbound rail profile. The centre comes from OSM paths 1363879307 and 1363879308. The glTF stores its local projection origin so the four packs can use the same structure. Geometry includes the central lift span, supports, side roads, paths, overhead equipment and the curved city viaduct. The simple deck remains available when the asset is missing. The lift does not operate.
