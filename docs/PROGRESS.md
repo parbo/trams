@@ -57,6 +57,19 @@ Select **Follow Line 5** to start a free drive at Frihamnen at 06:43:30, 150 sec
 
 The simulation reserves 40 m between tram fronts, including the 30.66 m vehicle length. Waiting services retain their delays. The player cannot enter the fork while a leading tram is still clearing the junction. Run `node web/tests/shared.mjs` to check spacing, platform queues and the fork in both inbound route packs. Run `node web/tests/vehicle.mjs` for roll on gradients and `node web/tests/driver.mjs` for camera and lever checks.
 
+## Published desktop performance at 1080p
+
+Version 39 (5ccae9e) ran in the ChatGPT in-app browser on a Windows desktop with a Ryzen 7 9700X. Windows listed a GeForce RTX 2060 and integrated Radeon graphics. The browser's active GPU was unconfirmed.
+
+Select the full northbound route and start scheduled service at Botaniska Trädgården at 05:59. Open the doors with E and remain stationary. Press P in exterior view, wait for the results, then hide them with P. Switch to the cab with V, confirm the three door feeds are visible and press P again. Both samples used a 1920 × 1080 render canvas with 25 tiles loaded and none pending at readout.
+
+| View | FPS | Frame interval p95 / max | Draws mean / peak | Triangles mean / peak |
+| --- | ---: | ---: | ---: | ---: |
+| Exterior during boarding | 60.0 | 16.8 / 16.9 ms | 875 / 901 | 472,707 / 476,857 |
+| Cab after boarding, doors open | 60.0 | 16.8 / 16.9 ms | 997 / 1,501 | 416,554 / 711,833 |
+
+These are stationary samples. Moving through streamed scenery, laptop performance and other browser engines still need separate measurements.
+
 ## Hisingsbron
 
 `tools/model_bridge.py` builds an original closed bridge in Blender using the outbound rail profile. The centre comes from OSM paths 1363879307 and 1363879308. The glTF stores its local projection origin so the four packs can use the same structure. Geometry includes the central lift span, supports, side roads, paths, overhead equipment and the curved city viaduct. The simple deck remains available when the asset is missing. The lift does not operate.
