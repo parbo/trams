@@ -3,6 +3,14 @@ import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {initSync,TramSimulation} from '../src/generated/trams_sim.js';
 import {simulationRoute} from '../src/operations.ts';
+import {stopResults} from '../src/report.ts';
+const timing={name:'Test',timepoint:'1',arrival_s:90,departure_s:100};
+const served={stop_index:0,served:true,arrival_s:104,departure_s:98,stopping_error_m:-2.3};
+const review=service=>stopResults([timing],0,[service])[0];
+assert.deepEqual(review(served),{name:'Test',position:'2.3 m short',timing:'2 s early',delta:-2});
+assert.deepEqual(review({...served,departure_s:null,stopping_error_m:1.1}),
+  {name:'Test',position:'1.1 m past',timing:'14 s late',delta:14});
+assert.equal(review({...served,served:false,stopping_error_m:null}).position,'Missed');
 initSync({module:readFileSync(new URL('../src/generated/trams_sim_bg.wasm',import.meta.url))});
 for(const direction of ['outbound','inbound','outbound-full','inbound-full']){
   const p=JSON.parse(readFileSync(new URL(`../public/routes/${direction}/route.json`,import.meta.url),'utf8'));
@@ -34,6 +42,12 @@ for(const direction of ['outbound','inbound','outbound-full','inbound-full']){
     assert(snap.state.finished,`${direction} completes`);
     assert.equal(snap.services.filter(s=>s.served).length,p.stops.length-first);
     assert(snap.services.every(s=>Math.abs(s.stopping_error_m)<7.5));
+    if(!free){
+      const rows=stopResults(p.stops,first,snap.services);
+      assert.deepEqual(rows.map(r=>r.name),p.stops.slice(first).map(s=>s.name));
+      const total=rows.reduce((sum,r)=>sum+Math.abs(r.delta??0),0);
+      assert(Math.abs(total-snap.report.punctuality_error_s)<1e-6);
+    }
     if(free)assert.equal(snap.report,null);else {assert.equal(snap.report.missed,0);assert.equal(snap.report.signal_interventions,0)}
     sim.restart();assert(Math.abs(JSON.parse(sim.snapshot()).state.distance_m-p.stops[first].distance_m)<1e-8);
     sim.free();console.log(`${direction}: ${free?'free drive':'scheduled'} finished, from ${p.stops[first].name}, all remaining stops served`);

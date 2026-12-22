@@ -29,5 +29,10 @@
 <label><input id="spring" type="checkbox" checked>Spring return · hold Power or W, release to coast</label>
 <label><input id="doorViews" type="checkbox" checked>Show live door cameras in cab</label>
 <label><input id="invertX" type="checkbox">Invert horizontal look</label><label><input id="invertY" type="checkbox">Invert vertical look</label><button id="resume-run" class="primary">Resume service</button><button id="change-run">Choose another run</button></dialog>
-<dialog id="result"><h2>End of the line</h2><p id="report"></p><button id="again" class="primary">Drive again</button><button id="new-run">Choose another run</button></dialog>
+<dialog id="result"><h2>End of the line</h2><p id="report"></p>
+<details id="breakdown"><summary>Review each stop</summary>
+<p>Timing uses departure at designated timing points, or arrival if there was no departure. A dash means no timing score.</p>
+<table><thead><tr><th>Stop</th><th>Position</th><th>Timing</th></tr></thead><tbody id="stop-results"></tbody></table>
+</details>
+<button id="again" class="primary">Drive again</button><button id="new-run">Choose another run</button></dialog>
 <script type="module" src="/src/main.ts"></script></body></html>

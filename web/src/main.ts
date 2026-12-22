@@ -1,4 +1,5 @@
 import {prepareMap,routeMap} from './routeMap';
+import {stopResults,type Service} from './report';
 import './style.css';
 import {Holds,WalkHolds} from './holds';
 const bellHolds=new Holds(),emergencyHolds=new Holds();
@@ -63,7 +64,7 @@ let driveProfile=new DriveProfile();
 start.showModal();
 let world:World,simulation:TramSimulation,pack:Pack,paused=true,emergency=false,command=0,reported=false,ready=false;
 type State={clock_s:number;distance_m:number;speed_mps:number;doors:string;door_remaining_s:number;dwell_remaining_s:number;active_stop:number|null;signal_wait:number|null;last_rejection:string|null;door_command_tick:number;finished:boolean};
-let snapshot:{state:State;signals:SignalState[];services:{served:boolean}[];report:null|{served:number;missed:number;points:number;total_stopping_error_m:number;punctuality_error_s:number;braking_comfort_cost:number;signal_interventions:number}};
+let snapshot:{state:State;signals:SignalState[];services:Service[];report:null|{served:number;missed:number;points:number;total_stopping_error_m:number;punctuality_error_s:number;braking_comfort_cost:number;signal_interventions:number}};
 let rejectedUntil=0,rejected='',lastFeedbackTick=0;
 const time=(s:number)=>`${String(Math.floor(s/3600)%24).padStart(2,'0')}:${String(Math.floor(s/60)%60).padStart(2,'0')}:${String(Math.floor(s)%60).padStart(2,'0')}`;
 const chapter=el<HTMLSelectElement>('chapter');
@@ -258,7 +259,17 @@ function update(){
   el('hint').textContent=hint;
   if(s.finished&&!reported){reported=true;pause(true);el('report').textContent=snapshot.report?`${snapshot.report.served} of ${pack.stops.length-first} stops served. ${snapshot.report.missed} missed. Score: ${snapshot.report.points}. Total stopping error: ${snapshot.report.total_stopping_error_m.toFixed(1)} m. Timing-point error: ${Math.round(snapshot.report.punctuality_error_s)} s. Braking comfort penalty: ${(2*snapshot.report.braking_comfort_cost).toFixed(1)} points. Signal interventions: ${snapshot.report.signal_interventions}.`:'Free drive complete. Thank you for taking Line 2 across Göteborg.';
     if(!stats.hidden&&driveProfile.summary())el('report').textContent+=' '+driveProfile.summary();
-    result.showModal()
+    const details=el<HTMLDetailsElement>('breakdown');
+    details.open=false;
+    details.hidden=!snapshot.report;
+    const rows=el<HTMLTableSectionElement>('stop-results');
+    rows.replaceChildren();
+    if(snapshot.report)for(const stop of stopResults(pack.stops,first,snapshot.services)){
+      const row=rows.insertRow();
+      for(const value of [stop.name,stop.position,stop.timing])row.insertCell().textContent=value;
+    }
+    result.showModal();
+    result.scrollTop=0;
   }
   if(!el('map').hidden)drawMap(world.at(s.distance_m),index);
 }

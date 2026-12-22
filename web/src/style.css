@@ -99,3 +99,8 @@ button{touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
 #monitors span{flex:1;box-shadow:inset 0 0 0 1px #102831;font:700 clamp(9px,1vw,12px) system-ui;color:#fff;text-shadow:0 1px 3px #000;padding:2px 6px;background:linear-gradient(#102831dc,transparent 30%)}
 #monitors:not([hidden])~#map,body:has(#monitors:not([hidden])) #map{visibility:hidden}
 #stats{position:absolute;top:92px;left:2vw;z-index:5;pointer-events:none;white-space:pre-line;background:#112b36e8;border-radius:6px;padding:.6em 1em;color:#e5f7fb;font:13px/1.6 monospace}
+#breakdown{margin:0 0 1rem}
+#breakdown summary{cursor:pointer;color:#ffdc67;padding:12px 0}
+#breakdown table{border-collapse:collapse;width:100%;font-size:.875rem;text-align:left}
+#breakdown :is(th,td){padding:7px 4px;border-bottom:1px solid #ffffff26;overflow-wrap:anywhere}
+#breakdown th:first-child{width:43%}
