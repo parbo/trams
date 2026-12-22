@@ -130,10 +130,11 @@ export class World {
     camera.lookAt(target);
   }
   private lamp:T.Mesh|null=null;
+  get pendingTiles(){return this.pending.size+this.assembling.size}
   renderStats(){
     const {width,height}=this.renderer.domElement;
     return width+'×'+height+' · '+
-      (this.loaded.size-this.assembling.size)+' tiles · '+(this.pending.size+this.assembling.size)+' pending';
+      (this.loaded.size-this.assembling.size)+' tiles · '+this.pendingTiles+' pending';
   }
   constructor(canvas:HTMLCanvasElement){
     this.camera.layers.enable(furnitureLayer);

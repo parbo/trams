@@ -68,7 +68,9 @@ Select the full northbound route and start scheduled service at Botaniska Trädg
 | Exterior during boarding | 60.0 | 16.8 / 16.9 ms | 875 / 901 | 472,707 / 476,857 |
 | Cab after boarding, doors open | 60.0 | 16.8 / 16.9 ms | 997 / 1,501 | 416,554 / 711,833 |
 
-These are stationary samples. Moving through streamed scenery, laptop performance and other browser engines still need separate measurements.
+On the hosted five-stop scheduled service, the cab at Grönsakstorget showed 16 loaded tiles during boarding. At 28 km/h with 159 m remaining to Domkyrkan the count reached 20, with 60.0 FPS and a 16.9 ms peak interval. One approach sample at 46 m remaining showed 59.7 FPS, 16.8 ms p95 and a 33.4 ms peak. Boarding at Domkyrkan measured 60.0 FPS. Toward Brunnsparken, tile counts changed from 16 to 20 between readings at 508 and 420 m remaining, both at 60.0 FPS.
+
+Version 39 only reported outstanding tiles at the end of each sample, so the cause of the 33.4 ms interval is unknown. The updated profiler also records the highest pending count and longest frame interval with loading or assembly pending at either endpoint. This flags overlap with streaming without assigning causality. The rest of the drive, laptop performance and other browser engines still need separate measurements.
 
 ## Hisingsbron
 
