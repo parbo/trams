@@ -4,6 +4,7 @@ import type {Pack} from './scene';
 
 export const stadiumWays=new Set(['180735448','180735450','624228127','624228128',
   '624228129','180735458'].map(id=>'way/'+id));
+export const arenaSite={east:317512.99,north:6396954.96,level:18.86,yaw:-.027};
 
 export function stadium(origin:Pack['projection']){
   const p=new Parts(),box=p.box.bind(p);
@@ -58,7 +59,7 @@ export function stadium(origin:Pack['projection']){
     box(white,x-5*Math.sin(a),4.3,z-5*Math.cos(a),5.9,1.3,.28,a);
   }
   const mesh=p.mesh('Slottsskogsvallen');
-  mesh.position.set(317512.99-origin.origin_easting,18.86,origin.origin_northing-6396954.96);
-  mesh.rotation.y=-.027;
+  mesh.position.set(arenaSite.east-origin.origin_easting,arenaSite.level,origin.origin_northing-arenaSite.north);
+  mesh.rotation.y=arenaSite.yaw;
   return mesh;
 }

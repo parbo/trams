@@ -4,6 +4,7 @@ import {Box3,Raycaster,Vector3} from 'three';
 import {stadium} from '../src/stadium.ts';
 import {campus,pedagogen} from '../src/pedagogen.ts';
 import {gustavSquare} from '../src/gustav.ts';
+import {DistrictGround,Terrain} from '../src/terrain.ts';
 
 const load=(name,file)=>JSON.parse(readFileSync(new URL('../public/routes/'+name+'/'+file,import.meta.url)));
 for(const name of ['outbound','inbound','outbound-full','inbound-full']){
@@ -35,6 +36,14 @@ for(const name of ['outbound','inbound','outbound-full','inbound-full']){
   assert(monument);
   if(name.endsWith('-full')){
     const arena=stadium(origin),bounds=new Box3().setFromObject(arena);
+    const traffic=load(name,'traffic.json');
+    const terrain=new Terrain(load(name,'../terrain.json'),pack,traffic);
+    const district=new DistrictGround(pack,traffic,terrain,load(name,'../sources/southern-ground.json'));
+    for(let i=-46;i<=46;i++)for(let j=-88;j<=88;j++){
+      if(Math.hypot(i,Math.max(0,Math.abs(j)-42.195))>46.5)continue;
+      const v=arena.localToWorld(new Vector3(i,0,j));
+      assert(district.ground(v.x,-v.z)-.4<v.y-.1,'Terrain through running track');
+    }
     assert(bounds.max.y>28&&bounds.max.y<31);
     const closest=Math.min(...pack.path.map(p=>Math.hypot(p.x-arena.position.x,p.y+arena.position.z)));
     assert(closest>70&&closest<500);

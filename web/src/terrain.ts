@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {surfaceDepth} from './surfaceDepth.ts';
+import {arenaSite} from './stadium.ts';
 import {quayWall,shoreline,type Waters} from './quay.ts';
 import type {Pack} from './scene';
 import type {Timetable} from './traffic';
@@ -190,6 +191,28 @@ export class DistrictGround {
       const i=Math.round(key/65536),j=key-i*65536;
       const h=terrain.ground(i*this.step,j*this.step);
       if(h!==undefined)this.nodes.set(key,Math.min(h-.65,this.nodes.get(key)!));
+    }
+    if(survey){
+      // Include the corners of cells straddling the running track.
+      const cx=arenaSite.east-pack.projection.origin_easting,cy=arenaSite.north-pack.projection.origin_northing;
+      const c=Math.cos(arenaSite.yaw),s=Math.sin(arenaSite.yaw);
+      const clearOval=(x:number,y:number,step:number,h:number)=>{
+        const across=c*x+s*y,along=c*y-s*x;
+        const radius=Math.hypot(across,Math.max(0,Math.abs(along)-42.195));
+        return radius<47+step*Math.SQRT2?Math.min(h,arenaSite.level-.18):h;
+      };
+      for(const patch of this.patches){
+        if(Math.abs(patch.x+256-cx)>320||Math.abs(patch.y+256-cy)>360)continue;
+        patch.heights.forEach((h,k)=>{
+          patch.heights[k]=clearOval(patch.x+4*(k%129)-cx,patch.y+4*Math.floor(k/129)-cy,4,h);
+        });
+      }
+      for(let i=Math.floor(cx/16)-5;i<=Math.ceil(cx/16)+5;i++){
+        for(let j=Math.floor(cy/16)-7;j<=Math.ceil(cy/16)+7;j++){
+          const key=this.key(i,j),h=this.nodes.get(key);
+          if(h!==undefined)this.nodes.set(key,clearOval(i*16-cx,j*16-cy,16,h));
+        }
+      }
     }
   }
   ground(x:number,y:number){
