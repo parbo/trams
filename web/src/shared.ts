@@ -9,6 +9,7 @@ const spacing=40;
 export class SharedTrack {
   private data:Pick<Timetable,'shared'|'branch'>;
   private previous?:number;
+  private chapterStart?:number;
   private pending:Run[];
   actors:Actor[]=[];
   leader?:Actor;
@@ -36,7 +37,7 @@ export class SharedTrack {
   }
   update(clock:number,player:number,entryBlocked?:(front:number)=>boolean){
     if(this.previous===clock)return;
-    const initial=this.previous===undefined;
+    this.chapterStart??=clock;
     const dt=clock-(this.previous??clock);
     this.previous=clock;
     const next:Actor[]=[];
@@ -70,14 +71,15 @@ export class SharedTrack {
     }
     this.pending=this.pending.filter(run=>{
       if(run.stops[0][0]>clock)return true;
-      const time=initial?clock:run.stops[0][0];
+      // A blocked service already in progress waits at its chapter-start pose.
+      const time=Math.max(this.chapterStart!,run.stops[0][0]);
       const pose=movement(run,time);
       if(!pose)return false;
       const d=pose.distance;
       if(d>player&&entryBlocked?.(d))return true;
-      if(Math.abs(player-d)<spacing&&this.conflicts(run,Math.max(d,player)))return dt!==0;
+      if(Math.abs(player-d)<spacing&&this.conflicts(run,Math.max(d,player)))return true;
       if(next.some(a=>Math.abs(a.pose.distance-d)<spacing&&
-        this.conflicts(run,Math.max(d,a.pose.distance),a.run)))return dt!==0;
+        this.conflicts(run,Math.max(d,a.pose.distance),a.run)))return true;
       next.push({run,time,pose});
       return false;
     });

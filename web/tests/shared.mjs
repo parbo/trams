@@ -7,6 +7,22 @@ import {SharedTrack} from '../src/shared.ts';
 initSync({module:readFileSync(new URL('../src/generated/trams_sim_bg.wasm',import.meta.url))});
 const load=(name,file)=>JSON.parse(readFileSync(new URL('../public/routes/'+name+'/'+file+'.json',import.meta.url)));
 
+// Start a chapter with a platform occupied halfway through another tram's
+// trip. It must wait there, retaining its stop and remaining boarding time.
+{
+  const run={stops:[[0,0,0],[70,90,300],[150,150,600]]};
+  const track=new SharedTrack({shared:[run],branch:{exit:true,junction:500}});
+  track.update(75,300);
+  track.update(100,339);
+  assert.equal(track.actors.length,0);
+  track.update(101,340);
+  assert.equal(track.actors.length,1);
+  assert.equal(track.actors[0].pose.distance,300);
+  assert.equal(track.actors[0].time,75);
+  track.update(102,350);
+  assert.equal(track.actors[0].time,76);
+}
+
 // Two trains queue behind a stopped player, without jumping back to timetable
 // distance when the player departs. A third cannot spawn on the same platform.
 {
