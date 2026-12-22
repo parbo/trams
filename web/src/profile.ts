@@ -1,3 +1,30 @@
+// Keep constant-size totals across five-second windows and partial windows.
+export class DriveProfile {
+  private last?:number;
+  private elapsed=0;
+  private frames=0;
+  private worst=0;
+  private distance=0;
+  pause(){this.last=undefined}
+  sample(now:number,distance:number){
+    if(this.last!==undefined){
+      const interval=now-this.last;
+      this.elapsed+=interval;
+      this.frames++;
+      if(interval>this.worst){
+        this.worst=interval;
+        this.distance=distance;
+      }
+    }
+    this.last=now;
+  }
+  summary(){
+    if(!this.elapsed)return '';
+    return 'Measured '+(this.elapsed/1000).toFixed(1)+' s · '+(1000*this.frames/this.elapsed).toFixed(1)+
+      ' FPS average · worst '+this.worst.toFixed(1)+' ms at '+Math.round(this.distance)+' m';
+  }
+}
+
 // Collect wall-clock intervals, including slow frames. Ignore time in menus.
 export class FrameWindow {
   private last?:number;

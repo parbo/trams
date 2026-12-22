@@ -1,7 +1,7 @@
 import './style.css';
 import {Holds} from './holds';
 const bellHolds=new Holds(),emergencyHolds=new Holds();
-import {FrameWindow} from './profile';
+import {DriveProfile,FrameWindow} from './profile';
 import {Switch} from './switch';
 import {TramAudio} from './audio';
 import {Traction} from './traction';
@@ -58,6 +58,7 @@ const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById
 const start=el<HTMLDialogElement>('start'),help=el<HTMLDialogElement>('help-dialog'),result=el<HTMLDialogElement>('result');
 const pausedDialog=el<HTMLDialogElement>('paused-dialog');
 const profiler=new FrameWindow(),stats=el('stats');
+let driveProfile=new DriveProfile();
 start.showModal();
 let world:World,simulation:TramSimulation,pack:Pack,paused=true,emergency=false,command=0,reported=false,ready=false;
 type State={clock_s:number;distance_m:number;speed_mps:number;doors:string;door_remaining_s:number;dwell_remaining_s:number;active_stop:number|null;signal_wait:number|null;last_rejection:string|null;door_command_tick:number;finished:boolean};
@@ -162,6 +163,8 @@ function equipment(){
 function reset(){
   resetController();
   profiler.reset();
+  driveProfile=new DriveProfile();
+  stats.textContent='Measuring frames for 5 seconds…';
   walk=0;
   world.setSwitch(new Switch(pack,first,practice()||mode.value==='street',seed));
   world.yaw=world.exterior?-.82:0;world.pitch=world.exterior?.27:world.cabPitch;
@@ -172,7 +175,7 @@ function toggleCamera(){
   if(world.switch)equipment();
   try{localStorage.setItem('trams-exterior',String(world.exterior))}catch{}
 }
-function pause(value=!paused,explanation?:string){resetController();paused=value;if(paused){drive.release();walk=0;ring(false);sound.silence()}emergencyHolds.clear();emergency=false;last=performance.now();el('pause').textContent=paused?'Resume':'Pause';if(!paused)pausedDialog.close();else if(explanation&&!pausedDialog.open){el('pause-reason').textContent=explanation;pausedDialog.showModal()}}
+function pause(value=!paused,explanation?:string){resetController();paused=value;if(paused){profiler.reset();driveProfile.pause();drive.release();walk=0;ring(false);sound.silence()}emergencyHolds.clear();emergency=false;last=performance.now();el('pause').textContent=paused?'Resume':'Pause';if(!paused)pausedDialog.close();else if(explanation&&!pausedDialog.open){el('pause-reason').textContent=explanation;pausedDialog.showModal()}}
 function togglePause(){pause(!paused,'The service clock and signal countdown are paused.')}
 function power(source:number|'key'){
   if(paused||emergency||world.switch.secured)return;
@@ -249,7 +252,10 @@ function update(){
     .replace('W power','Hold W for power')
     .replace('Drag to look around · Hold Emergency for a full stop','Hold Power to accelerate · release to coast');
   el('hint').textContent=hint;
-  if(s.finished&&!reported){reported=true;pause(true);el('report').textContent=snapshot.report?`${snapshot.report.served} of ${pack.stops.length-first} stops served. ${snapshot.report.missed} missed. Score: ${snapshot.report.points}. Total stopping error: ${snapshot.report.total_stopping_error_m.toFixed(1)} m. Timing-point error: ${Math.round(snapshot.report.punctuality_error_s)} s. Braking comfort penalty: ${(2*snapshot.report.braking_comfort_cost).toFixed(1)} points. Signal interventions: ${snapshot.report.signal_interventions}.`:'Free drive complete. Thank you for taking Line 2 across Göteborg.';result.showModal()}
+  if(s.finished&&!reported){reported=true;pause(true);el('report').textContent=snapshot.report?`${snapshot.report.served} of ${pack.stops.length-first} stops served. ${snapshot.report.missed} missed. Score: ${snapshot.report.points}. Total stopping error: ${snapshot.report.total_stopping_error_m.toFixed(1)} m. Timing-point error: ${Math.round(snapshot.report.punctuality_error_s)} s. Braking comfort penalty: ${(2*snapshot.report.braking_comfort_cost).toFixed(1)} points. Signal interventions: ${snapshot.report.signal_interventions}.`:'Free drive complete. Thank you for taking Line 2 across Göteborg.';
+    if(!stats.hidden&&driveProfile.summary())el('report').textContent+=' '+driveProfile.summary();
+    result.showModal()
+  }
   drawMap();
 }
 function drawMap(){
@@ -360,6 +366,7 @@ addEventListener('keydown',e=>{
   }
   if(k==='p'&&!e.repeat){
     stats.hidden=!stats.hidden;
+    driveProfile=new DriveProfile();
     stats.textContent='Measuring frames for 5 seconds…';
     profiler.reset();
     return;
@@ -469,16 +476,14 @@ function frame(now:number){
     const index=s.active_stop===null?-1:first+s.active_stop;
     const elapsed=s.doors==='open'?dwellSeconds(pack.stops[index].name,index)-s.dwell_remaining_s:0;
     world.render(s.distance_m,dt,snapshot.signals,s.doors,s.door_remaining_s,s.clock_s,elapsed);
-    if(!stats.hidden){
-      if(paused)profiler.reset();
-      else{
+    if(!stats.hidden&&!paused){
+        driveProfile.sample(now,s.distance_m);
         const sample=profiler.sample(now,world.renderer.info.render,world.pendingTiles);
         if(sample)stats.textContent=sample.fps.toFixed(1)+' FPS · 95th percentile '+sample.p95.toFixed(1)+
           ' ms · peak '+sample.worst.toFixed(1)+' ms\n'+world.renderStats()+
           (sample.peakPending?'\nPeak pending '+sample.peakPending+' · slowest loading frame '+sample.streamingWorst.toFixed(1)+' ms':'')+
           '\nAll views per frame · mean / peak\n'+sample.meanDraws+' / '+sample.peakDraws+
-          ' draws · '+sample.meanTriangles+' / '+sample.peakTriangles+' triangles';
-      }
+          ' draws · '+sample.meanTriangles+' / '+sample.peakTriangles+' triangles\n'+driveProfile.summary();
     }
     hudTimer+=dt;
     if(hudTimer>.1){update();hudTimer=0}

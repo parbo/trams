@@ -1,5 +1,13 @@
 import assert from 'node:assert/strict';
-import {FrameWindow} from '../src/profile.ts';
+import {DriveProfile,FrameWindow} from '../src/profile.ts';
+const drive=new DriveProfile();
+drive.sample(0,0);
+assert.equal(drive.summary(),'');
+drive.sample(100,10.6);
+drive.pause();
+drive.sample(60000,12);
+for(let i=1;i<=300;i++)drive.sample(60000+i*20,12+i);
+assert.equal(drive.summary(),'Measured 6.1 s · 49.3 FPS average · worst 100.0 ms at 11 m');
 const w=new FrameWindow();
 const main={calls:250,triangles:100000},feeds={calls:500,triangles:200000};
 const baseline={meanDraws:250,peakDraws:250,meanTriangles:100000,peakTriangles:100000,peakPending:0,streamingWorst:0};

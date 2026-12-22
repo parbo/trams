@@ -36,3 +36,7 @@ node web/tests/wasm-smoke.mjs
 ```
 
 The Wasm smoke check completes both real corridors in scheduled and free-drive modes. The [route pipeline guide](docs/ROUTE_PIPELINE.md) explains offline inspection, trip discovery, source pinning and terrain sampling. [Data notices](data/line2/NOTICE.md) cover OSM, GTFS and city geodata. Building heights and the tram's handling are approximations, not survey or vehicle-engineering claims.
+
+### Measuring a drive
+
+Press **P** at departure to show five-second frame measurements. The last line tracks average FPS and the longest browser frame interval since measurement began, with its position in metres from the route origin. Pauses are excluded. Leave the overlay enabled to include the totals in the arrival report. Restarting or toggling the overlay resets the measurement.
