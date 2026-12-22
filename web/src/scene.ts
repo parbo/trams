@@ -4,6 +4,7 @@ import {Streetscape} from './streetscape';
 import {Cab,frameCab} from './cab';
 import {DoorMonitors,furnitureLayer,platformFurniture} from './monitors';
 import {platformGeometry} from './platform';
+import {shelterFrame} from './shelter';
 import {lightCity,visibilityRange} from './weather';
 import {DistrictGround,Terrain,pavingHeight} from './terrain';
 import {vessel} from './harbour';
@@ -358,7 +359,7 @@ export class World {
     }
     return z;
   }
-  private shelter(ring:number[][],shape:T.Shape){
+  private shelter(ring:number[][],shape:T.Shape,heightTag?:string){
     const group=new T.Group();
     const pts=ring.map(([x,y])=>new T.Vector3(x,0,-y));
     const centre=new T.Box3().setFromPoints(pts).getCenter(new T.Vector3());
@@ -369,7 +370,8 @@ export class World {
     const roof=new T.ExtrudeGeometry(shape,{depth:.13,bevelEnabled:false});
     roof.rotateX(-Math.PI/2);
     const canopy=new T.Mesh(roof,new T.MeshStandardMaterial({color:'#285563'}));
-    canopy.position.y=2.43;
+    const height=Number(heightTag);
+    canopy.position.y=height>=2.4&&height<=6?height-.13:2.43;
     group.add(canopy);
     const edges=pts.slice(1).map((b,i)=>b.clone().sub(pts[i]));
     const axis=edges.reduce((a,b)=>a.lengthSq()>b.lengthSq()?a:b).normalize();
@@ -377,21 +379,10 @@ export class World {
     if(back.dot(centre.clone().sub(new T.Vector3(rail.x,0,-rail.y)))<0)back.negate();
     const length=Math.max(...pts.map(p=>p.clone().sub(centre).dot(axis)))*2;
     const depth=Math.max(...pts.map(p=>p.clone().sub(centre).dot(back)))*2;
-    const frame=new T.Group();
+    const frame=shelterFrame(length,depth,canopy.position.y);
     frame.position.copy(centre).addScaledVector(back,depth*.39);
     frame.rotation.y=Math.atan2(back.x,back.z);
     group.add(frame);
-    const width=length*.90;
-    for(const x of [-width/2,0,width/2]){
-      this.box(frame,.065,2.44,.065,x,1.22,0,'#254852');
-      if(x)this.box(frame,.065,2.44,.065,x,1.22,-depth*.69,'#254852');
-    }
-    const pane=this.box(frame,width,2.15,.024,0,1.26,0,'#94c9d5');
-    const glass=pane.material as T.MeshStandardMaterial;
-    glass.transparent=true;glass.opacity=.33;glass.depthWrite=false;
-    this.box(frame,width,.055,.04,0,1.37,0,'#e1e9e7');
-    this.box(frame,width*.67,.10,.41,0,.47,-.31,'#af784d');
-    for(const x of [-width/4,width/4])this.box(frame,.095,.46,.31,x,.23,-.31,'#254852');
     platformFurniture(group);
     return group;
   }
@@ -440,7 +431,7 @@ export class World {
           if(f.id==='way/1255591331'){
             const shifted=outer.map(([x,y])=>[x+.68,y-3.4]);
             group.add(this.shelter(shifted,new T.Shape(shifted.map(([x,y])=>new T.Vector2(x,y)))));
-          }else group.add(this.shelter(outer,shape));
+          }else group.add(this.shelter(outer,shape,f.tags.height));
         }else if(f.kind==='building'){
           group.userData.building=true;
           const house=campus.get(f.id);
