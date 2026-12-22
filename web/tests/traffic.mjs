@@ -6,6 +6,27 @@ import {Switch} from '../src/switch.ts';
 
 {
   const path=[[0,0,0,0],[242,242,0,0],[500,500,0,0]];
+  const runs=[0,2].map(t=>({stops:[[t,t,0],[t+100,t+100,500]]}));
+  const lock=new Reservation(path,new Vector3(242,0,0));
+  // No switch failure. Timetable conflicts must still delay the follower
+  // in the simulation, including its boarding and crossing checks.
+  for(let t=-1;t<=150;t++){
+    lock.update({path,runs},t,false);
+    const fronts=runs.map(run=>movement(run,lock.time(run,t))?.distance);
+    if(fronts.every(d=>d!==undefined))assert(fronts[0]-fronts[1]>=40,'Opposing platform overlap at '+t);
+    assert.equal(lock.occupied,fronts.some(d=>d>200&&d<310));
+    if(t===6||t===52){
+      const chapter=new Reservation(path,new Vector3(242,0,0));
+      chapter.update({path,runs},t,false);
+      assert.deepEqual(runs.map(run=>movement(run,chapter.time(run,t))?.distance),fronts);
+      assert.equal(chapter.occupied,lock.occupied);
+    }
+    if(t===150)assert.deepEqual(fronts,[undefined,undefined]);
+  }
+}
+
+{
+  const path=[[0,0,0,0],[242,242,0,0],[500,500,0,0]];
   const runs=[0,12,24].map(t=>({stops:[[t,t,0],[t+100,t+100,500]]}));
   const lock=new Reservation(path,new Vector3(242,0,0));
   const front=(i,t)=>movement(runs[i],lock.time(runs[i],t)).distance;

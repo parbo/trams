@@ -53,10 +53,19 @@ export class Reservation {
   }
   time(run:Run,clock:number){return clock-(this.delays.get(run)??0)}
   update(data:Opposing,clock:number,reserved:boolean){
+    // A chapter can start in the middle of a queue. Reconstruct the
+    // timetable before applying the player's first switch reservation.
+    if(this.previous===undefined||clock<this.previous){
+      this.delays.clear();
+      this.previous=Math.min(clock,...data.runs.map(run=>run.stops[0][0]))-1;
+      while(this.previous+1<clock)this.advance(data,this.previous+1,false);
+    }
+    this.advance(data,clock,reserved);
+  }
+  private advance(data:Opposing,clock:number,reserved:boolean){
     const dt=clock-(this.previous??clock);
     this.previous=clock;
     this.occupied=false;
-    if(!reserved&&!this.delays.size)return;
     const entering:Run[]=[];
     const active=data.runs.flatMap(run=>{
       const time=this.time(run,clock);
