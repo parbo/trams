@@ -60,6 +60,8 @@ export class Reservation {
       this.previous=Math.min(clock,...data.runs.map(run=>run.stops[0][0]))-1;
       while(this.previous+1<clock)this.advance(data,this.previous+1,false);
     }
+    // Keep platform entries and junction approaches in order after a clock jump.
+    while(this.previous+1<clock)this.advance(data,this.previous+1,reserved);
     this.advance(data,clock,reserved);
   }
   private advance(data:Opposing,clock:number,reserved:boolean){

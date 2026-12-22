@@ -30,8 +30,15 @@ import {Switch} from '../src/switch.ts';
   const runs=[0,12,24].map(t=>({stops:[[t,t,0],[t+100,t+100,500]]}));
   const lock=new Reservation(path,new Vector3(242,0,0));
   const front=(i,t)=>movement(runs[i],lock.time(runs[i],t)).distance;
+  const delayed=new Reservation(path,new Vector3(242,0,0));
   for(let t=0;t<=100;t++){
     lock.update({path,runs},t,t>=50);
+    // A missed update must preserve the queue and switch occupancy.
+    if([0,49,50,80,100].includes(t)){
+      delayed.update({path,runs},t,t>=50);
+      assert.deepEqual(runs.map(r=>delayed.time(r,t)),runs.map(r=>lock.time(r,t)));
+      assert.equal(delayed.occupied,lock.occupied);
+    }
     if(t===50)assert.ok(lock.occupied);
     if(t>=55){
       assert.ok(front(1,t)<=200);
