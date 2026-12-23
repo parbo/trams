@@ -91,7 +91,8 @@ export class CityFinish {
       }
       shader.defines={...shader.defines,CITY_LAYER:surface};
       shader.vertexShader='varying vec3 finishPoint;\n'+shader.vertexShader.replace(
-        '#include <begin_vertex>','#include <begin_vertex>\nfinishPoint=position;');
+        '#include <begin_vertex>','#include <begin_vertex>\nfinishPoint='+
+          (surface<=0?'(modelMatrix*vec4(position,1.)).xyz;':'position;'));
       shader.fragmentShader='uniform samplerCube streetEnv; uniform bool probeReady; uniform vec3 probeOrigin;\n'+
         'varying vec3 finishPoint; uniform sampler2D finishMap,asphaltColour,asphaltNormal,asphaltARM; uniform float finishAmount;\n'+
         shader.fragmentShader.replace('#include <normal_fragment_maps>',`
@@ -111,12 +112,38 @@ export class CityFinish {
           #if CITY_LAYER <= 0
             // Polished aggregate and patchy dampness on asphalt and track beds.
             float damp=smoothstep(.33,.8,wear*.65+aggregate*.35);
+            // Blend scans at the three nearest triangular lattice vertices.
+            // Shared vertices keep both sides of each triangle edge continuous.
             vec2 roadUV=finishPoint.xz/3.;
-            vec3 arm=texture2D(asphaltARM,roadUV).rgb;
-            vec3 stone=texture2D(asphaltColour,roadUV).rgb;
+            vec2 gx=dFdx(roadUV),gy=dFdy(roadUV);
+            vec2 grid=mat2(1.,0.,-.57735,1.1547)*roadUV*1.35;
+            vec2 cell=floor(grid),f=fract(grid);
+            float upper=step(1.,f.x+f.y);
+            vec2 w=mix(f,1.-f,upper);
+            vec3 weights=max(vec3(1.-w.x-w.y,w),vec3(0.));
+            weights*=weights;
+            weights/=dot(weights,vec3(1.));
+            vec3 arm=vec3(0.),stone=vec3(0.);
+            vec2 grain=vec2(0.);
+            for(int i=0;i<3;i++){
+              vec2 axis=i==1?vec2(1.,0.):vec2(0.,1.);
+              vec2 corner=i==0?vec2(upper):mix(axis,1.-axis,upper);
+              vec3 seed=fract((cell+corner).xyx*vec3(.1031,.1030,.0973));
+              seed+=dot(seed,seed.yxz+33.33);
+              vec3 rnd=fract((seed.xxy+seed.yzz)*seed.zyx);
+              float angle=rnd.z*6.2831853;
+              float cs=cos(angle),sn=sin(angle);
+              mat2 spin=mat2(cs,sn,-sn,cs);
+              vec2 uv=spin*roadUV+rnd.xy;
+              // Differentiate before applying the random transform to avoid mip seams.
+              vec2 dx=spin*gx,dy=spin*gy;
+              arm+=weights[i]*textureGrad(asphaltARM,uv,dx,dy).rgb;
+              stone+=weights[i]*textureGrad(asphaltColour,uv,dx,dy).rgb;
+              grain+=weights[i]*((textureGrad(asphaltNormal,uv,dx,dy).rg-.502)*spin);
+            }
             if(arm.r>.001){
-              detail.rg=texture2D(asphaltNormal,roadUV).rg;
-              diffuseColor.rgb*=clamp(stone*7.5,.32,1.8)*arm.r;
+              detail.rg=.502+grain;
+              diffuseColor.rgb*=mix(vec3(1.),clamp(stone*7.5,.48,1.6)*arm.r,.72);
               roughnessFactor=mix(arm.g,.23,damp*.84);
             }
             diffuseColor.rgb*=mix(.95,.62,damp);
