@@ -42,6 +42,9 @@ export class Cinema {
   private display=this.pass(displayFragment);
   private renderer:T.WebGLRenderer;
   private light:T.DirectionalLight;
+  // Second shadow projection only. The first light supplies all sunlight.
+  private distant=new T.DirectionalLight(0xffffff,0);
+  private refresh=0;
   constructor(renderer:T.WebGLRenderer,light:T.DirectionalLight){
     this.renderer=renderer;
     this.light=light;
@@ -55,6 +58,15 @@ export class Cinema {
     light.shadow.normalBias=.045;
     light.shadow.bias=-.00015;
     light.shadow.radius=2;
+    light.parent?.add(this.distant);
+    const far=this.distant.shadow;
+    far.autoUpdate=false;
+    far.mapSize.set(2048,2048);
+    Object.assign(far.camera,{left:-280,right:280,top:280,bottom:-280,near:1,far:1000});
+    far.camera.updateProjectionMatrix();
+    far.normalBias=.19;
+    far.bias=-.00014;
+    far.radius=1.5;
     this.blur=!matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
   choose(mode:Mode){this.budget.choose(mode);this.resize()}
@@ -68,6 +80,8 @@ export class Cinema {
     r.setSize(innerWidth,innerHeight);
     const w=Math.max(1,Math.floor(innerWidth*ratio)),h=Math.max(1,Math.floor(innerHeight*ratio));
     r.shadowMap.enabled=this.light.castShadow=q.shadows;
+    this.distant.visible=this.distant.castShadow=q.shadows;
+    this.refresh=0;
     r.shadowMap.needsUpdate=q.shadows;
     for(const t of [this.source,this.history,this.resolved])t.setSize(q.temporal?w:1,q.temporal?h:1);
     this.glow.setSize(Math.max(1,w>>2),Math.max(1,h>>2));
@@ -87,6 +101,17 @@ export class Cinema {
       camera.getWorldDirection(focus).multiplyScalar(15).add(camera.position).round();
       this.light.position.copy(air.lightDir.value).multiplyScalar(130).add(focus);
       this.light.target.updateMatrixWorld();
+      // Reuse the distant map for up to 100 ms. Recenter immediately on
+      // jumps, keeping the coverage stable when looking around in the cab.
+      this.refresh-=dt;
+      const centre=this.distant.target.position;
+      if(this.refresh<=0||centre.distanceToSquared(camera.position)>64){
+        centre.copy(camera.position).round();
+        this.distant.position.copy(air.lightDir.value).multiplyScalar(500).add(centre);
+        this.distant.target.updateMatrixWorld();
+        this.distant.shadow.needsUpdate=true;
+        this.refresh=.1;
+      }
       r.shadowMap.needsUpdate=true;
     }
     const projection=camera.projectionMatrix,e=projection.elements;

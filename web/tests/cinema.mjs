@@ -25,9 +25,13 @@ for(const supported of [true,false]){
   const renderer={extensions:{has:()=>supported},shadowMap:{},domElement:{width:1280,height:720},
     setPixelRatio(){},setSize(){},setRenderTarget(t){target=t},render(){calls++},
     getClearAlpha(){return 1},setClearAlpha(){}};
-  const cinema=new Cinema(renderer,new T.DirectionalLight());
-  cinema.choose('high');
   const scene=new T.Scene(),camera=new T.PerspectiveCamera();
+  const sun=new T.DirectionalLight();
+  scene.add(sun);
+  const cinema=new Cinema(renderer,sun);
+  const wide=scene.children[1];
+  cinema.choose('high');
+  assert.equal(wide.visible,supported);
   const projection=camera.projectionMatrix.clone();
   const draw=()=>cinema.render(scene,camera,1/60);
   draw();
@@ -36,12 +40,26 @@ for(const supported of [true,false]){
   assert.ok(camera.projectionMatrix.equals(projection));
   if(!supported)continue;
   assert.equal(cinema.u.useHistory.value,false);
+  assert.equal(wide.intensity,0);
+  assert.equal(wide.shadow.needsUpdate,true);
+  scene.updateMatrixWorld();
+  wide.shadow.updateMatrices(wide);
+  for(let i=0;i<16;i++){
+    const angle=i*Math.PI/8;
+    const point=new T.Vector3(215*Math.cos(angle),0,215*Math.sin(angle));
+    point.applyMatrix4(wide.shadow.matrix);
+    assert.ok(point.toArray().every(x=>x>0&&x<1));
+  }
+  wide.shadow.needsUpdate=false;
   draw();
+  assert.equal(wide.shadow.needsUpdate,false);
   assert.equal(cinema.u.useHistory.value,true);
   camera.position.x+=10;
   draw();
+  assert.equal(wide.shadow.needsUpdate,true);
   assert.equal(cinema.u.useHistory.value,false);
   cinema.choose('balanced');
+  assert.equal(wide.visible,false);
   draw();
   assert.equal(cinema.u.useHistory.value,false);
   assert.equal(cinema.u.hasMotion.value,false);

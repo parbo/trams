@@ -1,6 +1,34 @@
 import * as T from 'three';
 import {StreetProbe} from './probe.ts';
 
+// Keep Three's usual lighting loop, replacing only the sun's shadow lookup.
+// Fade before each orthographic map edge, including the sides of the view.
+const sunlight=T.ShaderChunk.lights_fragment_begin.replace(
+  /directLight\.color \*= [^\n]*getShadow\( directionalShadowMap\[ i \][^\n]*;/,
+  `#if NUM_DIR_LIGHT_SHADOWS == 2
+    #if UNROLLED_LOOP_INDEX == 0
+    if(directLight.visible && receiveShadow){
+      vec2 edge=abs(vDirectionalShadowCoord[0].xy*2.-1.);
+      float blend=smoothstep(.70,.96,max(edge.x,edge.y));
+      float closeShade=1.,wideShade=1.;
+      if(blend<1.){
+        closeShade=getShadow(directionalShadowMap[0],directionalLightShadow.shadowMapSize,
+          directionalLightShadow.shadowIntensity,directionalLightShadow.shadowBias,
+          directionalLightShadow.shadowRadius,vDirectionalShadowCoord[0]);
+      }
+      if(blend>0.){
+        DirectionalLightShadow wide=directionalLightShadows[1];
+        wideShade=getShadow(directionalShadowMap[1],wide.shadowMapSize,wide.shadowIntensity,
+          wide.shadowBias,wide.shadowRadius,vDirectionalShadowCoord[1]);
+        wideShade=mix(wideShade,1.,smoothstep(215.,275.,length(vViewPosition)));
+      }
+      directLight.color*=mix(closeShade,wideShade,blend);
+    }
+    #endif
+  #else
+    $&
+  #endif`);
+
 // Pack signed tangent normals in RG and microsurface roughness in B.
 // Tile the height field before differentiation so mipmaps have no seam.
 export function surfaceMap(){
@@ -170,7 +198,7 @@ export class CityFinish {
           normal=normalize(normal+(U*slope.x+V*slope.y)*norm);
         }
         #endif
-      `).replace('#include <opaque_fragment>',`
+      `).replace('#include <lights_fragment_begin>',sunlight).replace('#include <opaque_fragment>',`
         // Replace only the indirect specular lobe near the tram. Retain
         // the prefiltered sky on rough and distant surfaces.
         if(probeReady&&roughnessFactor<.58){

@@ -25,6 +25,8 @@ assert.equal(shader.uniforms.original.value,1);
 assert(shader.uniforms.finishMap.value.isTexture);
 assert(shader.fragmentShader.includes('roughnessFactor=clamp'));
 assert(shader.fragmentShader.includes('normal=normalize(normal+'));
+assert(shader.fragmentShader.includes('mix(closeShade,wideShade,blend)'));
+assert(shader.fragmentShader.includes('getShadow( directionalShadowMap[ i ]'));
 const overlay=new T.MeshBasicMaterial();
 const before=overlay.onBeforeCompile;
 finish.apply(overlay);
