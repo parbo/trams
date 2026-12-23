@@ -8,6 +8,7 @@ import {Switch} from './switch';
 import {TramAudio} from './audio';
 import {Traction} from './traction';
 import {Controller} from './gamepad';
+import {times,forecasts} from './weather';
 const controller=new Controller();
 let padWalk=0,padEmergency=false,padDriving=false;
 function resetController(){
@@ -18,7 +19,49 @@ function resetController(){
 }
 const drive=new Traction();
 const sound=new TramAudio();
+function conditionsMenu(world:World){
+  const rows=[el('play'),el('graphics').parentElement!].map(anchor=>{
+    const row=document.createElement('div');
+    row.className='conditions';
+    const select=(title:string,choices:string[])=>{
+      const label=document.createElement('label');
+      label.textContent=title;
+      const input=document.createElement('select');
+      for(const choice of choices)input.add(new Option(choice,choice));
+      label.append(input);
+      row.append(label);
+      return input;
+    };
+    const time=select('Time of day',times),weather=select('Weather',forecasts);
+    const note=document.createElement('small');
+    note.textContent='Lighting changes only. Service times stay on schedule.';
+    row.append(note);
+    anchor.before(row);
+    return {time,weather};
+  });
+  const apply=(time:string,weather:string)=>{
+    for(const row of rows){
+      row.time.value=time;
+      row.weather.value=weather;
+    }
+    world.setConditions(time,weather);
+  };
+  for(const row of rows)row.time.onchange=row.weather.onchange=()=>{
+    apply(row.time.value,row.weather.value);
+    try{
+      localStorage.setItem('trams-time',row.time.value);
+      localStorage.setItem('trams-weather',row.weather.value);
+    }catch{}
+  };
+  let time='',weather='';
+  try{
+    time=localStorage.getItem('trams-time')||'';
+    weather=localStorage.getItem('trams-weather')||'';
+  }catch{}
+  apply(times.includes(time)?time:times[0],forecasts.includes(weather)?weather:forecasts[0]);
+}
 function cameraPreferences(world:World){
+  conditionsMenu(world);
   const graphics=el<HTMLSelectElement>('graphics'),blur=el<HTMLInputElement>('motion-blur');
   const cinema=world.cinema;
   blur.checked=cinema.blur;
