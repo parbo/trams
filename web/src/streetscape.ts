@@ -114,7 +114,7 @@ export class Streetscape {
         vec3 water=mix(vec3(.026,.092,.115),overcast(reflected),.59*fresnel+.12*wave+.14);
         float glint=pow(max(0.,dot(reflected,lightDir)),68.);
         water+=vec3(.26,.26,.23)*glint*fade;
-        gl_FragColor=vec4(mix(water,horizon,smoothstep(320.,1250.,d)),1.);
+        gl_FragColor=vec4(mix(water,horizon,1.-exp(-.0000021904*d*d)),1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`

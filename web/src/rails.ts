@@ -100,7 +100,7 @@ export const steel=new T.ShaderMaterial({
       float groove=1.-smoothstep(.017-aa,.017+aa,abs(track.x-.052));
       vec3 edge=mix(vec3(.092,.077,.066),vec3(.016,.022,.028),groove);
       vec3 color=mix(edge,head,polish);
-      gl_FragColor=vec4(mix(color,horizon,smoothstep(320.,1250.,d)),1.);
+      gl_FragColor=vec4(mix(color,horizon,1.-exp(-.0000021904*d*d)),1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
     }`

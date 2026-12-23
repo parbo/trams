@@ -37,7 +37,8 @@ export function glazePlatinan(building:T.Object3D){
         vec3 pane=mix(interior,environment*vec3(.67,.87,1.),.29+.48*fresnel+.13*noise);
         vec3 colour=mix(vec3(.025,.044,.055),pane,frame.x*frame.y);
         if(abs(n.y)>.9)colour=vec3(.13,.16,.17);
-        gl_FragColor=vec4(mix(colour,horizon,smoothstep(320.,1250.,length(eyeRay))),1.);
+        gl_FragColor=vec4(mix(colour,horizon,1.-exp(-.0000021904*dot(eyeRay,eyeRay))),1.);
+        #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`
   });

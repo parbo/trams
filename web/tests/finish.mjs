@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import * as T from 'three';
+import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
+import {CityFinish,surfaceMap} from '../src/finish.ts';
+
+const sky=new HDRLoader().setDataType(T.FloatType).parse(
+  readFileSync(new URL('../public/overcast.hdr',import.meta.url)).buffer);
+assert.equal(sky.width,sky.height*2);
+assert(sky.data.every(Number.isFinite)&&sky.data.some(c=>c>2));
+const detail=surfaceMap();
+assert(detail.generateMipmaps);
+assert.deepEqual(detail.image.data,surfaceMap().image.data);
+const root=new T.Scene(),group=new T.Group(),finish=new CityFinish();
+finish.watch(root);
+root.add(group);
+const m=new T.MeshStandardMaterial();
+m.onBeforeCompile=s=>{s.uniforms.original={value:1}};
+const mesh=new T.Mesh(new T.BoxGeometry(),m);
+group.add(mesh);
+assert(mesh.receiveShadow&&mesh.castShadow);
+const shader={...T.ShaderLib.standard,uniforms:{}};
+m.onBeforeCompile(shader);
+assert.equal(shader.uniforms.original.value,1);
+assert(shader.uniforms.finishMap.value.isTexture);
+assert(shader.fragmentShader.includes('roughnessFactor=clamp'));
+assert(shader.fragmentShader.includes('normal=normalize(normal+'));
+const overlay=new T.MeshBasicMaterial();
+const before=overlay.onBeforeCompile;
+finish.apply(overlay);
+assert.equal(overlay.onBeforeCompile,before);

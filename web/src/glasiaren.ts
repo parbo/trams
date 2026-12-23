@@ -51,7 +51,7 @@ export function glasiaren(shape:T.Shape,base:number){
         color=mix(color,overcast(reflection),.13+.47*grazing*grazing);
         color=mix(color,vec3(.76,.81,.82),max(frame(panel.x,.019),frame(panel.y*3.,.032)));
         if(panel.y<0.)color=vec3(.18,.21,.23);
-        gl_FragColor=vec4(mix(color,horizon,smoothstep(320.,1250.,distance(cameraPosition,world))),1.);
+        gl_FragColor=vec4(mix(color,horizon,1.-exp(-.0000021904*dot(cameraPosition-world,cameraPosition-world))),1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`

@@ -6,6 +6,7 @@ import {DoorMonitors,furnitureLayer,platformFurniture} from './monitors';
 import {platformGeometry} from './platform';
 import {mappedShelter} from './shelter';
 import {lightCity,visibilityRange} from './weather';
+import {CityFinish} from './finish';
 import {DistrictGround,Terrain,pavingHeight} from './terrain';
 import {vessel} from './harbour';
 import {curvedTrack,runningRails,steel} from './rails';
@@ -86,7 +87,8 @@ export class World {
           map.flipY=false;
           map.colorSpace=T.SRGBColorSpace;
           map.anisotropy=Math.min(8,this.renderer.capabilities.getMaxAnisotropy());
-          glass.material=new T.MeshBasicMaterial({map});
+          glass.material=new T.MeshStandardMaterial({map,roughness:.27,metalness:.18});
+          this.finish.apply(glass.material as T.Material);
         });
         this.scene.add(group);
       }
@@ -109,6 +111,7 @@ export class World {
   }
   private hiddenBuildings=new Set<string>();
   private detailed=false;
+  private finish=new CityFinish();
   private distance=0; private generation=0; private timer=0;
   get distanceAlongTrack(){return this.distance}
   footView={yaw:0,pitch:.1,zoom:4.7};
@@ -149,7 +152,10 @@ export class World {
     this.renderer.info.autoReset=false;
     this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
     this.renderer.outputColorSpace=T.SRGBColorSpace;
-    lightCity(this.scene);
+    this.renderer.toneMapping=T.AgXToneMapping;
+    this.renderer.toneMappingExposure=1.35;
+    this.finish.watch(this.scene);
+    lightCity(this.scene,this.renderer.extensions.has('EXT_color_buffer_float'));
     this.scene.add(this.route,this.scenery,this.tram,...this.cars.meshes);
     const ground=new T.Mesh(new T.PlaneGeometry(18000,18000),new T.MeshStandardMaterial({color:'#899b85',roughness:1}));
     ground.rotation.x=-Math.PI/2;ground.position.y=-5;this.scene.add(ground);

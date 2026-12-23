@@ -114,7 +114,8 @@ export function quayWall(shore:ReturnType<typeof shoreline>,width:number,height:
         vec3 granite=mix(vec3(.104,.119,.122),vec3(.225,.216,.193),noise);
         granite*=.53+.47*smoothstep(.02,.84,stone.y);
         vec3 color=mix(vec3(.041,.045,.047),cap?vec3(.39,.385,.35):granite,shade);
-        gl_FragColor=vec4(mix(color,vec3(.65,.694,.694),smoothstep(320.,1250.,range)),1.);
+        gl_FragColor=vec4(mix(color,vec3(.65,.694,.694),1.-exp(-.0000021904*range*range)),1.);
+        #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`
   });

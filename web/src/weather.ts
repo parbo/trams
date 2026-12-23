@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
 
 // A repeatable field shared by sky, reflected light and the wet rail heads.
 function noise(){
@@ -18,16 +19,25 @@ function noise(){
 }
 
 export const air={
+  panorama:{value:null as T.Texture|null},
+  skyExposure:{value:0},
   horizon:{value:new T.Color('#d3d9d9')},
   clouds:{value:noise()},
   lightDir:{value:new T.Vector3(-.6,.47,.62).normalize()},
 };
 
 export const skyLight=`
+  uniform sampler2D panorama;
+  uniform float skyExposure;
   uniform vec3 horizon;
   uniform vec3 lightDir;
   uniform sampler2D clouds;
   vec3 overcast(vec3 dir){
+    if(skyExposure>0.){
+      vec2 uv=vec2(atan(dir.z,dir.x)*.159154943+.5,asin(clamp(dir.y,-1.,1.))*.318309886+.5);
+      vec3 radiance=texture2D(panorama,uv).rgb*skyExposure;
+      return mix(horizon,radiance,smoothstep(0.,.14,abs(dir.y)));
+    }
     float altitude=max(dir.y,0.);
     vec2 p=dir.xz/(altitude+.085)*vec2(.014,.019);
     float n=.5*texture2D(clouds,p).r+.27*texture2D(clouds,p*2.7).r
@@ -40,9 +50,9 @@ export const skyLight=`
 `;
 
 export const visibilityRange=1250;
-export function lightCity(scene:T.Scene){
+export function lightCity(scene:T.Scene,hdr=true){
   scene.background=air.horizon.value;
-  scene.fog=new T.Fog(air.horizon.value,320,visibilityRange);
+  scene.fog=new T.FogExp2(air.horizon.value,.00148);
   const diffuse=new T.HemisphereLight('#f0f5ff','#96938a',3.05);
   const light=new T.DirectionalLight('#fff0d6',1.14);
   light.position.copy(air.lightDir.value).multiplyScalar(700);
@@ -66,4 +76,17 @@ export function lightCity(scene:T.Scene){
   sky.frustumCulled=false;
   sky.renderOrder=1000;
   scene.add(diffuse,light,sky);
+  if(!hdr)return;
+  // The HDR sky drives both GGX prefiltering (Three's automatic PMREM)
+  // and explicit reflection rays in the water, glass and rail shaders.
+  new HDRLoader().load('/overcast.hdr',map=>{
+    map.mapping=T.EquirectangularReflectionMapping;
+    map.wrapS=T.RepeatWrapping;
+    air.panorama.value=map;
+    air.skyExposure.value=.59;
+    scene.environment=map;
+    scene.environmentIntensity=.58;
+    diffuse.intensity=.32;
+    light.intensity=.96;
+  },undefined,()=>console.warn('Using procedural overcast lighting'));
 }
