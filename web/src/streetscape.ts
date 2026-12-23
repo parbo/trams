@@ -87,7 +87,18 @@ function facade(index:number){
     }
   });
   roughnessMap.colorSpace=T.NoColorSpace;
-  return new T.MeshStandardMaterial({map,roughness:.94,roughnessMap});
+  const facadeMaterial=new T.MeshStandardMaterial({map,roughness:.94,roughnessMap});
+  facadeMaterial.onBeforeCompile=s=>{
+    s.uniforms.windowLight=air.darkness;
+    s.fragmentShader='uniform float windowLight;\n'+s.fragmentShader.replace('#include <emissivemap_fragment>',`
+      #include <emissivemap_fragment>
+      vec2 bay=floor(vRoughnessMapUv*vec2(4.,16.));
+      float occupied=step(.49,fract(sin(dot(bay,vec2(12.9898,78.233)))*43758.5453));
+      float pane=1.-smoothstep(.23,.64,texture2D(roughnessMap,vRoughnessMapUv).g);
+      totalEmissiveRadiance+=vec3(1.,.57,.23)*pane*occupied*windowLight;
+    `);
+  };
+  return facadeMaterial;
 }
 
 export class Streetscape {

@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {StreetProbe} from './probe.ts';
+import {air} from './weather.ts';
 
 // Keep Three's usual lighting loop, replacing only the sun's shadow lookup.
 // Fade before each orthographic map edge, including the sides of the view.
@@ -108,6 +109,8 @@ export class CityFinish {
       original.call(m,shader,renderer);
       shader.uniforms.finishMap={value:this.map};
       shader.uniforms.finishAmount=this.strength;
+      shader.uniforms.roadRain=air.wetness;
+      shader.uniforms.roadSnow=air.snowCover;
       shader.uniforms.streetEnv=this.probe.map;
       shader.uniforms.probeReady=this.probe.enabled;
       shader.uniforms.probeOrigin=this.probe.centre;
@@ -121,7 +124,7 @@ export class CityFinish {
       shader.vertexShader='varying vec3 finishPoint;\n'+shader.vertexShader.replace(
         '#include <begin_vertex>','#include <begin_vertex>\nfinishPoint='+
           (surface<=0?'(modelMatrix*vec4(position,1.)).xyz;':'position;'));
-      shader.fragmentShader='uniform samplerCube streetEnv; uniform bool probeReady; uniform vec3 probeOrigin;\n'+
+      shader.fragmentShader='uniform float roadRain,roadSnow; uniform samplerCube streetEnv; uniform bool probeReady; uniform vec3 probeOrigin;\n'+
         'varying vec3 finishPoint; uniform sampler2D finishMap,asphaltColour,asphaltNormal,asphaltARM; uniform float finishAmount;\n'+
         shader.fragmentShader.replace('#include <normal_fragment_maps>',`
         #include <normal_fragment_maps>
@@ -139,7 +142,7 @@ export class CityFinish {
           diffuseColor.rgb*=clamp(.65+.38*(detail.b-.5)+.39*(aggregate-.5)+.31*wear,.42,1.15);
           #if CITY_LAYER <= 0
             // Polished aggregate and patchy dampness on asphalt and track beds.
-            float damp=smoothstep(.33,.8,wear*.65+aggregate*.35);
+            float damp=mix(smoothstep(.33,.8,wear*.65+aggregate*.35),1.,roadRain);
             // Blend scans at the three nearest triangular lattice vertices.
             // Shared vertices keep both sides of each triangle edge continuous.
             vec2 roadUV=finishPoint.xz/3.;
@@ -175,6 +178,7 @@ export class CityFinish {
               roughnessFactor=mix(arm.g,.23,damp*.84);
             }
             diffuseColor.rgb*=mix(.95,.62,damp);
+            roughnessFactor=mix(roughnessFactor,.115,roadRain*.78);
           #elif CITY_LAYER <= 4
             vec2 tile=finishPoint.xz*vec2(1.6,2.4);
             tile.x+=.5*mod(floor(tile.y),2.);
@@ -183,6 +187,8 @@ export class CityFinish {
             vec2 joint=smoothstep(vec2(.006),.008+aa,edge);
             diffuseColor.rgb*=1.-.27*(1.-joint.x*joint.y)*(1.-smoothstep(.05,.4,max(aa.x,aa.y)));
           #endif
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.73,.81,.88),roadSnow*smoothstep(.12,.65,wear*.5+aggregate*.5));
+          roughnessFactor=mix(roughnessFactor,.88,roadSnow);
         #endif
         #ifndef USE_ROUGHNESSMAP
           roughnessFactor=clamp(roughnessFactor*(1.+amount*((detail.b-.5)*.54-.04)),.055,1.);

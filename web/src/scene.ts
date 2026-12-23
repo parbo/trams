@@ -5,7 +5,7 @@ import {Cab,frameCab} from './cab';
 import {DoorMonitors,furnitureLayer,platformFurniture} from './monitors';
 import {platformGeometry} from './platform';
 import {mappedShelter} from './shelter';
-import {lightCity,visibilityRange} from './weather';
+import {lightCity,visibilityRange,Precipitation} from './weather';
 import {CityFinish} from './finish';
 import {Cinema} from './cinema';
 import {RiverReflection} from './river';
@@ -42,6 +42,8 @@ type Feature = {id:string;kind:string;geometry:string;coordinates:number[][]|num
 const up=new T.Vector3(0,1,0);
 export class World {
   readonly cinema:Cinema;
+  private precipitation=new Precipitation();
+  readonly setConditions:(time:string,weather:string)=>void;
   renderer:T.WebGLRenderer; scene=new T.Scene(); camera=new T.PerspectiveCamera(65,1,.15,visibilityRange);
   route=new T.Group(); scenery=new T.Group(); tram=new T.Group(); sections:T.Group[]=[];
   pack!:Pack; direction='outbound'; exterior=false; yaw=0; pitch=.12; zoom=34;
@@ -167,7 +169,9 @@ export class World {
     this.renderer.toneMapping=T.AgXToneMapping;
     this.renderer.toneMappingExposure=1.28;
     this.finish.watch(this.scene);
-    const sun=lightCity(this.scene,this.renderer.extensions.has('EXT_color_buffer_float'),this.cab.interior);
+    const {light:sun,set}=lightCity(this.scene,this.renderer.extensions.has('EXT_color_buffer_float'),this.cab.interior);
+    this.scene.add(this.precipitation.mesh);
+    this.setConditions=(time,weather)=>{set(time,weather);this.cinema.reset()};
     this.finish.watch(this.cab.interior);
     this.cinema=new Cinema(this.renderer,sun);
     for(const car of this.cars.meshes)this.cinema.motion.track(car);
@@ -572,7 +576,9 @@ export class World {
       clock,this.cinema.budget.settings.reflections);
     this.river.capture(this.renderer,this.scene,this.camera,this.surfaces.water,
       this.cab.root,clock,this.cinema.budget.settings.reflections);
+    this.precipitation.update(clock,!this.cinema.budget.settings.temporal);
     this.cinema.render(this.scene,this.camera,dt);
+    this.precipitation.mesh.visible=false;
     if(inCab)this.cab.draw(this.renderer,this.camera);
     this.surfaces.water.uniforms.hasRiver.value=false;
     this.monitors.draw(this.renderer);
