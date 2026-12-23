@@ -39,7 +39,7 @@ export function crownGeometry(){
     const top=i===6,core=i<3;
     const size=core?2.16:top?1.85:1.43;
     const g=new T.PlaneGeometry(size,size,core?2:1,core?2:1);
-    g.rotateX(top?-Math.PI/2:core?.12:-.45);
+    g.rotateX(top?-1.22:core?.16*(i-1):-.45);
     g.translate(0,core?0:top?.25:-.08,core||top?0:.46);
     g.rotateY(i*2.39996);
     const p=g.attributes.position,n=g.attributes.normal;
@@ -60,7 +60,13 @@ export function crowns(count:number,map:T.Texture){
   // Both sides of a spray share the canopy normal. Keep shaded foliage
   // translucent to sunlight without enabling sorted transparency.
   material.onBeforeCompile=s=>{
-    s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>',
+    // Hide edge-on cards before they read as dark stripes through a crown.
+    s.fragmentShader=s.fragmentShader.replace('#include <alphatest_fragment>',`
+      vec3 planeNormal=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition)));
+      float facing=abs(dot(planeNormal,normalize(vViewPosition)));
+      diffuseColor.a*=smoothstep(.08,.46,facing);
+      #include <alphatest_fragment>
+    `).replace('#include <normal_fragment_begin>',
       '#include <normal_fragment_begin>\nnormal *= faceDirection;')
       .replace('#include <emissivemap_fragment>',
         '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * .18;');
