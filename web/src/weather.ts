@@ -51,7 +51,7 @@ export const skyLight=`
 `;
 
 export const visibilityRange=1250;
-export function lightCity(scene:T.Scene,hdr=true){
+export function lightCity(scene:T.Scene,hdr=true,interior?:T.Scene){
   scene.background=air.horizon.value;
   scene.fog=new T.FogExp2(air.horizon.value,.00148);
   const diffuse=new T.HemisphereLight('#f0f5ff','#96938a',3.05);
@@ -77,6 +77,8 @@ export function lightCity(scene:T.Scene,hdr=true){
   sky.frustumCulled=false;
   sky.renderOrder=1000;
   scene.add(diffuse,light,sky);
+  const cabSun=light.clone(),cabSky=diffuse.clone();
+  interior?.add(cabSun,cabSky);
   if(!hdr)return light;
   // The HDR sky drives both GGX prefiltering (Three's automatic PMREM)
   // and explicit reflection rays in the water, glass and rail shaders.
@@ -89,6 +91,12 @@ export function lightCity(scene:T.Scene,hdr=true){
     scene.environmentIntensity=.43;
     diffuse.intensity=.32;
     light.intensity=1.6;
+    if(interior){
+      interior.environment=map;
+      interior.environmentIntensity=scene.environmentIntensity;
+      cabSky.intensity=diffuse.intensity;
+      cabSun.intensity=light.intensity;
+    }
   },undefined,()=>console.warn('Using procedural overcast lighting'));
   return light;
 }

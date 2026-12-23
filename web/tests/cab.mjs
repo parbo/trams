@@ -3,9 +3,23 @@ import assert from 'node:assert/strict';
 import {Box3,Raycaster,Vector3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {PerspectiveCamera} from 'three';
-import {frameCab} from '../src/cab.ts';
+import {Cab,frameCab} from '../src/cab.ts';
 
 const camera=new PerspectiveCamera();
+globalThis.document={createElement:()=>({})};
+const cab=new Cab();
+delete globalThis.document;
+assert.equal(cab.interior.fog,null);
+assert.equal(cab.root.parent,cab.interior);
+const passes=[];
+const renderer={autoClear:true,clearDepth(){passes.push('depth')},render(scene,lens){
+  assert.equal(this.autoClear,false);
+  assert.equal(lens,camera);
+  passes.push(scene);
+}};
+cab.draw(renderer,camera);
+assert.deepEqual(passes,['depth',cab.interior]);
+assert.equal(renderer.autoClear,true);
 camera.position.z=.2;
 camera.rotation.x=-.1;
 camera.updateMatrixWorld();

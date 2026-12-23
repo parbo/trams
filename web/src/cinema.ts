@@ -58,11 +58,15 @@ export class Cinema {
     this.blur=!matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
   choose(mode:Mode){this.budget.choose(mode);this.resize()}
+  get worldSize(){return this.budget.settings.temporal?this.source:this.renderer.domElement}
   resize(){
     const r=this.renderer,q=this.budget.settings;
-    r.setPixelRatio(this.budget.ratio(innerWidth,innerHeight,devicePixelRatio));
+    const ratio=this.budget.ratio(innerWidth,innerHeight,devicePixelRatio);
+    // Keep the dashboard at display resolution as the outdoor pass scales.
+    const displayLimit=Math.sqrt((q.temporal?4150000:2100000)/Math.max(1,innerWidth*innerHeight));
+    r.setPixelRatio(Math.max(ratio,Math.min(devicePixelRatio,q.temporal?2:1,displayLimit)));
     r.setSize(innerWidth,innerHeight);
-    const {width:w,height:h}=r.domElement;
+    const w=Math.max(1,Math.floor(innerWidth*ratio)),h=Math.max(1,Math.floor(innerHeight*ratio));
     r.shadowMap.enabled=this.light.castShadow=q.shadows;
     r.shadowMap.needsUpdate=q.shadows;
     for(const t of [this.source,this.history,this.resolved])t.setSize(q.temporal?w:1,q.temporal?h:1);

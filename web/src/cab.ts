@@ -32,6 +32,7 @@ function box(parent:T.Group,w:number,h:number,d:number,color:string){
 
 export class Cab {
   root=new T.Group();
+  readonly interior=new T.Scene();
   setback=20;
   fov=80;
   private handle?:T.Object3D;
@@ -42,6 +43,7 @@ export class Cab {
   private rear=new T.PerspectiveCamera(54,.6,.07,115);
   private refreshed=-Infinity;
   constructor(){
+    this.interior.add(this.root);
     this.rear.layers.enable(furnitureLayer);
     this.face.width=1024;
     this.face.height=256;
@@ -78,6 +80,16 @@ export class Cab {
     camera.translateZ(this.setback/100);
     camera.rotateY(-yaw);
     camera.rotateX(-pitch);
+  }
+  // Render after the city with the restored, unjittered camera. Only the
+  // outdoor scene has fog, temporal history, bloom and velocity blur.
+  draw(renderer:T.WebGLRenderer,camera:T.PerspectiveCamera){
+    const clear=renderer.autoClear;
+    try{
+      renderer.autoClear=false;
+      renderer.clearDepth();
+      renderer.render(this.interior,camera);
+    }finally{renderer.autoClear=clear}
   }
   reflect(renderer:T.WebGLRenderer,scene:T.Scene,clock:number){
     if(clock>=this.refreshed&&clock-this.refreshed<1/12)return;

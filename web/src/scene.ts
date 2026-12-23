@@ -151,7 +151,7 @@ export class World {
   private lamp:T.Mesh|null=null;
   get pendingTiles(){return this.pending.size+this.assembling.size}
   renderStats(){
-    const {width,height}=this.renderer.domElement;
+    const {width,height}=this.cinema.worldSize;
     return this.cinema.budget.settings.name+' · '+width+'×'+height+' · '+
       (this.loaded.size-this.assembling.size)+' tiles · '+this.pendingTiles+' pending';
   }
@@ -164,7 +164,8 @@ export class World {
     this.renderer.toneMapping=T.AgXToneMapping;
     this.renderer.toneMappingExposure=1.28;
     this.finish.watch(this.scene);
-    const sun=lightCity(this.scene,this.renderer.extensions.has('EXT_color_buffer_float'));
+    const sun=lightCity(this.scene,this.renderer.extensions.has('EXT_color_buffer_float'),this.cab.interior);
+    this.finish.watch(this.cab.interior);
     this.cinema=new Cinema(this.renderer,sun);
     for(const car of this.cars.meshes)this.cinema.motion.track(car);
     this.scene.add(this.route,this.scenery,this.tram,...this.cars.meshes,this.contacts.mesh);
@@ -184,9 +185,8 @@ export class World {
       this.tram.add(section);this.sections.push(section);
     }
     this.vehicle.build((room,lever)=>this.cab.install(room,lever)).then(()=>{
-      this.scene.add(this.vehicle.root,this.cab.root);
+      this.scene.add(this.vehicle.root);
       this.cinema.motion.track(this.vehicle.root);
-      this.cinema.motion.track(this.cab.root);
       this.detailed=true;
     }).catch(error=>console.warn('Using simplified tram',error));
     const gesture=new ViewGesture();
@@ -570,6 +570,7 @@ export class World {
     this.river.capture(this.renderer,this.scene,this.camera,this.surfaces.water,
       this.cab.root,clock,this.cinema.budget.settings.reflections);
     this.cinema.render(this.scene,this.camera,dt);
+    if(inCab)this.cab.draw(this.renderer,this.camera);
     this.surfaces.water.uniforms.hasRiver.value=false;
     this.monitors.draw(this.renderer);
   }
