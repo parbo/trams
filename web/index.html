@@ -25,6 +25,8 @@
 <dialog id="paused-dialog"><h2>Service paused</h2><p id="pause-reason"></p><label>Seat setback<input type="range" id="setback" min="0" max="22" value="20"><output id="setback-value"></output></label>
 <label>Cab field of view<input type="range" id="fov" min="55" max="85" value="80"><output id="fov-value"></output></label>
 <small id="controller-status">Press a controller button to connect</small>
+<label>Graphics<select id="graphics"><option value="auto">Auto · adapt to performance</option><option value="high">High · shadows and reflections</option><option value="balanced">Balanced · temporal AA</option><option value="low">Low · basic lighting and MSAA</option></select></label>
+<label><input id="motion-blur" type="checkbox">Motion blur</label>
 <div id="drive-preview" hidden></div>
 <label><input id="spring" type="checkbox" checked>Spring return · hold Power or W, release to coast</label>
 <label><input id="doorViews" type="checkbox" checked>Show live door cameras in cab</label>

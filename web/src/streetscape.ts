@@ -70,7 +70,24 @@ function facade(index:number){
       }
     }
   });
-  return new T.MeshStandardMaterial({map,roughness:.86});
+  // Match glass to the same repeated bays as the colour atlas. Mipmaps
+  // smooth the transition from separate panes to a distant facade.
+  const roughnessMap=texture(256,1024,c=>{
+    c.fillStyle='#eeeeee';
+    c.fillRect(0,0,256,1024);
+    c.scale(.5,.5);
+    c.fillStyle='#363636';
+    for(let i=0;i<5;i++)c.fillRect(i*102+10,1956,84,66);
+    for(let floor=1;floor<16;floor++)for(let bay=0;bay<4;bay++){
+      const w=index===2?90:65,x=bay*128+(128-w)/2,y=1920-floor*128;
+      for(const side of [3,w/2+2]){
+        c.fillRect(x+side,y+26,w/2-5,20);
+        c.fillRect(x+side,y+49,w/2-5,41);
+      }
+    }
+  });
+  roughnessMap.colorSpace=T.NoColorSpace;
+  return new T.MeshStandardMaterial({map,roughness:.94,roughnessMap});
 }
 
 export class Streetscape {
@@ -83,7 +100,8 @@ export class Streetscape {
     }
   })});
   readonly water=new T.ShaderMaterial({
-    uniforms:{...air,seconds:{value:0}},side:T.DoubleSide,
+    uniforms:{...air,seconds:{value:0},hasRiver:{value:false},
+      riverMap:{value:null},riverMatrix:{value:new T.Matrix4()}},side:T.DoubleSide,
     vertexShader:`
       varying vec3 world;
       void main(){
@@ -92,6 +110,9 @@ export class Streetscape {
       }`,
     fragmentShader:skyLight+`
       uniform float seconds;
+      uniform bool hasRiver;
+      uniform mat4 riverMatrix;
+      uniform sampler2D riverMap;
       varying vec3 world;
       void main(){
         vec2 p=world.xz;
@@ -109,9 +130,17 @@ export class Streetscape {
         float wave=.55*swell+.32*chop+.13*detail*(1.-smoothstep(25.,130.,d));
         wave*=1.-smoothstep(65.,400.,d);
         vec3 n=normalize(vec3(.09*wave,1.,.04*chop+.03*swell));
-        float fresnel=pow(1.-clamp(dot(n,viewDir),0.,1.),3.);
+        // Schlick reflectance with the air/water normal-incidence F0.
+        float fresnel=.0204+.9796*pow(1.-clamp(dot(n,viewDir),0.,1.),5.);
         vec3 reflected=reflect(-viewDir,n);
-        vec3 water=mix(vec3(.026,.092,.115),overcast(reflected),.59*fresnel+.12*wave+.14);
+        vec3 reflection=overcast(reflected);
+        if(hasRiver){
+          vec4 clip=riverMatrix*vec4(world,1.);
+          vec2 uv=clip.xy/max(clip.w,.01)+n.xz*vec2(.045,.15);
+          vec2 edge=min(uv,1.-uv);
+          reflection=mix(reflection,texture2D(riverMap,uv).rgb,smoothstep(.0,.04,min(edge.x,edge.y)));
+        }
+        vec3 water=mix(vec3(.026,.092,.115)*(1.+.22*wave),reflection,fresnel);
         float glint=pow(max(0.,dot(reflected,lightDir)),68.);
         water+=vec3(.26,.26,.23)*glint*fade;
         gl_FragColor=vec4(mix(water,horizon,1.-exp(-.0000021904*d*d)),1.);

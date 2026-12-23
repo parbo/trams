@@ -82,6 +82,7 @@ export class Walkers {
   private people=coats.map((_,i)=>new Walker(i));
   private riders=Array.from({length:10},(_,i)=>new Walker(i+2));
   private pedestrians:Walker[]=[];
+  get visibleRoots(){return [...this.people,...this.riders,...this.pedestrians].map(p=>p.root)}
   private scene:T.Scene;
   private served?:number;
   reset(){this.served=undefined}

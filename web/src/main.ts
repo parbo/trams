@@ -19,6 +19,33 @@ function resetController(){
 const drive=new Traction();
 const sound=new TramAudio();
 function cameraPreferences(world:World){
+  const graphics=el<HTMLSelectElement>('graphics'),blur=el<HTMLInputElement>('motion-blur');
+  const cinema=world.cinema;
+  blur.checked=cinema.blur;
+  if(!cinema.budget.supported){
+    for(const option of Array.from(graphics.options))if(['high','balanced'].includes(option.value))option.disabled=true;
+    graphics.options[0].text='Auto · basic graphics on this device';
+  }
+  try{
+    const saved=localStorage.getItem('trams-graphics');
+    if(Array.from(graphics.options).some(o=>!o.disabled&&o.value===saved))graphics.value=saved!;
+    const motion=localStorage.getItem('trams-motion');
+    if(motion!==null)blur.checked=motion==='true';
+  }catch{}
+  const applyGraphics=()=>{
+    const mode=graphics.value;
+    if(mode==='auto'||mode==='high'||mode==='balanced'||mode==='low')cinema.choose(mode);
+    blur.disabled=!cinema.budget.supported||mode==='low';
+    cinema.blur=blur.checked;
+  };
+  applyGraphics();
+  graphics.onchange=blur.onchange=()=>{
+    applyGraphics();
+    try{
+      localStorage.setItem('trams-graphics',graphics.value);
+      localStorage.setItem('trams-motion',String(blur.checked));
+    }catch{}
+  };
   const spring=el<HTMLInputElement>('spring');
   try{spring.checked=localStorage.getItem('trams-spring')!=='false'}catch{}
   drive.spring=spring.checked;

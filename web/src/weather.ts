@@ -23,7 +23,8 @@ export const air={
   skyExposure:{value:0},
   horizon:{value:new T.Color('#d3d9d9')},
   clouds:{value:noise()},
-  lightDir:{value:new T.Vector3(-.6,.47,.62).normalize()},
+  // Brightest cloud in the panorama at (478,157) in the 1024×512 source.
+  lightDir:{value:new T.Vector3(.80,.57,-.17).normalize()},
 };
 
 export const skyLight=`
@@ -76,7 +77,7 @@ export function lightCity(scene:T.Scene,hdr=true){
   sky.frustumCulled=false;
   sky.renderOrder=1000;
   scene.add(diffuse,light,sky);
-  if(!hdr)return;
+  if(!hdr)return light;
   // The HDR sky drives both GGX prefiltering (Three's automatic PMREM)
   // and explicit reflection rays in the water, glass and rail shaders.
   new HDRLoader().load('/overcast.hdr',map=>{
@@ -85,8 +86,9 @@ export function lightCity(scene:T.Scene,hdr=true){
     air.panorama.value=map;
     air.skyExposure.value=.59;
     scene.environment=map;
-    scene.environmentIntensity=.58;
+    scene.environmentIntensity=.43;
     diffuse.intensity=.32;
-    light.intensity=.96;
+    light.intensity=1.6;
   },undefined,()=>console.warn('Using procedural overcast lighting'));
+  return light;
 }

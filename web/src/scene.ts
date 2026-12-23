@@ -7,6 +7,9 @@ import {platformGeometry} from './platform';
 import {mappedShelter} from './shelter';
 import {lightCity,visibilityRange} from './weather';
 import {CityFinish} from './finish';
+import {Cinema} from './cinema';
+import {RiverReflection} from './river';
+import {GroundContact} from './contact';
 import {DistrictGround,Terrain,pavingHeight} from './terrain';
 import {vessel} from './harbour';
 import {curvedTrack,runningRails,steel} from './rails';
@@ -37,21 +40,28 @@ export type Pack = {trees?:number[][];parks?:number[][];projection:{origin_easti
 type Feature = {id:string;kind:string;geometry:string;coordinates:number[][]|number[][][];height_m:number|null;tags:Record<string,string>};
 const up=new T.Vector3(0,1,0);
 export class World {
+  readonly cinema:Cinema;
   renderer:T.WebGLRenderer; scene=new T.Scene(); camera=new T.PerspectiveCamera(65,1,.15,visibilityRange);
   route=new T.Group(); scenery=new T.Group(); tram=new T.Group(); sections:T.Group[]=[];
   pack!:Pack; direction='outbound'; exterior=false; yaw=0; pitch=.12; zoom=34;
   private surfaces=new Streetscape();
+  private river=new RiverReflection();
   private terrain?:Terrain;
   private district?:DistrictGround;
   private nearbyRails=new Map<string,Point[]>();
   private walkers=new Walkers(this.scene);
+  private trackedWalkers=0;
   private cars=new RoadTraffic();
+  private contacts=new GroundContact();
   roadNoise(){return this.cars.roadNoise(this.camera)}
   streetState!:Street;
   private points?:Points;
   get shared(){return this.streetState.shared}
   get switch(){return this.streetState?.points}
   setSwitch(sw:Switch){
+    this.cinema.reset();
+    this.finish.probe.reset();
+    this.timer=2;
     this.walkers.reset();
     this.cars.restart();
     this.streetState=new Street(this.pack,this.timetable!,sw);
@@ -142,7 +152,7 @@ export class World {
   get pendingTiles(){return this.pending.size+this.assembling.size}
   renderStats(){
     const {width,height}=this.renderer.domElement;
-    return width+'×'+height+' · '+
+    return this.cinema.budget.settings.name+' · '+width+'×'+height+' · '+
       (this.loaded.size-this.assembling.size)+' tiles · '+this.pendingTiles+' pending';
   }
   constructor(canvas:HTMLCanvasElement){
@@ -150,13 +160,14 @@ export class World {
     this.renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
     // Count all three door feeds, mirror, main view and overlay together.
     this.renderer.info.autoReset=false;
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
     this.renderer.outputColorSpace=T.SRGBColorSpace;
     this.renderer.toneMapping=T.AgXToneMapping;
-    this.renderer.toneMappingExposure=1.35;
+    this.renderer.toneMappingExposure=1.28;
     this.finish.watch(this.scene);
-    lightCity(this.scene,this.renderer.extensions.has('EXT_color_buffer_float'));
-    this.scene.add(this.route,this.scenery,this.tram,...this.cars.meshes);
+    const sun=lightCity(this.scene,this.renderer.extensions.has('EXT_color_buffer_float'));
+    this.cinema=new Cinema(this.renderer,sun);
+    for(const car of this.cars.meshes)this.cinema.motion.track(car);
+    this.scene.add(this.route,this.scenery,this.tram,...this.cars.meshes,this.contacts.mesh);
     const ground=new T.Mesh(new T.PlaneGeometry(18000,18000),new T.MeshStandardMaterial({color:'#899b85',roughness:1}));
     ground.rotation.x=-Math.PI/2;ground.position.y=-5;this.scene.add(ground);
     for(let i=0;i<3;i++){
@@ -174,6 +185,8 @@ export class World {
     }
     this.vehicle.build((room,lever)=>this.cab.install(room,lever)).then(()=>{
       this.scene.add(this.vehicle.root,this.cab.root);
+      this.cinema.motion.track(this.vehicle.root);
+      this.cinema.motion.track(this.cab.root);
       this.detailed=true;
     }).catch(error=>console.warn('Using simplified tram',error));
     const gesture=new ViewGesture();
@@ -210,7 +223,7 @@ export class World {
     view.zoom=zoomDistance(view.zoom,factor,!!this.switch?.outside);
   }
   resize(){
-    this.renderer.setSize(innerWidth,innerHeight);
+    this.cinema.resize();
     this.frameCamera();
   }
   private frameCamera(){
@@ -453,6 +466,7 @@ export class World {
               ...surfaceDepth(f.kind==='green'?'grass':'paving')}));
           mesh.position.y=f.kind==='street'||f.kind==='green'?
             pavingHeight(outer,z,this.pack.path,this.timetable!.path):z;
+          if(f.kind==='water')this.river.observe(mesh,this.camera);
           group.add(mesh);
         }
       }
@@ -509,6 +523,7 @@ export class World {
     }
   }
   toggle(){
+    this.cinema.reset();
     this.exterior=!this.exterior;
     this.pitch=this.exterior?.27:this.cabPitch;this.yaw=this.exterior?-.82:0;
     this.centreWalk();
@@ -533,6 +548,11 @@ export class World {
     const front=this.at(distance),dir=this.at(distance-4).sub(this.at(distance-11)).normalize(),heading=Math.atan2(dir.x,-dir.z);
     this.cars.render(clock,front,this.landmarks.get('Hisingsbron')?.model?.visible);
     if(this.timetable&&this.detailed)this.renderTraffic(this.timetable,clock,front);
+    const people=this.walkers.visibleRoots;
+    while(this.trackedWalkers<people.length)this.cinema.motion.track(people[this.trackedWalkers++]);
+    this.contacts.begin(this.cars.meshes[0],people);
+    this.contacts.tram(this.vehicle);
+    for(const slot of this.fleet)this.contacts.tram(slot.tram);
     if(this.exterior){const angle=heading+this.yaw;const target=this.at(distance-15.33).add(new T.Vector3(0,1.8,0));this.camera.position.copy(target).add(new T.Vector3(-Math.sin(angle)*this.zoom*Math.cos(this.pitch),Math.max(1.2,Math.sin(this.pitch)*this.zoom+2),Math.cos(angle)*this.zoom*Math.cos(this.pitch)));this.aimExterior(target)}
     else{this.camera.position.copy(front).addScaledVector(dir,-1).add(new T.Vector3(0,2.3,0));const angle=heading+this.yaw;this.camera.lookAt(this.camera.position.clone().add(new T.Vector3(Math.sin(angle)*Math.cos(this.pitch),Math.sin(-this.pitch),-Math.cos(angle)*Math.cos(this.pitch))))}
     const inCab=this.detailed&&!this.exterior&&!this.switch.outside;
@@ -545,7 +565,12 @@ export class World {
       this.vehicle.root.visible=false;
     }
     if(this.switch.outside)this.points?.walk(this,this.switch);
-    this.renderer.render(this.scene,this.camera);
+    this.finish.probe.update(this.renderer,this.scene,front,this.vehicle.root,this.cab.root,
+      clock,this.cinema.budget.settings.reflections);
+    this.river.capture(this.renderer,this.scene,this.camera,this.surfaces.water,
+      this.cab.root,clock,this.cinema.budget.settings.reflections);
+    this.cinema.render(this.scene,this.camera,dt);
+    this.surfaces.water.uniforms.hasRiver.value=false;
     this.monitors.draw(this.renderer);
   }
 
@@ -564,7 +589,10 @@ export class World {
       this.fleet.push(slot);
       slot.tram.root.visible=false;
       this.scene.add(slot.tram.root);
-      slot.tram.build().then(()=>slot.ready=true).catch(error=>console.warn(error));
+      slot.tram.build().then(()=>{
+        this.cinema.motion.track(slot.tram.root);
+        slot.ready=true;
+      }).catch(error=>console.warn(error));
     }
     this.fleet.forEach((slot,i)=>{
       const entry=visible[i];
