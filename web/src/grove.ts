@@ -1,8 +1,9 @@
 import * as T from 'three';
+import {crowns,leafMap,wood} from './foliage.ts';
 import type {Pack} from './scene';
 import type {Timetable} from './traffic';
 
-export function grove(pack:Pack,traffic:Timetable,ground:(x:number,y:number)=>number){
+export function grove(pack:Pack,traffic:Timetable,ground:(x:number,y:number)=>number,map=leafMap()){
   const root=new T.Group();
   const rails=pack.path.map(p=>[p.x,p.y]).concat(traffic.path.map(([,x,,s])=>[x,-s]));
   for(const [cx,cy] of [[316797,6396386],[317897,6397336],[319200,6399150]]){
@@ -31,8 +32,8 @@ export function grove(pack:Pack,traffic:Timetable,ground:(x:number,y:number)=>nu
   for(const trees of cells.values())plant(trees,false,true);
   function plant(trees:number[][],avenue:boolean,park:boolean){
     const tall=avenue||park;
-    const trunks=new T.InstancedMesh(new T.CylinderGeometry(tall?.22:.13,tall?.34:.21,tall?8:5,park?4:6,1,true),new T.MeshStandardMaterial({color:0x695646}),trees.length);
-    const leaves=new T.InstancedMesh(new T.IcosahedronGeometry(1,avenue?1:0),new T.MeshStandardMaterial({flatShading:true}),trees.length);
+    const trunks=new T.InstancedMesh(wood(tall),new T.MeshStandardMaterial({color:0x695646}),trees.length);
+    const leaves=crowns(trees.length,map);
     const obj=new T.Object3D();
     trees.forEach(([x,y,seed],i)=>{
       const h=ground(x,y);
@@ -43,10 +44,10 @@ export function grove(pack:Pack,traffic:Timetable,ground:(x:number,y:number)=>nu
       obj.updateMatrix();
       trunks.setMatrixAt(i,obj.matrix);
       obj.position.y=h+(tall?5+radius*1.35:3+radius);
-      obj.scale.set(radius,radius*1.35,radius);
+      obj.scale.set(radius,radius*(1.18+seed%9*.035),radius*(.86+seed%7*.04));
       obj.updateMatrix();
       leaves.setMatrixAt(i,obj.matrix);
-      leaves.setColorAt(i,new T.Color([0x516b41,0x597847,0x718c50,0x44654b][seed%4]));
+      leaves.setColorAt(i,new T.Color([0x749147,0x809d56,0x9cae55,0x60844e][seed%4]));
     });
     if(park)trunks.name=leaves.name='park';
     root.add(trunks,leaves);

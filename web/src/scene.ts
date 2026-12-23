@@ -16,6 +16,7 @@ import {curvedTrack,runningRails,steel} from './rails';
 import {glasiaren} from './glasiaren';
 import {annedal} from './annedal';
 import {grove} from './grove';
+import {parkFoliage} from './foliage';
 import {RoadTraffic} from './cars';
 import {gardenHouse} from './gardenHouse';
 import {cathedral} from './cathedral';
@@ -89,6 +90,8 @@ export class World {
       const projection=this.pack.projection;
       group.position.set(originEasting-projection.origin_easting,0,projection.origin_northing-originNorthing);
       if(!entry.model){
+        const planting=group.getObjectByName('Planting_and_lanterns');
+        if(planting)parkFoliage(planting);
         const platinan=group.getObjectByName('Platinan');
         if(platinan)glazePlatinan(platinan);
         const glass=group.getObjectByName('NordstanGlass');
