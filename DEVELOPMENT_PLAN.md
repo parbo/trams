@@ -100,7 +100,13 @@ Track the same lever through every step. It cannot appear at the switch by itsel
 | 4. Full Line 2 | Extend to both termini, verify both directions, add chapter starts and a few scheduled AI trams, then test full-length runs. | Both directions can be driven end to end. Scheduled stops and platform sides match the selected trips. Map, signals, stop logic and scenery remain consistent through a full run. |
 | 5. Street operations | Introduce pedestrians, the repeating bell, scheduled services from other lines and occasional manual switch recovery. | Complete a run that requires a bell warning, following another line on shared rails and carrying the onboard lever out and back to recover a failed switch. Recheck junction safety, restart behavior and performance with all features enabled. |
 
-Later releases can add other tram models, more service patterns, rain and night driving, and denser traffic. Reuse the route pack format for future lines.
+Later releases can add other tram models, more service patterns and denser traffic. Reuse the route pack format for future lines.
+
+## Weather and visibility
+
+Keep lighting and weather independent of the service timetable. Check the same stop by day, at dusk and at night. Evening light should stay cool away from the sun. At night, check both travel directions for illuminated pavement, forward-facing headlights and red rear lamps. Streetlight locations are approximate and need a route review around bridges, stops and junctions.
+
+In light and heavy rain, verify that water builds up on the front glass with the wipers off. Check intermittent, normal and fast sweeps while looking around. Keep the instruments, side windows and driving controls clear. Repeat on a phone and check sustained frame times on a full service.
 
 ## First implementation task
 

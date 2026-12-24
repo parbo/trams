@@ -26,6 +26,8 @@ V switches between cab and exterior. Drag to look around and double-click to cen
 
 Choose **Switch failure** to practise manual recovery. Stop 8–30 m short, apply the brake, press K to secure the tram, L to take the lever and F to exit. Walk with W and S. At the switch press L separately to insert, throw and retrieve the lever. Walk back, press F to enter, L to stow and K to release. Press V on foot to toggle first and third person. **Follow Line 5** starts at Frihamnen with a scheduled tram ahead.
 
+**Weather and visibility** — Choose the time of day and weather at startup or in Pause. The timetable stays on service time. In rain, tap **Wipers** in the cab or press **J** to cycle through Off, Intermittent, Normal and Fast. The blades finish their stroke when switched off. Vehicle lights turn on automatically in low light and rain.
+
 ## Checks and route inspection
 
 ```powershell
