@@ -190,7 +190,12 @@ export class CityFinish {
               roughnessFactor=mix(arm.g,.23,damp*.84);
             }
             diffuseColor.rgb*=mix(.95,.62,damp);
-            roughnessFactor=mix(roughnessFactor,.115,roadRain*.78);
+            // Wet aggregate still scatters light. Reserve clearer reflections
+            // for shallow pools, which spread as rainfall increases.
+            float basin=wear*.65+aggregate*.35;
+            float puddle=smoothstep(.72-.14*roadRain,.86-.14*roadRain,basin);
+            float wetRoughness=mix(.49,.27,puddle*roadRain);
+            roughnessFactor=mix(roughnessFactor,wetRoughness,roadRain);
           #elif CITY_LAYER <= 4
             vec2 tile=finishPoint.xz*vec2(1.6,2.4);
             tile.x+=.5*mod(floor(tile.y),2.);
@@ -233,6 +238,9 @@ export class CityFinish {
           vec3 radiance=textureLod(streetEnv,hit-probeOrigin,lod).rgb;
           if(probeMix<1.)radiance=mix(textureLod(streetHistory,hit-previousOrigin,lod).rgb,radiance,probeMix);
           vec3 f=mix(material.specularColorBlended,vec3(1.),pow(1.-saturate(dot(viewer,normal)),5.));
+          #if CITY_LAYER <= 0
+            f*=mix(1.,.52,roadRain);
+          #endif
           outgoingLight+=blend*(radiance*f-reflectedLight.indirectSpecular);
         }
         #if CITY_LAYER != 99
