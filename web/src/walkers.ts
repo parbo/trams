@@ -58,7 +58,12 @@ export function transfer(i:number,boarding:boolean,elapsed:number){
   const t=elapsed-(boarding?boardAt(i):i*.36);
   if(boarding?t>=2.7:t<0)return;
   const progress=T.MathUtils.clamp(boarding?2.7-t:t,0,2.7);
-  const x=1.13+Math.min(progress,1.9)*1.13;
+  // Keep the doorway path straight across the threshold. On the platform,
+  // alighters turn into the inner lane while boarders queue farther out.
+  const threshold=1.13+Math.min(progress,1.6)*1.13;
+  // The tail swings out beyond the track tangent at Axel Dahlströms Torg.
+  const lane=boarding?(i===4?.59:.83):.09;
+  const x=threshold+T.MathUtils.clamp((progress-1.6)/.9,0,1)*lane;
   const z=Math.max(0,progress-1.6)*(boarding?1:-1);
   return {x,z,y:.18+.39*T.MathUtils.clamp((1.99-x)/.74,0,1),moving:t>=0&&t<2.7};
 }
@@ -150,17 +155,18 @@ export class Walkers {
       const step=transfer(i,boarding,time-(start-boardAt(i)));
       if(!step)return;
       const body=this.cars[car];
-      const queue=assignment?.queued?T.MathUtils.clamp(start+1-time,0,1):0;
-      const lateral=step.x+.58*queue;
+      // Queue along the platform instead of pushing the second passenger
+      // out over the back edge on curves. Step up as the first rider boards.
+      const queue=assignment?.queued?T.MathUtils.clamp(start-time,0,1):0;
       rider.root.visible=true;
-      rider.root.position.set(lateral,step.y,door+platformStep(step.z,behind)).applyQuaternion(body.quaternion).add(body.position);
+      rider.root.position.set(step.x,step.y,door+platformStep(step.z+.85*queue,behind)).applyQuaternion(body.quaternion).add(body.position);
       if(assignment&&time<start){
         const [from,z]=doors[i],origin=this.platformCars[from];
         const wait=transfer(i,true,-1)!;
         const source=new T.Vector3(wait.x,wait.y,z+platformStep(wait.z,doors[i][2])).applyQuaternion(origin.quaternion).add(origin.position);
         const delta=rider.root.position.clone().sub(source);
         const length=delta.length();
-        const progress=Math.min(1,Math.max(0,time)*1.8/Math.max(.01,length));
+        const progress=Math.min(1,Math.max(0,time)*1.94/Math.max(.01,length));
         if(progress<1&&length>0){
           rider.root.position.lerpVectors(source,rider.root.position,progress);
           rider.root.rotation.y=Math.atan2(delta.x,delta.z);
