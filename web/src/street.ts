@@ -31,8 +31,10 @@ export class Street {
       pose.distance>=this.points.distance-7&&pose.distance<=this.points.distance+36);
   }
   action(key:string,s:State,braked:boolean){
-    if((key==='q'||key==='k'&&!this.points.secured)&&this.occupied)return;
+    if((key==='q'||key==='k'&&!this.points.secured)&&this.occupied)return false;
+    if(key==='q'&&!this.points.canRecover(s.distance_m,s.speed_mps,braked))return false;
     this.points.action(key,s.distance_m,s.speed_mps,braked);
+    return true;
   }
   update(s:State,dt:number,walk:number,bell:boolean){
     const {clock_s:clock,distance_m:front,speed_mps:speed}=s;

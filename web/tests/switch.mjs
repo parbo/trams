@@ -31,6 +31,10 @@ for(const name of ['outbound','inbound','outbound-full','inbound-full']){
   auto.update(1,front-75,0,0);
   assert.equal(auto.confirmed,auto.site.required);
   assert.equal(auto.limit,undefined);
+  // Pressing Q after a successful automatic change must not apply the
+  // parking brake or cancel a queued door command in the input handler.
+  const moving={distance_m:front-60,speed_mps:8};
+  assert.equal(Street.prototype.action.call({points:auto,occupied:false},'q',moving,false),false);
   const sw=new Switch(pack,0,true,1);
   const key=k=>sw.action(k,front,0,true);
   const walk=dir=>sw.update(100,front,dir,20);

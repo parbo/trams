@@ -407,7 +407,7 @@ el('again').onclick=()=>{reset();pause(false)};
 function switchAction(key:string){
   if(paused)return;
   const sw=world.switch,wasOutside=sw.outside;
-  world.streetState.action(key,snapshot.state,drive.notch<0);
+  if(!world.streetState.action(key,snapshot.state,drive.notch<0))return;
   if(!wasOutside&&sw.outside)world.centreWalk();
   if(sw.secured||key==='q'&&sw.aligned){
     ring(false);walk.clear();drive.set(-4);command=0;emergencyHolds.clear();emergency=false;
