@@ -118,6 +118,9 @@ export class CityFinish {
       shader.uniforms.lampMap=roadLighting.texture;
       shader.uniforms.lampOrigin=roadLighting.origin;
       shader.uniforms.streetEnv=this.probe.map;
+      shader.uniforms.streetHistory=this.probe.history;
+      shader.uniforms.previousOrigin=this.probe.oldCentre;
+      shader.uniforms.probeMix=this.probe.mix;
       shader.uniforms.probeReady=this.probe.enabled;
       shader.uniforms.probeOrigin=this.probe.centre;
       if(surface<=0){
@@ -133,7 +136,7 @@ export class CityFinish {
           (surface<=0?'(modelMatrix*vec4(position,1.)).xyz;':'position;')+
           (pane?'localEye=transpose(mat3(modelMatrix))*(cameraPosition-modelMatrix[3].xyz)-position;':''));
       shader.fragmentShader=eye+'uniform float lampLevel; uniform vec2 lampOrigin; uniform sampler2D lampMap;\n'+
-        'uniform float roadRain,roadSnow; uniform samplerCube streetEnv; uniform bool probeReady; uniform vec3 probeOrigin;\n'+
+        'uniform float roadRain,roadSnow,probeMix; uniform samplerCube streetEnv,streetHistory; uniform bool probeReady; uniform vec3 probeOrigin,previousOrigin;\n'+
         'varying vec3 finishPoint; uniform sampler2D finishMap,asphaltColour,asphaltNormal,asphaltARM; uniform float finishAmount;\n'+
         shader.fragmentShader.replace('#include <normal_fragment_maps>',`
         #include <normal_fragment_maps>
@@ -219,9 +222,16 @@ export class CityFinish {
         if(probeReady&&roughnessFactor<.58){
           vec3 viewer=normalize(vViewPosition);
           vec3 worldRay=inverseTransformDirection(reflect(-viewer,normal),viewMatrix);
-          vec3 delta=cameraPosition-probeOrigin-transpose(mat3(viewMatrix))*vViewPosition;
+          vec3 surfacePoint=cameraPosition-transpose(mat3(viewMatrix))*vViewPosition;
+          vec3 origin=mix(previousOrigin,probeOrigin,probeMix);
+          vec3 delta=surfacePoint-origin;
           float blend=(1.-smoothstep(20.,72.,length(delta)))*(1.-smoothstep(.2,.58,roughnessFactor));
-          vec3 radiance=textureLod(streetEnv,worldRay,roughnessFactor*6.).rgb;
+          // Estimate the reflected facade hit in world space so wet paving
+          // responds to camera travel even between completed captures.
+          vec3 hit=surfacePoint+worldRay*28.;
+          float lod=roughnessFactor*6.;
+          vec3 radiance=textureLod(streetEnv,hit-probeOrigin,lod).rgb;
+          if(probeMix<1.)radiance=mix(textureLod(streetHistory,hit-previousOrigin,lod).rgb,radiance,probeMix);
           vec3 f=mix(material.specularColorBlended,vec3(1.),pow(1.-saturate(dot(viewer,normal)),5.));
           outgoingLight+=blend*(radiance*f-reflectedLight.indirectSpecular);
         }
