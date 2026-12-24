@@ -48,12 +48,15 @@ export class Vehicle {
     if(interior)interior(part('Cab'),part('TractionHandle'));
     this.joints=['Bellows','Bellows'].map(part);
     this.wheels=['Motor','Trailer','Trailer','Motor'].map(part);
+    // The scene watches additions immediately, so tag shared materials first.
+    for(const body of this.bodies)body.traverse(object=>{
+      if(object instanceof T.Mesh&&['light','red','glass','sky'].includes(object.material.name)){
+        object.material.userData.tramLamp=true;
+      }
+    });
     this.root.add(...this.bodies,...this.joints,...this.wheels);
     // The exported node carries the slide direction. Its material meshes share its prefix.
     this.root.traverse(object=>{
-      if(object instanceof T.Mesh&&['light','red'].includes(object.material.name)){
-        object.material.userData.tramLamp=true;
-      }
       if(Math.abs(object.userData.slide)===1)this.leaves.push(object);
     });
     if(this.leaves.length!==10)throw Error('Expected five pairs of sliding doors');

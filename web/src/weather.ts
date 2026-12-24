@@ -111,7 +111,8 @@ export function lightCity(scene:T.Scene,hdr=true,interior?:T.Scene){
   sky.renderOrder=1000;
   scene.add(diffuse,light,sky);
   const cabSun=light.clone(),cabSky=diffuse.clone();
-  interior?.add(cabSun,cabSky);
+  const cabFill=new T.HemisphereLight(0xffefd5,0x939fae,0);
+  interior?.add(cabSun,cabSky,cabFill);
   let time='Day',weather='Overcast';
   function set(t:string,w:string){
     time=t;weather=w;
@@ -134,6 +135,7 @@ export function lightCity(scene:T.Scene,hdr=true,interior?:T.Scene){
     cabSun.color.copy(light.color);
     cabSun.position.copy(light.position);
     cabSky.intensity=Math.max(.22,diffuse.intensity);
+    cabFill.intensity=.95*air.darkness.value;
     cabSun.intensity=Math.max(.23,light.intensity);
     if(interior)interior.environmentIntensity=Math.max(.13,scene.environmentIntensity);
   }

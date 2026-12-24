@@ -106,6 +106,7 @@ export class CityFinish {
     if(m.name==='blue'||m.name==='cream')m.roughness=.32;
     if(m.name==='glass')m.roughness=.12;
     const lamp=m.userData.tramLamp?m.name:m.name==='car-trim'?'car':'';
+    const pane=lamp==='glass'||lamp==='sky';
     m.customProgramCacheKey=()=>key+'-city-finish-'+surface+lamp;
     m.onBeforeCompile=(shader,renderer)=>{
       original.call(m,shader,renderer);
@@ -126,10 +127,12 @@ export class CityFinish {
         shader.uniforms.asphaltARM={value:arm};
       }
       shader.defines={...shader.defines,CITY_LAYER:surface};
-      shader.vertexShader='varying vec3 finishPoint;\n'+shader.vertexShader.replace(
+      const eye=pane?'varying vec3 localEye;\n':'';
+      shader.vertexShader=eye+'varying vec3 finishPoint;\n'+shader.vertexShader.replace(
         '#include <begin_vertex>','#include <begin_vertex>\nfinishPoint='+
-          (surface<=0?'(modelMatrix*vec4(position,1.)).xyz;':'position;'));
-      shader.fragmentShader='uniform float lampLevel; uniform vec2 lampOrigin; uniform sampler2D lampMap;\n'+
+          (surface<=0?'(modelMatrix*vec4(position,1.)).xyz;':'position;')+
+          (pane?'localEye=transpose(mat3(modelMatrix))*(cameraPosition-modelMatrix[3].xyz)-position;':''));
+      shader.fragmentShader=eye+'uniform float lampLevel; uniform vec2 lampOrigin; uniform sampler2D lampMap;\n'+
         'uniform float roadRain,roadSnow; uniform samplerCube streetEnv; uniform bool probeReady; uniform vec3 probeOrigin;\n'+
         'varying vec3 finishPoint; uniform sampler2D finishMap,asphaltColour,asphaltNormal,asphaltARM; uniform float finishAmount;\n'+
         shader.fragmentShader.replace('#include <normal_fragment_maps>',`
@@ -232,7 +235,27 @@ export class CityFinish {
               (lightPair.r*vec3(1.15,.72,.35)+lightPair.g*vec3(.86,.95,1.));
           }
         #endif
-        ${lamp==='car'?`
+        ${pane?`
+          // Project the solid model's panes onto successive interior planes.
+          // Keep the front windscreen dim so the driver can see out at night.
+          bool sidePane=abs(finishPoint.x)>1.25;
+          vec3 eyeRay=sidePane?localEye.zyx:localEye;
+          vec2 ray=clamp(eyeRay.xy/max(.4,abs(eyeRay.z)),vec2(-2.),vec2(2.));
+          vec2 windowPos=sidePane?finishPoint.zy:finishPoint.xy;
+          vec2 farWall=windowPos-ray*1.65;
+          float opposite=smoothstep(.04,.12,abs(fract(farWall.x*.74)-.5))
+            *smoothstep(1.7,1.82,farWall.y)*(1.-smoothstep(2.38,2.52,farWall.y));
+          vec3 room=mix(vec3(.82,.66,.42),vec3(.18,.24,.25),opposite);
+          float strip=abs(windowPos.y-ray.y*.36-2.64);
+          room+=vec3(2.2,2.,1.55)*(1.-smoothstep(.035,.065+fwidth(strip),strip));
+          vec2 seat=windowPos-ray*.58;
+          float back=length(vec2((fract(seat.x*1.24)-.5)*2.1,(seat.y-1.65)*2.6));
+          room=mix(room,vec3(.045,.15,.23),1.-smoothstep(.91,1.,back));
+          float rail=abs(fract((windowPos.x-ray.x*.24)*.68)-.5);
+          room=mix(room,vec3(.85,.41,.075),1.-smoothstep(.01,.02+fwidth(rail),rail));
+          float saloon=sidePane||finishPoint.z>5.?1.:.045;
+          outgoingLight+=room*saloon*(.06+lampLevel*.94);
+        `:lamp==='car'?`
           if(abs(finishPoint.z)>2.15&&finishPoint.y>.65&&finishPoint.y<.89)
             outgoingLight+=lampLevel*(finishPoint.z<0.?vec3(6.,5.,3.8):vec3(3.,.02,.01));
         `:lamp==='light'?'outgoingLight+=lampLevel*vec3(8.,7.,5.);':lamp==='red'?'outgoingLight+=lampLevel*vec3(4.,.02,.01);':''}
