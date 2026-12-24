@@ -1,5 +1,6 @@
+import {applyStreet,advanceService,type Snapshot} from './service';
 import {prepareMap,routeMap} from './routeMap';
-import {stopResults,type Service} from './report';
+import {stopResults} from './report';
 import './style.css';
 import {Holds,WalkHolds} from './holds';
 const bellHolds=new Holds(),emergencyHolds=new Holds();
@@ -139,7 +140,7 @@ function cameraPreferences(world:World){
 }
 import init, {TramSimulation} from './generated/trams_sim';
 import {World, type Pack} from './scene';
-import {dwellSeconds,followLeadSeconds,simulationRoute, type SignalState} from './operations';
+import {dwellSeconds,followLeadSeconds,simulationRoute} from './operations';
 const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const start=el<HTMLDialogElement>('start'),help=el<HTMLDialogElement>('help-dialog'),result=el<HTMLDialogElement>('result');
 const pausedDialog=el<HTMLDialogElement>('paused-dialog');
@@ -147,8 +148,7 @@ const profiler=new FrameWindow(),stats=el('stats');
 let driveProfile=new DriveProfile();
 start.showModal();
 let world:World,simulation:TramSimulation,pack:Pack,paused=true,emergency=false,command=0,reported=false,ready=false;
-type State={clock_s:number;distance_m:number;speed_mps:number;doors:string;door_remaining_s:number;dwell_remaining_s:number;active_stop:number|null;signal_wait:number|null;last_rejection:string|null;door_command_tick:number;finished:boolean};
-let snapshot:{state:State;signals:SignalState[];services:Service[];report:null|{served:number;missed:number;points:number;total_stopping_error_m:number;punctuality_error_s:number;braking_comfort_cost:number;signal_interventions:number}};
+let snapshot:Snapshot;
 let rejectedUntil=0,rejected='',lastFeedbackTick=0;
 const time=(s:number)=>`${String(Math.floor(s/3600)%24).padStart(2,'0')}:${String(Math.floor(s/60)%60).padStart(2,'0')}:${String(Math.floor(s)%60).padStart(2,'0')}`;
 const chapter=el<HTMLSelectElement>('chapter');
@@ -221,7 +221,7 @@ function ring(held:boolean,source?:number|'key'|'pad'){
   if(source===undefined)bellHolds.clear();
   else if(!bellHolds.change(source,held))return;
   sound.bell(held);
-  if(held)updateStreet(0);
+  if(held)applyStreet(serviceInput(0));
   bell.setAttribute('aria-pressed',String(held));
   bell.textContent=held?'Ringing':mobile.matches?'Bell':'Bell · B';
 }
@@ -232,11 +232,9 @@ bell.onpointerdown=e=>{
 };
 bell.onlostpointercapture=bell.onpointercancel=bell.onpointerup=e=>ring(false,e.pointerId);
 bell.oncontextmenu=e=>e.preventDefault();
-function updateStreet(dt:number){
-  const s=snapshot.state;
-  const limit=world.streetState.update(s,dt,padWalk||walk.direction,sound.ringing);
-  simulation.set_obstruction(Number.isFinite(limit)?limit:undefined);
-  if(limit-s.distance_m<.1)drive.set(-4);
+function serviceInput(dt:number){
+  return {simulation,street:world.streetState,drive,state:snapshot.state,
+    dt,walk:padWalk||walk.direction,bell:sound.ringing};
 }
 function equipment(){
   const sw=world.switch;
@@ -560,15 +558,8 @@ function frame(now:number){
   if(simulation&&ready){
     pollController(dt);
     if(!paused){
-      if(command===1||snapshot.state.doors!=='closed')drive.release();
-      drive.advance(dt);
-      updateStreet(dt);
-      const handle=drive.notch;
-      simulation.advance(dt,Math.max(0,handle)/4,Math.max(0,-handle)/4,emergency||padEmergency,command);
+      snapshot=advanceService(serviceInput(dt),command,emergency||padEmergency);
       command=0;
-      snapshot=JSON.parse(simulation.snapshot());
-      // Check the old boundary before the leader advances again.
-      if(world.shared.limit-snapshot.state.distance_m<.01)drive.set(-4);
     }
     const s=snapshot.state;
     const index=s.active_stop===null?-1:first+s.active_stop;
