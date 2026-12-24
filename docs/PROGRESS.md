@@ -133,3 +133,11 @@ The central ground mesh uses 8 m city samples, a shoreline mask derived from OSM
 Läppstiftet is included in the Hisingsbron model and was checked from both directions. The geometric ship models follow mapped waterlines. [Higab's description of Barken Viking](https://temp.higab.se/vara-hus/barken-viking/) informed the four-mast silhouette. Vessel colours, rigging and deck arrangements are approximate. Other ships use generic deckhouses.
 
 Nordstan and Domkyrkan now use attributed photographic textures. See the [map and asset notices](../data/line2/NOTICE.md). Stop announcements use local Piper clips and an editable phoneme dictionary. Brunnsparken's short vowel is improved, though its stress still needs review with a local speaker.
+
+## Streetlight clearance and cab visibility
+
+Version 57 checks candidate poles against both running tracks, the branch, the current route's platforms and streamed traffic lanes, including the bridge lanes. The clearance check uses continuous segments with a vertical interval around the pole. Candidate locations remain approximate. The checks do not include building entrances or roads without simulated lanes.
+
+Run `node web/tests/cars.mjs` to audit the route packs and `node web/tests/night.mjs` for the crossing, elevation, lamp and beam cases. The full outbound pack had 198 original candidates in the clearance margins out of 422. The revised placement moved 196 and omitted two. The full inbound pack moved 190 of 425 and omitted none. The street audit uses a simplified road height and loads all mapped traffic lanes together.
+
+On the deployed site, the cab view from Nils Ericsonsplatsen toward Hisingsbron showed the illuminated approach and a clear track at 844 × 390. At 390 × 844, selecting heavy rain from Pause and clicking Wipers cleared two sectors of the windshield while the controls remained visible. These were browser viewport checks on desktop hardware. Physical touch input, the full crossing and sustained mobile performance still need verification.
