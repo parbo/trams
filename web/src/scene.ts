@@ -10,7 +10,7 @@ import {CityFinish} from './finish';
 import {Cinema} from './cinema';
 import {RiverReflection} from './river';
 import {GroundContact} from './contact';
-import {DistrictGround,Terrain,pavingHeight} from './terrain';
+import {DistrictGround,Terrain,hillsideBuilding,pavingHeight} from './terrain';
 import {vessel} from './harbour';
 import {curvedTrack,runningRails,steel} from './rails';
 import {glasiaren} from './glasiaren';
@@ -471,8 +471,12 @@ export class World {
           const small=['garage','garages','service','shed','roof'].includes(kind);
           const height=f.height_m??(Number(f.tags['building:levels'])*3.2||
             (small?3.2:garden?6.4:10+hash%5*3));
-          const mesh=this.surfaces.building(shape,Math.max(3,Math.min(100,height)),hash,Math.max(.5,z+5.1));
-          mesh.position.y=z;
+          const nominal=Math.max(3,Math.min(100,height));
+          const lot=this.district&&this.terrain?.ground(x,y)===undefined&&outer.length>=3
+            ? hillsideBuilding(outer,nominal,(u,v)=>this.district!.ground(u,v)??z+.25)
+            : {bottom:z,height:nominal};
+          const mesh=this.surfaces.building(shape,lot.height,hash,Math.max(.5,lot.bottom+5.1));
+          mesh.position.y=lot.bottom;
           mesh.updateMatrixWorld();
           group.add(mesh);
         }else{

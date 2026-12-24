@@ -4,7 +4,7 @@ import {Frustum,Matrix4,Object3D,PerspectiveCamera,Raycaster,Vector3} from 'thre
 import {platformCamera} from '../src/monitors.ts';
 import {placeCars} from '../src/vehicle.ts';
 import {position} from '../src/traffic.ts';
-import {DistrictGround,Terrain,pavingHeight} from '../src/terrain.ts';
+import {DistrictGround,Terrain,hillsideBuilding,pavingHeight} from '../src/terrain.ts';
 import {shoreline} from '../src/quay.ts';
 
 const box=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]];
@@ -22,6 +22,17 @@ for(const name of ['outbound','inbound','outbound-full','inbound-full']){
   if(name.endsWith('-full')){
     const survey=load('sources/southern-ground');
     const district=new DistrictGround(pack,traffic,terrain,survey);
+    const read=file=>JSON.parse(readFileSync(new URL('../public/routes/'+name+'/'+file,import.meta.url)));
+    const slope=read('scenery/index.json').chunks.flatMap(tile=>read(tile.url).features)
+      .find(f=>f.id==='way/28473328').coordinates[0];
+    const ground=(x,y)=>district.ground(x,y);
+    const lot=hillsideBuilding(slope,10,ground);
+    assert.deepEqual(lot,hillsideBuilding([...slope].reverse(),10,ground));
+    assert(lot.height>10);
+    for(const [x,y] of slope){
+      assert(lot.bottom<ground(x,y));
+      assert(lot.bottom+lot.height>ground(x,y));
+    }
     const land=district.build(terrain);
     const vertex=new Vector3();
     let total=0;

@@ -8,6 +8,23 @@ import type {Timetable} from './traffic';
 type Grid={spacing_m:number;easting:number;northing:number;centimetres:(number|null)[][];water:Waters;cutting?:[number,number][]};
 const base=-5;
 
+// Keep a level roof above the uphill wall and expose complete storeys downhill.
+export function hillsideBuilding(ring:number[][],height:number,ground:(x:number,y:number)=>number){
+  let low=Infinity,high=-Infinity;
+  for(let i=0;i<ring.length;i++){
+    const [x,y]=ring[i],[u,v]=ring[(i+1)%ring.length];
+    const steps=Math.max(1,Math.ceil(Math.hypot(u-x,v-y)/4));
+    for(let j=0;j<steps;j++){
+      const z=ground(x+(u-x)*j/steps,y+(v-y)*j/steps);
+      low=Math.min(low,z);
+      high=Math.max(high,z);
+    }
+  }
+  const relief=high-low;
+  const extra=Math.round(relief/6.5)*3.25;
+  return {bottom:low-.25,height:height+Math.max(extra,relief+.75-height)};
+}
+
 // Mapped squares can span the whole street. A corner on a higher pavement
 // must not lift the entire polygon through either track.
 export function pavingHeight(ring:number[][],height:number,path:Pack['path'],reverse:Timetable['path']){
