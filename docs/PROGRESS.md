@@ -141,3 +141,9 @@ Version 57 checks candidate poles against both running tracks, the branch, the c
 Run `node web/tests/cars.mjs` to audit the route packs and `node web/tests/night.mjs` for the crossing, elevation, lamp and beam cases. The full outbound pack had 198 original candidates in the clearance margins out of 422. The revised placement moved 196 and omitted two. The full inbound pack moved 190 of 425 and omitted none. The street audit uses a simplified road height and loads all mapped traffic lanes together.
 
 On the deployed site, the cab view from Nils Ericsonsplatsen toward Hisingsbron showed the illuminated approach and a clear track at 844 × 390. At 390 × 844, selecting heavy rain from Pause and clicking Wipers cleared two sectors of the windshield while the controls remained visible. These were browser viewport checks on desktop hardware. Physical touch input, the full crossing and sustained mobile performance still need verification.
+
+## Restart during manual recovery
+
+Run `node web/tests/service.mjs` to exercise the same frame function used in the browser with the shipped Wasm, spring-return traction, scheduled traffic and crossing logic. The test stops at the failed points, inserts the lever, restarts while the blades are unlocked and compares the entire simulation snapshot with the initial state. It then completes a second run with a manual throw, lever removal, return to the cab and stowage. It also checks a between-frame bell strike, shared-track limits and service at every remaining stop.
+
+The five completed runs cover both 27-stop directions, the five-stop outbound route and the two inbound Line 5 practice starts at Frihamnen (5 and 15 stops). The test generates control inputs directly and rebuilds the street objects at restart. Browser focus, physical input and player recognition of the indicator require separate checks.

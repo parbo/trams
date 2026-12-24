@@ -35,6 +35,7 @@ python -m unittest discover -s tests -q
 cargo test --manifest-path sim/Cargo.toml --features web
 python tools/game.py prepare
 node web/tests/wasm-smoke.mjs
+node web/tests/service.mjs
 ```
 
 The Wasm smoke check completes both real corridors in scheduled and free-drive modes. The [route pipeline guide](docs/ROUTE_PIPELINE.md) explains offline inspection, trip discovery, source pinning and terrain sampling. [Data notices](data/line2/NOTICE.md) cover OSM, GTFS and city geodata. Building heights and the tram's handling are approximations, not survey or vehicle-engineering claims.
