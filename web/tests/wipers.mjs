@@ -29,3 +29,19 @@ assert.equal(w.angle,0);
 assert.equal(w.pane.material.uniforms.sweep.value,0);
 assert.equal(w.pane.material.uniforms.elapsed.value,0);
 assert.ok(w.water.every(v=>v===0));
+
+for(const mode of [1,2,3]){
+  const run=fps=>{
+    const pane=new Windscreen();
+    pane.update(5,1);
+    pane.mode=mode;
+    for(let i=0;i<5*fps;i++)pane.update(1/fps,1);
+    return pane;
+  };
+  const smooth=run(120);
+  for(const fps of [1,15,30,60]){
+    const slow=run(fps);
+    assert(Math.abs(slow.angle-smooth.angle)<1e-8);
+    assert(slow.water.every((v,i)=>Math.abs(v-smooth.water[i])<=1));
+  }
+}

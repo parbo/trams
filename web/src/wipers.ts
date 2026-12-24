@@ -10,15 +10,20 @@ export class Wipers {
   private film=new Float32Array(bins);
   get angle(){return .5-.5*Math.cos(this.phase*Math.PI)}
   advance(dt:number,rain:number){
-    for(let i=0;i<bins;i++)this.film[i]=Math.min(1,this.film[i]+dt*rain*rain*.24);
     // Finish a stroke even when switched off. Substeps cover the turnaround.
     while(dt>0){
-      const step=Math.min(dt,.033);
+      const parked=!this.mode&&!this.phase;
+      const waiting=this.mode===1&&this.delay>0;
+      const rate=this.mode===3?2.45:1.42;
+      const remaining=(2-this.phase)/rate;
+      const step=parked?dt:waiting?Math.min(dt,this.delay):Math.min(dt,1/120,remaining);
+      const deposit=step*rain*rain*.24;
+      for(let i=0;i<bins;i++)this.film[i]=Math.min(1,this.film[i]+deposit);
       dt-=step;
-      if(!this.mode&&!this.phase)break;
-      if(this.mode===1&&this.delay>0){this.delay-=step;continue}
+      if(parked)break;
+      if(waiting){this.delay-=step;continue}
       const start=this.angle;
-      this.phase+=step*(this.mode===3?2.45:1.42);
+      this.phase=step===remaining?2:this.phase+step*rate;
       const end=this.phase>=2?0:this.angle;
       if(this.phase>=2){this.phase=0;this.delay=this.mode===1?2.6:0}
       this.film.fill(0,Math.max(0,Math.floor(Math.min(start,end)*bins)-1),Math.ceil(Math.max(start,end)*bins)+1);
