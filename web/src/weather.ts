@@ -35,6 +35,7 @@ export const air={
 export const skyLight=`
   uniform vec3 tint;
   uniform float clearSky;
+  uniform float darkness;
   uniform sampler2D panorama;
   uniform float skyExposure;
   uniform vec3 horizon;
@@ -60,6 +61,8 @@ export const skyLight=`
     vec3 clear=mix(vec3(.74,1.05,1.45),vec3(.09,.31,.89),sqrt(abs(dir.y)));
     clear+=vec3(1.,.84,.58)*(pow(sun,60.)*.8+smoothstep(.99989,.99998,sun)*12.);
     vec3 sky=mix(cloudLayer(dir),clear,clearSky)*tint;
+    float dusk=smoothstep(.15,.55,darkness)*(1.-smoothstep(.65,1.,darkness));
+    sky+=vec3(.42,.14,.035)*dusk*pow(sun,5.)*exp(-abs(dir.y)*6.);
     return mix(horizon,sky,smoothstep(0.,.14,abs(dir.y)));
   }
 `;
@@ -74,7 +77,7 @@ export function conditions(time:string,weather:string){
   const rain=weather==='Heavy rain'?1:weather==='Light rain'?.55:0;
   const shade=fog?.72:snow?.96:1-.55*rain;
   const daylight=night?.065:evening?.47:morning?.77:1;
-  const tint=new T.Color(night?'#95bbff':evening?'#ffac80':morning?'#ffddb1':'#ffffff').multiplyScalar(daylight*shade);
+  const tint=new T.Color(night?'#95bbff':evening?'#b9ceee':morning?'#ffddb1':'#ffffff').multiplyScalar(daylight*shade);
   const horizon=new T.Color(sunny?'#bfddff':snow?'#e4edf5':'#d3d9d9').multiply(tint);
   const density=fog?.0105:snow?.0048:rain?.0018+rain*.003:sunny?.00084:.00148;
   return {night,evening,morning,sunny,snow,rain,tint,horizon,density,ambient:daylight*shade,
@@ -121,7 +124,7 @@ export function lightCity(scene:T.Scene,hdr=true,interior?:T.Scene){
     air.darkness.value=c.night?1:c.evening?.58:c.morning?.16:0;
     air.lightDir.value.set(c.evening?-.8:.8,c.evening||c.morning?.25:.57,-.17).normalize();
     light.position.copy(air.lightDir.value).multiplyScalar(700);
-    light.color.set(c.night?'#aecaff':c.evening?'#ff9153':c.morning?'#ffd19b':'#fff0d6');
+    light.color.set(c.night?'#aecaff':c.evening?'#ffdbb0':c.morning?'#ffd19b':'#fff0d6');
     light.intensity=(scene.environment?1.6:1.14)*c.direct;
     diffuse.intensity=(scene.environment? .32:3.05)*c.ambient;
     scene.environmentIntensity=.43*c.ambient;

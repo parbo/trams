@@ -20,6 +20,8 @@ for(const t of times)for(const w of forecasts){
   assert.ok(count===0||particles.mesh.count<count);
 }
 assert.ok(conditions('Night','Sunny').ambient<conditions('Day','Sunny').ambient);
+const dusk=conditions('Evening','Overcast').tint;
+assert.ok(dusk.r<dusk.g&&dusk.g<dusk.b);
 assert.ok(conditions('Day','Heavy rain').rain>conditions('Day','Light rain').rain);
 set('Day','Overcast');
 particles.update(101,false);
