@@ -2,6 +2,8 @@ import {RoadTraffic} from '../src/cars.ts';
 import {roadMesh,deckWays} from '../src/roads.ts';
 import {PerspectiveCamera,Vector3,Matrix4} from 'three';
 import {position} from '../src/traffic.ts';
+import {LampSites} from '../src/lampSites.ts';
+import {curvedTrack} from '../src/rails.ts';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 
@@ -139,6 +141,23 @@ for(const name of ['outbound','inbound','outbound-full','inbound-full']){
       if(mesh)traffic.add(f.id,mesh,f.tags);
     }
   }
+  const rail=curvedTrack(pack.path.map(p=>[p.distance_m,p.x,p.z,-p.y]));
+  const at=d=>position(rail,d);
+  const sites=new LampSites([rail,curvedTrack(data.path),data.branch.path],
+    pack.stops.map(stop=>stop.distance_m),at,traffic.roads);
+  let conflicts=0,skipped=0,total=0;
+  for(let d=0;d<pack.length_m;d+=32){
+    const side=total++%2?1:-1;
+    const right=at(d+1).sub(at(d-1)).setY(0).normalize().cross(new Vector3(0,1,0));
+    const old=at(d).addScaledVector(right,side*5.8);
+    if(!sites.clear(old))conflicts++;
+    const pole=sites.pick(at,d,side,pack.length_m);
+    if(!pole){skipped++;continue}
+    assert.ok(sites.clear(pole));
+    assert.ok(pole.distanceTo(at(d))<12);
+  }
+  console.log(name,{total,conflicts,skipped});
+  assert.ok(skipped<total*.05);
   let visible=0;
   for(const stop of pack.stops){
     traffic.restart();

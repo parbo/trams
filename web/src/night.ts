@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {air} from './weather.ts';
+import type {LampSites} from './lampSites.ts';
 
 // One metre per texel. R stores warm lamp pools and G stores headlight beams.
 // Mapping these in world space keeps the pools attached to curved road meshes.
@@ -33,6 +34,8 @@ export class NightLights {
   private lights=new T.InstancedMesh(new T.BoxGeometry(.52,.18,.38),this.bulb,22);
   private posts=new T.InstancedMesh(new T.CylinderGeometry(.065,.11,7,6),new T.MeshStandardMaterial({color:0x43515a}),22);
   private station=-1;
+  sites?:LampSites;
+  private revision=-1;
   private matrix=new T.Matrix4();
   private forward=new T.Vector3();
   private point=new T.Vector3();
@@ -41,27 +44,34 @@ export class NightLights {
     this.root.add(this.posts,this.lights,this.beam,this.beam.target);
     this.posts.frustumCulled=this.lights.frustumCulled=false;
   }
-  reset(){this.station=-1}
+  reset(){this.station=-1;this.sites=undefined}
   update(distance:number,length:number,at:(d:number)=>T.Vector3,front:T.Vector3,
-         heading:T.Vector3,cars:T.InstancedMesh,traffic:T.Object3D[]){
+         heading:T.Vector3,cars:T.InstancedMesh,traffic:T.Object3D[],
+         ground?:(x:number,y:number)=>number){
     const level=roadLighting.level.value=Math.max(air.darkness.value,air.wetness.value*.38);
-    this.root.visible=level>0;
-    if(!level)return;
+    this.beam.visible=level>0;
     const station=Math.floor(distance/32);
-    if(this.station!==station){
+    if(this.station!==station||this.revision!==(this.sites?.revision??0)){
+      this.revision=this.sites?.revision??0;
       this.station=station;
       this.lamps.length=0;
       for(let i=Math.max(0,station-10);i<=station+11&&i*32<length;i++){
         const d=i*32;
-        const lateral=at(d+1).sub(at(d-1)).setY(0).normalize().cross(T.Object3D.DEFAULT_UP);
-        const p=at(d).addScaledVector(lateral,i%2?5.8:-5.8);
+        const p=this.sites?.pick(at,d,i%2?1:-1,length);
+        if(!p)continue;
         const n=this.lamps.push(p)-1;
-        this.posts.setMatrixAt(n,this.matrix.makeTranslation(p.x,p.y+3.36,p.z));
+        // Extend stems below the rail level on sloping verges. A larger
+        // drop indicates a deck above terrain, so seat it on the deck.
+        const drop=p.y-(ground?.(p.x,-p.z)??p.y);
+        const extension=drop>2.5?.38:Math.max(0,drop);
+        this.matrix.makeScale(1,1+extension/7,1).setPosition(p.x,p.y+3.36-extension/2,p.z);
+        this.posts.setMatrixAt(n,this.matrix);
         this.lights.setMatrixAt(n,this.matrix.makeTranslation(p.x,p.y+6.94,p.z));
       }
       this.lights.count=this.posts.count=this.lamps.length;
       this.lights.instanceMatrix.needsUpdate=this.posts.instanceMatrix.needsUpdate=true;
     }
+    if(!level){this.bulb.color.setHex(0x899192);return}
     this.bulb.color.setRGB(6*level,4.2*level,2.1*level);
     this.beam.intensity=level*460;
     this.beam.position.copy(front).addScaledVector(heading,.15);

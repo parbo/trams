@@ -17,6 +17,7 @@ import {glasiaren} from './glasiaren';
 import {annedal} from './annedal';
 import {grove} from './grove';
 import {NightLights} from './night';
+import {LampSites} from './lampSites';
 import {parkFoliage} from './foliage';
 import {RoadTraffic} from './cars';
 import {gardenHouse} from './gardenHouse';
@@ -340,6 +341,8 @@ export class World {
     this.ribbon(branch.map(p=>p.clone().addScaledVector(up,-.13)),3.2,'#8e9491',this.route);
     this.rails(branch.map(p=>p.clone().addScaledVector(up,.025)),this.route);
     this.opposingTrack=curvedTrack(timetable.path);
+    this.night.sites=new LampSites([this.track,this.opposingTrack,timetable.branch.path],
+      pack.stops.map(stop=>stop.distance_m),d=>this.at(d),this.cars.roads);
     const reverse=this.opposingTrack.map(([,x,y,z])=>new T.Vector3(x,y,z));
     this.ribbon(reverse.map(p=>p.clone().add(new T.Vector3(0,-.14,0))),3.1,'#8e9491',this.route);
     this.rails(reverse,this.route);
@@ -408,7 +411,10 @@ export class World {
       const coords=f.coordinates as number[][];
       const road=gardenBridge(f.id,coords,f.tags,this.pack.projection.origin_easting)??
         roadMesh(coords,f.tags,(x,y)=>this.streetHeight(x,y));
-      if(road)this.cars.add(f.id,road,f.tags);
+      if(road){
+        this.cars.add(f.id,road,f.tags);
+        this.night.sites?.addRoad(f.id,this.cars.roads.get(f.id));
+      }
       return road??null;
     }else{
       const rings=f.coordinates as number[][][];if(!rings.length)return null;
@@ -560,7 +566,8 @@ export class World {
     this.cars.render(clock,front,this.landmarks.get('Hisingsbron')?.model?.visible);
     if(this.timetable&&this.detailed)this.renderTraffic(this.timetable,clock,front);
     this.night.update(distance,this.pack.length_m,d=>this.at(d),front,dir,this.cars.meshes[0],
-      this.fleet.filter(s=>s.ready&&s.tram.root.visible).map(s=>s.tram.cars[0]));
+      this.fleet.filter(s=>s.ready&&s.tram.root.visible).map(s=>s.tram.cars[0]),
+      (x,y)=>this.streetHeight(x,y));
     const people=this.walkers.visibleRoots;
     while(this.trackedWalkers<people.length)this.cinema.motion.track(people[this.trackedWalkers++]);
     this.contacts.begin(this.cars.meshes[0],people);
