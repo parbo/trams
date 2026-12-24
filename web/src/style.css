@@ -117,3 +117,5 @@ button{touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
 dialog .conditions label{display:block;min-width:0;margin:0}
 dialog .conditions select{display:block;width:100%;min-width:0;margin:4px 0 0;padding:10px 6px}
 .conditions small{grid-column:1/-1;color:#b5cdd5;font-size:13px}
+#wipers{position:absolute;z-index:3;top:82px;right:2vw;min-height:44px;font-size:14px}
+@media(max-width:720px),(max-height:520px){#wipers{top:64px;right:6px;padding:4px 8px;font-size:12px}}

@@ -8,7 +8,8 @@ import {Switch} from './switch';
 import {TramAudio} from './audio';
 import {Traction} from './traction';
 import {Controller} from './gamepad';
-import {times,forecasts} from './weather';
+import {times,forecasts,air} from './weather';
+import {speeds} from './wipers';
 const controller=new Controller();
 let padWalk=0,padEmergency=false,padDriving=false;
 function resetController(){
@@ -19,6 +20,19 @@ function resetController(){
 }
 const drive=new Traction();
 const sound=new TramAudio();
+const wipe=document.createElement('button');
+wipe.id='wipers';
+wipe.hidden=true;
+document.body.append(wipe);
+function nextWiper(){
+  const w=world.cab.wipers;
+  w.mode=(w.mode+1)%speeds.length;
+  w.delay=0;
+  wipe.textContent='Wipers · '+speeds[w.mode];
+}
+wipe.onclick=nextWiper;
+wipe.title='Cycle wiper speed (J)';
+wipe.textContent='Wipers · Off';
 function conditionsMenu(world:World){
   const rows=[el('play'),el('graphics').parentElement!].map(anchor=>{
     const row=document.createElement('div');
@@ -432,6 +446,7 @@ addEventListener('keydown',e=>{
   if(start.open||help.open||result.open||pausedDialog.open||!ready)return;
   const k=e.key.toLowerCase();if([' ','w','s','a','e','o','c','v','m','h','r','escape'].includes(k))e.preventDefault();
   const sw=world.switch;
+  if(k==='j'&&!e.repeat&&!wipe.hidden){nextWiper();return}
   if(k==='i'&&!e.repeat&&!sw.outside&&!world.exterior){
     document.body.classList.toggle('instruments-only');
     world.pitch=world.cabPitch;
@@ -558,6 +573,8 @@ function frame(now:number){
     const s=snapshot.state;
     const index=s.active_stop===null?-1:first+s.active_stop;
     const elapsed=s.doors==='open'?dwellSeconds(pack.stops[index].name,index)-s.dwell_remaining_s:0;
+    wipe.hidden=!air.wetness.value||world.exterior||world.switch.outside||paused;
+    world.cab.wipers.update(paused?0:dt,air.wetness.value);
     world.render(s.distance_m,dt,snapshot.signals,s.doors,s.door_remaining_s,s.clock_s,elapsed);
     if(!stats.hidden&&!paused){
         driveProfile.sample(now,s.distance_m);

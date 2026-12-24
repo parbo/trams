@@ -1,0 +1,18 @@
+import {Windscreen} from '../src/wipers.ts';
+import assert from 'node:assert/strict';
+const w=new Windscreen();
+for(let i=0;i<6;i++)w.update(1,1);
+assert.ok(w.water.every(v=>v===255));
+w.mode=2;
+w.update(.36,1);
+assert.ok(w.water[10]<30&&w.water[180]===255);
+w.update(.36,1);
+assert.ok(w.water.every(v=>v<55));
+w.mode=0;
+w.update(1,1);
+assert.equal(w.phase,0);
+w.mode=1;
+w.update(1.6,.55);
+assert.ok(w.delay>0&&w.phase===0);
+w.update(1,0);
+assert.ok(!w.pane.visible&&w.water.every(v=>!v));

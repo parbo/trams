@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {furnitureLayer} from './monitors.ts';
+import {Windscreen} from './wipers.ts';
 
 export function frameCab(camera:T.PerspectiveCamera,width:number,height:number,cabFov:number|null){
   if(cabFov!==null&&width<height&&width<=950){
@@ -32,6 +33,7 @@ function box(parent:T.Group,w:number,h:number,d:number,color:string){
 
 export class Cab {
   root=new T.Group();
+  readonly wipers=new Windscreen();
   readonly interior=new T.Scene();
   setback=20;
   fov=80;
@@ -44,6 +46,7 @@ export class Cab {
   private refreshed=-Infinity;
   constructor(){
     this.interior.add(this.root);
+    this.root.add(this.wipers.pane);
     this.rear.layers.enable(furnitureLayer);
     this.face.width=1024;
     this.face.height=256;
