@@ -72,6 +72,11 @@ export class Windscreen extends Wipers {
     this.pane.visible=false;
     this.strip.minFilter=this.strip.magFilter=T.LinearFilter;
   }
+  override clear(){
+    super.clear();
+    this.u.elapsed.value=this.u.sweep.value=0;
+    this.strip.needsUpdate=true;
+  }
   update(dt:number,rain:number){
     if(!rain){if(this.pane.visible)this.clear();this.pane.visible=false;return}
     this.pane.visible=true;

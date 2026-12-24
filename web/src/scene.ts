@@ -66,6 +66,7 @@ export class World {
   get switch(){return this.streetState?.points}
   setSwitch(sw:Switch){
     this.cinema.reset();
+    this.cab.wipers.clear();
     this.finish.probe.reset();
     this.timer=2;
     this.walkers.reset();
@@ -327,7 +328,6 @@ export class World {
     this.timetable=timetable;
     this.cars.reset(pack,timetable);
     this.night.reset();
-    this.cab.wipers.clear();
     this.terrain=grid?new Terrain(grid,pack,timetable):undefined;
     if(this.terrain)this.route.add(this.terrain.build());
     this.district=direction.endsWith('-full')?new DistrictGround(pack,timetable,this.terrain,south):undefined;
