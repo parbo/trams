@@ -7,6 +7,18 @@ const pad={id:'primary',mapping:'standard',connected:true,index:1,axes:[.05,-.05
 const poll=()=>controller.poll([null,pad]);
 assert.equal(poll(),undefined);
 assert.equal(poll().drive,undefined);
+pad.buttons[14].pressed=true;
+const rainy=controller.poll([null,pad],false,true);
+assert(rainy.cycleWipers&&!rainy.useLever);
+assert(!controller.poll([null,pad],false,true).cycleWipers);
+assert(!poll().useLever,'Securing with left held must not take the lever');
+pad.buttons[14].pressed=false;
+poll();
+pad.buttons[14].pressed=true;
+const secured=poll();
+assert(secured.useLever&&!secured.cycleWipers);
+pad.buttons[14].pressed=false;
+poll();
 assert.equal(axes(pad).x,0);
 pad.axes=[1,0,0,-.57];
 assert.equal(poll().x,1);

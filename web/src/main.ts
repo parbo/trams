@@ -497,7 +497,7 @@ function pollController(dt:number){
   if(!navigator.getGamepads)return;
   let pads;
   try{pads=navigator.getGamepads()}catch{pads=[] as Gamepad[]}
-  const pad=controller.poll(pads,pausedDialog.open);
+  const pad=controller.poll(pads,pausedDialog.open,!wipe.hidden&&!world.switch.secured);
   if(pausedDialog.open){
     const preview=el('drive-preview');
     const value=controller.preview??'';
@@ -529,7 +529,8 @@ function pollController(dt:number){
   if(pad.released('bell'))ring(false,'pad');
   if(pad.pressed('secure'))switchAction('k');
   if(pad.pressed('quick')&&!el('quick').hidden&&!el('recovery').hidden)switchAction('q');
-  if(pad.pressed('lever'))switchAction('l');
+  if(pad.cycleWipers)nextWiper();
+  if(pad.useLever)switchAction('l');
   if(pad.pressed('enter'))switchAction('f');
   padWalk=world.switch.outside?pad.walk:0;
   if(world.switch.secured){controller.interlock();padDriving=false;padEmergency=false;return}

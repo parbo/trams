@@ -51,7 +51,7 @@ export class Controller {
     this.status='Controller disconnected';
     return active;
   }
-  poll(pads:readonly (Gamepad|null)[],preview=false){
+  poll(pads:readonly (Gamepad|null)[],preview=false,wipersAvailable=false){
     this.preview=undefined;
     const supported=(p:Gamepad|null):p is Gamepad=>!!p?.connected&&p.mapping==='standard'&&
       p.buttons.length>=16&&p.axes.length>=4;
@@ -86,7 +86,10 @@ export class Controller {
     const drive=!this.blocked&&(input.drive||this.driving)?input.drive:undefined;
     this.driving=!!drive;
     const test=(bits:number,action:Action)=>!!(bits&(1<<actions.indexOf(action)));
+    const left=test(down,'lever')&&!test(mask,'secure')&&!test(mask,'quick');
     return {disconnected:false,...input,drive,
+      cycleWipers:left&&wipersAvailable,
+      useLever:left&&!wipersAvailable,
       held:(action:Action)=>test(mask,action),
       pressed:(action:Action)=>test(down,action),
       released:(action:Action)=>test(up,action)} as const;
