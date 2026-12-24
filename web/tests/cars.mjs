@@ -1,8 +1,11 @@
 import {RoadTraffic} from '../src/cars.ts';
-import {roadMesh,deckWays} from '../src/roads.ts';
+import {roadMesh,deckWays,gardenBridge} from '../src/roads.ts';
+import {Terrain,DistrictGround} from '../src/terrain.ts';
 import {PerspectiveCamera,Vector3,Matrix4} from 'three';
 import {position} from '../src/traffic.ts';
 import {LampSites} from '../src/lampSites.ts';
+import {NightLights,roadLighting} from '../src/night.ts';
+import {air} from '../src/weather.ts';
 import {curvedTrack} from '../src/rails.ts';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
@@ -133,11 +136,15 @@ for(const dt of [.05,1])for(const height of [0,5]){
 for(const name of ['outbound','inbound','outbound-full','inbound-full']){
   const read=f=>JSON.parse(readFileSync(new URL('../public/routes/'+name+'/'+f,import.meta.url)));
   const pack=read('route.json'),data=read('traffic.json');
+  const land=new Terrain(read('../terrain.json'),pack,data);
+  const outer=name.endsWith('-full')?new DistrictGround(pack,data,land,read('../sources/southern-ground.json')):null;
+  const height=(x,y)=>(land.ground(x,y)??outer?.ground(x,y)??1.5)-.15;
   traffic.reset(pack,data);
   for(const chunk of read('scenery/index.json').chunks){
     for(const f of read(chunk.url).features){
       if(f.kind!=='street'||f.geometry!=='LineString'||deckWays.has(f.id))continue;
-      const mesh=roadMesh(f.coordinates,f.tags,()=>0);
+      if(['way/28482584','way/28482587'].includes(f.id))continue;
+      const mesh=gardenBridge(f.id,f.coordinates,f.tags,pack.projection.origin_easting)??roadMesh(f.coordinates,f.tags,height);
       if(mesh)traffic.add(f.id,mesh,f.tags);
     }
   }
@@ -158,6 +165,24 @@ for(const name of ['outbound','inbound','outbound-full','inbound-full']){
   }
   console.log(name,{total,conflicts,skipped});
   assert.ok(skipped<total*.05);
+  const night=new NightLights();
+  night.sites=sites;
+  air.darkness.value=1;
+  let dark=0;
+  for(const {distance_m:d} of pack.stops){
+    night.update(d,pack.length_m,at,at(d),at(d+1).sub(at(d)).normalize(),traffic.meshes[0],[]);
+    const origin=roadLighting.origin.value;
+    for(let i=-30;i<=4;i++){
+      const right=at(d+i+1).sub(at(d+i-1)).cross(new Vector3(0,1,0)).normalize();
+      const p=at(d+i).addScaledVector(right,3);
+      const pixel=Math.floor(p.x-origin.x)+256*Math.floor(p.z-origin.y);
+      if(!roadLighting.texture.value.image.data[pixel*2])dark++;
+    }
+    for(const lamp of night.lamps)assert(sites.clear(lamp));
+  }
+  console.log(name,'dark platform samples',dark);
+  assert.equal(dark,0);
+  air.darkness.value=0;
   let visible=0;
   for(const stop of pack.stops){
     traffic.restart();

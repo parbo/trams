@@ -13,7 +13,9 @@ export class LampSites {
   private cells=new Map<string,Span[]>();
   private indexed=new Set<string>();
   get revision(){return this.indexed.size}
+  readonly stops:number[];
   constructor(paths:Path[],stops:number[],at:(d:number)=>T.Vector3,roads:Map<string,Lane[]>){
+    this.stops=stops;
     for(const [id,lanes] of roads)this.addRoad(id,lanes);
     for(const path of paths){
       for(let i=1;i<path.length;i++){

@@ -31,8 +31,8 @@ export class NightLights {
   readonly root=new T.Group();
   readonly beam=new T.SpotLight(0xfff3d9,0,66,.42,.76,1.65);
   private bulb=new T.MeshBasicMaterial({color:0xffe6ac});
-  private lights=new T.InstancedMesh(new T.BoxGeometry(.52,.18,.38),this.bulb,22);
-  private posts=new T.InstancedMesh(new T.CylinderGeometry(.065,.11,7,6),new T.MeshStandardMaterial({color:0x43515a}),22);
+  private lights=new T.InstancedMesh(new T.BoxGeometry(.52,.18,.38),this.bulb,40);
+  private posts=new T.InstancedMesh(new T.CylinderGeometry(.065,.11,7,6),new T.MeshStandardMaterial({color:0x43515a}),40);
   private station=-1;
   sites?:LampSites;
   private revision=-1;
@@ -58,8 +58,19 @@ export class NightLights {
       for(let i=Math.max(0,station-10);i<=station+11&&i*32<length;i++){
         const d=i*32;
         const p=this.sites?.pick(at,d,i%2?1:-1,length);
-        if(!p)continue;
-        const n=this.lamps.push(p)-1;
+        if(p)this.lamps.push(p);
+      }
+      // Fill gaps along the boarding edge without planting posts on the platform.
+      for(const stop of this.sites?.stops??[]){
+        if(Math.abs(stop-station*32)>288)continue;
+        for(const offset of [-22,-5]){
+          const d=stop+offset;
+          const p=this.sites!.pick(at,d,1,length);
+          if(!p||this.lamps.length>=this.posts.instanceMatrix.count)continue;
+          if(!this.lamps.some(q=>q.distanceToSquared(p)<64))this.lamps.push(p);
+        }
+      }
+      for(const [n,p] of this.lamps.entries()){
         // Extend stems below the rail level on sloping verges. A larger
         // drop indicates a deck above terrain, so seat it on the deck.
         const drop=p.y-(ground?.(p.x,-p.z)??p.y);
@@ -79,7 +90,7 @@ export class NightLights {
     this.beam.target.position.copy(front).addScaledVector(heading,16);
     roadLighting.origin.value.set(Math.floor(front.x)-128,Math.floor(front.z)-128);
     pixels.fill(0);
-    for(const p of this.lamps)pool(p.x,p.z,1,0,15,15,0);
+    for(const p of this.lamps)pool(p.x,p.z,1,0,18,18,0);
     for(let i=0;i<cars.count;i++){
       cars.getMatrixAt(i,this.matrix);
       const e=this.matrix.elements;

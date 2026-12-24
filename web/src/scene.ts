@@ -286,7 +286,7 @@ export class World {
       const p=this.at(stop.distance_m),dir=this.tangent(stop.distance_m),right=dir.clone().cross(up).normalize();
       const platform=new T.Group();
       platform.add(new T.Mesh(platformGeometry(stop.distance_m,d=>this.at(d)),
-        new T.MeshStandardMaterial({color:'#c7c7b9'})));
+        new T.MeshStandardMaterial({color:'#c7c7b9',...surfaceDepth('footway')})));
       this.route.add(platform);
       if(stop.name==='Brunnsparken')this.landmark('Brunnsparken',stop.distance_m,1250,platform);
       const pole=new T.Group();
