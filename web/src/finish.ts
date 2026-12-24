@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {StreetProbe} from './probe.ts';
 import {air} from './weather.ts';
+import {roadLighting} from './night.ts';
 
 // Keep Three's usual lighting loop, replacing only the sun's shadow lookup.
 // Fade before each orthographic map edge, including the sides of the view.
@@ -104,13 +105,17 @@ export class CityFinish {
     const surface=m.polygonOffset?m.polygonOffsetUnits:99;
     if(m.name==='blue'||m.name==='cream')m.roughness=.32;
     if(m.name==='glass')m.roughness=.12;
-    m.customProgramCacheKey=()=>key+'-city-finish-'+surface;
+    const lamp=m.userData.tramLamp?m.name:m.name==='car-trim'?'car':'';
+    m.customProgramCacheKey=()=>key+'-city-finish-'+surface+lamp;
     m.onBeforeCompile=(shader,renderer)=>{
       original.call(m,shader,renderer);
       shader.uniforms.finishMap={value:this.map};
       shader.uniforms.finishAmount=this.strength;
       shader.uniforms.roadRain=air.wetness;
       shader.uniforms.roadSnow=air.snowCover;
+      shader.uniforms.lampLevel=roadLighting.level;
+      shader.uniforms.lampMap=roadLighting.texture;
+      shader.uniforms.lampOrigin=roadLighting.origin;
       shader.uniforms.streetEnv=this.probe.map;
       shader.uniforms.probeReady=this.probe.enabled;
       shader.uniforms.probeOrigin=this.probe.centre;
@@ -124,7 +129,8 @@ export class CityFinish {
       shader.vertexShader='varying vec3 finishPoint;\n'+shader.vertexShader.replace(
         '#include <begin_vertex>','#include <begin_vertex>\nfinishPoint='+
           (surface<=0?'(modelMatrix*vec4(position,1.)).xyz;':'position;'));
-      shader.fragmentShader='uniform float roadRain,roadSnow; uniform samplerCube streetEnv; uniform bool probeReady; uniform vec3 probeOrigin;\n'+
+      shader.fragmentShader='uniform float lampLevel; uniform vec2 lampOrigin; uniform sampler2D lampMap;\n'+
+        'uniform float roadRain,roadSnow; uniform samplerCube streetEnv; uniform bool probeReady; uniform vec3 probeOrigin;\n'+
         'varying vec3 finishPoint; uniform sampler2D finishMap,asphaltColour,asphaltNormal,asphaltARM; uniform float finishAmount;\n'+
         shader.fragmentShader.replace('#include <normal_fragment_maps>',`
         #include <normal_fragment_maps>
@@ -216,6 +222,20 @@ export class CityFinish {
           vec3 f=mix(material.specularColorBlended,vec3(1.),pow(1.-saturate(dot(viewer,normal)),5.));
           outgoingLight+=blend*(radiance*f-reflectedLight.indirectSpecular);
         }
+        #if CITY_LAYER != 99
+          if(lampLevel>0.){
+            vec3 location=cameraPosition-transpose(mat3(viewMatrix))*vViewPosition;
+            vec2 uvLamp=(location.xz-lampOrigin)/256.;
+            vec2 lightPair=texture2D(lampMap,uvLamp).rg;
+            float edgeFade=1.-smoothstep(.42,.49,max(abs(uvLamp.x-.5),abs(uvLamp.y-.5)));
+            outgoingLight+=diffuseColor.rgb*lampLevel*edgeFade*
+              (lightPair.r*vec3(1.15,.72,.35)+lightPair.g*vec3(.86,.95,1.));
+          }
+        #endif
+        ${lamp==='car'?`
+          if(abs(finishPoint.z)>2.15&&finishPoint.y>.65&&finishPoint.y<.89)
+            outgoingLight+=lampLevel*(finishPoint.z<0.?vec3(6.,5.,3.8):vec3(3.,.02,.01));
+        `:lamp==='light'?'outgoingLight+=lampLevel*vec3(8.,7.,5.);':lamp==='red'?'outgoingLight+=lampLevel*vec3(4.,.02,.01);':''}
         #include <opaque_fragment>
       `);
     };

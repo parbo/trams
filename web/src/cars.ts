@@ -64,6 +64,7 @@ function models(){
   }
   const body=new T.InstancedMesh(mergeGeometries(shell),new T.MeshStandardMaterial(),capacity);
   const detail=new T.InstancedMesh(mergeGeometries(trim),new T.MeshStandardMaterial({vertexColors:true}),capacity);
+  detail.material.name='car-trim';
   for(const mesh of [body,detail]){mesh.frustumCulled=false;mesh.count=0}
   return [body,detail];
 }
@@ -293,7 +294,7 @@ export class RoadTraffic{
       const ahead=position(car.lane.path,car.distance+1.6);
       const behind=position(car.lane.path,car.distance-1.6);
       this.pose.position.copy(car.point);
-      this.pose.quaternion.setFromRotationMatrix(new T.Matrix4().lookAt(ahead,behind,T.Object3D.DEFAULT_UP));
+      this.pose.quaternion.setFromRotationMatrix(new T.Matrix4().lookAt(behind,ahead,T.Object3D.DEFAULT_UP));
       this.pose.updateMatrix();
       body.setColorAt(count,new T.Color(car.paint));
       for(const mesh of this.meshes)mesh.setMatrixAt(count,this.pose.matrix);

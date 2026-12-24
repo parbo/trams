@@ -1,6 +1,6 @@
 import {RoadTraffic} from '../src/cars.ts';
 import {roadMesh,deckWays} from '../src/roads.ts';
-import {PerspectiveCamera,Vector3} from 'three';
+import {PerspectiveCamera,Vector3,Matrix4} from 'three';
 import {position} from '../src/traffic.ts';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
@@ -39,6 +39,12 @@ let followed=false;
 for(let i=0;i<400;i++){
   traffic.render(i/10,player);
   for(const car of traffic.cars){
+    const matrix=new Matrix4();
+    traffic.meshes[0].getMatrixAt(traffic.cars.indexOf(car),matrix);
+    const forward=new Vector3(0,0,-1).transformDirection(matrix);
+    const path=car.lane.path;
+    const dir=position(path,car.distance+1.6).sub(position(path,car.distance-1.6)).normalize();
+    assert.ok(forward.dot(dir)>.99);
     if(car.lane===a)followed=car;
     assert(Math.abs(car.point.y+.05*car.point.z)<.001);
   }

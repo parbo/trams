@@ -16,6 +16,7 @@ import {curvedTrack,runningRails,steel} from './rails';
 import {glasiaren} from './glasiaren';
 import {annedal} from './annedal';
 import {grove} from './grove';
+import {NightLights} from './night';
 import {parkFoliage} from './foliage';
 import {RoadTraffic} from './cars';
 import {gardenHouse} from './gardenHouse';
@@ -43,6 +44,7 @@ const up=new T.Vector3(0,1,0);
 export class World {
   readonly cinema:Cinema;
   private precipitation=new Precipitation();
+  private night=new NightLights();
   readonly setConditions:(time:string,weather:string)=>void;
   renderer:T.WebGLRenderer; scene=new T.Scene(); camera=new T.PerspectiveCamera(65,1,.15,visibilityRange);
   route=new T.Group(); scenery=new T.Group(); tram=new T.Group(); sections:T.Group[]=[];
@@ -170,7 +172,7 @@ export class World {
     this.renderer.toneMappingExposure=1.28;
     this.finish.watch(this.scene);
     const {light:sun,set}=lightCity(this.scene,this.renderer.extensions.has('EXT_color_buffer_float'),this.cab.interior);
-    this.scene.add(this.precipitation.mesh);
+    this.scene.add(this.precipitation.mesh,this.night.root);
     this.setConditions=(time,weather)=>{set(time,weather);this.cinema.reset()};
     this.finish.watch(this.cab.interior);
     this.cinema=new Cinema(this.renderer,sun);
@@ -323,6 +325,7 @@ export class World {
     if(gen!==this.generation)return;
     this.timetable=timetable;
     this.cars.reset(pack,timetable);
+    this.night.reset();
     this.cab.wipers.clear();
     this.terrain=grid?new Terrain(grid,pack,timetable):undefined;
     if(this.terrain)this.route.add(this.terrain.build());
@@ -556,6 +559,8 @@ export class World {
     const front=this.at(distance),dir=this.at(distance-4).sub(this.at(distance-11)).normalize(),heading=Math.atan2(dir.x,-dir.z);
     this.cars.render(clock,front,this.landmarks.get('Hisingsbron')?.model?.visible);
     if(this.timetable&&this.detailed)this.renderTraffic(this.timetable,clock,front);
+    this.night.update(distance,this.pack.length_m,d=>this.at(d),front,dir,this.cars.meshes[0],
+      this.fleet.filter(s=>s.ready&&s.tram.root.visible).map(s=>s.tram.cars[0]));
     const people=this.walkers.visibleRoots;
     while(this.trackedWalkers<people.length)this.cinema.motion.track(people[this.trackedWalkers++]);
     this.contacts.begin(this.cars.meshes[0],people);
